@@ -52,19 +52,23 @@ function injectStyles() {
             border-radius: 8px;
             background: transparent;
             border: 1px solid transparent;
-            color: #ef4444;
+            color: #64748b;
+            opacity: 0.78;
             font-family: inherit;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             line-height: 1;
             cursor: pointer;
             flex-shrink: 0;
-            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+            transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
         }
 
-        .q-report-btn:hover {
-            background: rgba(239, 68, 68, 0.14);
-            border-color: rgba(248, 113, 113, 0.36);
-            color: #f87171;
+        .q-report-btn:hover,
+        .q-report-btn:focus-visible {
+            opacity: 1;
+            background: rgba(251, 191, 36, 0.12);
+            border-color: rgba(251, 191, 36, 0.3);
+            color: #fbbf24;
+            outline: none;
         }
 
         .q-report-btn:active {
@@ -120,9 +124,9 @@ function injectStyles() {
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            background: rgba(239, 68, 68, 0.14);
-            border: 1px solid rgba(248, 113, 113, 0.32);
-            color: #f87171;
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            color: #fbbf24;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -463,7 +467,7 @@ window.openQuestionReport = function openQuestionReport(payload) {
         section: String(payload.section || "TN"),
         questionId: String(payload.questionId ?? ""),
         questionNum: Number.isInteger(Number(payload.questionNum)) ? Number(payload.questionNum) : null,
-        source: String(payload.source || "").slice(0, 120),
+        source: String(payload.source || "").replace(/\b20(\d{2})\s*[-–]\s*20(\d{2})\b/g, "$1-$2").slice(0, 120),
         questionPreview: stripTagsToPlain(payload.preview || "")
     };
 

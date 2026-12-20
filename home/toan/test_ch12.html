@@ -852,6 +852,10 @@
             }[c]));
         }
 
+        function formatToanSource(raw) {
+            return String(raw || '').replace(/\b20(\d{2})\s*[-–]\s*20(\d{2})\b/g, '$1-$2');
+        }
+
         function renderAll() {
             const mcqWrap = document.getElementById('mcq-container');
             mcqWrap.innerHTML = currentMcq.map((item, idx) => `
@@ -859,7 +863,7 @@
                     <div class="q-head">
                         <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
-                            <span class="q-src">${escapeSrc(item.src)}</span>
+                            <span class="q-src">${escapeSrc(formatToanSource(item.src))}</span>
                             <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${idx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                     </div>
@@ -882,7 +886,7 @@
                     <div class="q-head">
                         <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
-                            <span class="q-src">${escapeSrc(item.src)}</span>
+                            <span class="q-src">${escapeSrc(formatToanSource(item.src))}</span>
                             <button type="button" class="q-report-btn" data-report-kind="tf" data-report-idx="${idx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                     </div>
@@ -910,7 +914,7 @@
                     <div class="q-head">
                         <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
-                            <span class="q-src">${escapeSrc(item.src)}</span>
+                            <span class="q-src">${escapeSrc(formatToanSource(item.src))}</span>
                             <button type="button" class="q-report-btn" data-report-kind="sa" data-report-idx="${idx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                     </div>
@@ -1197,7 +1201,7 @@
                 section: kind === 'tf' ? 'DS' : kind === 'sa' ? 'TLN' : 'TN',
                 questionId: item.origId ?? item.id ?? '',
                 questionNum: idx + 1,
-                source: item.src || '',
+                source: formatToanSource(item.src),
                 preview: item.q || ''
             };
         };
@@ -1259,6 +1263,6 @@
             }
         };
     </script>
-    <script src="/public/report-ui.js?v=2"></script>
+    <script src="/public/report-ui.js?v=3"></script>
 </body>
 </html>
