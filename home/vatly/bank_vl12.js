@@ -668,7 +668,7 @@ window.VL12_TF = [
     "topic": "Định luật I nhiệt động lực học",
     "src": "Đề 2 - Ôn KTCK I 2026-2027",
     "q": "Một lượng khí xác định (coi như khí lí tưởng) được đặt trong xi lanh như hình bên. Cung cấp một nhiệt lượng $Q$ bằng cách hơ nóng khối khí bằng đèn cồn và nhận thấy nhiệt độ khối khí tăng lên, đẩy pít tông lên một đoạn. Không có mất mát nhiệt lượng từ khối khí ra môi trường.",
-    "diagram": "<div class=\"diagram-img-card\"><img src=\"/public/assets/aistudio/vl12_tf_5_279af7d3.png\" alt=\"Xilanh chứa khí có piston và mũi tên nhiệt lượng Q\" loading=\"lazy\"></div>",
+    "diagram": null,
     "statements": [
       "Các phân tử khí chuyển động hỗn loạn nhanh hơn.",
       "Khi khối khí giãn nở đẩy pít tông đi lên ta nói khối khí thực hiện công.",
@@ -688,7 +688,7 @@ window.VL12_TF = [
     "topic": "Thí nghiệm đo nhiệt nóng chảy riêng",
     "src": "Đề 2 - Ôn KTCK I 2026-2027",
     "q": "Một học sinh dự định làm thí nghiệm để xác định nhiệt nóng chảy riêng của một chất rắn bằng bộ dụng cụ gồm: Cân điện tử; Nồi đun bằng điện có kèm theo nhiệt kế và điều chỉnh được công suất cấp nhiệt; Đồng hồ bấm giờ.<br>Học sinh đó cho rằng: Tại nhiệt độ nóng chảy của chất rắn, nếu tiến hành đun hai lần với thời gian đun bằng nhau, nhưng công suất đun khác nhau, thì số liệu thu được có thể giúp làm giảm ảnh hưởng của sự trao đổi nhiệt với môi trường bên ngoài đến độ chính xác của kết quả đo nhiệt nóng chảy riêng.<br>Thí nghiệm được tiến hành qua hai giai đoạn như sau:<br>Giai đoạn 1: Đun chất rắn tại nhiệt độ nóng chảy trong thời gian $t$, với công suất $P_1$, thì xác định được khối lượng chất rắn bị giảm trong quá trình đun (do bị nóng chảy) là $m_1$.<br>Giai đoạn 2: Đun chất rắn tại nhiệt độ nóng chảy cũng trong thời gian $t$, nhưng với công suất khác là $P_2$, thì xác định được khối lượng chất rắn bị giảm trong quá trình đun là $m_2$.<br>Biết rằng nhiệt độ nóng chảy của chất rắn thấp hơn nhiệt độ môi trường. Coi nhiệt lượng trao đổi với môi trường bên ngoài trong hai giai đoạn là bằng nhau. Giả sử nhiệt độ vỏ và thân nồi đun luôn bằng với nhiệt độ chất rắn.",
-    "diagram": "<div class=\"diagram-img-card\"><img src=\"/public/assets/aistudio/vl12_tf_6_50e2c77b.png\" alt=\"Thí nghiệm đo nhiệt nóng chảy riêng gồm nồi đun và cân điện tử\" loading=\"lazy\"></div>",
+    "diagram": null,
     "statements": [
       "Trong quá trình thí nghiệm, chất rắn tỏa nhiệt ra môi trường bên ngoài.",
       "Nhiệt lượng mà chất rắn hấp thụ trong Giai đoạn 2 là $P_2 t$.",
@@ -791,7 +791,7 @@ window.VL12_SA = [
     "topic": "Định luật Boyle",
     "src": "Đề 2 - Ôn KTCK I 2026-2027",
     "q": "Cylinder và piston (nhẹ) chứa bên trong nó một lượng khí xác định. Ban đầu thể tích khí chứa trong cylinder là $1000\\ \\text{cm}^3$. Tiến hành đặt lên piston một gia trọng có khối lượng $10\\ \\text{kg}$. Biết diện tích của piston là $S = 100\\ \\text{cm}^2$, lấy $g = 10\\ \\text{m/s}^2$, áp suất khí quyển $p_0 = 10^5\\ \\text{Pa}$. Khi trạng thái cân bằng thiết lập thể tích của chất khí là $x\\ \\text{cm}^3$. Xác định $x$ và làm tròn đến chữ số hàng đơn vị. Cho rằng quá trình biến đổi trạng thái của chất khí là đẳng nhiệt.",
-    "diagram": "<div class=\"diagram-img-card\"><img src=\"/public/assets/aistudio/vl12_sa_5_6e30adae.png\" alt=\"Cylinder và piston có đặt gia trọng khối lượng m\" loading=\"lazy\"></div>",
+    "diagram": null,
     "answer": 909,
     "displayAnswer": "909",
     "sol": ""
