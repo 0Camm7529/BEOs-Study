@@ -469,7 +469,8 @@
             createUserWithEmailAndPassword,
             updateProfile,
             GoogleAuthProvider,
-            signInWithPopup
+            signInWithPopup,
+            getAdditionalUserInfo
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -675,12 +676,9 @@
                     }
                     const cred = await createUserWithEmailAndPassword(auth, email, password);
                     await updateProfile(cred.user, { displayName: rawUsername });
-                    const initData = await ensureStarterCoins(cred.user);
-                    if (initData && initData.starterBonusGranted) {
-                        showAlert("Đăng ký thành công! Bạn nhận được 25 coins tân thủ. Đang chuyển hướng...", "success");
-                    } else {
-                        showAlert("Đăng ký thành công! Đang chuyển hướng...", "success");
-                    }
+                    await ensureStarterCoins(cred.user);
+                    try { sessionStorage.setItem("beos_welcome_uid", cred.user.uid); } catch {}
+                    showAlert("Đăng ký thành công! Đang chuyển hướng...", "success");
                 } else {
                     const cred = await signInWithEmailAndPassword(auth, email, password);
                     await ensureStarterCoins(cred.user);
@@ -703,8 +701,11 @@
                 await persistenceReady;
                 const cred = await signInWithPopup(auth, googleProvider);
                 const initData = await ensureStarterCoins(cred.user);
-                if (initData && initData.starterBonusGranted) {
-                    showAlert("Chào mừng bạn mới! Bạn nhận được 25 coins tân thủ. Đang chuyển hướng...", "success");
+                const extraInfo = getAdditionalUserInfo(cred);
+                const isNewUser = Boolean((extraInfo && extraInfo.isNewUser) || (initData && (initData.isNewUser || initData.created)));
+                if (isNewUser) {
+                    try { sessionStorage.setItem("beos_welcome_uid", cred.user.uid); } catch {}
+                    showAlert("Chào mừng bạn mới! Đang chuyển hướng...", "success");
                 } else {
                     showAlert("Đăng nhập Google thành công! Đang chuyển hướng...", "success");
                 }

@@ -15,8 +15,9 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Desktop-only companion guide panels hidden on mobile */
-.desktop-side-panel {
+/* Desktop-only companion guide panels & ad placeholders hidden on mobile */
+.desktop-side-panel,
+.ad-slot {
     display: none;
 }
 
@@ -155,17 +156,37 @@
         min-height: 176px;
     }
 
-    /* SUBJECT ENTRY PAGES (Tin học, Lịch sử):
-       History on the LEFT, Exam card on the RIGHT with balanced proportions */
+    /* SUBJECT ENTRY PAGES (Toán, Vật Lý, Tin học, Lịch sử):
+       History on the LEFT, Exam card on the RIGHT, empty ad slot below */
     body[data-page="subject"] .container {
         max-width: 1120px;
         display: grid;
         grid-template-columns: minmax(320px, 0.9fr) minmax(420px, 1.1fr);
         grid-template-areas:
             "hero hero"
-            "history menu";
+            "history menu"
+            "ads ads";
         align-items: start;
         gap: 22px 26px;
+    }
+
+    body[data-page="subject"] .ad-slot-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        grid-area: ads;
+        width: 100%;
+        min-height: 112px;
+        margin-top: 6px;
+        border: 1.5px dashed rgba(96, 165, 250, 0.28);
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.2);
+        color: rgba(148, 163, 184, 0.5);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        user-select: none;
     }
 
     body[data-page="subject"] .hero {
@@ -352,6 +373,59 @@
 }
 
 @media (min-width: 1280px) {
+    body[data-page="home"] .home-layout {
+        width: 100%;
+        max-width: 1560px;
+        margin: 0 auto;
+        padding: 0 18px;
+        flex: 1;
+        display: grid;
+        grid-template-columns: 148px minmax(0, 1180px) 148px;
+        justify-content: center;
+        align-items: start;
+        gap: 20px;
+    }
+
+    body[data-page="home"] .home-layout > .container {
+        width: 100%;
+        max-width: 1180px;
+        margin: 0;
+        padding: 36px 10px 52px;
+    }
+
+    body[data-page="home"] .ad-slot-side {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: sticky;
+        top: 96px;
+        min-height: 460px;
+        max-height: calc(100dvh - 130px);
+        margin-top: 36px;
+        padding: 12px;
+        border: 1.5px dashed rgba(96, 165, 250, 0.28);
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.2);
+        color: rgba(148, 163, 184, 0.5);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: center;
+        user-select: none;
+    }
+
+    body[data-page="home"] .subject-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1440px) {
+    body[data-page="home"] .home-layout {
+        grid-template-columns: 160px minmax(0, 1180px) 160px;
+        gap: 24px;
+    }
+
     body[data-page="home"] .subject-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }

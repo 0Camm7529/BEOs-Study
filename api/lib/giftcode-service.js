@@ -265,7 +265,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       });
     }
 
-    // --- GET /api/giftcode/balance --- (initializes 25 starter coins for eligible new users and returns current balance)
+    // --- GET /api/giftcode/balance --- (initializes new users with 0 coins and returns current balance)
     if (pathname === '/api/giftcode/balance' && method === 'GET') {
       const ipHash = ip !== 'unknown' ? await hashGuardKey(ip) : null;
       const deviceId = getDeviceId(request);
@@ -283,6 +283,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         coins: init.coins,
         vipUntil: vipState.vipUntil,
         isVip: vipState.isVip,
+        isNewUser: Boolean(init.isNewUser || init.created),
         starterBonusGranted: Boolean(init.starterBonusGranted),
         starterBonusReason: init.starterBonusReason || null,
       });
@@ -329,6 +330,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         accountRole,
         coins,
         refundedCoins,
+        isNewUser: Boolean(init.isNewUser || init.created),
         starterBonusGranted: Boolean(init.starterBonusGranted),
         starterBonusReason: init.starterBonusReason || null,
       });

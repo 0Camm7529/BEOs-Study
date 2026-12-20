@@ -1187,6 +1187,132 @@
             .drawer-pinned-box { padding: 12px 14px 14px; }
             .drawer-footer { padding: 14px 14px 20px; }
         }
+
+        /* Welcome Giftcode Popup (new users only) */
+        .welcome-modal {
+            width: 100%;
+            max-width: 440px;
+            background: linear-gradient(180deg, rgba(16, 26, 48, 0.98) 0%, rgba(10, 16, 30, 0.98) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            border-radius: 20px;
+            padding: 24px 22px 20px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .welcome-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .welcome-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .welcome-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            color: #fbbf24;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .welcome-kicker {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #fbbf24;
+        }
+        .welcome-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #f8fafc;
+            line-height: 1.25;
+            margin-top: 2px;
+        }
+        .welcome-desc {
+            font-size: 0.9rem;
+            line-height: 1.58;
+            color: #cbd5e1;
+        }
+        .welcome-desc strong {
+            color: #fde68a;
+        }
+        .welcome-code-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1.5px dashed rgba(251, 191, 36, 0.48);
+        }
+        .welcome-code-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .welcome-code-label {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .welcome-code-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: #fde68a;
+        }
+        .welcome-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            background: rgba(245, 158, 11, 0.14);
+            color: #fde68a;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+        .welcome-copy-btn:hover {
+            background: rgba(245, 158, 11, 0.24);
+            border-color: rgba(251, 191, 36, 0.65);
+        }
+        .welcome-note {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            line-height: 1.45;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .welcome-note i {
+            color: #60a5fa;
+            flex-shrink: 0;
+        }
+        .welcome-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 2px;
+        }
+        .welcome-actions .vip-action-btn {
+            flex: 1;
+            justify-content: center;
+        }
     </style>
 </head>
 <body data-page="home">
@@ -1298,7 +1424,7 @@
                             <div class="submenu-semester-items">
                                 <a href="toan/on_tap_ch12.html" class="submenu-item subject-link" data-subject="toan_ontap">
                                     <i class="fa-solid fa-square-root-variable"></i>
-                                    <span>Toán - Đề ôn tập hk 1</span>
+                                    <span>Toán - Ôn Tập HK 1</span>
                                 </a>
                                 <a href="vatly/on_tap_hk1.html" class="submenu-item subject-link" data-subject="vatly_ontap">
                                     <i class="fa-solid fa-atom"></i>
@@ -1363,6 +1489,11 @@
             </button>
         </div>
     </aside>
+
+    <div class="home-layout">
+        <aside class="ad-slot ad-slot-side ad-slot-left" data-ad-slot="home-left" aria-label="Khung quảng cáo bên trái">
+            <span>Quảng cáo</span>
+        </aside>
 
     <main class="container">
         <header class="hero">
@@ -1506,7 +1637,7 @@
                     </div>
 
                     <div class="card-body">
-                        <div class="subject-title">Toán - Đề ôn tập hk 1</div>
+                        <div class="subject-title">Toán - Ôn Tập HK 1</div>
                         <div class="tag-row">
                             <span class="mini-tag" title="Ngân hàng đề"><i class="fa-solid fa-layer-group"></i> 52 TN + 14 Đ/S + 25 TLN</span>
                             <span class="mini-tag" title="Số câu mỗi đề"><i class="fa-solid fa-list-check"></i> 12 TN + 4 Đ/S + 6 TLN</span>
@@ -1545,6 +1676,11 @@
             </div>
         </section>
     </main>
+
+        <aside class="ad-slot ad-slot-side ad-slot-right" data-ad-slot="home-right" aria-label="Khung quảng cáo bên phải">
+            <span>Quảng cáo</span>
+        </aside>
+    </div>
 
     <!-- VIP Features Modal -->
     <div class="modal-backdrop" id="vip-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vip-modal-title" aria-hidden="true">
@@ -1613,6 +1749,53 @@
                 <button type="button" class="vip-action-btn" id="exam-fee-dismiss-btn">Đóng</button>
                 <a href="../giftcode/index.html" class="vip-action-btn primary">
                     <i class="fa-solid fa-ticket"></i> Nhập Giftcode
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Giftcode Modal (New Accounts Only) -->
+    <div class="modal-backdrop" id="welcome-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title" aria-hidden="true">
+        <div class="welcome-modal">
+            <div class="welcome-head">
+                <div class="welcome-title-wrap">
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <div>
+                        <div class="welcome-kicker">Quà chào mừng thành viên mới</div>
+                        <div class="welcome-title" id="welcome-modal-title">Nhận ngay 200 coins khởi đầu!</div>
+                    </div>
+                </div>
+                <button type="button" class="drawer-close" id="welcome-close-btn" aria-label="Đóng">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="welcome-desc">
+                Chào mừng bạn gia nhập <strong>BEOs Study</strong>! Dành riêng cho tài khoản mới tạo lần đầu: hãy nhập mã quà tặng bên dưới để nhận ngay <strong>200 coins</strong> và bắt đầu luyện đề ngay hôm nay.
+            </p>
+
+            <div class="welcome-code-box">
+                <div class="welcome-code-info">
+                    <span class="welcome-code-label">Mã giftcode tân thủ</span>
+                    <span class="welcome-code-value" id="welcome-code-text">WELCOME</span>
+                </div>
+                <button type="button" class="welcome-copy-btn" id="welcome-copy-btn">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Sao chép</span>
+                </button>
+            </div>
+
+            <div class="welcome-note">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Chương trình chỉ áp dụng một lần duy nhất cho mỗi tài khoản mới tại mục <strong>Nhập mã</strong>.</span>
+            </div>
+
+            <div class="welcome-actions">
+                <button type="button" class="vip-action-btn" id="welcome-later-btn">Để sau</button>
+                <a href="../giftcode/index.html" class="vip-action-btn primary" id="welcome-redeem-link">
+                    <i class="fa-solid fa-ticket"></i> Nhập mã ngay
                 </a>
             </div>
         </div>
@@ -1887,6 +2070,76 @@
             }, 4000);
         }
 
+        const welcomeBackdrop = document.getElementById("welcome-modal-backdrop");
+        const welcomeCloseBtn = document.getElementById("welcome-close-btn");
+        const welcomeLaterBtn = document.getElementById("welcome-later-btn");
+        const welcomeCopyBtn = document.getElementById("welcome-copy-btn");
+
+        function closeWelcomeModal() {
+            if (!welcomeBackdrop) return;
+            welcomeBackdrop.classList.remove("open");
+            welcomeBackdrop.setAttribute("aria-hidden", "true");
+        }
+
+        function openWelcomeModal() {
+            if (!welcomeBackdrop) return;
+            welcomeBackdrop.classList.add("open");
+            welcomeBackdrop.setAttribute("aria-hidden", "false");
+        }
+
+        if (welcomeCloseBtn) welcomeCloseBtn.addEventListener("click", closeWelcomeModal);
+        if (welcomeLaterBtn) welcomeLaterBtn.addEventListener("click", closeWelcomeModal);
+        if (welcomeBackdrop) {
+            welcomeBackdrop.addEventListener("click", (e) => {
+                if (e.target === welcomeBackdrop) closeWelcomeModal();
+            });
+        }
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && welcomeBackdrop && welcomeBackdrop.classList.contains("open")) {
+                closeWelcomeModal();
+            }
+        });
+        if (welcomeCopyBtn) {
+            welcomeCopyBtn.addEventListener("click", async () => {
+                const labelEl = welcomeCopyBtn.querySelector("span");
+                const iconEl = welcomeCopyBtn.querySelector("i");
+                try {
+                    await navigator.clipboard.writeText("WELCOME");
+                } catch {
+                    const tmp = document.createElement("textarea");
+                    tmp.value = "WELCOME";
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    try { document.execCommand("copy"); } catch {}
+                    document.body.removeChild(tmp);
+                }
+                if (labelEl) labelEl.textContent = "Đã chép!";
+                if (iconEl) iconEl.className = "fa-solid fa-check";
+                setTimeout(() => {
+                    if (labelEl) labelEl.textContent = "Sao chép";
+                    if (iconEl) iconEl.className = "fa-regular fa-copy";
+                }, 1800);
+            });
+        }
+
+        function maybeShowWelcomePopup(uid, serverIsNew) {
+            if (!uid) return;
+            const seenKey = `beos_welcome_shown_${uid}`;
+            let alreadyShown = false;
+            let sessionFlag = false;
+            try {
+                alreadyShown = localStorage.getItem(seenKey) === "1";
+            } catch {}
+            try {
+                sessionFlag = sessionStorage.getItem("beos_welcome_uid") === uid;
+                if (sessionFlag) sessionStorage.removeItem("beos_welcome_uid");
+            } catch {}
+            if (alreadyShown) return;
+            if (!sessionFlag && !serverIsNew) return;
+            try { localStorage.setItem(seenKey, "1"); } catch {}
+            openWelcomeModal();
+        }
+
         async function checkAdminAccess(user) {
             try {
                 const token = await user.getIdToken();
@@ -1919,6 +2172,7 @@
                             onBalanceUpdate: updateCoinsUI
                         });
                     }
+                    maybeShowWelcomePopup(user.uid, data.isNewUser === true);
                     return;
                 }
             } catch (err) {

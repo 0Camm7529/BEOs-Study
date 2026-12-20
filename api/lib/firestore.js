@@ -2,16 +2,16 @@ import { base64UrlToUint8Array, uint8ArrayToBase64Url } from './firebase-auth.js
 
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const FIRESTORE_SCOPE = 'https://www.googleapis.com/auth/datastore';
-export const DEFAULT_STARTER_COINS = 25;
+export const DEFAULT_STARTER_COINS = 0;
 export const MAX_STARTER_GRANTS_PER_IP_24H = 2;
 export const STARTER_IP_WINDOW_MS = 24 * 60 * 60 * 1000;
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const VIP_PLANS = Object.freeze({
-  vip_1d: Object.freeze({ id: 'vip_1d', days: 1, cost: 100, label: 'VIP 1 ngày' }),
-  vip_3d: Object.freeze({ id: 'vip_3d', days: 3, cost: 250, label: 'VIP 3 ngày' }),
-  vip_7d: Object.freeze({ id: 'vip_7d', days: 7, cost: 500, label: 'VIP 7 ngày' }),
-  vip_15d: Object.freeze({ id: 'vip_15d', days: 15, cost: 900, label: 'VIP 15 ngày' }),
+  vip_1d: Object.freeze({ id: 'vip_1d', days: 1, cost: 120, label: 'VIP 1 ngày' }),
+  vip_3d: Object.freeze({ id: 'vip_3d', days: 3, cost: 300, label: 'VIP 3 ngày' }),
+  vip_7d: Object.freeze({ id: 'vip_7d', days: 7, cost: 600, label: 'VIP 7 ngày' }),
+  vip_15d: Object.freeze({ id: 'vip_15d', days: 15, cost: 1100, label: 'VIP 15 ngày' }),
 });
 
 export function resolveVipState(rawVipUntil, nowMs = Date.now()) {
@@ -262,11 +262,8 @@ export class FirestoreRestStore {
 
   /**
    * Atomically initializes users/{uid} on first access.
-   * Grants DEFAULT_STARTER_COINS (25) only when both:
-   * - the user document does not exist yet
-   * - the device has not already claimed starter coins (if deviceHash is provided)
-   * - the IP has not exceeded MAX_STARTER_GRANTS_PER_IP_24H in the last 24h (if ipHash is provided)
-   * Otherwise initializes the user doc with 0 coins so future checks do not re-evaluate or double-grant.
+   * DEFAULT_STARTER_COINS is 0 (new accounts redeem giftcode "WELCOME" instead).
+   * If a positive starterCoins override is passed, guards enforce one claim per device and IP window.
    */
   async ensureUserInitialized({
     uid,
@@ -323,6 +320,7 @@ export class FirestoreRestStore {
             coins: Number.isFinite(Number(data.coins)) ? Number(data.coins) : 0,
             vipUntil: typeof data.vipUntil === 'string' ? data.vipUntil : null,
             created: false,
+            isNewUser: false,
             starterBonusGranted: false,
             starterBonusReason: null,
           };
@@ -331,11 +329,11 @@ export class FirestoreRestStore {
         const ipGuardDoc = ipGuardName ? foundMap.get(ipGuardName) : null;
         const deviceGuardDoc = deviceGuardName ? foundMap.get(deviceGuardName) : null;
 
-        let grantCoins = starterCoins;
-        let starterBonusGranted = true;
+        let grantCoins = starterCoins > 0 ? starterCoins : 0;
+        let starterBonusGranted = grantCoins > 0;
         let starterBonusReason = null;
 
-        if (deviceGuardDoc) {
+        if (starterBonusGranted && deviceGuardDoc) {
           grantCoins = 0;
           starterBonusGranted = false;
           starterBonusReason = 'DEVICE_ALREADY_CLAIMED';
@@ -343,7 +341,7 @@ export class FirestoreRestStore {
 
         let nextIpCount = 1;
         let nextIpWindowStartMs = nowMs;
-        if (ipGuardDoc) {
+        if (starterBonusGranted && ipGuardDoc) {
           const ipData = fromFirestoreFields(ipGuardDoc.fields);
           const prevWindowStart = Number(ipData.windowStartMs) || 0;
           const prevCount = Number(ipData.count) || 0;
@@ -419,6 +417,7 @@ export class FirestoreRestStore {
             coins: grantCoins,
             vipUntil: null,
             created: true,
+            isNewUser: true,
             starterBonusGranted,
             starterBonusReason,
           };

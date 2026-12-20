@@ -2,10 +2,10 @@
     'use strict';
 
     const VIP_PLANS = [
-        { id: 'vip_1d', days: 1, cost: 100, label: 'VIP 1 ngày', badge: 'Dùng thử' },
-        { id: 'vip_3d', days: 3, cost: 250, label: 'VIP 3 ngày', badge: 'Tiết kiệm' },
-        { id: 'vip_7d', days: 7, cost: 500, label: 'VIP 7 ngày', badge: 'Phổ biến' },
-        { id: 'vip_15d', days: 15, cost: 900, label: 'VIP 15 ngày', badge: 'Tốt nhất' }
+        { id: 'vip_1d', days: 1, cost: 120, label: 'VIP 1 ngày', badge: 'Dùng thử' },
+        { id: 'vip_3d', days: 3, cost: 300, label: 'VIP 3 ngày', badge: 'Tiết kiệm' },
+        { id: 'vip_7d', days: 7, cost: 600, label: 'VIP 7 ngày', badge: 'Phổ biến' },
+        { id: 'vip_15d', days: 15, cost: 1100, label: 'VIP 15 ngày', badge: 'Tốt nhất' }
     ];
 
     const state = {
