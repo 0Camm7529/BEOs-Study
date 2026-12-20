@@ -526,6 +526,10 @@
             alertBox.className = "alert";
         }
 
+        if (new URLSearchParams(window.location.search).get("deleted") === "1") {
+            showAlert("Tài khoản của bạn đã được xoá vĩnh viễn.", "success");
+        }
+
         function setBusy(busy) {
             submitBtn.disabled = busy;
             googleBtn.disabled = busy;

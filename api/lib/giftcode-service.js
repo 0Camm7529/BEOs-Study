@@ -401,6 +401,32 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       });
     }
 
+    // --- POST /api/giftcode/delete-account --- (deletes Firestore user profile & subcollections for the authenticated user)
+    if (pathname === '/api/giftcode/delete-account' && method === 'POST') {
+      const uidRate = rateLimiter.check(`delacct:uid:${user.uid}`, 5, 60_000, nowMs);
+      if (!uidRate.allowed) {
+        return jsonResponse(
+          request,
+          429,
+          { ok: false, code: 'RATE_LIMITED', error: 'Bạn thao tác quá nhanh, vui lòng thử lại sau.' },
+          { 'Retry-After': String(uidRate.retryAfterSec) }
+        );
+      }
+      const adminUids = getAdminUidSet(env);
+      if (adminUids.has(user.uid)) {
+        return jsonResponse(request, 403, {
+          ok: false,
+          code: 'ADMIN_DELETE_BLOCKED',
+          error: 'Không thể tự xoá tài khoản Admin từ giao diện này.',
+        });
+      }
+      const result = await store.deleteUserAccountData(user.uid);
+      return jsonResponse(request, 200, {
+        ok: true,
+        deletedDocs: result.deletedDocs,
+      });
+    }
+
     // --- POST /api/giftcode/enter-exam --- (atomically deducts 5 coins and creates a refundable pending ticket)
     if (pathname === '/api/giftcode/enter-exam' && method === 'POST') {
       const uidRate = rateLimiter.check(`exam:uid:${user.uid}`, 20, 60_000, nowMs);

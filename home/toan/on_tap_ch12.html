@@ -495,6 +495,13 @@
                     </a>
                 </div>
             </div>
+            <button type="button" class="drawer-box settings-box admin-direct-link" id="settings-drawer-box" aria-haspopup="dialog" aria-controls="settings-modal-backdrop">
+                <span class="admin-direct-left">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    <span>Cài đặt</span>
+                </span>
+                <i class="fa-solid fa-chevron-right chevron" aria-hidden="true"></i>
+            </button>
             <a href="../../admin/index.html" class="drawer-box admin-box admin-direct-link hidden refund-nav-link" id="admin-drawer-box">
                 <span class="admin-direct-left">
                     <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
@@ -638,6 +645,7 @@
     </div>
 
     <script src="/public/vip-ui.js"></script>
+    <script src="/public/settings-ui.js"></script>
     <script>
         (function setupMenu() {
             const openBtn = document.getElementById('menu-open-btn');
@@ -985,6 +993,7 @@
             }
             syncAccountState(user);
             loadExamHistory(user.uid);
+            if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(user, { onSignOut: () => signOut(auth) });
         });
 
         startBtn.addEventListener('click', async (e) => {

@@ -667,6 +667,13 @@
                     </a>
                 </div>
             </div>
+            <button type="button" class="drawer-box settings-box admin-direct-link hidden" id="settings-drawer-box" aria-haspopup="dialog" aria-controls="settings-modal-backdrop">
+                <span class="admin-direct-left">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    <span>Cài đặt</span>
+                </span>
+                <i class="fa-solid fa-chevron-right chevron" aria-hidden="true"></i>
+            </button>
             <a href="../admin/index.html" class="drawer-box admin-box admin-direct-link hidden" id="admin-drawer-box">
                 <span class="admin-direct-left">
                     <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
@@ -806,6 +813,7 @@
     </footer>
 
     <script src="/public/vip-ui.js"></script>
+    <script src="/public/settings-ui.js"></script>
     <script>
         (function setupMenu() {
             const openBtn = document.getElementById('menu-open-btn');
@@ -1005,7 +1013,13 @@
                     loginCta.classList.add("hidden");
                     homeCta.classList.remove("hidden");
                     loadUserCoins(user);
+                    const sBtn = document.getElementById("settings-drawer-box");
+                    if (sBtn) sBtn.classList.remove("hidden");
+                    if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(user, { onSignOut: () => signOut(auth) });
                 } else {
+                    const sBtn = document.getElementById("settings-drawer-box");
+                    if (sBtn) sBtn.classList.add("hidden");
+                    if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(null);
                     navUsername.textContent = "Khách";
                     adminDrawerBox.classList.add("hidden");
                     if (window.BeosVipUI) window.BeosVipUI.clearAccountState();

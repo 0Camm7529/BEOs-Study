@@ -1472,6 +1472,15 @@
                 </div>
             </div>
 
+            <!-- Nút Cài đặt: thông tin & xoá tài khoản -->
+            <button type="button" class="drawer-box settings-box admin-direct-link" id="settings-drawer-box" aria-haspopup="dialog" aria-controls="settings-modal-backdrop">
+                <span class="admin-direct-left">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    <span>Cài đặt</span>
+                </span>
+                <i class="fa-solid fa-chevron-right chevron" aria-hidden="true"></i>
+            </button>
+
             <!-- Ô Admin Panels: chuyển thẳng sang trang tổng hợp Admin Panel -->
             <a href="../admin/index.html" class="drawer-box admin-box admin-direct-link hidden subject-link" id="admin-drawer-box">
                 <span class="admin-direct-left">
@@ -1811,6 +1820,7 @@
     </footer>
 
     <script src="/public/vip-ui.js"></script>
+    <script src="/public/settings-ui.js"></script>
     <script>
         // Menu drawer & submenu controls
         (function setupMenu() {
@@ -2191,9 +2201,11 @@
                     syncTin12Progress(user.uid);
                     loadUserCoins(user.uid);
                     checkAdminAccess(user);
+                    if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(user, { onSignOut: () => signOut(auth) });
                 } else {
                     adminDrawerBox.classList.add("hidden");
                     if (window.BeosVipUI) window.BeosVipUI.clearAccountState();
+                    if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(null);
                     window.location.replace(LOGIN_URL);
                 }
             });

@@ -1066,6 +1066,15 @@
             initVipModal();
             renderRoleBadge();
             renderExchangeView();
+            if (window.BeosSettingsUI && typeof window.BeosSettingsUI.setAccountState === 'function') {
+                window.BeosSettingsUI.setAccountState({
+                    coins: state.coins,
+                    isAdmin: state.isAdmin,
+                    isVip: state.isVip,
+                    vipUntil: state.vipUntil,
+                    accountRole: state.accountRole
+                });
+            }
             window.dispatchEvent(new CustomEvent('beos:vip-changed', {
                 detail: { isVip: state.isVip, vipUntil: state.vipUntil, accountRole: state.accountRole }
             }));
@@ -1074,6 +1083,9 @@
             if (Number.isFinite(Number(val))) {
                 state.coins = Number(val);
                 if (dom.initialized) renderExchangeView();
+                if (window.BeosSettingsUI && typeof window.BeosSettingsUI.setAccountState === 'function') {
+                    window.BeosSettingsUI.setAccountState({ coins: state.coins });
+                }
             }
         },
         clearAccountState() {
@@ -1090,6 +1102,15 @@
             state.infoMessage = null;
             renderRoleBadge();
             if (dom.initialized) renderExchangeView();
+            if (window.BeosSettingsUI && typeof window.BeosSettingsUI.setAccountState === 'function') {
+                window.BeosSettingsUI.setAccountState({
+                    coins: 0,
+                    isAdmin: false,
+                    isVip: false,
+                    vipUntil: null,
+                    accountRole: null
+                });
+            }
             window.dispatchEvent(new CustomEvent('beos:vip-changed', {
                 detail: { isVip: false, vipUntil: null, accountRole: null }
             }));

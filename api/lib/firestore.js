@@ -1651,6 +1651,59 @@ export class FirestoreRestStore {
     throw new StoreError('Không thể hoàn tất xóa VIP.', 'CONCURRENT_CONFLICT', 409);
   }
 
+  async listSubcollectionDocNames(parentPath, subcollection) {
+    const names = [];
+    let pageToken = '';
+    do {
+      const qs = new URLSearchParams({ pageSize: '200' });
+      if (pageToken) qs.set('pageToken', pageToken);
+      const res = await this.request(`/${parentPath}/${subcollection}?${qs.toString()}`, { method: 'GET' });
+      if (res.status === 404) return names;
+      if (!res.ok) {
+        throw new StoreError(`Không đọc được dữ liệu ${subcollection} để xoá.`, 'FIRESTORE_ERROR', 502);
+      }
+      const data = await res.json();
+      if (Array.isArray(data.documents)) {
+        for (const doc of data.documents) {
+          if (doc && typeof doc.name === 'string') names.push(doc.name);
+        }
+      }
+      pageToken = data.nextPageToken || '';
+    } while (pageToken);
+    return names;
+  }
+
+  /**
+   * Deletes the user profile document (users/{uid}) and its subcollections (exam_results, progress).
+   * Keeps aggregate/audit collections (giftcode_redemptions, vip_exchanges, exam_tickets, starter_coin_guards) intact.
+   */
+  async deleteUserAccountData(uid) {
+    const safeUid = encodeURIComponent(uid);
+    const parentPath = `users/${safeUid}`;
+    const docNames = [];
+
+    for (const sub of ['exam_results', 'progress']) {
+      const subDocs = await this.listSubcollectionDocNames(parentPath, sub);
+      docNames.push(...subDocs);
+    }
+    docNames.push(this.docName('users', uid));
+
+    const CHUNK_SIZE = 400;
+    for (let i = 0; i < docNames.length; i += CHUNK_SIZE) {
+      const chunk = docNames.slice(i, i + CHUNK_SIZE);
+      const writes = chunk.map((name) => ({ delete: name }));
+      const commitRes = await this.request(':commit', {
+        method: 'POST',
+        body: JSON.stringify({ writes }),
+      });
+      if (!commitRes.ok) {
+        throw new StoreError('Không thể xoá dữ liệu tài khoản trên Firestore.', 'FIRESTORE_ERROR', 502);
+      }
+    }
+
+    return { deletedDocs: docNames.length };
+  }
+
   async rollback(transaction) {
     if (!transaction) return;
     await this.request(':rollback', {

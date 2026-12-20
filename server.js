@@ -78,6 +78,11 @@ app.use('/api/giftcode', express.raw({ type: '*/*', limit: '64kb' }), async (req
   }
 });
 
+// Redirect legacy Giftcode Admin path to /admin/giftcode/
+app.use('/giftcode/admin', (req, res) => {
+  res.redirect(301, '/admin/giftcode/');
+});
+
 app.use(express.static(__dirname, { extensions: ['html'] }));
 
 app.listen(PORT, '0.0.0.0', () => {
