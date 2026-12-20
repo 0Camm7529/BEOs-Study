@@ -363,6 +363,13 @@
             margin: 0 auto;
             border-radius: 4px;
         }
+        .diagram-img-card.wide {
+            max-width: min(560px, 100%);
+        }
+        .diagram-img-card.wide img {
+            max-height: none;
+            width: 100%;
+        }
 
         /* MCQ Options */
         .opt-grid {
@@ -749,7 +756,7 @@
 
     <script src="bank_vl12.js"></script>
     <script>
-        /* Ngân hàng câu hỏi nạp từ bank_vl12.js (72 TN + 16 Đ/S + 12 TLN) */
+        /* Ngân hàng câu hỏi nạp từ bank_vl12.js (108 TN + 24 Đ/S + 18 TLN) */
         const BANK_MCQ = window.VL12_MCQ || [];
         const BANK_TF = window.VL12_TF || [];
         const BANK_SA = window.VL12_SA || [];

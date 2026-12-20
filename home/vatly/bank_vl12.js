@@ -1,6 +1,6 @@
 /* Ngân hàng câu hỏi Vật Lý 12 - Ôn Tập HK 1
- * Nguồn: THPT Phạm Hùng - Vĩnh Long (Đề 1 KTCK I, Đề 2 Ôn KTCK I, Đề 3 Tham khảo 12X & Đề 4 Chuẩn ma trận, năm học 2026 - 2027)
- * Số lượng: 72 TN + 16 Đ/S + 12 TLN = 100 câu
+ * Nguồn: THPT Phạm Hùng - Vĩnh Long (Đề 1, 2, 3, 4, 5 & 7, năm học 2026 - 2027)
+ * Số lượng: 108 TN + 24 Đ/S + 18 TLN = 150 câu
  */
 
 window.VL12_MCQ = [
@@ -1155,6 +1155,582 @@ window.VL12_MCQ = [
     "answer": 1,
     "cols2": true,
     "sol": "Áp suất đáy hồ $p_1 = p_0 + \\rho gh = 1{,}013 \\cdot 10^5 + 1000 \\cdot 10 \\cdot 10{,}13 = 2{,}026 \\cdot 10^5\\ \\text{Pa} = 2p_0$. Đẳng nhiệt nên $\\dfrac{V_2}{V_1} = \\dfrac{p_1}{p_0} = 2{,}0$. Chọn B."
+  },
+  {
+    "id": "vl12_m_73",
+    "topic": "Thuyết động học phân tử",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Câu nào sau đây nói về chuyển động của phân tử là không đúng?",
+    "diagram": null,
+    "options": [
+      "Chuyển động của phân tử là do lực tương tác phân tử gây ra.",
+      "Các phân tử chuyển động không ngừng.",
+      "Các phân tử chuyển động càng nhanh thì nhiệt độ càng cao.",
+      "Các phân tử khí không dao động quanh vị trí cân bằng."
+    ],
+    "answer": 0,
+    "cols2": false,
+    "sol": "Chuyển động của phân tử là chuyển động nhiệt hỗn loạn không ngừng, không phải do lực tương tác phân tử gây ra. Chọn A."
+  },
+  {
+    "id": "vl12_m_74",
+    "topic": "Sự sôi và bay hơi",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Đổ vào ba bình có cùng diện tích đáy một lượng nước như nhau, đun ở điều kiện như nhau thì:",
+    "diagram": "<div class=\"diagram-img-card\"><img src=\"/public/assets/aistudio/vl12_m_2_324696f2.png\" alt=\"Ba bình A, B, C cùng diện tích đáy chứa lượng nước như nhau\" loading=\"lazy\"></div>",
+    "options": [
+      "Bình A sôi nhanh nhất.",
+      "Bình B sôi nhanh nhất.",
+      "Bình C sôi nhanh nhất.",
+      "Ba bình sôi cùng nhau vì có cùng diện tích đáy."
+    ],
+    "answer": 0,
+    "cols2": false,
+    "sol": "Diện tích mặt thoáng bình A lớn nhất nên tốc độ bay hơi và tốc độ sôi lớn nhất. Chọn A."
+  },
+  {
+    "id": "vl12_m_75",
+    "topic": "Nội năng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Tìm phát biểu sai khi nói về nội năng.",
+    "diagram": null,
+    "options": [
+      "Nội năng là một dạng năng lượng nên có thể chuyển hóa thành các dạng năng lượng khác.",
+      "Nội năng của một vật phụ thuộc vào nhiệt độ và thể tích của vật.",
+      "Nội năng chính là nhiệt lượng của vật.",
+      "Nội năng của vật có thể tăng hoặc giảm."
+    ],
+    "answer": 2,
+    "cols2": false,
+    "sol": "Nhiệt lượng là phần nội năng mà vật nhận được hay mất bớt trong quá trình truyền nhiệt, không phải bản thân nội năng của vật. Chọn C."
+  },
+  {
+    "id": "vl12_m_76",
+    "topic": "Thang nhiệt độ Kelvin",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Trong thang nhiệt độ Kelvin, nhiệt độ của nước đá đang tan là $273\\ \\text{K}$. Hỏi nhiệt độ của nước đang sôi là bao nhiêu K?",
+    "diagram": null,
+    "options": [
+      "$0\\ \\text{K}$",
+      "$373\\ \\text{K}$",
+      "$173\\ \\text{K}$",
+      "$100\\ \\text{K}$"
+    ],
+    "answer": 1,
+    "cols2": true,
+    "sol": "Nhiệt độ của nước đang sôi là $100^\\circ\\text{C} \\Rightarrow T = 100 + 273 = 373\\ \\text{K}$. Chọn B."
+  },
+  {
+    "id": "vl12_m_77",
+    "topic": "Nhiệt kế",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Bảng dưới đây ghi tên các loại nhiệt kế và nhiệt độ ghi trên thang đo của chúng. Để đo nhiệt độ của bàn là phải dùng nhiệt kế nào?",
+    "diagram": "<div class=\"diagram-img-card wide\"><img src=\"/public/assets/aistudio/vl12_m_5_f464b812.png\" alt=\"Bảng các loại nhiệt kế và thang đo nhiệt độ tương ứng\" loading=\"lazy\"></div>",
+    "options": [
+      "Nhiệt kế kim loại",
+      "Nhiệt kế thủy ngân",
+      "Nhiệt kế y tế",
+      "Nhiệt kế rượu"
+    ],
+    "answer": 0,
+    "cols2": true,
+    "sol": "Nhiệt độ của bàn là cao (có thể trên $110^\\circ\\text{C}$), nên cần dùng nhiệt kế kim loại có thang đo từ $0^\\circ\\text{C}$ đến $400^\\circ\\text{C}$. Chọn A."
+  },
+  {
+    "id": "vl12_m_78",
+    "topic": "Nhiệt dung riêng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Nhiệt dung riêng của một chất cho ta biết",
+    "diagram": null,
+    "options": [
+      "nhiệt lượng cần cung cấp để chất đó nóng lên.",
+      "nhiệt lượng cần cung cấp để chất đó nóng lên thêm $1^\\circ\\text{C}$.",
+      "nhiệt lượng cần cung cấp để $1\\ \\text{kg}$ chất đó nóng lên thêm $1^\\circ\\text{C}$.",
+      "nhiệt lượng cần cung cấp để $1\\ \\text{g}$ chất đó nóng lên thêm $1^\\circ\\text{C}$."
+    ],
+    "answer": 2,
+    "cols2": false,
+    "sol": "Theo định nghĩa, nhiệt dung riêng của một chất là nhiệt lượng cần truyền cho $1\\ \\text{kg}$ chất đó để nhiệt độ tăng thêm $1^\\circ\\text{C}$ (hoặc $1\\ \\text{K}$). Chọn C."
+  },
+  {
+    "id": "vl12_m_79",
+    "topic": "Nhiệt nóng chảy riêng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Nhiệt nóng chảy riêng của đồng là $1{,}8 \\cdot 10^5\\ \\text{J/kg}$ có ý nghĩa gì?",
+    "diagram": null,
+    "options": [
+      "Khối đồng sẽ tỏa ra nhiệt lượng $1{,}8 \\cdot 10^5\\ \\text{J}$ khi nóng chảy hoàn toàn.",
+      "Mỗi kilôgam đồng cần thu nhiệt lượng $1{,}8 \\cdot 10^5\\ \\text{J}$ để hóa lỏng hoàn toàn ở nhiệt độ nóng chảy.",
+      "Khối đồng cần thu nhiệt lượng $1{,}8 \\cdot 10^5\\ \\text{J}$ để hóa lỏng.",
+      "Mỗi kilôgam đồng tỏa ra nhiệt lượng $1{,}8 \\cdot 10^5\\ \\text{J}$ khi hóa lỏng hoàn toàn."
+    ],
+    "answer": 1,
+    "cols2": false,
+    "sol": "Nhiệt nóng chảy riêng là nhiệt lượng cần cung cấp để $1\\ \\text{kg}$ chất đó chuyển hoàn toàn từ thể rắn sang thể lỏng ở nhiệt độ nóng chảy. Chọn B."
+  },
+  {
+    "id": "vl12_m_80",
+    "topic": "Nhiệt nóng chảy riêng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Nhiệt nóng chảy riêng của vật rắn phụ thuộc vào yếu tố nào?",
+    "diagram": null,
+    "options": [
+      "nhiệt độ của vật rắn và áp suất ngoài.",
+      "bản chất của vật rắn.",
+      "bản chất và nhiệt độ của vật rắn.",
+      "bản chất và khối lượng của vật rắn."
+    ],
+    "answer": 1,
+    "cols2": false,
+    "sol": "Nhiệt nóng chảy riêng chỉ phụ thuộc vào bản chất của vật rắn. Chọn B."
+  },
+  {
+    "id": "vl12_m_81",
+    "topic": "Nhiệt hóa hơi riêng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Nhiệt hóa hơi riêng của một chất là nhiệt lượng cần cung cấp để $1\\ \\text{kg}$ chất đó:",
+    "diagram": null,
+    "options": [
+      "hóa hơi hoàn toàn.",
+      "hóa hơi.",
+      "hóa hơi hoàn toàn ở nhiệt độ sôi.",
+      "bay hơi hết."
+    ],
+    "answer": 2,
+    "cols2": false,
+    "sol": "Nhiệt hóa hơi riêng của một chất là nhiệt lượng cần cung cấp để làm hóa hơi hoàn toàn $1\\ \\text{kg}$ chất đó ở nhiệt độ sôi. Chọn C."
+  },
+  {
+    "id": "vl12_m_82",
+    "topic": "Thí nghiệm đo nhiệt dung riêng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Một học sinh thực hiện thí nghiệm đo nhiệt dung riêng của nước với sơ đồ bố trí thí nghiệm như hình vẽ. Trong đó, bình nhiệt lượng kế chứa $150\\ \\text{g}$ nước có nhiệt độ ban đầu là $62^\\circ\\text{C}$. Số chỉ vôn kế và ampe kế lần lượt là $1{,}6\\ \\text{V}$ và $2{,}5\\ \\text{A}$. Sau khoảng thời gian $8$ phút $50$ giây thì thấy nhiệt độ của nước tăng lên $65{,}5^\\circ\\text{C}$. Bỏ qua nhiệt lượng mà bình nhiệt lượng kế và đũa khuấy thu vào. Nhiệt dung riêng của nước trong thí nghiệm này xấp xỉ bằng",
+    "diagram": null,
+    "options": [
+      "$4032\\ \\text{J/kg}\\cdot\\text{K}$.",
+      "$4083\\ \\text{J/kg}\\cdot\\text{K}$.",
+      "$4038\\ \\text{J/kg}\\cdot\\text{K}$.",
+      "$4023\\ \\text{J/kg}\\cdot\\text{K}$."
+    ],
+    "answer": 2,
+    "cols2": true,
+    "sol": "Nhiệt lượng tỏa ra trên điện trở bằng nhiệt lượng cung cấp cho nước tăng nhiệt độ: $UIt = mc\\Delta t$. Đổi $t = 8 \\cdot 60 + 50 = 530\\ \\text{s}$, $m = 0{,}15\\ \\text{kg}$, $\\Delta t = 65{,}5 - 62 = 3{,}5^\\circ\\text{C}$. Suy ra $c = \\dfrac{1{,}6 \\cdot 2{,}5 \\cdot 530}{0{,}15 \\cdot 3{,}5} \\approx 4038\\ \\text{J/(kg}\\cdot\\text{K)}$. Chọn C."
+  },
+  {
+    "id": "vl12_m_83",
+    "topic": "Lượng chất - Khối lượng mol",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Một bình kín chứa $N = 3{,}01 \\cdot 10^{23}$ nguyên tử khí heli ở nhiệt độ $0^\\circ\\text{C}$ và áp suất $1\\ \\text{atm}$ thì có khối lượng bằng",
+    "diagram": null,
+    "options": [
+      "$3\\ \\text{g}$",
+      "$1\\ \\text{g}$",
+      "$5\\ \\text{g}$",
+      "$2\\ \\text{g}$"
+    ],
+    "answer": 3,
+    "cols2": true,
+    "sol": "Số mol khí heli: $n = \\dfrac{N}{N_A} = \\dfrac{3{,}01 \\cdot 10^{23}}{6{,}02 \\cdot 10^{23}} = 0{,}5\\ \\text{mol}$. Khối lượng khí heli trong bình là: $m = n \\cdot M = 0{,}5 \\cdot 4 = 2\\ \\text{g}$. Chọn D."
+  },
+  {
+    "id": "vl12_m_84",
+    "topic": "Định luật Boyle",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Định luật Boyle được áp dụng trong quá trình",
+    "diagram": null,
+    "options": [
+      "nhiệt độ của khối khí không đổi.",
+      "khối khí giãn nở tự do.",
+      "khối khí không có sự trao đổi nhiệt lượng với bên ngoài.",
+      "khối khí đựng trong bình kín và bình không giãn nở nhiệt."
+    ],
+    "answer": 0,
+    "cols2": false,
+    "sol": "Định luật Boyle áp dụng cho quá trình đẳng nhiệt (nhiệt độ của khối khí không đổi). Chọn A."
+  },
+  {
+    "id": "vl12_m_85",
+    "topic": "Định luật Boyle",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Khi nén khí đẳng nhiệt thì số phân tử trong một đơn vị thể tích",
+    "diagram": null,
+    "options": [
+      "tăng tỉ lệ thuận với áp suất.",
+      "không đổi.",
+      "giảm tỉ lệ nghịch với áp suất.",
+      "tăng tỉ lệ với bình phương áp suất."
+    ],
+    "answer": 0,
+    "cols2": false,
+    "sol": "Trong quá trình đẳng nhiệt, $pV = \\text{hằng số}$, mà mật độ phân tử $\\mu = \\dfrac{N}{V}$ nên $\\mu$ tỉ lệ thuận với áp suất $p$. Chọn A."
+  },
+  {
+    "id": "vl12_m_86",
+    "topic": "Định luật Charles",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Đối với một khối lượng khí xác định, quá trình đẳng áp là quá trình",
+    "diagram": null,
+    "options": [
+      "nhiệt độ không đổi, thể tích tăng.",
+      "nhiệt độ không đổi, thể tích giảm.",
+      "nhiệt độ tăng, thể tích tăng tỉ lệ thuận với nhiệt độ tuyệt đối.",
+      "nhiệt độ giảm, thể tích tăng tỉ lệ nghịch với nhiệt độ tuyệt đối."
+    ],
+    "answer": 2,
+    "cols2": false,
+    "sol": "Theo định luật Charles, trong quá trình đẳng áp thể tích tỉ lệ thuận với nhiệt độ tuyệt đối. Chọn C."
+  },
+  {
+    "id": "vl12_m_87",
+    "topic": "Định luật Charles",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Cho đồ thị hai đường đẳng áp của cùng một khối khí xác định như hình vẽ. Đáp án nào sau đây đúng?",
+    "diagram": "<div class=\"diagram-img-card\"><img src=\"/public/assets/aistudio/vl12_m_15_af89e851.png\" alt=\"Đồ thị hai đường đẳng áp p1 và p2 trên giản đồ (V, T)\" loading=\"lazy\"></div>",
+    "options": [
+      "$p_1 > p_2$",
+      "$p_1 < p_2$",
+      "$p_1 = p_2$",
+      "$p_1 \\ge p_2$"
+    ],
+    "answer": 1,
+    "cols2": true,
+    "sol": "Trong hệ tọa độ $(V, T)$, đường đẳng áp của cùng một lượng khí nhưng ở các áp suất khác nhau thì đường nào ở trên sẽ có áp suất nhỏ hơn so với đường ở phía dưới. Do đó $p_1 < p_2$. Chọn B."
+  },
+  {
+    "id": "vl12_m_88",
+    "topic": "Nội năng khí lí tưởng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Độ biến thiên nội năng của $n$ mol khí lý tưởng đơn nguyên tử biến đổi từ trạng thái (1) sang trạng thái (2) là",
+    "diagram": null,
+    "options": [
+      "$\\Delta U = \\dfrac{1}{2}nR\\Delta T$",
+      "$\\Delta U = \\dfrac{3}{2}nR\\Delta T$",
+      "$\\Delta U = \\dfrac{5}{2}nR\\Delta T$",
+      "$\\Delta U = \\dfrac{6}{2}nR\\Delta T$"
+    ],
+    "answer": 1,
+    "cols2": true,
+    "sol": "Với $n$ mol khí lí tưởng đơn nguyên tử, nội năng $U = \\dfrac{3}{2}nRT$ nên độ biến thiên nội năng $\\Delta U = \\dfrac{3}{2}nR\\Delta T$. Chọn B."
+  },
+  {
+    "id": "vl12_m_89",
+    "topic": "Phương trình trạng thái khí lí tưởng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Nén $10$ lít khí ở nhiệt độ $27^\\circ\\text{C}$ để cho thể tích của nó chỉ còn $4$ lít, vì nén nhanh khí bị nóng lên đến $60^\\circ\\text{C}$. Áp suất chất khí tăng lên",
+    "diagram": null,
+    "options": [
+      "$2{,}53$ lần.",
+      "$2{,}78$ lần.",
+      "$4{,}55$ lần.",
+      "$1{,}75$ lần."
+    ],
+    "answer": 1,
+    "cols2": true,
+    "sol": "Áp dụng phương trình trạng thái khí lí tưởng: $\\dfrac{p_1V_1}{T_1} = \\dfrac{p_2V_2}{T_2} \\Rightarrow \\dfrac{p_2}{p_1} = \\dfrac{V_1 T_2}{V_2 T_1} = \\dfrac{10 \\cdot (273 + 60)}{4 \\cdot (273 + 27)} = 2{,}775 \\approx 2{,}78$. Vậy áp suất tăng lên $2{,}78$ lần. Chọn B."
+  },
+  {
+    "id": "vl12_m_90",
+    "topic": "Phương trình Clapeyron",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Khi chưa đóng cửa, không khí bên trong ô tô có nhiệt độ là $t_1 = 25^\\circ\\text{C}$. Sau khi đóng cửa và đỗ ô tô dưới trời nắng một thời gian, nhiệt độ không khí trong ô tô là $t_2 = 55^\\circ\\text{C}$. So với số mol khí trong ô tô ngay khi vừa đóng cửa, phần trăm số mol khí đã thoát ra là",
+    "diagram": null,
+    "options": [
+      "$9\\%$.",
+      "$91\\%$.",
+      "$10\\%$.",
+      "$55\\%$."
+    ],
+    "answer": 0,
+    "cols2": true,
+    "sol": "Từ phương trình $n = \\dfrac{pV}{RT}$ (với $p, V$ không đổi): $\\dfrac{n_2}{n_1} = \\dfrac{T_1}{T_2} = \\dfrac{25 + 273}{55 + 273} \\approx 0{,}91 = 91\\%$. Số mol khí thoát ra ngoài là $100\\% - 91\\% = 9\\%$. Chọn A."
+  },
+  {
+    "id": "vl12_m_91",
+    "topic": "Cấu trúc chất khí",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Khi nói về cấu trúc của các chất ở thể khí trong điều kiện nhiệt độ và áp suất phòng, nhận định nào sau đây là đúng?",
+    "diagram": null,
+    "options": [
+      "Khoảng cách giữa các phân tử khí rất lớn so với kích thước của chúng và lực liên kết phân tử rất yếu khi chưa va chạm.",
+      "Khoảng cách giữa các phân tử khí rất nhỏ nên lực hút phân tử chiếm ưu thế tuyệt đối làm cho khối khí có thể tích xác định.",
+      "Các phân tử khí dao động tuần hoàn xung quanh các vị trí cân bằng cố định trong không gian bình chứa.",
+      "Lực liên kết giữa các phân tử khí rất mạnh giữ cho hình dạng của khối khí luôn cố định theo hình dạng bình chứa."
+    ],
+    "answer": 0,
+    "cols2": false,
+    "sol": "Ở thể khí, khoảng cách giữa các phân tử rất lớn so với kích thước của chúng nên lực liên kết rất yếu khi chưa va chạm. Chọn A."
+  },
+  {
+    "id": "vl12_m_92",
+    "topic": "Mô hình động học phân tử",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Theo mô hình động học phân tử, nhiệt độ của một khối chất liên quan trực tiếp đến đại lượng vi mô nào sau đây của các phân tử cấu tạo nên chất?",
+    "diagram": null,
+    "options": [
+      "Khối lượng của từng phân tử riêng biệt trong khối chất.",
+      "Kích thước hình học của các phân tử cấu tạo nên chất.",
+      "Động năng chuyển động nhiệt hỗn loạn trung bình của các phân tử cấu tạo nên chất.",
+      "Số lượng liên kết cộng hóa trị bên trong từng phân tử."
+    ],
+    "answer": 2,
+    "cols2": false,
+    "sol": "Nhiệt độ là thước đo động năng chuyển động nhiệt hỗn loạn trung bình của các phân tử. Chọn C."
+  },
+  {
+    "id": "vl12_m_93",
+    "topic": "Thang nhiệt độ Kelvin",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Thang nhiệt độ Kelvin (nhiệt độ tuyệt đối) chọn mốc nhiệt độ không tuyệt đối ($0\\ \\text{K}$) ứng với",
+    "diagram": null,
+    "options": [
+      "nhiệt độ sôi của nước ở điều kiện áp suất tiêu chuẩn.",
+      "nhiệt độ nóng chảy của nước đá tinh khiết đóng băng.",
+      "nhiệt độ mà tại đó động năng chuyển động nhiệt hỗn loạn của phân tử triệt tiêu hoàn toàn.",
+      "nhiệt độ tương ứng với $0^\\circ\\text{C}$ trên thang đo nhiệt độ bách phân Celsius."
+    ],
+    "answer": 2,
+    "cols2": false,
+    "sol": "Mốc $0\\ \\text{K}$ là nhiệt độ mà tại đó động năng chuyển động nhiệt hỗn loạn của phân tử triệt tiêu hoàn toàn. Chọn C."
+  },
+  {
+    "id": "vl12_m_94",
+    "topic": "Nhiệt nóng chảy riêng",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Nhiệt nóng chảy riêng của một chất rắn kết tinh có giá trị bằng nhiệt lượng cần cung cấp để",
+    "diagram": null,
+    "options": [
+      "làm cho $1\\ \\text{kg}$ chất đó tăng thêm nhiệt độ là $1\\ \\text{K}$ khi chưa đạt nhiệt độ nóng chảy.",
+      "$1\\ \\text{kg}$ chất đó chuyển hoàn toàn từ thể lỏng sang thể hơi ở nhiệt độ sôi.",
+      "làm nóng chảy hoàn toàn một vật rắn ở bất kì nhiệt độ nào.",
+      "$1\\ \\text{kg}$ chất đó chuyển hoàn toàn từ thể rắn sang thể lỏng ở nhiệt độ nóng chảy xác định."
+    ],
+    "answer": 3,
+    "cols2": false,
+    "sol": "Nhiệt nóng chảy riêng là nhiệt lượng cần để làm nóng chảy hoàn toàn $1\\ \\text{kg}$ chất rắn kết tinh ở nhiệt độ nóng chảy xác định. Chọn D."
+  },
+  {
+    "id": "vl12_m_95",
+    "topic": "Nhiệt hóa hơi riêng",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Biểu thức tính nhiệt lượng $Q$ cần cung cấp để làm hóa hơi hoàn toàn một lượng chất lỏng có khối lượng $m$ ở nhiệt độ sôi xác định là",
+    "diagram": null,
+    "options": [
+      "$Q = m \\cdot c \\cdot \\Delta T$.",
+      "$Q = L \\cdot m$.",
+      "$Q = \\lambda \\cdot m$.",
+      "$Q = \\dfrac{m}{L}$."
+    ],
+    "answer": 1,
+    "cols2": true,
+    "sol": "Công thức tính nhiệt lượng hóa hơi: $Q = L \\cdot m$. Chọn B."
+  },
+  {
+    "id": "vl12_m_96",
+    "topic": "Định luật Boyle",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Trong quá trình biến đổi đẳng nhiệt của một khối lượng khí lí tưởng xác định, mối quan hệ giữa áp suất $p$ và thể tích $V$ tuân theo hệ thức nào sau đây?",
+    "diagram": null,
+    "options": [
+      "$\\dfrac{p}{V} = \\text{hằng số}$.",
+      "$\\dfrac{V}{T} = \\text{hằng số}$.",
+      "$p \\cdot V = \\text{hằng số}$.",
+      "$p \\cdot T = \\text{hằng số}$."
+    ],
+    "answer": 2,
+    "cols2": true,
+    "sol": "Định luật Boyle cho quá trình đẳng nhiệt: $p \\cdot V = \\text{hằng số}$. Chọn C."
+  },
+  {
+    "id": "vl12_m_97",
+    "topic": "Định luật Charles",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Đường đẳng áp trong giản đồ trạng thái hệ tọa độ $(V, T)$ của một lượng khí lí tưởng xác định là",
+    "diagram": null,
+    "options": [
+      "một nhánh hyperbol nằm trong góc phần tư thứ nhất.",
+      "đường thẳng kéo dài đi qua gốc tọa độ $O$.",
+      "đường thẳng vuông góc với trục hoành $T$.",
+      "đường cong parabol quay bề lõm lên trên."
+    ],
+    "answer": 1,
+    "cols2": false,
+    "sol": "Trong hệ tọa độ $(V, T)$, vì $V$ tỉ lệ thuận với $T$ nên đường đẳng áp là đường thẳng kéo dài đi qua gốc tọa độ $O$. Chọn B."
+  },
+  {
+    "id": "vl12_m_98",
+    "topic": "Động năng phân tử",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Động năng tịnh tiến trung bình $E_{\\text{đ}}$ của một phân tử khí lí tưởng ở nhiệt độ tuyệt đối $T$ được xác định theo công thức nào dưới đây? (với $k$ là hằng số Boltzmann)",
+    "diagram": null,
+    "options": [
+      "$E_{\\text{đ}} = \\dfrac{3}{2} \\cdot k \\cdot T$.",
+      "$E_{\\text{đ}} = \\dfrac{1}{2} \\cdot k \\cdot T$.",
+      "$E_{\\text{đ}} = \\dfrac{5}{2} \\cdot k \\cdot T$.",
+      "$E_{\\text{đ}} = 3 \\cdot k \\cdot T$."
+    ],
+    "answer": 0,
+    "cols2": true,
+    "sol": "Động năng tịnh tiến trung bình của một phân tử khí lí tưởng là $E_{\\text{đ}} = \\dfrac{3}{2}kT$. Chọn A."
+  },
+  {
+    "id": "vl12_m_99",
+    "topic": "Định luật Charles",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Trong hệ tọa độ $(p, V)$, đồ thị biểu diễn quá trình biến đổi trạng thái của một khối khí từ trạng thái (1) sang trạng thái (2) như hình vẽ bên dưới. Đồ thị trên mô tả quá trình nào sau đây của khối khí?",
+    "diagram": "<div class=\"diagram-img-card\"><img src=\"/public/assets/aistudio/vl12_m_27_0e2b6537.png\" alt=\"Đồ thị biến đổi trạng thái (1)-(2) trên giản đồ (p, V)\" loading=\"lazy\"></div>",
+    "options": [
+      "Quá trình đẳng nhiệt dãn nở.",
+      "Quá trình đẳng áp dãn nở.",
+      "Quá trình đẳng tích nung nóng.",
+      "Quá trình đẳng áp bị nén lại."
+    ],
+    "answer": 1,
+    "cols2": false,
+    "sol": "Từ (1) sang (2), áp suất $p = p_0$ không đổi và thể tích tăng từ $V_1$ lên $V_2$ nên đây là quá trình đẳng áp dãn nở. Chọn B."
+  },
+  {
+    "id": "vl12_m_100",
+    "topic": "Nhiệt dung riêng",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Một khối chì có khối lượng $0{,}6\\ \\text{kg}$ nguội đi từ $130^\\circ\\text{C}$ xuống $30^\\circ\\text{C}$. Biết nhiệt dung riêng của chì là $130\\ \\text{J/(kg}\\cdot\\text{K)}$. Nhiệt lượng do khối chì tỏa ra môi trường xung quanh là",
+    "diagram": null,
+    "options": [
+      "$7800\\ \\text{J}$.",
+      "$10140\\ \\text{J}$.",
+      "$2340\\ \\text{J}$.",
+      "$15600\\ \\text{J}$."
+    ],
+    "answer": 0,
+    "cols2": true,
+    "sol": "$Q = mc|\\Delta t| = 0{,}6 \\cdot 130 \\cdot (130 - 30) = 7800\\ \\text{J}$. Chọn A."
+  },
+  {
+    "id": "vl12_m_101",
+    "topic": "Định luật I nhiệt động lực học",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Một chất khí được chứa trong xilanh có piston đóng kín nhận một công cơ học $140\\ \\text{J}$ do ngoại lực nén vào, đồng thời khí truyền ra môi trường xung quanh một nhiệt lượng $50\\ \\text{J}$. Độ biến thiên nội năng của khối khí bằng",
+    "diagram": null,
+    "options": [
+      "$+190\\ \\text{J}$.",
+      "$-90\\ \\text{J}$.",
+      "$+90\\ \\text{J}$.",
+      "$-190\\ \\text{J}$."
+    ],
+    "answer": 2,
+    "cols2": true,
+    "sol": "Khí nhận công nên $A = +140\\ \\text{J}$, truyền nhiệt ra ngoài nên $Q = -50\\ \\text{J}$. Độ biến thiên nội năng: $\\Delta U = A + Q = 140 - 50 = +90\\ \\text{J}$. Chọn C."
+  },
+  {
+    "id": "vl12_m_102",
+    "topic": "Định luật Charles",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Một mẫu khí lí tưởng ở nhiệt độ $27^\\circ\\text{C}$ có thể tích ban đầu là $4{,}5\\ \\text{lít}$. Nếu giữ áp suất không đổi và nung nóng đẳng áp khối khí đến nhiệt độ $227^\\circ\\text{C}$ thì thể tích của khối khí lúc sau là",
+    "diagram": null,
+    "options": [
+      "$7{,}5\\ \\text{lít}$.",
+      "$37{,}8\\ \\text{lít}$.",
+      "$2{,}7\\ \\text{lít}$.",
+      "$9{,}0\\ \\text{lít}$."
+    ],
+    "answer": 0,
+    "cols2": true,
+    "sol": "Đổi $T_1 = 300\\ \\text{K}$, $T_2 = 500\\ \\text{K}$. Đẳng áp: $V_2 = V_1\\dfrac{T_2}{T_1} = 4{,}5 \\cdot \\dfrac{500}{300} = 7{,}5\\ \\text{lít}$. Chọn A."
+  },
+  {
+    "id": "vl12_m_103",
+    "topic": "Định luật Boyle",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Bơm không khí từ khí quyển ở áp suất tiêu chuẩn $p_0 = 1{,}0 \\cdot 10^5\\ \\text{Pa}$ vào một bình chứa đã hút chân không có thể tích $V = 0{,}06\\ \\text{m}^3$ sao cho áp suất khí nén bên trong bình đạt $2{,}5 \\cdot 10^5\\ \\text{Pa}$. Coi nhiệt độ không đổi trong suốt quá trình bơm. Thể tích không khí ở áp suất khí quyển cần lấy vào máy nén là",
+    "diagram": null,
+    "options": [
+      "$0{,}06\\ \\text{m}^3$.",
+      "$0{,}024\\ \\text{m}^3$.",
+      "$0{,}10\\ \\text{m}^3$.",
+      "$0{,}15\\ \\text{m}^3$."
+    ],
+    "answer": 3,
+    "cols2": true,
+    "sol": "Áp dụng định luật Boyle: $p_0 V_0 = p V \\Rightarrow V_0 = \\dfrac{pV}{p_0} = \\dfrac{2{,}5 \\cdot 10^5 \\cdot 0{,}06}{1{,}0 \\cdot 10^5} = 0{,}15\\ \\text{m}^3$. Chọn D."
+  },
+  {
+    "id": "vl12_m_104",
+    "topic": "Cấu trúc của chất",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Phát biểu nào sau đây phản ánh chính xác bản chất cấu trúc và đặc tính vật lí của chất rắn vô định hình?",
+    "diagram": null,
+    "options": [
+      "Có nhiệt độ nóng chảy hoàn toàn xác định.",
+      "Có cấu trúc mạng tinh thể tuần hoàn trong không gian.",
+      "Có tính dị hướng về mặt vật lí theo các phương khác nhau.",
+      "Không có cấu trúc tinh thể tuần hoàn và không có nhiệt độ nóng chảy xác định."
+    ],
+    "answer": 3,
+    "cols2": false,
+    "sol": "Chất rắn vô định hình không có cấu trúc tinh thể tuần hoàn và không có nhiệt độ nóng chảy xác định. Chọn D."
+  },
+  {
+    "id": "vl12_m_105",
+    "topic": "Nhiệt dung riêng",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Người ta dùng một bếp điện có công suất định mức $1200\\ \\text{W}$ và hiệu suất truyền nhiệt $80\\%$ để đun sôi $1{,}8\\ \\text{kg}$ nước từ nhiệt độ ban đầu $20^\\circ\\text{C}$ lên đến $100^\\circ\\text{C}$. Biết nhiệt dung riêng của nước là $4200\\ \\text{J/(kg}\\cdot\\text{K)}$. Bỏ qua nhiệt dung của vỏ ấm. Thời gian cần thiết để đun sôi lượng nước này là",
+    "diagram": null,
+    "options": [
+      "$504$ giây.",
+      "$630$ giây.",
+      "$788$ giây.",
+      "$960$ giây."
+    ],
+    "answer": 1,
+    "cols2": true,
+    "sol": "$Q_{\\text{ích}} = mc\\Delta t = 1{,}8 \\cdot 4200 \\cdot (100 - 20) = 604800\\ \\text{J}$. Thời gian: $t = \\dfrac{Q_{\\text{ích}}}{H \\cdot P} = \\dfrac{604800}{0{,}8 \\cdot 1200} = 630\\ \\text{s}$. Chọn B."
+  },
+  {
+    "id": "vl12_m_106",
+    "topic": "Lượng chất - Số phân tử",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Biết khối lượng mol của khí nitơ ($\\text{N}_2$) là $28\\ \\text{g/mol}$ và số Avogadro $N_A \\approx 6{,}02 \\cdot 10^{23}\\ \\text{mol}^{-1}$. Số phân tử nitơ chứa trong một bình kín dung tích $V = 4{,}48\\ \\text{lít}$ ở điều kiện tiêu chuẩn (nhiệt độ $0^\\circ\\text{C}$ và áp suất $1\\ \\text{atm}$) xấp xỉ bằng",
+    "diagram": null,
+    "options": [
+      "$1{,}20 \\cdot 10^{23}$ phân tử.",
+      "$2{,}41 \\cdot 10^{23}$ phân tử.",
+      "$6{,}02 \\cdot 10^{23}$ phân tử.",
+      "$3{,}01 \\cdot 10^{23}$ phân tử."
+    ],
+    "answer": 0,
+    "cols2": false,
+    "sol": "$n = \\dfrac{V}{22{,}4} = \\dfrac{4{,}48}{22{,}4} = 0{,}2\\ \\text{mol} \\Rightarrow N = n \\cdot N_A = 0{,}2 \\cdot 6{,}02 \\cdot 10^{23} \\approx 1{,}20 \\cdot 10^{23}$ phân tử. Chọn A."
+  },
+  {
+    "id": "vl12_m_107",
+    "topic": "Động năng phân tử",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Một bình thép kín có thể tích không đổi $V = 8{,}0\\ \\text{lít}$ chứa khí heli (coi là khí lí tưởng đơn nguyên tử) ở áp suất $p = 2{,}5 \\cdot 10^5\\ \\text{Pa}$. Tổng động năng tịnh tiến của tất cả các phân tử khí chứa trong bình có giá trị bằng",
+    "diagram": null,
+    "options": [
+      "$1500\\ \\text{J}$.",
+      "$2000\\ \\text{J}$.",
+      "$3000\\ \\text{J}$.",
+      "$4500\\ \\text{J}$."
+    ],
+    "answer": 2,
+    "cols2": true,
+    "sol": "$E_{\\text{đ}\\Sigma} = \\dfrac{3}{2}pV = 1{,}5 \\cdot 2{,}5 \\cdot 10^5 \\cdot 8{,}0 \\cdot 10^{-3} = 3000\\ \\text{J}$. Chọn C."
+  },
+  {
+    "id": "vl12_m_108",
+    "topic": "Phương trình trạng thái khí lí tưởng",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Ở đáy một hồ nước sâu $h = 18\\ \\text{m}$, nhiệt độ của nước là $7^\\circ\\text{C}$. Một bọt khí nhỏ có thể tích $V_1 = 2{,}0\\ \\text{mm}^3$ nổi dần lên mặt hồ, nơi có nhiệt độ $27^\\circ\\text{C}$ và áp suất khí quyển $p_0 = 1{,}0 \\cdot 10^5\\ \\text{Pa}$. Lấy gia tốc trọng trường $g = 9{,}8\\ \\text{m/s}^2$ và khối lượng riêng của nước là $\\rho = 1000\\ \\text{kg/m}^3$. Bỏ qua sức căng bề mặt, thể tích của bọt khí khi vừa chạm sát mặt nước xấp xỉ bằng",
+    "diagram": null,
+    "options": [
+      "$2{,}96\\ \\text{mm}^3$.",
+      "$3{,}85\\ \\text{mm}^3$.",
+      "$4{,}75\\ \\text{mm}^3$.",
+      "$5{,}92\\ \\text{mm}^3$."
+    ],
+    "answer": 3,
+    "cols2": true,
+    "sol": "Áp suất ở đáy hồ: $p_1 = p_0 + \\rho gh = 1{,}0 \\cdot 10^5 + 1000 \\cdot 9{,}8 \\cdot 18 = 2{,}764 \\cdot 10^5\\ \\text{Pa}$. Nhiệt độ: $T_1 = 280\\ \\text{K}$, $T_2 = 300\\ \\text{K}$. Áp dụng phương trình trạng thái: $V_2 = V_1\\dfrac{p_1 T_2}{p_0 T_1} = 2{,}0 \\cdot \\dfrac{2{,}764 \\cdot 300}{1{,}0 \\cdot 280} \\approx 5{,}92\\ \\text{mm}^3$. Chọn D."
   }
 ];
 
@@ -1478,6 +2054,166 @@ window.VL12_TF = [
       false
     ],
     "sol": "a) Đúng (điều kiện cân bằng của pittông nhẹ không ma sát).<br>b) Đúng ($A' = p\\Delta V = 2{,}0 \\cdot 10^5 \\cdot 1{,}0 \\cdot 10^{-3} = 200\\ \\text{J}$).<br>c) Đúng (quy ước dấu $\\Delta U = A + Q$).<br>d) Sai (khí nhận nhiệt $Q = +300\\ \\text{J}$ và thực hiện công nên $A = -200\\ \\text{J} \\Rightarrow \\Delta U = A + Q = 100\\ \\text{J} \\neq 500\\ \\text{J}$)."
+  },
+  {
+    "id": "vl12_tf_17",
+    "topic": "Định luật I nhiệt động lực học",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Người ta cung cấp nhiệt lượng $1{,}5\\ \\text{J}$ cho chất khí đựng trong một xi-lanh đặt nằm ngang. Chất khí nở ra, đẩy pit-tông đi đều một đoạn $5\\ \\text{cm}$. Biết lực ma sát giữa pit-tông và xi-lanh có độ lớn là $20\\ \\text{N}$. Bỏ qua áp suất không khí bên ngoài xi lanh.",
+    "diagram": null,
+    "statements": [
+      "Nội năng của khí trên đã bị thay đổi chỉ duy nhất bằng cách truyền nhiệt.",
+      "Chất khí nhận nhiệt, nhận công làm tăng nội năng của hệ.",
+      "Chất khí nở ra, thực hiện công đẩy pit-tông đi đều một đoạn $5\\ \\text{cm}$.",
+      "Độ biến thiên nội năng của chất khí: $\\Delta U = Q + A = 0{,}5\\ \\text{J}$."
+    ],
+    "answers": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "sol": "a) Sai: Nội năng thay đổi bằng cả truyền nhiệt và thực hiện công.<br>b) Sai: Chất khí nhận nhiệt ($Q = +1{,}5\\ \\text{J}$) nhưng sinh công ($A = -F_{\\text{ms}} \\cdot s = -20 \\cdot 0{,}05 = -1\\ \\text{J}$).<br>c) Đúng: Chất khí nở ra đẩy pit-tông đi đều một đoạn $5\\ \\text{cm}$.<br>d) Đúng: $\\Delta U = Q + A = 1{,}5 - 1 = 0{,}5\\ \\text{J}$."
+  },
+  {
+    "id": "vl12_tf_18",
+    "topic": "Nhiệt hóa hơi riêng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Nhiệt hóa hơi riêng của nước có giá trị $2{,}3 \\cdot 10^6\\ \\text{J/kg}$ có ý nghĩa như thế nào?",
+    "diagram": null,
+    "statements": [
+      "Một lượng nước bất kì cần thu một lượng nhiệt là $2{,}3 \\cdot 10^6\\ \\text{J}$ để bay hơi hoàn toàn.",
+      "Mỗi kilôgam nước cần thu một lượng nhiệt là $2{,}3 \\cdot 10^6\\ \\text{J}$ để bay hơi hoàn toàn.",
+      "Mỗi kilôgam nước sẽ tỏa ra một lượng nhiệt là $2{,}3 \\cdot 10^6\\ \\text{J}$ khi bay hơi hoàn toàn ở nhiệt độ sôi.",
+      "Mỗi kilôgam nước cần thu một lượng nhiệt là $2{,}3 \\cdot 10^6\\ \\text{J}$ để bay hơi hoàn toàn ở nhiệt độ sôi và áp suất chuẩn."
+    ],
+    "answers": [
+      false,
+      false,
+      false,
+      true
+    ],
+    "sol": "a) Sai: Phải là $1\\ \\text{kg}$ nước, không phải lượng bất kì.<br>b) Sai: Thiếu điều kiện ở nhiệt độ sôi và áp suất chuẩn.<br>c) Sai: Khi bay hơi nước thu nhiệt chứ không tỏa nhiệt.<br>d) Đúng: Đúng định nghĩa ý nghĩa vật lí của nhiệt hóa hơi riêng."
+  },
+  {
+    "id": "vl12_tf_19",
+    "topic": "Định luật Boyle",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Một quả bong bóng được thổi căng một phần và thả vào bên trong một chuông thủy tinh. Chuông được nối với một máy bơm chân không. Không khí trong chuông thủy tinh được máy bơm hút dần ra ngoài. Xem nhiệt độ của không khí là không đổi.",
+    "diagram": null,
+    "statements": [
+      "Quá trình căng phồng của quả bong bóng là quá trình giãn nở đẳng áp.",
+      "Khi quả bong bóng căng phồng lên, thể tích không khí bên trong quả bong bóng tăng lên và áp suất không khí bên trong quả bong bóng giảm.",
+      "Khi không khí được bơm dần ra bên ngoài thì áp suất không khí bên trong chuông giảm.",
+      "Khi không khí được bơm dần ra bên ngoài thì quả bong bóng dần căng phồng lên."
+    ],
+    "answers": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "sol": "a) Sai: Nhiệt độ khí không thay đổi nên không phải là quá trình đẳng áp.<br>b) Đúng: Quá trình biến đổi đẳng nhiệt khối khí trong quả bóng nên thể tích tăng thì áp suất giảm.<br>c) Đúng: Khi không khí được bơm dần ra ngoài thì mật độ khí trong bình giảm nên áp suất trong chuông giảm.<br>d) Đúng: Do áp suất trong chuông giảm nên áp suất bên trong bóng lớn hơn bên ngoài bóng làm quả bóng căng phồng lên."
+  },
+  {
+    "id": "vl12_tf_20",
+    "topic": "Định luật Charles",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Khi hơ nóng chầm chậm khối khí trong một xilanh kín đặt nằm ngang (piston nằm bên phải xilanh) thì thấy pit-tông động từ từ dịch chuyển sang phải.",
+    "diagram": null,
+    "statements": [
+      "Nếu nhiệt độ tuyệt đối của khối khí trong xilanh tăng lên hai lần thì áp suất của nó giảm đi hai lần.",
+      "Khi pit-tông dịch chuyển làm thể tích của khối khí tăng lên gấp đôi thì áp suất khí trong xilanh giảm đi một nửa.",
+      "Quá trình dãn nở của khối khí trong xilanh là quá trình đẳng áp.",
+      "Khi pit-tông dịch chuyển sang phải, thể tích và nhiệt độ của khối khí cùng tăng."
+    ],
+    "answers": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "sol": "a) Sai: Đây là quá trình dãn nở đẳng áp nên áp suất vẫn không đổi.<br>b) Sai: Khi thể tích tăng gấp đôi trong quá trình đẳng áp thì áp suất vẫn không đổi.<br>c) Đúng: Hơ nóng chậm và pit-tông di chuyển tự do nên áp suất bên trong không đổi (quá trình đẳng áp).<br>d) Đúng: Khi pit-tông dịch chuyển sang phải, thể tích tăng lên và do được hơ nóng nên nhiệt độ cũng tăng."
+  },
+  {
+    "id": "vl12_tf_21",
+    "topic": "Thí nghiệm đo nhiệt dung riêng",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Trong thí nghiệm thực hành đo nhiệt dung riêng của nước sử dụng nhiệt lượng kế cách nhiệt, oát kế và nhiệt kế điện tử. Người ta đun $m = 0{,}30\\ \\text{kg}$ nước nguội ban đầu ở $t_1 = 24{,}0^\\circ\\text{C}$ bằng dây nung điện có công suất đo được là $P = 45\\ \\text{W}$ trong khoảng thời gian $t = 240\\ \\text{s}$ (tức $4$ phút), nhiệt độ của nước tăng lên đến $t_2 = 32{,}5^\\circ\\text{C}$. Bỏ qua nhiệt dung của vỏ bình và dây đốt.",
+    "diagram": null,
+    "statements": [
+      "Nhiệt lượng do dòng điện tỏa ra trên dây nung trong $240$ giây là $10800\\ \\text{J}$.",
+      "Độ tăng nhiệt độ của lượng nước trong bình theo thang đo Celsius là $\\Delta t = 8{,}5^\\circ\\text{C}$, tương ứng với độ tăng theo thang Kelvin là $\\Delta T = 281{,}65\\ \\text{K}$.",
+      "Từ kết quả thí nghiệm trên, nếu bỏ qua hao phí nhiệt ra môi trường thì nhiệt dung riêng của nước được xác định xấp xỉ bằng $4235\\ \\text{J/(kg}\\cdot\\text{K)}$.",
+      "Nếu trong quá trình làm thí nghiệm có một phần nhiệt lượng thất thoát ra môi trường bên ngoài thì giá trị nhiệt dung riêng của nước tính toán được theo công thức $c_{\\text{đo}} = \\dfrac{P \\cdot t}{m \\cdot \\Delta T}$ sẽ nhỏ hơn giá trị thực tế của nó."
+    ],
+    "answers": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "sol": "a) Đúng: Nhiệt lượng do dòng điện tỏa ra trên dây nung: $Q = P \\cdot t = 45 \\cdot 240 = 10800\\ \\text{J}$.<br>b) Sai: Độ tăng nhiệt độ $\\Delta t = 32{,}5 - 24{,}0 = 8{,}5^\\circ\\text{C}$, vì $1$ độ chia Kelvin bằng $1$ độ chia Celsius nên $\\Delta T = \\Delta t = 8{,}5\\ \\text{K}$ (không cộng thêm $273{,}15\\ \\text{K}$).<br>c) Đúng: Bỏ qua hao phí nhiệt: $c = \\dfrac{10800}{0{,}30 \\cdot 8{,}5} \\approx 4235\\ \\text{J/(kg}\\cdot\\text{K)}$.<br>d) Sai: Khi có thất thoát nhiệt thì $Q_{\\text{tỏa}} > m c_{\\text{thực}} \\Delta T \\Rightarrow c_{\\text{đo}} > c_{\\text{thực}}$, tức lớn hơn giá trị thực tế."
+  },
+  {
+    "id": "vl12_tf_22",
+    "topic": "Các đẳng quá trình - Đồ thị (p, V)",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Cho đồ thị biến đổi trạng thái của một lượng khí lí tưởng xác định được biểu diễn trong hệ tọa độ $(p, V)$ từ trạng thái (1) sang trạng thái (2) rồi sang trạng thái (3) như hình vẽ bên dưới. Trạng thái (1) có áp suất $p_1 = 4{,}0\\ \\text{atm}$, thể tích $V_1 = 1{,}5\\ \\text{lít}$ và nhiệt độ tuyệt đối $T_1 = 600\\ \\text{K}$. Trạng thái (2) có $p_2 = 1{,}5\\ \\text{atm}$, $V_2 = 1{,}5\\ \\text{lít}$. Trạng thái (3) có $p_3 = 1{,}5\\ \\text{atm}$, $V_3 = 4{,}5\\ \\text{lít}$.",
+    "diagram": "<div class=\"diagram-img-card\"><img src=\"/public/assets/aistudio/vl12_tf_6_d0548c6f.png\" alt=\"Đồ thị biến đổi trạng thái (1)-(2)-(3) trên giản đồ (p, V)\" loading=\"lazy\"></div>",
+    "statements": [
+      "Quá trình biến đổi từ trạng thái (1) sang trạng thái (2) là quá trình làm lạnh đẳng tích.",
+      "Nhiệt độ tuyệt đối của khối khí ở trạng thái (2) có giá trị là $T_2 = 225\\ \\text{K}$.",
+      "Quá trình từ trạng thái (2) sang trạng thái (3) là quá trình nén đẳng áp.",
+      "Nhiệt độ tuyệt đối của khối khí ở trạng thái (3) đạt giá trị $T_3 = 450\\ \\text{K}$."
+    ],
+    "answers": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "sol": "a) Đúng: Từ (1) sang (2) có $V_1 = V_2 = 1{,}5\\ \\text{lít}$ (đẳng tích), áp suất giảm từ $4{,}0\\ \\text{atm}$ xuống $1{,}5\\ \\text{atm}$ nên nhiệt độ giảm $\\rightarrow$ quá trình làm lạnh đẳng tích.<br>b) Đúng: Quá trình đẳng tích $\\dfrac{p_1}{T_1} = \\dfrac{p_2}{T_2} \\Rightarrow T_2 = 600 \\cdot \\dfrac{1{,}5}{4{,}0} = 225\\ \\text{K}$.<br>c) Sai: Từ (2) sang (3) có $p = 1{,}5\\ \\text{atm}$ (đẳng áp), thể tích tăng từ $1{,}5\\ \\text{lít}$ lên $4{,}5\\ \\text{lít} \\rightarrow$ quá trình dãn nở đẳng áp (không phải nén).<br>d) Sai: Định luật Charles (đẳng áp) $\\dfrac{V_2}{T_2} = \\dfrac{V_3}{T_3} \\Rightarrow T_3 = 225 \\cdot \\dfrac{4{,}5}{1{,}5} = 675\\ \\text{K}$."
+  },
+  {
+    "id": "vl12_tf_23",
+    "topic": "Phương trình Clapeyron - Vận tốc căn quân phương",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Một bình thép kín có thể tích không đổi $V = 8{,}31\\ \\text{lít}$ chứa $n = 0{,}5\\ \\text{mol}$ khí oxy ($\\text{O}_2$, coi là khí lí tưởng, khối lượng mol $M = 32\\ \\text{g/mol}$) ở nhiệt độ $t = 27^\\circ\\text{C}$. Cho hằng số khí lí tưởng $R = 8{,}31\\ \\text{J/(mol}\\cdot\\text{K)}$.",
+    "diagram": null,
+    "statements": [
+      "Khối lượng khí oxy chứa bên trong bình thép là $m = 16{,}0\\ \\text{g}$.",
+      "Áp suất của khối khí oxy tác dụng lên thành bình ở nhiệt độ ban đầu xấp xỉ bằng $1{,}5 \\cdot 10^5\\ \\text{Pa}$.",
+      "Nếu nung nóng bình để nhiệt độ khí tăng thêm $50\\ \\text{K}$ thì mật độ phân tử khí bên trong bình tăng lên rõ rệt.",
+      "Tốc độ căn quân phương của các phân tử khí oxy trong bình ở nhiệt độ ban đầu xấp xỉ bằng $242\\ \\text{m/s}$."
+    ],
+    "answers": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "sol": "a) Đúng: Khối lượng khí oxy trong bình: $m = n \\cdot M = 0{,}5 \\cdot 32 = 16{,}0\\ \\text{g}$.<br>b) Đúng: Đổi $V = 8{,}31 \\cdot 10^{-3}\\ \\text{m}^3$; $T = 300\\ \\text{K}$. Phương trình Clapeyron: $p = \\dfrac{nRT}{V} = \\dfrac{0{,}5 \\cdot 8{,}31 \\cdot 300}{8{,}31 \\cdot 10^{-3}} = 1{,}5 \\cdot 10^5\\ \\text{Pa}$.<br>c) Sai: Bình thép kín có thể tích $V$ và số phân tử $N$ không đổi nên mật độ phân tử $\\mu = \\dfrac{N}{V}$ không đổi khi nung nóng.<br>d) Sai: Đổi $M = 32 \\cdot 10^{-3}\\ \\text{kg/mol}$. Tốc độ căn quân phương: $v_{\\text{rms}} = \\sqrt{\\dfrac{3RT}{M}} = \\sqrt{\\dfrac{3 \\cdot 8{,}31 \\cdot 300}{32 \\cdot 10^{-3}}} \\approx 483{,}4\\ \\text{m/s}$."
+  },
+  {
+    "id": "vl12_tf_24",
+    "topic": "Định luật I nhiệt động lực học",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Một lượng khí lí tưởng chứa trong một xilanh đặt nằm ngang, được đậy kín bằng một piston nhẹ trượt không ma sát dọc theo thành xilanh. Ban đầu khí có thể tích $V_1 = 1{,}2\\ \\text{lít}$ ở áp suất khí quyển $p_0 = 1{,}0 \\cdot 10^5\\ \\text{Pa}$. Người ta truyền cho khối khí một nhiệt lượng $Q = 160\\ \\text{J}$, khí nóng lên và dãn nở đẩy piston dịch chuyển làm thể tích khí tăng thêm $\\Delta V = 0{,}5\\ \\text{lít}$.",
+    "diagram": null,
+    "statements": [
+      "Vì piston nhẹ, không ma sát và chuyển động chậm nên áp suất của khối khí trong xilanh luôn bằng áp suất khí quyển $p = 1{,}0 \\cdot 10^5\\ \\text{Pa}$.",
+      "Công mà khối khí đã thực hiện để đẩy piston chống lại áp suất khí quyển có độ lớn bằng $50\\ \\text{J}$.",
+      "Theo quy ước dấu của nhiệt động lực học, vì khối khí sinh công nên $A = +50\\ \\text{J}$.",
+      "Độ biến thiên nội năng của khối khí trong quá trình dãn nở này là $\\Delta U = 210\\ \\text{J}$."
+    ],
+    "answers": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "sol": "a) Đúng: Piston nhẹ, không ma sát và dịch chuyển chậm nên áp suất khí trong xilanh luôn cân bằng với áp suất khí quyển: $p = p_0 = 1{,}0 \\cdot 10^5\\ \\text{Pa}$.<br>b) Đúng: Độ lớn công do khí sinh ra đẩy piston: $A' = p \\cdot \\Delta V = 1{,}0 \\cdot 10^5 \\cdot 0{,}5 \\cdot 10^{-3} = 50\\ \\text{J}$.<br>c) Sai: Theo quy ước dấu của Định luật I nhiệt động lực học, khối khí dãn nở sinh công ra môi trường nên $A = -50\\ \\text{J}$.<br>d) Sai: Áp dụng Định luật I nhiệt động lực học: $\\Delta U = A + Q = -50 + 160 = +110\\ \\text{J}$."
   }
 ];
 
@@ -1601,5 +2337,65 @@ window.VL12_SA = [
     "answer": 1247,
     "displayAnswer": "1247",
     "sol": "Quá trình đẳng tích nên khí không thực hiện công ($A = 0$). Theo định luật I NĐLH: $Q = \\Delta U = \\dfrac{3}{2}nR\\Delta T$. Thay số: $Q = 1{,}5 \\cdot 0{,}50 \\cdot 8{,}31 \\cdot 200 = 1246{,}5\\ \\text{J} \\approx 1247\\ \\text{J}$."
+  },
+  {
+    "id": "vl12_sa_13",
+    "topic": "Nhiệt dung riêng - Nhiệt hóa hơi riêng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Tính nhiệt lượng cần thiết để làm cho $20\\ \\text{kg}$ nước ở $20^\\circ\\text{C}$ chuyển hoàn toàn thành hơi ở $100^\\circ\\text{C}$. Cho nhiệt dung riêng là $4180\\ \\text{J/kg}\\cdot\\text{K}$; nhiệt hóa hơi riêng của nước là $2{,}26 \\cdot 10^6\\ \\text{J/kg}$. (tính theo MJ và làm tròn đến $1$ chữ số thập phân)",
+    "diagram": null,
+    "answer": 51.9,
+    "displayAnswer": "51,9",
+    "sol": "Nhiệt lượng cần thiết: $Q = mc\\Delta t + Lm = 20 \\cdot 4180 \\cdot (100 - 20) + 20 \\cdot 2{,}26 \\cdot 10^6 = 6688000 + 45200000 = 51888000\\ \\text{J} \\approx 51{,}9\\ \\text{MJ}$."
+  },
+  {
+    "id": "vl12_sa_14",
+    "topic": "Định luật Boyle - Khối lượng riêng",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Ở áp suất $1\\ \\text{atm}$ ta có khối lượng riêng của không khí là $1{,}29\\ \\text{kg/m}^3$. Coi quá trình là quá trình đẳng nhiệt. Ở áp suất $2\\ \\text{atm}$ thì khối lượng riêng của không khí là bao nhiêu $\\text{kg/m}^3$?",
+    "diagram": null,
+    "answer": 2.58,
+    "displayAnswer": "2,58",
+    "sol": "Khối lượng không khí không đổi nên $m = D_1V_1 = D_2V_2$. Áp dụng định luật Boyle: $p_1V_1 = p_2V_2 \\Rightarrow D_2 = D_1\\dfrac{p_2}{p_1} = 1{,}29 \\cdot \\dfrac{2}{1} = 2{,}58\\ \\text{kg/m}^3$."
+  },
+  {
+    "id": "vl12_sa_15",
+    "topic": "Động học phân tử chất khí",
+    "src": "Đề 5 - Ôn tập HK I 2026-2027 (GV Nguyễn Minh Quang)",
+    "q": "Ở điều kiện tiêu chuẩn (nhiệt độ là $0{,}00^\\circ\\text{C}$ và áp suất là $1{,}00\\ \\text{atm}$), khối lượng riêng của khí hydrogen là $9{,}00 \\cdot 10^{-2}\\ \\text{kg/m}^3$. Giá trị trung bình của bình phương tốc độ các phân tử khí hydrogen là $X \\cdot 10^6\\ \\text{m}^2/\\text{s}^2$. Tìm $X$ (viết kết quả làm tròn $2$ chữ số thập phân).",
+    "diagram": null,
+    "answer": 3.38,
+    "displayAnswer": "3,38",
+    "sol": "Đổi $p = 1\\ \\text{atm} = 1{,}013 \\cdot 10^5\\ \\text{Pa}$. Giá trị trung bình của bình phương tốc độ phân tử khí là: $\\overline{v^2} = \\dfrac{3p}{\\rho} = \\dfrac{3 \\cdot 1{,}013 \\cdot 10^5}{9{,}00 \\cdot 10^{-2}} \\approx 3{,}38 \\cdot 10^6\\ \\text{m}^2/\\text{s}^2 \\Rightarrow X = 3{,}38$."
+  },
+  {
+    "id": "vl12_sa_16",
+    "topic": "Cân bằng nhiệt - Nóng chảy",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Để làm mát một bình nước trà, người ta rót $180\\ \\text{g}$ nước trà ở nhiệt độ $35^\\circ\\text{C}$ vào một bình cách nhiệt, sau đó thả vào đó một khối nước đá có khối lượng $m$ (tính theo gam) ở nhiệt độ $0^\\circ\\text{C}$. Sau khi cân bằng nhiệt được thiết lập, toàn bộ nước đá vừa vặn tan hết và nhiệt độ chung của hỗn hợp là $10^\\circ\\text{C}$. Bỏ qua sự trao đổi nhiệt với vỏ bình và môi trường ngoài. Biết nhiệt dung riêng của nước trà coi bằng nhiệt dung riêng của nước là $c = 4200\\ \\text{J/(kg}\\cdot\\text{K)}$, nhiệt nóng chảy riêng của nước đá là $\\lambda = 3{,}36 \\cdot 10^5\\ \\text{J/kg}$. Giá trị của $m$ bằng bao nhiêu gam?",
+    "diagram": null,
+    "answer": 50,
+    "displayAnswer": "50",
+    "sol": "Nhiệt lượng nước trà tỏa ra: $Q_{\\text{tỏa}} = 0{,}180 \\cdot 4200 \\cdot (35 - 10) = 18900\\ \\text{J}$. Nhiệt lượng nước đá thu vào: $Q_{\\text{thu}} = m\\lambda + mc(10 - 0) = m(3{,}36 \\cdot 10^5 + 4200 \\cdot 10) = 378000m$ (J). Cân bằng nhiệt: $378000m = 18900 \\Rightarrow m = 0{,}050\\ \\text{kg} = 50\\ \\text{g}$."
+  },
+  {
+    "id": "vl12_sa_17",
+    "topic": "Định luật Boyle",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Một khối khí lí tưởng ở nhiệt độ không đổi $27^\\circ\\text{C}$ có thể tích ban đầu $V_1 = 8{,}0\\ \\text{lít}$ và áp suất ban đầu $p_1 = 1{,}2\\ \\text{atm}$. Người ta nén đẳng nhiệt khối khí này đến khi thể tích của nó chỉ còn $V_2 = 3{,}2\\ \\text{lít}$. Áp suất của khối khí sau khi nén bằng bao nhiêu atm?",
+    "diagram": null,
+    "answer": 3,
+    "displayAnswer": "3,0",
+    "sol": "Áp dụng định luật Boyle (đẳng nhiệt): $p_1V_1 = p_2V_2 \\Rightarrow p_2 = \\dfrac{1{,}2 \\cdot 8{,}0}{3{,}2} = 3{,}0\\ \\text{atm}$."
+  },
+  {
+    "id": "vl12_sa_18",
+    "topic": "Định luật I nhiệt động lực học",
+    "src": "Đề 7 - Đề đề nghị KTCK I 2026-2027 (Mã đề 2029)",
+    "q": "Một bình kín bằng thép chứa $n = 2{,}0\\ \\text{mol}$ khí heli (coi là khí lí tưởng đơn nguyên tử) ở nhiệt độ ban đầu $T_1 = 300\\ \\text{K}$. Người ta nung nóng đẳng tích bình khí để nhiệt độ tuyệt đối của nó tăng thêm một lượng $\\Delta T = 50\\ \\text{K}$. Cho hằng số khí lí tưởng $R = 8{,}31\\ \\text{J/(mol}\\cdot\\text{K)}$. Nhiệt lượng cần cung cấp cho khối khí bằng bao nhiêu kilôjun (kJ)? (Làm tròn kết quả đến một chữ số sau dấu phẩy thập phân).",
+    "diagram": null,
+    "answer": 1.2,
+    "displayAnswer": "1,2",
+    "sol": "Quá trình đẳng tích nên $A = 0$. Theo Định luật I nhiệt động lực học: $Q = \\Delta U = \\dfrac{3}{2}nR\\Delta T = 1{,}5 \\cdot 2{,}0 \\cdot 8{,}31 \\cdot 50 = 1246{,}5\\ \\text{J} \\approx 1{,}2465\\ \\text{kJ}$. Làm tròn đến một chữ số thập phân: $1{,}2$."
   }
 ];
