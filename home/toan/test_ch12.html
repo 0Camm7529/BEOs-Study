@@ -846,15 +846,22 @@
             }
         }
 
+        function escapeSrc(str) {
+            return String(str || '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
         function renderAll() {
             const mcqWrap = document.getElementById('mcq-container');
             mcqWrap.innerHTML = currentMcq.map((item, idx) => `
                 <article class="q-card" id="qmcq-${idx}">
                     <div class="q-head">
-                        <div class="q-head-left">
+                        <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
+                            <span class="q-src">${escapeSrc(item.src)}</span>
+                            <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${idx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
                         </div>
-                        <span class="q-src">${item.src}</span>
                     </div>
                     <div class="q-stem">${item.q}</div>
                     ${item.diagram ? `<div class="diagram-wrap">${item.diagram}</div>` : ''}
@@ -873,10 +880,11 @@
             tfWrap.innerHTML = currentTf.map((item, idx) => `
                 <article class="q-card" id="qtf-${idx}">
                     <div class="q-head">
-                        <div class="q-head-left">
+                        <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
+                            <span class="q-src">${escapeSrc(item.src)}</span>
+                            <button type="button" class="q-report-btn" data-report-kind="tf" data-report-idx="${idx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
                         </div>
-                        <span class="q-src">${item.src}</span>
                     </div>
                     <div class="q-stem">${item.q}</div>
                     ${item.diagram ? `<div class="diagram-wrap">${item.diagram}</div>` : ''}
@@ -900,10 +908,11 @@
             saWrap.innerHTML = currentSa.map((item, idx) => `
                 <article class="q-card" id="qsa-${idx}">
                     <div class="q-head">
-                        <div class="q-head-left">
+                        <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
+                            <span class="q-src">${escapeSrc(item.src)}</span>
+                            <button type="button" class="q-report-btn" data-report-kind="sa" data-report-idx="${idx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
                         </div>
-                        <span class="q-src">${item.src}</span>
                     </div>
                     <div class="q-stem">${item.q}</div>
                     ${item.diagram ? `<div class="diagram-wrap">${item.diagram}</div>` : ''}
@@ -1178,6 +1187,20 @@
         }
 
         window.addEventListener('load', () => renderMath(document.body));
+
+        window.BEOS_GET_REPORT_DATA = function(kind, idx) {
+            const list = kind === 'tf' ? currentTf : kind === 'sa' ? currentSa : currentMcq;
+            const item = list[idx];
+            if (!item) return null;
+            return {
+                subject: 'toan_ontap',
+                section: kind === 'tf' ? 'DS' : kind === 'sa' ? 'TLN' : 'TN',
+                questionId: item.origId ?? item.id ?? '',
+                questionNum: idx + 1,
+                source: item.src || '',
+                preview: item.q || ''
+            };
+        };
     </script>
 
     <script type="module">
@@ -1200,6 +1223,7 @@
         const db = getFirestore(app);
         let currentUser = null;
         onAuthStateChanged(auth, (user) => { currentUser = user; });
+        window.BEOS_GET_ID_TOKEN = async () => currentUser ? currentUser.getIdToken() : null;
 
         window.saveResultToFirestore = async function(summary) {
             const statusEl = document.getElementById('save-status');
@@ -1235,5 +1259,6 @@
             }
         };
     </script>
+    <script src="/public/report-ui.js?v=1"></script>
 </body>
 </html>

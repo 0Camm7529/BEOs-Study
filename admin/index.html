@@ -565,6 +565,26 @@
                     </span>
                 </a>
 
+                <a href="reports/index.html" class="module-card featured">
+                    <div class="module-top">
+                        <div class="module-icon" style="background:rgba(239,68,68,0.14); border-color:rgba(248,113,113,0.34); color:#f87171;"><i class="fa-solid fa-flag"></i></div>
+                        <span class="module-state active">Đang hoạt động</span>
+                    </div>
+                    <div class="module-body">
+                        <h3>Báo lỗi câu hỏi</h3>
+                        <p>Xem và xử lý phản hồi sai đáp án, lỗi chính tả, công thức hoặc hình ảnh từ học sinh ở tất cả các môn.</p>
+                    </div>
+                    <div class="module-meta">
+                        <span>Chờ xử lý: <strong id="meta-reports-pending">0</strong></span>
+                        <span>•</span>
+                        <span>Tổng: <strong id="meta-reports-total">0</strong> báo lỗi</span>
+                    </div>
+                    <span class="module-cta">
+                        <span>Mở trang Báo lỗi câu hỏi</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
                 <div class="module-card upcoming">
                     <div class="module-top">
                         <div class="module-icon muted"><i class="fa-solid fa-users-gear"></i></div>
@@ -573,17 +593,6 @@
                     <div class="module-body">
                         <h3>Quản lý Người dùng</h3>
                         <p>Tra cứu tài khoản học sinh, xem lịch sử Coins, cấp hoặc thu hồi VIP thủ công.</p>
-                    </div>
-                </div>
-
-                <div class="module-card upcoming">
-                    <div class="module-top">
-                        <div class="module-icon muted"><i class="fa-solid fa-book-open-reader"></i></div>
-                        <span class="module-state soon">Sắp ra mắt</span>
-                    </div>
-                    <div class="module-body">
-                        <h3>Ngân hàng câu hỏi</h3>
-                        <p>Quản lý bộ đề trắc nghiệm theo HK1, HK2, THPT và chuyên đề Ôn Tập.</p>
                     </div>
                 </div>
 
@@ -681,6 +690,18 @@
                 metaRedemptions.textContent = fmt(stats.totalRedemptions);
                 metaActive.textContent = fmt(stats.activeCodes);
                 metaTotal.textContent = fmt(stats.totalCodes);
+
+                const repRes = await fetch("/api/giftcode/reports/list", {
+                    headers: { "Authorization": `Bearer ${token}` }
+                }).catch(() => null);
+                if (repRes && repRes.ok) {
+                    const repData = await repRes.json().catch(() => ({}));
+                    const rs = repData.stats || {};
+                    const pEl = document.getElementById("meta-reports-pending");
+                    const tEl = document.getElementById("meta-reports-total");
+                    if (pEl) pEl.textContent = fmt(rs.pending);
+                    if (tEl) tEl.textContent = fmt(rs.total);
+                }
             } catch {
                 statsError.textContent = "Lỗi kết nối máy chủ khi tải số liệu.";
                 statsError.classList.remove("hidden");

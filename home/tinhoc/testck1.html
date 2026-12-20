@@ -429,6 +429,14 @@
             width: 100%;
         }
 
+        .q-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+        }
+
         .q-badge {
             padding: 4px 10px;
             border-radius: 8px;
@@ -437,6 +445,20 @@
             color: #93c5fd;
             font-size: 0.75rem;
             font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .q-source {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 9px;
+            border-radius: 8px;
+            background: rgba(148, 163, 184, 0.1);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            color: #cbd5e1;
+            font-size: 0.72rem;
+            font-weight: 600;
             white-space: nowrap;
             flex-shrink: 0;
         }
@@ -696,11 +718,11 @@
             .main-container { padding: 80px 16px 48px; }
             .q-card { padding: 16px; }
             .q-head {
-                flex-direction: row;
+                flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                gap: 9px;
             }
-            .q-stem { flex: 1; width: auto; font-size: 0.92rem; }
+            .q-stem { width: 100%; font-size: 0.92rem; }
             .q-code { font-size: 0.82rem; }
             .tf-row {
                 flex-direction: row;
@@ -1030,6 +1052,8 @@
             updateProgress();
         }
 
+        const TINHOC_SOURCE_LABEL = 'Đề ÔT - Sở GD&ĐT Vĩnh Long 26-27';
+
         function renderAll() {
             const pMcq = document.getElementById('palette-mcq');
             pMcq.innerHTML = currentMcq.map((_, i) =>
@@ -1045,7 +1069,11 @@
             mcqBox.innerHTML = currentMcq.map((item, qIdx) => `
                 <article class="q-card" id="mcq-${qIdx}">
                     <div class="q-head">
-                        <span class="q-badge">Câu ${qIdx + 1}</span>
+                        <div class="q-meta">
+                            <span class="q-badge">Câu ${qIdx + 1}</span>
+                            <span class="q-source">${escapeHTML(TINHOC_SOURCE_LABEL)}</span>
+                            <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
+                        </div>
                         <div class="q-stem">${formatStem(item.q)}</div>
                     </div>
                     <div class="options-list">
@@ -1063,7 +1091,11 @@
             tfBox.innerHTML = currentTf.map((item, qIdx) => `
                 <article class="q-card" id="tf-${qIdx}">
                     <div class="q-head">
-                        <span class="q-badge">Câu ${qIdx + 1}</span>
+                        <div class="q-meta">
+                            <span class="q-badge">Câu ${qIdx + 1}</span>
+                            <span class="q-source">${escapeHTML(TINHOC_SOURCE_LABEL)}</span>
+                            <button type="button" class="q-report-btn" data-report-kind="tf" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
+                        </div>
                         <div class="q-stem">${formatStem(item.q)}</div>
                     </div>
                     <div class="tf-list">
@@ -1372,6 +1404,20 @@
         } else {
             generateExam();
         }
+
+        window.BEOS_GET_REPORT_DATA = function(kind, idx) {
+            const list = kind === 'tf' ? currentTf : currentMcq;
+            const item = list[idx];
+            if (!item) return null;
+            return {
+                subject: 'tinhoc_hk1',
+                section: kind === 'tf' ? 'DS' : 'TN',
+                questionId: item.origId ?? item.id ?? '',
+                questionNum: idx + 1,
+                source: TINHOC_SOURCE_LABEL,
+                preview: item.q || ''
+            };
+        };
     </script>
 
     <script type="module">
@@ -1397,6 +1443,7 @@
         onAuthStateChanged(auth, (user) => {
             currentUser = user;
         });
+        window.BEOS_GET_ID_TOKEN = async () => currentUser ? currentUser.getIdToken() : null;
 
         window.saveResultToFirestore = async function(summary) {
             const statusEl = document.getElementById('save-status');
@@ -1435,5 +1482,6 @@
             }
         };
     </script>
+    <script src="/public/report-ui.js?v=1"></script>
 </body>
 </html>

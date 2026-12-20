@@ -535,6 +535,89 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       });
     }
 
+    // --- POST /api/giftcode/reports/submit --- (any signed-in user can report a question issue)
+    if (pathname === '/api/giftcode/reports/submit' && method === 'POST') {
+      const uidRate = rateLimiter.check(`report:uid:${user.uid}`, 15, 60_000, nowMs);
+      if (!uidRate.allowed) {
+        return jsonResponse(
+          request,
+          429,
+          { ok: false, code: 'RATE_LIMITED', error: 'Bạn gửi báo lỗi quá nhanh, vui lòng thử lại sau.' },
+          { 'Retry-After': String(uidRate.retryAfterSec) }
+        );
+      }
+
+      const body = await readJsonBody(request);
+      if (!body) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_BODY', error: 'Dữ liệu gửi lên không hợp lệ.' });
+      }
+
+      const allowedSubjects = new Set(['lichsu_hk1', 'tinhoc_hk1', 'toan_ontap', 'vatly_ontap']);
+      const allowedSections = new Set(['TN', 'DS', 'TLN']);
+      const allowedReasons = new Set(['wrong_answer', 'typo', 'formula_image', 'other']);
+
+      const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+      const section = typeof body.section === 'string' ? body.section.trim().toUpperCase() : '';
+      const reason = typeof body.reason === 'string' ? body.reason.trim() : '';
+
+      if (!allowedSubjects.has(subject)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_SUBJECT', error: 'Môn học không hợp lệ.' });
+      }
+      if (!allowedSections.has(section)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_SECTION', error: 'Phần câu hỏi không hợp lệ.' });
+      }
+      if (!allowedReasons.has(reason)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_REASON', error: 'Vui lòng chọn lý do báo lỗi hợp lệ.' });
+      }
+
+      const rawQuestionId = body.questionId === undefined || body.questionId === null ? '' : String(body.questionId).trim();
+      const questionId = rawQuestionId.slice(0, 64);
+      if (!questionId) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_QUESTION', error: 'Thiếu mã câu hỏi.' });
+      }
+
+      const questionNumRaw = Number(body.questionNum);
+      const questionNum = Number.isInteger(questionNumRaw) && questionNumRaw > 0 && questionNumRaw <= 999 ? questionNumRaw : null;
+      const source = typeof body.source === 'string' ? body.source.trim().slice(0, 120) : '';
+      const questionPreview = typeof body.questionPreview === 'string' ? body.questionPreview.trim().slice(0, 320) : '';
+      const note = typeof body.note === 'string' ? body.note.trim().slice(0, 500) : '';
+
+      if (reason === 'other' && note.length < 3) {
+        return jsonResponse(request, 400, { ok: false, code: 'NOTE_REQUIRED', error: 'Vui lòng mô tả ngắn gọn lỗi gặp phải.' });
+      }
+
+      const reportId = crypto.randomUUID().replace(/-/g, '');
+      const nowIso = new Date(nowMs).toISOString();
+      const created = await store.createQuestionReport(reportId, {
+        reportId,
+        subject,
+        section,
+        questionId,
+        questionNum,
+        source,
+        questionPreview,
+        reason,
+        note,
+        status: 'pending',
+        adminNote: '',
+        reporterUid: user.uid,
+        reporterEmail: user.email || null,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        resolvedAt: null,
+        resolvedBy: null,
+      });
+
+      return jsonResponse(request, 201, {
+        ok: true,
+        report: {
+          id: created.id,
+          status: created.status,
+          createdAt: created.createdAt,
+        },
+      });
+    }
+
     // All endpoints below require server-verified Admin UID
     assertAdmin(user, env);
 
@@ -856,6 +939,93 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         ok: true,
         history: filtered,
       });
+    }
+
+    // --- GET /api/giftcode/reports/list ---
+    if (pathname === '/api/giftcode/reports/list' && method === 'GET') {
+      const statusFilter = (url.searchParams.get('status') || 'all').trim();
+      const subjectFilter = (url.searchParams.get('subject') || 'all').trim();
+      const search = (url.searchParams.get('search') || '').trim().toLowerCase();
+
+      const reports = await store.listQuestionReports();
+      const sorted = reports.sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0));
+
+      const stats = {
+        total: sorted.length,
+        pending: sorted.filter((r) => (r.status || 'pending') === 'pending').length,
+        resolved: sorted.filter((r) => r.status === 'resolved').length,
+        dismissed: sorted.filter((r) => r.status === 'dismissed').length,
+      };
+
+      const filtered = sorted.filter((r) => {
+        const st = r.status || 'pending';
+        if (statusFilter !== 'all' && st !== statusFilter) return false;
+        if (subjectFilter !== 'all' && r.subject !== subjectFilter) return false;
+        if (search) {
+          const hay = [
+            r.questionId,
+            r.source,
+            r.questionPreview,
+            r.note,
+            r.adminNote,
+            r.reporterEmail,
+            r.reporterUid,
+          ]
+            .map((v) => String(v || '').toLowerCase())
+            .join(' ');
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      return jsonResponse(request, 200, {
+        ok: true,
+        stats,
+        reports: filtered,
+      });
+    }
+
+    // --- POST /api/giftcode/reports/update ---
+    if (pathname === '/api/giftcode/reports/update' && method === 'POST') {
+      const body = await readJsonBody(request);
+      const reportId = body && typeof body.reportId === 'string' ? body.reportId.trim() : '';
+      if (!reportId || !/^[a-zA-Z0-9_-]{8,64}$/.test(reportId)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_REPORT_ID', error: 'Mã báo lỗi không hợp lệ.' });
+      }
+
+      const allowedStatuses = new Set(['pending', 'resolved', 'dismissed']);
+      const status = typeof body.status === 'string' ? body.status.trim() : '';
+      if (!allowedStatuses.has(status)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_STATUS', error: 'Trạng thái không hợp lệ.' });
+      }
+
+      const nowIso = new Date(nowMs).toISOString();
+      const patch = {
+        status,
+        updatedAt: nowIso,
+        resolvedAt: status === 'pending' ? null : nowIso,
+        resolvedBy: status === 'pending' ? null : user.uid,
+      };
+      if (body.adminNote !== undefined) {
+        patch.adminNote = typeof body.adminNote === 'string' ? body.adminNote.trim().slice(0, 300) : '';
+      }
+
+      const updated = await store.updateQuestionReport(reportId, patch);
+      return jsonResponse(request, 200, {
+        ok: true,
+        report: updated,
+      });
+    }
+
+    // --- POST /api/giftcode/reports/delete ---
+    if (pathname === '/api/giftcode/reports/delete' && method === 'POST') {
+      const body = await readJsonBody(request);
+      const reportId = body && typeof body.reportId === 'string' ? body.reportId.trim() : '';
+      if (!reportId || !/^[a-zA-Z0-9_-]{8,64}$/.test(reportId)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_REPORT_ID', error: 'Mã báo lỗi không hợp lệ.' });
+      }
+      await store.deleteQuestionReport(reportId);
+      return jsonResponse(request, 200, { ok: true, id: reportId });
     }
 
     return jsonResponse(request, 404, { ok: false, code: 'NOT_FOUND', error: 'Endpoint không tồn tại.' });

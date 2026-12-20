@@ -1704,6 +1704,64 @@ export class FirestoreRestStore {
     return { deletedDocs: docNames.length };
   }
 
+  async createQuestionReport(reportId, data) {
+    const res = await this.request(':commit', {
+      method: 'POST',
+      body: JSON.stringify({
+        writes: [
+          {
+            update: {
+              name: this.docName('question_reports', reportId),
+              fields: toFirestoreFields(data),
+            },
+            currentDocument: { exists: false },
+          },
+        ],
+      }),
+    });
+    if (!res.ok) {
+      throw new StoreError('Không thể lưu báo lỗi câu hỏi.', 'FIRESTORE_ERROR', 502);
+    }
+    return { id: reportId, ...data };
+  }
+
+  async listQuestionReports() {
+    return this.listAllCollection('question_reports');
+  }
+
+  async updateQuestionReport(reportId, patchData) {
+    const fieldPaths = Object.keys(patchData);
+    const params = new URLSearchParams();
+    params.append('currentDocument.exists', 'true');
+    for (const field of fieldPaths) {
+      params.append('updateMask.fieldPaths', field);
+    }
+    const res = await this.request(`/question_reports/${encodeURIComponent(reportId)}?${params.toString()}`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        fields: toFirestoreFields(patchData),
+      }),
+    });
+    if (res.status === 404) {
+      throw new StoreError('Không tìm thấy báo lỗi.', 'REPORT_NOT_FOUND', 404);
+    }
+    if (!res.ok) {
+      throw new StoreError('Không thể cập nhật báo lỗi.', 'FIRESTORE_ERROR', 502);
+    }
+    const doc = await res.json();
+    return { id: extractDocId(doc.name), ...fromFirestoreFields(doc.fields) };
+  }
+
+  async deleteQuestionReport(reportId) {
+    const res = await this.request(`/question_reports/${encodeURIComponent(reportId)}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok && res.status !== 404) {
+      throw new StoreError('Không thể xoá báo lỗi.', 'FIRESTORE_ERROR', 502);
+    }
+    return { deleted: true, id: reportId };
+  }
+
   async rollback(transaction) {
     if (!transaction) return;
     await this.request(':rollback', {
