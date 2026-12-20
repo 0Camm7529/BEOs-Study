@@ -15,7 +15,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Smooth scrolling & eliminate black tile repaint flashes on mobile/tablet browsers */
+/* Keep smooth scrolling (solid base, no masked fixed overlay) while preserving glass blur */
 html {
     background-color: #05080f !important;
     overflow-x: clip !important;
@@ -34,27 +34,11 @@ body::before {
 }
 
 .topbar {
-    background-color: rgba(6, 11, 22, 0.96) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    background-color: rgba(6, 11, 22, 0.82) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
     transform: translateZ(0);
-}
-
-.menu-card,
-.history-card,
-.status-card,
-.gift-card,
-.subject-card,
-.desktop-side-panel {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-.drawer-backdrop,
-.modal-backdrop {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    background-color: rgba(2, 6, 14, 0.82) !important;
+    will-change: backdrop-filter;
 }
 
 /* Desktop-only companion guide panels hidden on mobile */
