@@ -7307,7 +7307,7 @@
                         <div class="q-meta">
                             <span class="q-badge">Câu ${qIdx + 1}</span>
                             <span class="q-source">${escapeHTML(item.source || "THPT Phạm Hùng")}</span>
-                            <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
+                            <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                         <div class="q-stem">${formatStem(item.q)}</div>
                     </div>
@@ -7329,7 +7329,7 @@
                         <div class="q-meta">
                             <span class="q-badge">Câu ${qIdx + 1}</span>
                             <span class="q-source">${escapeHTML(item.source || "THPT Phạm Hùng")}</span>
-                            <button type="button" class="q-report-btn" data-report-kind="tf" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
+                            <button type="button" class="q-report-btn" data-report-kind="tf" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                         <div class="q-stem">${formatStem(item.q)}</div>
                     </div>
@@ -7717,6 +7717,6 @@
             }
         };
     </script>
-    <script src="/public/report-ui.js?v=1"></script>
+    <script src="/public/report-ui.js?v=2"></script>
 </body>
 </html>

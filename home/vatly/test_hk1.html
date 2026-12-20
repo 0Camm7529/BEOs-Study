@@ -950,7 +950,7 @@
                         <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
                             <span class="q-src">${escapeSrc(formatVlSource(item.src))}</span>
-                            <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${idx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
+                            <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${idx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                     </div>
                     <div class="q-stem">${item.q}</div>
@@ -973,7 +973,7 @@
                         <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
                             <span class="q-src">${escapeSrc(formatVlSource(item.src))}</span>
-                            <button type="button" class="q-report-btn" data-report-kind="tf" data-report-idx="${idx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
+                            <button type="button" class="q-report-btn" data-report-kind="tf" data-report-idx="${idx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                     </div>
                     <div class="q-stem">${item.q}</div>
@@ -1001,7 +1001,7 @@
                         <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
                             <span class="q-src">${escapeSrc(formatVlSource(item.src))}</span>
-                            <button type="button" class="q-report-btn" data-report-kind="sa" data-report-idx="${idx}" title="Báo lỗi câu hỏi"><i class="fa-regular fa-flag"></i><span>Báo lỗi</span></button>
+                            <button type="button" class="q-report-btn" data-report-kind="sa" data-report-idx="${idx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                     </div>
                     <div class="q-stem">${item.q}</div>
@@ -1382,6 +1382,6 @@
             }
         };
     </script>
-    <script src="/public/report-ui.js?v=1"></script>
+    <script src="/public/report-ui.js?v=2"></script>
 </body>
 </html>

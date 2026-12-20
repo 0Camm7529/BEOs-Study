@@ -44,31 +44,31 @@ function injectStyles() {
         .q-report-btn {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            justify-content: center;
             margin-left: auto;
-            padding: 4px 9px;
+            width: 28px;
+            height: 28px;
+            padding: 0;
             border-radius: 8px;
-            background: rgba(248, 113, 113, 0.08);
-            border: 1px solid rgba(248, 113, 113, 0.24);
-            color: #fca5a5;
+            background: transparent;
+            border: 1px solid transparent;
+            color: #ef4444;
             font-family: inherit;
-            font-size: 0.71rem;
-            font-weight: 700;
-            line-height: 1.25;
+            font-size: 0.92rem;
+            line-height: 1;
             cursor: pointer;
-            white-space: nowrap;
             flex-shrink: 0;
-            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
         }
 
         .q-report-btn:hover {
-            background: rgba(239, 68, 68, 0.18);
-            border-color: rgba(248, 113, 113, 0.5);
-            color: #fecaca;
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(248, 113, 113, 0.36);
+            color: #f87171;
         }
 
         .q-report-btn:active {
-            transform: scale(0.97);
+            transform: scale(0.94);
         }
 
         .beos-report-backdrop {
@@ -323,7 +323,7 @@ function ensureModal() {
         <div class="beos-report-modal">
             <div class="beos-report-head">
                 <div class="beos-report-title-wrap">
-                    <div class="beos-report-icon"><i class="fa-regular fa-flag"></i></div>
+                    <div class="beos-report-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
                     <div>
                         <div class="beos-report-title" id="beos-report-heading">Báo lỗi câu hỏi</div>
                         <div class="beos-report-sub" id="beos-report-sub"></div>
