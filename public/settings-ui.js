@@ -44,34 +44,51 @@
         const style = document.createElement('style');
         style.id = 'beos-settings-styles';
         style.textContent = `
-            .drawer-box.settings-box {
+            button.drawer-box.settings-box {
                 width: 100%;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 11px 12px;
+                margin-top: 8px;
+                text-align: left;
                 font-family: inherit;
+                font-size: 0.84rem;
+                font-weight: 800;
                 background: rgba(15, 23, 42, 0.72);
                 border: 1px solid rgba(96, 165, 250, 0.22);
                 color: #e2e8f0;
                 cursor: pointer;
                 transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
             }
-            .drawer-box.settings-box:hover {
+            button.drawer-box.settings-box.hidden {
+                display: none !important;
+            }
+            button.drawer-box.settings-box:hover {
                 background: rgba(30, 58, 138, 0.28);
                 border-color: rgba(96, 165, 250, 0.42);
                 color: #ffffff;
             }
-            .drawer-box.settings-box .admin-direct-left {
+            button.drawer-box.settings-box .admin-direct-left {
                 display: inline-flex;
                 align-items: center;
                 gap: 9px;
-                font-size: 0.88rem;
-                font-weight: 700;
+                min-width: 0;
             }
-            .drawer-box.settings-box .admin-direct-left i {
+            button.drawer-box.settings-box .admin-direct-left i {
+                width: 18px;
+                text-align: center;
                 color: #60a5fa;
-                font-size: 0.94rem;
+                font-size: 0.92rem;
+                flex-shrink: 0;
             }
-            .drawer-box.settings-box .chevron {
+            button.drawer-box.settings-box .chevron {
+                margin-left: auto;
                 font-size: 0.72rem;
-                color: #64748b;
+                color: #93c5fd;
+                flex-shrink: 0;
             }
 
             .settings-modal {
