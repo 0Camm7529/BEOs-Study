@@ -412,7 +412,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       }
 
       const body = await readJsonBody(request);
-      const allowedSubjects = new Set(['tinhoc_hk1', 'lichsu_hk1', 'toan_ontap']);
+      const allowedSubjects = new Set(['tinhoc_hk1', 'lichsu_hk1', 'toan_ontap', 'vatly_ontap']);
       if (!body || typeof body.subject !== 'string' || !allowedSubjects.has(body.subject)) {
         return jsonResponse(request, 400, {
           ok: false,
@@ -448,7 +448,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       }
 
       const body = await readJsonBody(request);
-      const allowedSubjects = new Set(['tinhoc_hk1', 'lichsu_hk1', 'toan_ontap']);
+      const allowedSubjects = new Set(['tinhoc_hk1', 'lichsu_hk1', 'toan_ontap', 'vatly_ontap']);
       if (!body || typeof body.subject !== 'string' || !allowedSubjects.has(body.subject)) {
         return jsonResponse(request, 400, {
           ok: false,
