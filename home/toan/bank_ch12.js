@@ -1,3 +1,940 @@
+/* Ngân hàng Toán 12 – Chương I & II (3 đề đầu: THPT Kon Tum 2024–2025, Sở GD&ĐT Cần Thơ 2025–2026 THPT+GDTX, THPT Bình Minh – Vĩnh Long 2025–2026) */
+(function () {
+    'use strict';
+
+    let _svgSeq = 0;
+
+    function escSvg(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fmtMathSign(s) {
+        return String(s).replace(/-/g, '\u2212');
+    }
+
+    function bbtSVG(cfg) {
+        const arrId = 'bbtArr' + (++_svgSeq);
+        const xLabel = cfg.xLabel || 'x';
+        const ypLabel = cfg.ypLabel || "y'";
+        const yLabel = cfg.yLabel || 'y';
+        const cols = (cfg.cols || []).map(fmtMathSign);
+        const n = cols.length;
+        const labelW = cfg.labelW || 56;
+        const padL = 30;
+        const padR = 30;
+        const colW = cfg.colW || (n >= 6 ? 68 : n === 5 ? 84 : n === 4 ? 96 : 112);
+        const cx = cols.map((_, i) => labelW + padL + i * colW);
+        const W = labelW + padL + (n - 1) * colW + padR;
+        const hX = 36, hYp = 36, hY = cfg.signOnly ? 0 : 100;
+        const H = hX + hYp + hY;
+        const yLevel = { top: hX + hYp + 22, mid: hX + hYp + 51, bot: hX + hYp + 80 };
+        const marks = (cfg.ypMarks || []).map(m => (m === 'dbar' || m === 'ypdbar' || m === 'sbar') ? m : fmtMathSign(m));
+        const signs = (cfg.ypSigns || []).map(fmtMathSign);
+
+        const strokeGrid = 'rgba(148,163,184,0.45)';
+        const strokeBar = 'rgba(203,213,225,0.88)';
+        const txtMain = '#f1f5f9', txtAccent = '#93c5fd', txtSign = '#e2e8f0';
+
+        let out = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${Math.max(W, 420)}px;height:auto;display:block;margin:0 auto;font-family:'Times New Roman',Georgia,serif;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bảng biến thiên">`;
+        out += `<defs><marker id="${arrId}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#60a5fa"/></marker></defs>`;
+        out += `<rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="8" fill="#060f1f" stroke="${strokeGrid}" stroke-width="1.2"/>`;
+        out += `<path d="M 8 0.75 L ${labelW} 0.75 L ${labelW} ${H - 0.75} L 8 ${H - 0.75} Q 0.75 ${H - 0.75} 0.75 ${H - 8} L 0.75 8 Q 0.75 0.75 8 0.75 Z" fill="rgba(30,58,138,0.34)"/>`;
+        out += `<line x1="0.75" y1="${hX}" x2="${W - 0.75}" y2="${hX}" stroke="${strokeGrid}" stroke-width="1.15"/>`;
+        if (!cfg.signOnly) out += `<line x1="0.75" y1="${hX + hYp}" x2="${W - 0.75}" y2="${hX + hYp}" stroke="${strokeGrid}" stroke-width="1.15"/>`;
+        out += `<line x1="${labelW}" y1="0.75" x2="${labelW}" y2="${H - 0.75}" stroke="${strokeGrid}" stroke-width="1.15"/>`;
+        out += `<text x="${labelW / 2}" y="${hX / 2 + 5.5}" fill="${txtAccent}" font-size="16" font-style="italic" text-anchor="middle">${escSvg(xLabel)}</text>`;
+        out += `<text x="${labelW / 2}" y="${hX + hYp / 2 + 5.5}" fill="${txtAccent}" font-size="15.5" font-style="italic" text-anchor="middle">${escSvg(ypLabel)}</text>`;
+        if (!cfg.signOnly) out += `<text x="${labelW / 2}" y="${hX + hYp + hY / 2 + 5.5}" fill="${txtAccent}" font-size="15.5" font-style="italic" text-anchor="middle">${escSvg(yLabel)}</text>`;
+
+        if (cfg.shade) {
+            out += `<rect x="${cx[cfg.shade[0]]}" y="${hX}" width="${cx[cfg.shade[1]] - cx[cfg.shade[0]]}" height="${H - hX - 0.75}" fill="rgba(100,116,139,0.22)"/>`;
+        }
+        for (let i = 0; i < n; i++) {
+            const x = cx[i];
+            out += `<text x="${x}" y="${hX / 2 + 5.5}" fill="${txtMain}" font-size="15.5" text-anchor="middle">${escSvg(cols[i])}</text>`;
+            const mk = marks[i] || '';
+            if (mk === 'dbar') {
+                out += `<line x1="${x - 2.6}" y1="${hX}" x2="${x - 2.6}" y2="${H - 0.75}" stroke="${strokeBar}" stroke-width="1.3"/>`;
+                out += `<line x1="${x + 2.6}" y1="${hX}" x2="${x + 2.6}" y2="${H - 0.75}" stroke="${strokeBar}" stroke-width="1.3"/>`;
+            } else if (mk === 'ypdbar') {
+                out += `<line x1="${x - 2.6}" y1="${hX}" x2="${x - 2.6}" y2="${hX + hYp}" stroke="${strokeBar}" stroke-width="1.3"/>`;
+                out += `<line x1="${x + 2.6}" y1="${hX}" x2="${x + 2.6}" y2="${hX + hYp}" stroke="${strokeBar}" stroke-width="1.3"/>`;
+            } else if (mk === 'sbar') {
+                out += `<line x1="${x}" y1="${hX}" x2="${x}" y2="${H - 0.75}" stroke="${strokeGrid}" stroke-width="1.1"/>`;
+            } else if (mk) {
+                out += `<text x="${x}" y="${hX + hYp / 2 + 5.5}" fill="${txtSign}" font-size="15.5" text-anchor="middle">${escSvg(mk)}</text>`;
+            }
+        }
+        for (let i = 0; i < n - 1; i++) {
+            if (!signs[i]) continue;
+            out += `<text x="${(cx[i] + cx[i + 1]) / 2}" y="${hX + hYp / 2 + 6}" fill="${txtSign}" font-size="17" font-weight="600" text-anchor="middle">${escSvg(signs[i])}</text>`;
+        }
+        if (!cfg.signOnly && Array.isArray(cfg.yNodes)) {
+            const coords = cfg.yNodes.map((nd) => {
+                let x = cx[nd.col];
+                if (nd.side === 'l') x -= (nd.dx || 22);
+                if (nd.side === 'r') x += (nd.dx || 22);
+                return { x, y: yLevel[nd.lv || 'mid'], v: fmtMathSign(nd.v) };
+            });
+            for (const [a, b] of (cfg.segs || [])) {
+                const p = coords[a], q = coords[b];
+                if (!p || !q) continue;
+                const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1;
+                const ux = dx / len, uy = dy / len;
+                const padA = /∞/.test(p.v) ? 20 : (p.v.length > 2 ? 17 : 15);
+                const padB = /∞/.test(q.v) ? 21 : (q.v.length > 2 ? 18 : 16);
+                out += `<line x1="${(p.x + ux * padA).toFixed(1)}" y1="${(p.y + uy * padA).toFixed(1)}" x2="${(q.x - ux * padB).toFixed(1)}" y2="${(q.y - uy * padB).toFixed(1)}" stroke="#60a5fa" stroke-width="1.95" stroke-linecap="round" marker-end="url(#${arrId})"/>`;
+            }
+            for (const c of coords) {
+                out += `<text x="${c.x.toFixed(1)}" y="${(c.y + 5.2).toFixed(1)}" fill="${txtMain}" font-size="15.5" font-weight="600" text-anchor="middle">${escSvg(c.v)}</text>`;
+            }
+        }
+        return out + '</svg>';
+    }
+
+    function plotFnSVG(cfg) {
+        const W = cfg.w || 310, H = cfg.h || 235;
+        const padL = cfg.padL || 28, padR = cfg.padR || 26, padT = cfg.padT || 24, padB = cfg.padB || 20;
+        const [xMin, xMax] = cfg.xDomain, [yMin, yMax] = cfg.yDomain;
+        const tx = x => padL + ((x - xMin) / (xMax - xMin)) * (W - padL - padR);
+        const ty = y => padT + ((yMax - y) / (yMax - yMin)) * (H - padT - padB);
+        const ox = tx(0), oy = ty(0);
+        const lblBg = 'paint-order="stroke" stroke="#060f1f" stroke-width="3.2" stroke-linejoin="round"';
+
+        let out = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto;display:block;margin:0 auto;font-family:'Times New Roman',Georgia,serif;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escSvg(cfg.aria || 'Đồ thị hàm số')}">`;
+        out += `<rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="8" fill="#060f1f" stroke="rgba(148,163,184,0.42)" stroke-width="1.2"/>`;
+        if (cfg.grid) {
+            for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+                out += `<line x1="${tx(gx).toFixed(1)}" y1="${padT - 6}" x2="${tx(gx).toFixed(1)}" y2="${H - padB + 6}" stroke="rgba(148,163,184,0.14)" stroke-width="0.8"/>`;
+            }
+            for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++) {
+                out += `<line x1="${padL - 6}" y1="${ty(gy).toFixed(1)}" x2="${W - padR + 6}" y2="${ty(gy).toFixed(1)}" stroke="rgba(148,163,184,0.14)" stroke-width="0.8"/>`;
+            }
+        }
+        out += `<line x1="${padL - 10}" y1="${oy.toFixed(1)}" x2="${W - padR + 8}" y2="${oy.toFixed(1)}" stroke="#cbd5e1" stroke-width="1.35"/>`;
+        out += `<polygon points="${W - padR + 12},${oy.toFixed(1)} ${W - padR + 5},${(oy - 3.6).toFixed(1)} ${W - padR + 5},${(oy + 3.6).toFixed(1)}" fill="#cbd5e1"/>`;
+        out += `<text x="${W - padR + 13}" y="${(oy + 13).toFixed(1)}" fill="#e2e8f0" font-size="13" font-style="italic" text-anchor="middle">x</text>`;
+        out += `<line x1="${ox.toFixed(1)}" y1="${H - padB + 10}" x2="${ox.toFixed(1)}" y2="${padT - 8}" stroke="#cbd5e1" stroke-width="1.35"/>`;
+        out += `<polygon points="${ox.toFixed(1)},${padT - 12} ${(ox - 3.6).toFixed(1)},${padT - 5} ${(ox + 3.6).toFixed(1)},${padT - 5}" fill="#cbd5e1"/>`;
+        out += `<text x="${(ox + 10).toFixed(1)}" y="${padT - 5}" fill="#e2e8f0" font-size="13" font-style="italic">y</text>`;
+        out += `<text x="${(ox - 7).toFixed(1)}" y="${(oy + 13).toFixed(1)}" fill="#cbd5e1" font-size="12" font-style="italic" text-anchor="end" ${lblBg}>O</text>`;
+
+        (cfg.asymV || []).forEach(xv => {
+            const px = tx(xv).toFixed(1);
+            out += `<line x1="${px}" y1="${padT - 6}" x2="${px}" y2="${H - padB + 6}" stroke="#fbbf24" stroke-width="1.25" stroke-dasharray="5,4"/>`;
+        });
+        (cfg.asymH || []).forEach(yv => {
+            const py = ty(yv).toFixed(1);
+            out += `<line x1="${padL - 6}" y1="${py}" x2="${W - padR + 6}" y2="${py}" stroke="#34d399" stroke-width="1.25" stroke-dasharray="5,4"/>`;
+        });
+        (cfg.asymLine || []).forEach(ln => {
+            out += `<line x1="${tx(ln.x1).toFixed(1)}" y1="${ty(ln.y1).toFixed(1)}" x2="${tx(ln.x2).toFixed(1)}" y2="${ty(ln.y2).toFixed(1)}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5,4"/>`;
+        });
+        (cfg.guides || []).forEach(g => {
+            const px = tx(g.x).toFixed(1), py = ty(g.y).toFixed(1);
+            out += `<line x1="${px}" y1="${oy.toFixed(1)}" x2="${px}" y2="${py}" stroke="rgba(148,163,184,0.65)" stroke-width="1" stroke-dasharray="3,3"/>`;
+            out += `<line x1="${ox.toFixed(1)}" y1="${py}" x2="${px}" y2="${py}" stroke="rgba(148,163,184,0.65)" stroke-width="1" stroke-dasharray="3,3"/>`;
+        });
+
+        if (cfg.polyline) {
+            const d = cfg.polyline.map(([x, y], i) => `${i ? 'L' : 'M'}${tx(x).toFixed(1)},${ty(y).toFixed(1)}`).join(' ');
+            out += `<path d="${d}" fill="none" stroke="${cfg.color || '#60a5fa'}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+        } else {
+            const drawSeg = (xa, xb) => {
+                const steps = 200, d = [];
+                let pen = false;
+                for (let i = 0; i <= steps; i++) {
+                    const x = xa + ((xb - xa) * i) / steps;
+                    const y = cfg.fn(x);
+                    if (!Number.isFinite(y) || y < yMin - 0.15 || y > yMax + 0.15) { pen = false; continue; }
+                    d.push(`${pen ? 'L' : 'M'}${tx(x).toFixed(1)},${ty(y).toFixed(1)}`);
+                    pen = true;
+                }
+                if (d.length) out += `<path d="${d.join(' ')}" fill="none" stroke="${cfg.color || '#60a5fa'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+            };
+            if (cfg.breaks && cfg.breaks.length) {
+                const pts = [xMin, ...cfg.breaks, xMax];
+                for (let i = 0; i < pts.length - 1; i++) drawSeg(pts[i] + (i > 0 ? 0.025 : 0), pts[i + 1] - (i < pts.length - 2 ? 0.025 : 0));
+            } else {
+                drawSeg(cfg.curveX ? cfg.curveX[0] : xMin, cfg.curveX ? cfg.curveX[1] : xMax);
+            }
+        }
+
+        (cfg.xTicks || []).forEach(t => {
+            const px = tx(t.v);
+            out += `<line x1="${px.toFixed(1)}" y1="${(oy - 3).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(oy + 3).toFixed(1)}" stroke="#e2e8f0" stroke-width="1.15"/>`;
+            out += `<text x="${(px + (t.dx || 0)).toFixed(1)}" y="${(oy + (t.dy || 15)).toFixed(1)}" fill="#f1f5f9" font-size="11.5" text-anchor="${t.anchor || 'middle'}" ${lblBg}>${escSvg(fmtMathSign(t.label ?? t.v))}</text>`;
+        });
+        (cfg.yTicks || []).forEach(t => {
+            const py = ty(t.v);
+            out += `<line x1="${(ox - 3).toFixed(1)}" y1="${py.toFixed(1)}" x2="${(ox + 3).toFixed(1)}" y2="${py.toFixed(1)}" stroke="#e2e8f0" stroke-width="1.15"/>`;
+            out += `<text x="${(ox + (t.dx || -7)).toFixed(1)}" y="${(py + (t.dy || 4)).toFixed(1)}" fill="#f1f5f9" font-size="11.5" text-anchor="${t.anchor || 'end'}" ${lblBg}>${escSvg(fmtMathSign(t.label ?? t.v))}</text>`;
+        });
+        (cfg.points || []).forEach(p => {
+            out += `<circle cx="${tx(p.x).toFixed(1)}" cy="${ty(p.y).toFixed(1)}" r="3.4" fill="#fbbf24" stroke="#060f1f" stroke-width="1.1"/>`;
+        });
+        return out + '</svg>';
+    }
+
+    function boxSVG(labels) {
+        const L = labels || ["A", "B", "C", "D", "A'", "B'", "C'", "D'"];
+        const pts = { A:[64,120], B:[194,120], C:[226,156], D:[96,156], Ap:[64,36], Bp:[194,36], Cp:[226,72], Dp:[96,72] };
+        const ln = (a,b,dash) => `<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}" stroke="#93c5fd" stroke-width="1.5"${dash?' stroke-dasharray="4,3"':''}/>`;
+        return `<svg viewBox="0 0 280 176" style="width:100%;max-width:270px;height:auto;display:block;margin:0 auto;font-family:'Times New Roman',Georgia,serif;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hình hộp">`+
+            `<rect x="0.75" y="0.75" width="278.5" height="174.5" rx="8" fill="#060f1f" stroke="rgba(148,163,184,0.4)" stroke-width="1.2"/>`+
+            ln('A','B',1)+ln('A','D',1)+ln('A','Ap',1)+
+            ln('B','C')+ln('C','D')+ln('Ap','Bp')+ln('Bp','Cp')+ln('Cp','Dp')+ln('Dp','Ap')+
+            ln('B','Bp')+ln('C','Cp')+ln('D','Dp')+
+            `<text x="50" y="124" fill="#e2e8f0" font-size="13" font-style="italic">${L[0]}</text>`+
+            `<text x="200" y="122" fill="#e2e8f0" font-size="13" font-style="italic">${L[1]}</text>`+
+            `<text x="232" y="160" fill="#e2e8f0" font-size="13" font-style="italic">${L[2]}</text>`+
+            `<text x="80" y="162" fill="#e2e8f0" font-size="13" font-style="italic">${L[3]}</text>`+
+            `<text x="46" y="34" fill="#e2e8f0" font-size="13" font-style="italic">${L[4]}</text>`+
+            `<text x="200" y="34" fill="#e2e8f0" font-size="13" font-style="italic">${L[5]}</text>`+
+            `<text x="232" y="75" fill="#e2e8f0" font-size="13" font-style="italic">${L[6]}</text>`+
+            `<text x="77" y="77" fill="#e2e8f0" font-size="13" font-style="italic">${L[7]}</text></svg>`;
+    }
+
+    function pyramidOxyzSVG() {
+        return `<svg viewBox="0 0 280 186" style="width:100%;max-width:270px;height:auto;display:block;margin:0 auto;font-family:'Times New Roman',Georgia,serif;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hình chóp S.ABCD trong hệ Oxyz">`+
+            `<rect x="0.75" y="0.75" width="278.5" height="184.5" rx="8" fill="#060f1f" stroke="rgba(148,163,184,0.4)" stroke-width="1.2"/>`+
+            `<line x1="112" y1="126" x2="48" y2="162" stroke="#64748b" stroke-width="1.2"/>`+
+            `<line x1="112" y1="126" x2="250" y2="126" stroke="#64748b" stroke-width="1.2"/>`+
+            `<line x1="112" y1="126" x2="112" y2="16" stroke="#64748b" stroke-width="1.2"/>`+
+            `<line x1="112" y1="126" x2="72" y2="148" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>`+
+            `<line x1="112" y1="126" x2="206" y2="126" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>`+
+            `<line x1="72" y1="148" x2="166" y2="148" stroke="#93c5fd" stroke-width="1.5"/>`+
+            `<line x1="166" y1="148" x2="206" y2="126" stroke="#93c5fd" stroke-width="1.5"/>`+
+            `<line x1="112" y1="36" x2="112" y2="126" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>`+
+            `<line x1="112" y1="36" x2="72" y2="148" stroke="#93c5fd" stroke-width="1.5"/>`+
+            `<line x1="112" y1="36" x2="166" y2="148" stroke="#93c5fd" stroke-width="1.5"/>`+
+            `<line x1="112" y1="36" x2="206" y2="126" stroke="#93c5fd" stroke-width="1.5"/>`+
+            `<text x="118" y="34" fill="#e2e8f0" font-size="12.5" font-style="italic">S</text>`+
+            `<text x="118" y="121" fill="#e2e8f0" font-size="11.5" font-style="italic">A≡O</text>`+
+            `<text x="58" y="154" fill="#e2e8f0" font-size="12.5" font-style="italic">B</text>`+
+            `<text x="169" y="165" fill="#e2e8f0" font-size="12.5" font-style="italic">C</text>`+
+            `<text x="210" y="121" fill="#e2e8f0" font-size="12.5" font-style="italic">D</text>`+
+            `<text x="36" y="170" fill="#cbd5e1" font-size="12" font-style="italic">x</text>`+
+            `<text x="256" y="130" fill="#cbd5e1" font-size="12" font-style="italic">y</text>`+
+            `<text x="99" y="20" fill="#cbd5e1" font-size="12" font-style="italic">z</text></svg>`;
+    }
+
+    function tripodSVG() {
+        return `<svg viewBox="0 0 264 180" style="width:100%;max-width:255px;height:auto;display:block;margin:0 auto;font-family:'Times New Roman',Georgia,serif;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giá đỡ ba chân trong hệ Oxyz">`+
+            `<rect x="0.75" y="0.75" width="262.5" height="178.5" rx="8" fill="#060f1f" stroke="rgba(148,163,184,0.4)" stroke-width="1.2"/>`+
+            `<line x1="132" y1="130" x2="132" y2="16" stroke="#64748b" stroke-width="1.15"/>`+
+            `<line x1="132" y1="130" x2="48" y2="166" stroke="#64748b" stroke-width="1.15"/>`+
+            `<line x1="132" y1="130" x2="234" y2="130" stroke="#64748b" stroke-width="1.15"/>`+
+            `<line x1="132" y1="42" x2="72" y2="148" stroke="#60a5fa" stroke-width="2"/>`+
+            `<line x1="132" y1="42" x2="168" y2="150" stroke="#60a5fa" stroke-width="2"/>`+
+            `<line x1="132" y1="42" x2="144" y2="108" stroke="#60a5fa" stroke-width="1.7" stroke-dasharray="3,3"/>`+
+            `<line x1="132" y1="42" x2="112" y2="78" stroke="#f87171" stroke-width="2"/>`+
+            `<line x1="132" y1="42" x2="145" y2="82" stroke="#f87171" stroke-width="2"/>`+
+            `<line x1="132" y1="42" x2="136" y2="68" stroke="#f87171" stroke-width="2"/>`+
+            `<circle cx="132" cy="42" r="3.6" fill="#fbbf24"/>`+
+            `<text x="140" y="42" fill="#e2e8f0" font-size="11.5" font-style="italic">S(0;0;20)</text>`+
+            `<text x="54" y="156" fill="#cbd5e1" font-size="11.5" font-style="italic">A</text>`+
+            `<text x="174" y="154" fill="#cbd5e1" font-size="11.5" font-style="italic">B</text>`+
+            `<text x="150" y="112" fill="#cbd5e1" font-size="11.5" font-style="italic">C</text>`+
+            `<text x="137" y="126" fill="#94a3b8" font-size="11" font-style="italic">O</text>`+
+            `<text x="119" y="21" fill="#cbd5e1" font-size="11.5" font-style="italic">z</text>`+
+            `<text x="38" y="171" fill="#cbd5e1" font-size="11.5" font-style="italic">x</text>`+
+            `<text x="239" y="134" fill="#cbd5e1" font-size="11.5" font-style="italic">y</text></svg>`;
+    }
+
+    function riverBridgeSVG(aLabel, bLabel, distLabel) {
+        return `<svg viewBox="0 0 300 158" style="width:100%;max-width:295px;height:auto;display:block;margin:0 auto;font-family:'Times New Roman',Georgia,serif;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ cầu qua sông">`+
+            `<rect x="0.75" y="0.75" width="298.5" height="156.5" rx="8" fill="#060f1f" stroke="rgba(148,163,184,0.4)" stroke-width="1.2"/>`+
+            `<rect x="12" y="62" width="276" height="32" fill="rgba(37,99,235,0.28)" stroke="rgba(96,165,250,0.45)"/>`+
+            `<circle cx="62" cy="26" r="3.4" fill="#fbbf24"/><text x="50" y="20" fill="#e2e8f0" font-size="12" font-weight="700">A</text>`+
+            `<circle cx="238" cy="134" r="3.4" fill="#fbbf24"/><text x="246" y="138" fill="#e2e8f0" font-size="12" font-weight="700">B</text>`+
+            `<line x1="62" y1="26" x2="62" y2="62" stroke="#94a3b8" stroke-dasharray="3,2"/>`+
+            `<line x1="238" y1="94" x2="238" y2="134" stroke="#94a3b8" stroke-dasharray="3,2"/>`+
+            `<polyline points="62,26 126,62 126,94 238,134" fill="none" stroke="#60a5fa" stroke-width="2.2"/>`+
+            `<text x="68" y="48" fill="#cbd5e1" font-size="10.5">${escSvg(aLabel)}</text>`+
+            `<text x="243" y="118" fill="#cbd5e1" font-size="10.5">${escSvg(bLabel)}</text>`+
+            `<text x="190" y="82" fill="#93c5fd" font-size="10.5" text-anchor="middle">${escSvg(distLabel)}</text>`+
+            `<text x="126" y="56" fill="#fbbf24" font-size="11" text-anchor="middle">E</text>`+
+            `<text x="126" y="108" fill="#fbbf24" font-size="11" text-anchor="middle">F</text>`+
+            `<text x="56" y="56" fill="#cbd5e1" font-size="10.5" text-anchor="end">H</text>`+
+            `<text x="246" y="105" fill="#cbd5e1" font-size="10.5">K</text></svg>`;
+    }
+
+    function warehouseSVG() {
+        return `<svg viewBox="0 0 290 192" style="width:100%;max-width:280px;height:auto;display:block;margin:0 auto;font-family:'Times New Roman',Georgia,serif;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô hình nhà kho trong hệ Oxyz">`+
+            `<rect x="0.75" y="0.75" width="288.5" height="190.5" rx="8" fill="#060f1f" stroke="rgba(148,163,184,0.4)" stroke-width="1.2"/>`+
+            // Axes from A(135,112)
+            `<line x1="135" y1="112" x2="72" y2="168" stroke="#64748b" stroke-width="1.15"/>`+
+            `<line x1="135" y1="112" x2="236" y2="112" stroke="#64748b" stroke-width="1.15"/>`+
+            `<line x1="135" y1="112" x2="135" y2="16" stroke="#64748b" stroke-width="1.15"/>`+
+            // Base ABFE: A(135,112), B(180,112), F(130,156), E(85,156)
+            `<line x1="135" y1="112" x2="85" y2="156" stroke="#93c5fd" stroke-width="1.35" stroke-dasharray="4,3"/>`+
+            `<line x1="135" y1="112" x2="180" y2="112" stroke="#93c5fd" stroke-width="1.35" stroke-dasharray="4,3"/>`+
+            `<line x1="85" y1="156" x2="130" y2="156" stroke="#93c5fd" stroke-width="1.5"/>`+
+            `<line x1="130" y1="156" x2="180" y2="112" stroke="#93c5fd" stroke-width="1.5"/>`+
+            // Roof DHGC: D(135,44), C(180,58), G(130,102), H(85,88)
+            `<line x1="135" y1="44" x2="135" y2="112" stroke="#93c5fd" stroke-width="1.35" stroke-dasharray="4,3"/>`+
+            `<line x1="85" y1="88" x2="85" y2="156" stroke="#93c5fd" stroke-width="1.5"/>`+
+            `<line x1="130" y1="102" x2="130" y2="156" stroke="#93c5fd" stroke-width="1.5"/>`+
+            `<line x1="180" y1="58" x2="180" y2="112" stroke="#93c5fd" stroke-width="1.5"/>`+
+            `<polygon points="135,44 180,58 130,102 85,88" fill="rgba(96,165,250,0.16)" stroke="#93c5fd" stroke-width="1.5"/>`+
+            // Antenna Q(222,124) -> S(222,30)
+            `<line x1="222" y1="124" x2="222" y2="30" stroke="#fbbf24" stroke-width="2"/>`+
+            `<circle cx="222" cy="30" r="2.8" fill="#fbbf24"/>`+
+            `<circle cx="222" cy="124" r="2.4" fill="#fbbf24"/>`+
+            `<text x="140" y="109" fill="#e2e8f0" font-size="11.5" font-style="italic">A</text>`+
+            `<text x="184" y="109" fill="#e2e8f0" font-size="11.5" font-style="italic">B</text>`+
+            `<text x="73" y="156" fill="#e2e8f0" font-size="11.5" font-style="italic">E</text>`+
+            `<text x="134" y="167" fill="#e2e8f0" font-size="11.5" font-style="italic">F</text>`+
+            `<text x="122" y="42" fill="#e2e8f0" font-size="11.5" font-style="italic">D</text>`+
+            `<text x="185" y="59" fill="#e2e8f0" font-size="11.5" font-style="italic">C</text>`+
+            `<text x="72" y="88" fill="#e2e8f0" font-size="11.5" font-style="italic">H</text>`+
+            `<text x="117" y="104" fill="#e2e8f0" font-size="11.5" font-style="italic">G</text>`+
+            `<text x="228" y="34" fill="#fbbf24" font-size="11.5" font-style="italic">S</text>`+
+            `<text x="228" y="128" fill="#fbbf24" font-size="11.5" font-style="italic">Q</text>`+
+            `<text x="64" y="176" fill="#cbd5e1" font-size="11.5" font-style="italic">x</text>`+
+            `<text x="242" y="116" fill="#cbd5e1" font-size="11.5" font-style="italic">y</text>`+
+            `<text x="122" y="20" fill="#cbd5e1" font-size="11.5" font-style="italic">z</text></svg>`;
+    }
+
+    function openBoxNetSVG() {
+        return `<svg viewBox="0 0 300 128" style="width:100%;max-width:290px;height:auto;display:block;margin:0 auto;font-family:'Times New Roman',Georgia,serif;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tấm bìa cắt 4 góc vuông">`+
+            `<rect x="0.75" y="0.75" width="298.5" height="126.5" rx="8" fill="#060f1f" stroke="rgba(148,163,184,0.4)" stroke-width="1.2"/>`+
+            `<rect x="44" y="22" width="144" height="72" fill="rgba(56,189,248,0.12)" stroke="#93c5fd" stroke-width="1.4"/>`+
+            `<rect x="44" y="22" width="18" height="18" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="1.1"/>`+
+            `<rect x="170" y="22" width="18" height="18" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="1.1"/>`+
+            `<rect x="44" y="76" width="18" height="18" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="1.1"/>`+
+            `<rect x="170" y="76" width="18" height="18" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="1.1"/>`+
+            `<line x1="62" y1="40" x2="170" y2="40" stroke="#94a3b8" stroke-dasharray="3,2"/>`+
+            `<line x1="62" y1="76" x2="170" y2="76" stroke="#94a3b8" stroke-dasharray="3,2"/>`+
+            `<line x1="62" y1="40" x2="62" y2="76" stroke="#94a3b8" stroke-dasharray="3,2"/>`+
+            `<line x1="170" y1="40" x2="170" y2="76" stroke="#94a3b8" stroke-dasharray="3,2"/>`+
+            `<text x="116" y="111" fill="#e2e8f0" font-size="11" text-anchor="middle">60 cm</text>`+
+            `<text x="26" y="61" fill="#e2e8f0" font-size="10.5" text-anchor="middle">30cm</text>`+
+            `<text x="53" y="34" fill="#fbbf24" font-size="9.5" text-anchor="middle">x</text>`+
+            `<text x="179" y="34" fill="#fbbf24" font-size="9.5" text-anchor="middle">x</text>`+
+            `<polygon points="212,68 258,68 272,56 226,56" fill="rgba(56,189,248,0.18)" stroke="#60a5fa" stroke-width="1.2"/>`+
+            `<polygon points="212,68 258,68 258,84 212,84" fill="rgba(56,189,248,0.12)" stroke="#60a5fa" stroke-width="1.2"/>`+
+            `<polygon points="258,68 272,56 272,72 258,84" fill="rgba(56,189,248,0.2)" stroke="#60a5fa" stroke-width="1.2"/>`+
+            `<line x1="226" y1="56" x2="226" y2="72" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2,2"/>`+
+            `<line x1="212" y1="84" x2="226" y2="72" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2,2"/>`+
+            `<line x1="226" y1="72" x2="272" y2="72" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2,2"/></svg>`;
+    }
+
+    const SVG_BOX = boxSVG();
+    const SVG_PYRAMID_OXYZ = pyramidOxyzSVG();
+
+    const BBT_KT_C5 = bbtSVG({
+        xLabel: 'x', ypLabel: "f'(x)", yLabel: 'f(x)',
+        cols: ['-∞', '-1', '0', '1', '+∞'],
+        ypMarks: ['', '0', '0', '0', ''],
+        ypSigns: ['-', '+', '-', '+'],
+        yNodes: [
+            { col: 0, v: '+∞', lv: 'top' }, { col: 1, v: '-1', lv: 'bot' },
+            { col: 2, v: '4', lv: 'top' }, { col: 3, v: '-1', lv: 'bot' },
+            { col: 4, v: '+∞', lv: 'top' }
+        ],
+        segs: [[0,1],[1,2],[2,3],[3,4]]
+    });
+
+    const BBT_KT_121_C9 = bbtSVG({
+        xLabel: 'x', ypLabel: "y'", yLabel: 'y',
+        cols: ['-∞', '1', '+∞'],
+        ypMarks: ['', 'dbar', ''],
+        ypSigns: ['-', '-'],
+        yNodes: [
+            { col: 0, v: '1', lv: 'top' }, { col: 1, side: 'l', v: '-∞', lv: 'bot' },
+            { col: 1, side: 'r', v: '+∞', lv: 'top' }, { col: 2, v: '1', lv: 'bot' }
+        ],
+        segs: [[0,1],[2,3]]
+    });
+
+    const BBT_KT_122_C3 = bbtSVG({
+        xLabel: 'x', ypLabel: "y'", yLabel: 'y',
+        cols: ['-∞', '-1', '+∞'],
+        ypMarks: ['', 'dbar', ''],
+        ypSigns: ['+', '+'],
+        yNodes: [
+            { col: 0, v: '2', lv: 'bot' }, { col: 1, side: 'l', v: '+∞', lv: 'top' },
+            { col: 1, side: 'r', v: '-∞', lv: 'bot' }, { col: 2, v: '2', lv: 'top' }
+        ],
+        segs: [[0,1],[2,3]]
+    });
+
+    const GRAPH_KT_121_C1 = plotFnSVG({
+        aria: 'Đồ thị hàm số bậc ba Kon Tum 121 C1',
+        xDomain: [-1.4, 3.2], yDomain: [-3.4, 3.4],
+        fn: x => -x*x*x + 3*x*x - 2,
+        guides: [{ x: 2, y: 2 }],
+        xTicks: [{ v: 1 }, { v: 2 }], yTicks: [{ v: 2 }, { v: -2, dy: 4 }],
+        points: [{ x: 0, y: -2 }, { x: 2, y: 2 }]
+    });
+
+    const GRAPH_KT_121_C11 = plotFnSVG({
+        aria: 'Đồ thị hàm số bậc ba Kon Tum 121 C11',
+        xDomain: [-2.6, 2.1], yDomain: [-4.9, 2.2],
+        fn: x => -x*x*x + 3*x - 2,
+        guides: [{ x: -1, y: -4 }],
+        xTicks: [{ v: -2 }, { v: -1, dx: -5 }, { v: 1, dx: 6 }],
+        yTicks: [{ v: 1 }, { v: -2 }, { v: -4 }],
+        points: [{ x: -1, y: -4 }, { x: 1, y: 0 }]
+    });
+
+    const GRAPH_KT_121_C6_SA = plotFnSVG({
+        aria: 'Đồ thị hàm số trên [0;2]',
+        xDomain: [-1.3, 2.9], yDomain: [-3.2, 3.1],
+        fn: x => x*x*x - 3*x*x + 2,
+        guides: [{ x: 2, y: -2 }],
+        xTicks: [{ v: -1 }, { v: 1 }, { v: 2, dy: -7 }],
+        yTicks: [{ v: 2, dx: 8, anchor: 'start' }, { v: -2 }],
+        points: [{ x: 0, y: 2 }, { x: 2, y: -2 }]
+    });
+
+    const BBT_CT_C3 = bbtSVG({
+        xLabel: 'x', ypLabel: "y'", yLabel: 'y',
+        cols: ['-1', '0', '2', '3'],
+        ypMarks: ['', '0', '0', ''],
+        ypSigns: ['+', '-', '+'],
+        yNodes: [
+            { col: 0, v: '0', lv: 'bot' }, { col: 1, v: '5', lv: 'top' },
+            { col: 2, v: '1', lv: 'bot' }, { col: 3, v: '4', lv: 'top' }
+        ],
+        segs: [[0,1],[1,2],[2,3]]
+    });
+
+    const BBT_CT_C5 = bbtSVG({
+        xLabel: 'x', ypLabel: "y'", yLabel: 'y',
+        cols: ['-∞', '1', '3', '+∞'],
+        ypMarks: ['', 'dbar', '0', ''],
+        ypSigns: ['+', '+', '-'],
+        yNodes: [
+            { col: 0, v: '-1', lv: 'bot' }, { col: 1, side: 'l', v: '+∞', lv: 'top' },
+            { col: 1, side: 'r', v: '-∞', lv: 'bot' }, { col: 2, v: '2', lv: 'top' },
+            { col: 3, v: '-∞', lv: 'bot' }
+        ],
+        segs: [[0,1],[2,3],[3,4]]
+    });
+
+    const BBT_CT_C11 = bbtSVG({
+        xLabel: 'x', ypLabel: "y'", yLabel: 'y',
+        cols: ['-∞', '-2', '1', '+∞'],
+        ypMarks: ['', '0', '0', ''],
+        ypSigns: ['+', '-', '+'],
+        yNodes: [
+            { col: 0, v: '-∞', lv: 'bot' }, { col: 1, v: '8', lv: 'top' },
+            { col: 2, v: '4', lv: 'bot' }, { col: 3, v: '+∞', lv: 'top' }
+        ],
+        segs: [[0,1],[1,2],[2,3]]
+    });
+
+    const GRAPH_CT_C2 = plotFnSVG({
+        aria: 'Đồ thị hàm nhất biến Cần Thơ C2',
+        xDomain: [-2.4, 4.4], yDomain: [-2.8, 4.8],
+        fn: x => (x - 2) / (x - 1),
+        breaks: [1], asymV: [1], asymH: [1],
+        xTicks: [{ v: 1, dx: -5 }, { v: 2, dx: 6 }],
+        yTicks: [{ v: 1, dy: -4 }, { v: 2 }]
+    });
+
+    const GRAPH_CT_C6 = plotFnSVG({
+        aria: 'Đồ thị hàm số bậc ba Cần Thơ C6',
+        xDomain: [-2.2, 2.2], yDomain: [-2.2, 4.2],
+        fn: x => x*x*x - 3*x + 1,
+        guides: [{ x: -1, y: 3 }, { x: 1, y: -1 }],
+        xTicks: [{ v: -1 }, { v: 1, dy: -7 }],
+        yTicks: [{ v: 3, dx: 7, anchor: 'start' }, { v: 1, dx: 7, anchor: 'start' }, { v: -1 }],
+        points: [{ x: -1, y: 3 }, { x: 1, y: -1 }]
+    });
+
+    const GRAPH_CT_TF2 = plotFnSVG({
+        aria: 'Đồ thị hàm hữu tỉ Cần Thơ Đ/S C2',
+        xDomain: [-4.5, 2.5], yDomain: [-6.5, 3.8],
+        fn: x => -x - 2 - 1 / (x + 1),
+        breaks: [-1], asymV: [-1],
+        asymLine: [{ x1: -4.5, y1: 2.5, x2: 2.5, y2: -4.5 }],
+        guides: [{ x: -2, y: 1 }],
+        xTicks: [{ v: -2 }, { v: -1, dx: -7 }],
+        yTicks: [{ v: 1, dx: 6, anchor: 'start' }, { v: -1, dx: 6, anchor: 'start' }, { v: -3 }],
+        points: [{ x: -2, y: 1 }, { x: 0, y: -3 }]
+    });
+
+    const BBT_CT_TF2 = bbtSVG({
+        xLabel: 'x', ypLabel: "y'", yLabel: 'y',
+        cols: ['-∞', '-2', '-1', '0', '+∞'],
+        ypMarks: ['', '0', 'dbar', '0', ''],
+        ypSigns: ['-', '+', '+', '-'],
+        yNodes: [
+            { col: 0, v: '+∞', lv: 'top' }, { col: 1, v: '1', lv: 'bot' },
+            { col: 2, side: 'l', v: '+∞', lv: 'top' }, { col: 2, side: 'r', v: '-∞', lv: 'bot' },
+            { col: 3, v: '-3', lv: 'top' }, { col: 4, v: '-∞', lv: 'bot' }
+        ],
+        segs: [[0,1],[1,2],[3,4],[4,5]]
+    });
+
+    const GRAPH_CT_SA6 = plotFnSVG({
+        aria: 'Đồ thị hàm số bậc ba Cần Thơ TLN C6',
+        xDomain: [-1.4, 3.6], yDomain: [-4.9, 1.4],
+        fn: x => -x*x*x + 3*x*x - 4,
+        guides: [{ x: 1, y: -2 }],
+        xTicks: [{ v: -1 }, { v: 1, dy: -7 }, { v: 2, dy: 14 }, { v: 3, dy: 14 }],
+        yTicks: [{ v: -2 }, { v: -4 }],
+        points: [{ x: 0, y: -4 }, { x: 2, y: 0 }]
+    });
+
+    const GRAPH_BM_C5 = plotFnSVG({
+        aria: 'Đồ thị hàm số liên tục trên [-1;3]',
+        xDomain: [-1.5, 3.6], yDomain: [-4.6, 2.8],
+        grid: true,
+        polyline: [[-1, 2], [0, -3], [1, -2], [2, -4], [3, 1]],
+        guides: [[-1, 2], [1, -2], [2, -4], [3, 1]].map(([x, y]) => ({ x, y })),
+        xTicks: [{ v: -1 }, { v: 1, dy: -6 }, { v: 2, dy: -6 }, { v: 3 }],
+        yTicks: [{ v: 2 }, { v: 1, dx: -6 }, { v: -2 }, { v: -3 }, { v: -4 }],
+        points: [{ x: -1, y: 2 }, { x: 2, y: -4 }]
+    });
+
+    const BBT_BM_C6 = bbtSVG({
+        xLabel: 'x', ypLabel: "f'(x)", yLabel: 'f(x)',
+        cols: ['-∞', '-1', '0', '1', '+∞'],
+        ypMarks: ['', '0', '0', '0', ''],
+        ypSigns: ['+', '-', '+', '-'],
+        yNodes: [
+            { col: 0, v: '-∞', lv: 'bot' }, { col: 1, v: '-1', lv: 'top' },
+            { col: 2, v: '-2', lv: 'bot' }, { col: 3, v: '-1', lv: 'top' },
+            { col: 4, v: '-∞', lv: 'bot' }
+        ],
+        segs: [[0,1],[1,2],[2,3],[3,4]]
+    });
+
+    window.TOAN_SVG = {
+        bbtSVG, plotFnSVG, boxSVG, pyramidOxyzSVG,
+        tripodSVG, riverBridgeSVG, warehouseSVG, openBoxNetSVG
+    };
+
+    window.BANK_MCQ_CH1 = [
+        // ===== THPT KON TUM 2024–2025 (Mã đề 121 & 122) =====
+        {
+            id: 'kt121_m1_1', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Đường cong trong hình vẽ dưới đây là đồ thị của hàm số nào trong các hàm số sau?',
+            diagram: GRAPH_KT_121_C1,
+            options: ['$y = x^3 - 3x - 2$', '$y = -x^3 + 3x^2 - 2$', '$y = -2x^3 + 6x^2 - 2$', '$y = -x^3 + 3x^2 + 1$'],
+            answer: 1, cols2: true,
+            sol: 'Nhánh phải đi xuống $\\Rightarrow a < 0$, qua $(0;-2)$ nên $d=-2$, đạt cực đại tại $(2;2)$: $y=-x^3+3x^2-2$.'
+        },
+        {
+            id: 'kt121_m1_3', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Đường tiệm cận xiên của đồ thị hàm số $y = x - 5 + \\dfrac{1}{x+2}$ là đường thẳng có phương trình',
+            options: ['$y = x + 2$', '$y = x + 5$', '$y = x - 2$', '$y = x - 5$'],
+            answer: 3, cols2: true,
+            sol: 'Vì $\\lim_{x\\to\\pm\\infty} [y - (x - 5)] = \\lim_{x\\to\\pm\\infty} \\dfrac{1}{x+2} = 0$ nên tiệm cận xiên là $y = x - 5$.'
+        },
+        {
+            id: 'kt121_m1_4', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Giá trị lớn nhất của hàm số $y = x^3 - 3x^2 + 2$ trên đoạn $[1;4]$ bằng',
+            options: ['$18$', '$2$', '$24$', '$16$'],
+            answer: 0, cols2: true,
+            sol: '$y\'=3x^2-6x=0\\Rightarrow x=2\\in[1;4]$. Tính $y(1)=0,\\; y(2)=-2,\\; y(4)=18$. Vậy GTLN là $18$.'
+        },
+        {
+            id: 'kt121_m1_5', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Hàm số đã cho đồng biến trên khoảng nào dưới đây?',
+            diagram: BBT_KT_C5,
+            options: ['$(-\\infty;-1)$', '$(-1;0)$', '$(-1;1)$', '$(0;1)$'],
+            answer: 1, cols2: true,
+            sol: 'Dựa vào bảng biến thiên, $f\'(x) > 0$ trên các khoảng $(-1;0)$ và $(1;+\\infty)$.'
+        },
+        {
+            id: 'kt121_m1_6', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Tâm đối xứng của đồ thị hàm số $y = \\dfrac{x-2}{x+1}$ có tọa độ là',
+            options: ['$(-1;1)$', '$(1;2)$', '$(1;-1)$', '$(-2;1)$'],
+            answer: 0, cols2: true,
+            sol: 'Tiệm cận đứng $x=-1$, tiệm cận ngang $y=1$ nên tâm đối xứng là $I(-1;1)$.'
+        },
+        {
+            id: 'kt121_m1_9', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Hàm số nào trong các hàm số sau có bảng biến thiên được cho như hình vẽ bên dưới?',
+            diagram: BBT_KT_121_C9,
+            options: ['$y = \\dfrac{2x+5}{2x-2}$', '$y = \\dfrac{2x+5}{2x+2}$', '$y = \\dfrac{2x-3}{2x-2}$', '$y = \\dfrac{2x-1}{x+1}$'],
+            answer: 0, cols2: true,
+            sol: 'TCĐ $x=1$, TCN $y=1$ (loại B, D). Xét $y=\\dfrac{2x+5}{2x-2}$ có $y\'=\\dfrac{-14}{(2x-2)^2}<0$ (nghịch biến), chọn A.'
+        },
+        {
+            id: 'kt121_m1_11', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Cho hàm số $y = ax^3 + bx^2 + cx + d$ $(a,b,c,d\\in\\mathbb{R},\\, a\\neq 0)$ có đồ thị là đường cong như hình vẽ. Giá trị cực đại của hàm số đã cho bằng',
+            diagram: GRAPH_KT_121_C11,
+            options: ['$-1$', '$-4$', '$0$', '$1$'],
+            answer: 2, cols2: true,
+            sol: 'Từ đồ thị, hàm số đạt cực đại tại $x=1$ và giá trị cực đại là $y_{\\text{CĐ}} = 0$.'
+        },
+        {
+            id: 'kt122_m1_1', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Đường cong trong hình vẽ dưới đây là đồ thị của hàm số nào sau đây?',
+            diagram: GRAPH_KT_121_C11,
+            options: ['$y = -x^3 + 3x - 1$', '$y = x^3 - 3x - 2$', '$y = -x^3 + 3x - 2$', '$y = -x^3 + 3x + 2$'],
+            answer: 2, cols2: true,
+            sol: 'Nhánh phải đi xuống $\\Rightarrow a<0$, cắt $Oy$ tại $(0;-2)$ và đạt cực tiểu tại $(-1;-4)$, chọn $y=-x^3+3x-2$.'
+        },
+        {
+            id: 'kt122_m1_2', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Giá trị nhỏ nhất của hàm số $y = x^3 - 3x^2 + 2$ trên đoạn $[1;4]$ là',
+            options: ['$-4$', '$0$', '$18$', '$-2$'],
+            answer: 3, cols2: true,
+            sol: '$y\'=3x^2-6x=0\\Rightarrow x=2\\in[1;4]$. Tính $y(1)=0,\\; y(2)=-2,\\; y(4)=18$. Vậy GTNN là $-2$.'
+        },
+        {
+            id: 'kt122_m1_3', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Hàm số nào trong các hàm số sau có bảng biến thiên được cho như hình vẽ bên dưới?',
+            diagram: BBT_KT_122_C3,
+            options: ['$y = \\dfrac{2x+1}{x+1}$', '$y = \\dfrac{2x+1}{x-1}$', '$y = \\dfrac{-2x+1}{x+1}$', '$y = \\dfrac{x+1}{2x+1}$'],
+            answer: 0, cols2: true,
+            sol: 'TCĐ $x=-1$, TCN $y=2$ (loại B, D). Hàm $y=\\dfrac{2x+1}{x+1}$ có $y\'=\\dfrac{1}{(x+1)^2}>0$ (đồng biến), chọn A.'
+        },
+        {
+            id: 'kt122_m1_7', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?',
+            diagram: BBT_KT_C5,
+            options: ['$(-1;1)$', '$(0;1)$', '$(1;+\\infty)$', '$(-1;0)$'],
+            answer: 1, cols2: true,
+            sol: 'Từ bảng biến thiên, $f\'(x) < 0$ trên các khoảng $(-\\infty;-1)$ và $(0;1)$.'
+        },
+        {
+            id: 'kt122_m1_8', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Cho hàm số $y = ax^3 + bx^2 + cx + d$ $(a,b,c,d\\in\\mathbb{R},\\, a\\neq 0)$ có đồ thị như hình vẽ. Điểm cực đại của hàm số đã cho là',
+            diagram: GRAPH_KT_121_C11,
+            options: ['$y = -4$', '$x = -1$', '$y = 0$', '$x = 1$'],
+            answer: 3, cols2: true,
+            sol: 'Đồ thị đổi chiều từ đi lên sang đi xuống tại $x=1$ nên điểm cực đại của hàm số là $x = 1$.'
+        },
+        {
+            id: 'kt122_m1_11', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Tâm đối xứng của đồ thị hàm số $y = \\dfrac{x+2}{x-1}$ là điểm có tọa độ bằng',
+            options: ['$(1;2)$', '$(-2;1)$', '$(1;1)$', '$(-1;1)$'],
+            answer: 2, cols2: true,
+            sol: 'TCĐ $x=1$, TCN $y=1$ nên tâm đối xứng là $I(1;1)$.'
+        },
+        {
+            id: 'kt122_m1_12', ch: 1, src: 'THPT Kon Tum 2024–2025',
+            q: 'Đường tiệm cận xiên của đồ thị hàm số $y = x + 5 + \\dfrac{1}{x+2}$ là đường thẳng có phương trình',
+            options: ['$y = x - 2$', '$y = x + 5$', '$y = x - 5$', '$y = x + 2$'],
+            answer: 1, cols2: true,
+            sol: 'Vì $\\lim_{x\\to\\pm\\infty} [y - (x+5)] = 0$ nên tiệm cận xiên là $y = x + 5$.'
+        },
+
+        // ===== SỞ GD&ĐT CẦN THƠ 2025–2026 (THPT 2101 & GDTX 2101) =====
+        {
+            id: 'ct_m1_2', ch: 1, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên dưới. Tọa độ tâm đối xứng của đồ thị hàm số đã cho là',
+            diagram: GRAPH_CT_C2,
+            options: ['$(1;1)$', '$(2;2)$', '$(1;2)$', '$(2;1)$'],
+            answer: 0, cols2: true,
+            sol: 'Đồ thị có TCĐ $x=1$, TCN $y=1$ nên tâm đối xứng là $(1;1)$.'
+        },
+        {
+            id: 'ct_m1_3', ch: 1, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1;3]$ có bảng biến thiên như sau. Gọi $M, m$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số trên $[-1;3]$. Giá trị của $M \\cdot m$ bằng',
+            diagram: BBT_CT_C3,
+            options: ['$0$', '$4$', '$5$', '$-3$'],
+            answer: 0, cols2: true,
+            sol: 'Từ bảng biến thiên: $M = 5,\\; m = 0 \\Rightarrow M \\cdot m = 0$.'
+        },
+        {
+            id: 'ct_m1_5', ch: 1, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Đường tiệm cận ngang của đồ thị hàm số đã cho có phương trình là',
+            diagram: BBT_CT_C5,
+            options: ['$x = 3$', '$y = 2$', '$x = 1$', '$y = -1$'],
+            answer: 3, cols2: true,
+            sol: 'Vì $\\lim_{x\\to -\\infty} f(x) = -1$ nên tiệm cận ngang là $y = -1$.'
+        },
+        {
+            id: 'ct_m1_6', ch: 1, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên dưới. Hàm số $y = f(x)$ đạt cực đại tại điểm',
+            diagram: GRAPH_CT_C6,
+            options: ['$x = 0$', '$x = 1$', '$x = 3$', '$x = -1$'],
+            answer: 3, cols2: true,
+            sol: 'Từ đồ thị, hàm số đạt cực đại tại điểm $x = -1$.'
+        },
+        {
+            id: 'ct_m1_9', ch: 1, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Giá trị nhỏ nhất của hàm số $y = x^3 + 3x^2 - 1$ trên đoạn $[-1;2]$ bằng',
+            options: ['$1$', '$-1$', '$3$', '$-3$'],
+            answer: 1, cols2: true,
+            sol: '$y\'=3x^2+6x=0\\Rightarrow x=0\\in[-1;2]$. Tính $y(-1)=1,\\; y(0)=-1,\\; y(2)=19$. Vậy GTNN là $-1$.'
+        },
+        {
+            id: 'ct_m1_11', ch: 1, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Hàm số $y = f(x)$ nghịch biến trên khoảng',
+            diagram: BBT_CT_C11,
+            options: ['$(2;+\\infty)$', '$(-\\infty;1)$', '$(-2;1)$', '$(4;8)$'],
+            answer: 2, cols2: true,
+            sol: 'Từ bảng biến thiên, $f\'(x) < 0$ trên khoảng $(-2;1)$.'
+        },
+        {
+            id: 'ctg_m1_2', ch: 1, src: 'Sở GD&ĐT Cần Thơ (GDTX) 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Đường tiệm cận đứng của đồ thị hàm số đã cho có phương trình là',
+            diagram: BBT_CT_C5,
+            options: ['$y = 2$', '$y = -1$', '$x = 3$', '$x = 1$'],
+            answer: 3, cols2: true,
+            sol: 'Vì $\\lim_{x\\to 1^-} f(x) = +\\infty$ và $\\lim_{x\\to 1^+} f(x) = -\\infty$ nên TCĐ là $x = 1$.'
+        },
+        {
+            id: 'ctg_m1_3', ch: 1, src: 'Sở GD&ĐT Cần Thơ (GDTX) 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1;3]$ có bảng biến thiên như sau. Giá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[-1;3]$ là',
+            diagram: BBT_CT_C3,
+            options: ['$-3$', '$5$', '$0$', '$4$'],
+            answer: 1, cols2: true,
+            sol: 'Dựa vào bảng biến thiên trên $[-1;3]$, giá trị lớn nhất là $5$ (tại $x=0$).'
+        },
+        {
+            id: 'ctg_m1_5', ch: 1, src: 'Sở GD&ĐT Cần Thơ (GDTX) 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên dưới. Đường tiệm cận ngang của đồ thị hàm số đã cho có phương trình là',
+            diagram: GRAPH_CT_C2,
+            options: ['$x = 2$', '$y = 1$', '$x = 1$', '$y = 2$'],
+            answer: 1, cols2: true,
+            sol: 'Đồ thị có đường tiệm cận ngang là $y = 1$.'
+        },
+        {
+            id: 'ctg_m1_6', ch: 1, src: 'Sở GD&ĐT Cần Thơ (GDTX) 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên dưới. Hàm số $y = f(x)$ đạt cực tiểu tại điểm',
+            diagram: GRAPH_CT_C6,
+            options: ['$x = 3$', '$x = -1$', '$x = 1$', '$x = 0$'],
+            answer: 2, cols2: true,
+            sol: 'Từ đồ thị, hàm số đạt cực tiểu tại điểm $x = 1$.'
+        },
+        {
+            id: 'ctg_m1_9', ch: 1, src: 'Sở GD&ĐT Cần Thơ (GDTX) 2025–2026',
+            q: 'Giá trị lớn nhất của hàm số $y = \\dfrac{x-1}{x+1}$ trên đoạn $[1;2]$ bằng',
+            options: ['$\\dfrac{1}{3}$', '$3$', '$\\dfrac{1}{2}$', '$-1$'],
+            answer: 0, cols2: true,
+            sol: '$y\'=\\dfrac{2}{(x+1)^2}>0$ trên $[1;2]$ nên $\\max_{[1;2]} y = y(2) = \\dfrac{1}{3}$.'
+        },
+        {
+            id: 'ctg_m1_11', ch: 1, src: 'Sở GD&ĐT Cần Thơ (GDTX) 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Hàm số $y = f(x)$ đồng biến trên khoảng',
+            diagram: BBT_CT_C11,
+            options: ['$(-\\infty;8)$', '$(-2;1)$', '$(1;+\\infty)$', '$(-\\infty;1)$'],
+            answer: 2, cols2: true,
+            sol: 'Từ bảng biến thiên, $f\'(x)>0$ trên $(-\\infty;-2)$ và $(1;+\\infty)$.'
+        },
+
+        // ===== THPT BÌNH MINH – VĨNH LONG 2025–2026 (Mã đề 1101) =====
+        {
+            id: 'bm_m1_2', ch: 1, src: 'THPT Bình Minh – Vĩnh Long 2025–2026',
+            q: 'Đồ thị hàm số $y = \\dfrac{2x+1}{x}$ có tiệm cận ngang là đường thẳng',
+            options: ['$y = 1$', '$y = 0$', '$y = 3$', '$y = 2$'],
+            answer: 3, cols2: true,
+            sol: '$\\lim_{x\\to\\pm\\infty} \\dfrac{2x+1}{x} = 2$ nên tiệm cận ngang là $y = 2$.'
+        },
+        {
+            id: 'bm_m1_3', ch: 1, src: 'THPT Bình Minh – Vĩnh Long 2025–2026',
+            q: 'Giả sử chi phí (tính bằng trăm nghìn đồng) để sản xuất $x$ đơn vị hàng hóa là $C(x)=23000+50x-0{,}5x^2+0{,}00175x^3$. Chi phí sản xuất đơn vị hàng hóa thứ $101$ gần bằng',
+            options: ['$1$', '$3$', '$2{,}5$', '$2$'],
+            answer: 2, cols2: true,
+            sol: 'Chi phí cận biên $C\'(x)=50-x+0{,}00525x^2 \\Rightarrow C\'(100)=50-100+52{,}5=2{,}5$.'
+        },
+        {
+            id: 'bm_m1_4', ch: 1, src: 'THPT Bình Minh – Vĩnh Long 2025–2026',
+            q: 'Một vật chuyển động theo quy luật $s=-2t^3+24t^2+9t-3$. Hỏi trong khoảng thời gian $10$ giây kể từ lúc bắt đầu chuyển động, vận tốc lớn nhất của vật đạt được bằng bao nhiêu?',
+            options: ['$111\\ (\\text{m/s})$', '$105\\ (\\text{m/s})$', '$487\\ (\\text{m/s})$', '$289\\ (\\text{m/s})$'],
+            answer: 1, cols2: true,
+            sol: '$v(t)=s\'(t)=-6t^2+48t+9=-6(t-4)^2+105 \\le 105$ (đạt tại $t=4\\in[0;10]$).'
+        },
+        {
+            id: 'bm_m1_5', ch: 1, src: 'THPT Bình Minh – Vĩnh Long 2025–2026',
+            q: 'Cho hàm số $y=f(x)$ liên tục trên $[-1;3]$ và có đồ thị như hình vẽ. Gọi $M, m$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số trên $[-1;3]$. Giá trị của $M+m$ là',
+            diagram: GRAPH_BM_C5,
+            options: ['$-6$', '$-5$', '$-2$', '$2$'],
+            answer: 2, cols2: true,
+            sol: 'Từ đồ thị: $M = 2$ (tại $x=-1$), $m = -4$ (tại $x=2$) $\\Rightarrow M+m = -2$.'
+        },
+        {
+            id: 'bm_m1_6', ch: 1, src: 'THPT Bình Minh – Vĩnh Long 2025–2026',
+            q: 'Cho hàm số $y = f(x)$ có bảng biến thiên như sau. Hàm số đã cho đồng biến trên khoảng nào dưới đây?',
+            diagram: BBT_BM_C6,
+            options: ['$(-\\infty;1)$', '$(0;1)$', '$(1;+\\infty)$', '$(-1;0)$'],
+            answer: 1, cols2: true,
+            sol: 'Từ bảng biến thiên, $f\'(x) > 0$ trên các khoảng $(-\\infty;-1)$ và $(0;1)$.'
+        },
+        {
+            id: 'bm_m1_7', ch: 1, src: 'THPT Bình Minh – Vĩnh Long 2025–2026',
+            q: 'Đường cong trong hình vẽ là đồ thị của hàm số nào sau đây?',
+            diagram: GRAPH_CT_C6,
+            options: ['$y = x^3 - 3x + 1$', '$y = x^3 - 3x + 3$', '$y = -x^3 + 3x + 1$', '$y = x^3 - 3x$'],
+            answer: 0, cols2: true,
+            sol: 'Nhánh phải đi lên ($a>0$), qua $(0;1)$ nên chọn $y = x^3 - 3x + 1$.'
+        }
+    ];
+
+    window.BANK_MCQ_CH2 = [
+        // ===== THPT KON TUM 2024–2025 (Mã đề 121 & 122) =====
+        {
+            id: 'kt121_m2_2', ch: 2, src: 'THPT Kon Tum 2024–2025',
+            q: 'Trong không gian $Oxyz$, cho hai vectơ $\\vec{a}=(2;-3;3)$ và $\\vec{b}=(0;2;-1)$. Tọa độ của vectơ $\\vec{u}=2\\vec{a}+3\\vec{b}$ bằng',
+            options: ['$(4;1;3)$', '$(4;0;3)$', '$(4;3;3)$', '$(4;0;-3)$'],
+            answer: 1, cols2: true,
+            sol: '$2\\vec{a}=(4;-6;6),\\; 3\\vec{b}=(0;6;-3) \\Rightarrow \\vec{u}=(4;0;3)$.'
+        },
+        {
+            id: 'kt121_m2_8', ch: 2, src: 'THPT Kon Tum 2024–2025',
+            q: 'Trong không gian $Oxyz$, cho hai vectơ $\\vec{u}=(2;-1;-3)$ và $\\vec{v}=(1;3;-2)$. Tích vô hướng $\\vec{u}\\cdot\\vec{v}$ bằng',
+            options: ['$7$', '$-5$', '$5$', '$-7$'],
+            answer: 2, cols2: true,
+            sol: '$\\vec{u}\\cdot\\vec{v}=2\\cdot 1+(-1)\\cdot 3+(-3)\\cdot(-2)=5$.'
+        },
+        {
+            id: 'kt121_m2_10', ch: 2, src: 'THPT Kon Tum 2024–2025',
+            q: 'Trong không gian $Oxyz$, cho hai điểm $A(3;1;-1)$ và $B(-1;5;7)$. Tọa độ trung điểm của đoạn thẳng $AB$ bằng',
+            options: ['$(2;6;6)$', '$(-4;4;8)$', '$(-1;3;-3)$', '$(1;3;3)$'],
+            answer: 3, cols2: true,
+            sol: '$M\\left(\\dfrac{3-1}{2};\\dfrac{1+5}{2};\\dfrac{-1+7}{2}\\right)=(1;3;3)$.'
+        },
+        {
+            id: 'kt121_m2_12', ch: 2, src: 'THPT Kon Tum 2024–2025',
+            q: 'Cho hình hộp $ABCD.A\'B\'C\'D\'$ (tham khảo hình vẽ). Khẳng định nào sau đây là đúng?',
+            diagram: SVG_BOX,
+            options: [
+                '$\\overrightarrow{BA}+\\overrightarrow{BD}+\\overrightarrow{BB\'}=\\overrightarrow{BD\'}$',
+                '$\\overrightarrow{BA\'}+\\overrightarrow{BC}+\\overrightarrow{BB\'}=\\overrightarrow{BD\'}$',
+                '$\\overrightarrow{AB}+\\overrightarrow{CB}+\\overrightarrow{BB\'}=\\overrightarrow{BD\'}$',
+                '$\\overrightarrow{BA}+\\overrightarrow{BC}+\\overrightarrow{BB\'}=\\overrightarrow{BD\'}$'
+            ],
+            answer: 3, cols2: false,
+            sol: 'Theo quy tắc hình hộp tại đỉnh $B$: $\\overrightarrow{BA}+\\overrightarrow{BC}+\\overrightarrow{BB\'}=\\overrightarrow{BD\'}$.'
+        },
+        {
+            id: 'kt122_m2_5', ch: 2, src: 'THPT Kon Tum 2024–2025',
+            q: 'Trong không gian $Oxyz$, cho hai điểm $A(-1;0;3)$ và $B(1;4;5)$. Tọa độ trung điểm của đoạn thẳng $AB$ bằng',
+            options: ['$(0;2;4)$', '$(0;4;8)$', '$(2;4;2)$', '$(-2;-4;-2)$'],
+            answer: 0, cols2: true,
+            sol: '$M\\left(\\dfrac{-1+1}{2};\\dfrac{0+4}{2};\\dfrac{3+5}{2}\\right)=(0;2;4)$.'
+        },
+        {
+            id: 'kt122_m2_6', ch: 2, src: 'THPT Kon Tum 2024–2025',
+            q: 'Trong không gian $Oxyz$, cho hai vectơ $\\vec{u}=(1;-2;-3)$ và $\\vec{v}=(1;3;-2)$. Tích vô hướng $\\vec{u}\\cdot\\vec{v}$ bằng',
+            options: ['$-1$', '$5$', '$1$', '$-5$'],
+            answer: 2, cols2: true,
+            sol: '$\\vec{u}\\cdot\\vec{v}=1\\cdot 1+(-2)\\cdot 3+(-3)\\cdot(-2)=1$.'
+        },
+        {
+            id: 'kt122_m2_9', ch: 2, src: 'THPT Kon Tum 2024–2025',
+            q: 'Trong không gian $Oxyz$, cho hai vectơ $\\vec{a}=(2;-3;3)$ và $\\vec{b}=(0;2;-1)$. Tọa độ của vectơ $\\vec{u}=3\\vec{a}+2\\vec{b}$ bằng',
+            options: ['$(6;-5;-7)$', '$(6;-4;7)$', '$(6;-5;7)$', '$(6;5;7)$'],
+            answer: 2, cols2: true,
+            sol: '$3\\vec{a}=(6;-9;9),\\; 2\\vec{b}=(0;4;-2) \\Rightarrow \\vec{u}=(6;-5;7)$.'
+        },
+        {
+            id: 'kt122_m2_10', ch: 2, src: 'THPT Kon Tum 2024–2025',
+            q: 'Cho hình hộp $ABCD.A\'B\'C\'D\'$ (tham khảo hình vẽ). Khẳng định nào sau đây là đúng?',
+            diagram: SVG_BOX,
+            options: [
+                '$\\overrightarrow{CB}+\\overrightarrow{CD\'}+\\overrightarrow{CC\'}=\\overrightarrow{CA\'}$',
+                '$\\overrightarrow{CA}+\\overrightarrow{CD}+\\overrightarrow{CC\'}=\\overrightarrow{CA\'}$',
+                '$\\overrightarrow{CB}+\\overrightarrow{CD}+\\overrightarrow{CB\'}=\\overrightarrow{CA\'}$',
+                '$\\overrightarrow{CB}+\\overrightarrow{CD}+\\overrightarrow{CC\'}=\\overrightarrow{CA\'}$'
+            ],
+            answer: 3, cols2: false,
+            sol: 'Theo quy tắc hình hộp tại đỉnh $C$: $\\overrightarrow{CB}+\\overrightarrow{CD}+\\overrightarrow{CC\'}=\\overrightarrow{CA\'}$.'
+        },
+
+        // ===== SỞ GD&ĐT CẦN THƠ 2025–2026 (THPT 2101 & GDTX 2101) =====
+        {
+            id: 'ct_m2_1', ch: 2, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Cho hình hộp $ABCD.A\'B\'C\'D\'$. Vectơ $\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA\'}$ bằng',
+            diagram: SVG_BOX,
+            options: ['$\\overrightarrow{AC}$', '$\\overrightarrow{AD\'}$', '$\\overrightarrow{AC\'}$', '$\\overrightarrow{AB\'}$'],
+            answer: 2, cols2: true,
+            sol: 'Theo quy tắc hình hộp: $\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA\'}=\\overrightarrow{AC\'}$.'
+        },
+        {
+            id: 'ct_m2_4', ch: 2, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Trong không gian $Oxyz$, cho $\\vec{a}=-2\\vec{i}+\\vec{j}+3\\vec{k}$. Tọa độ của vectơ $\\vec{a}$ là',
+            options: ['$(0;-2;3)$', '$(2;1;3)$', '$(-2;1;3)$', '$(-2;3;0)$'],
+            answer: 2, cols2: true,
+            sol: 'Từ biểu diễn theo các vectơ đơn vị suy ra $\\vec{a}=(-2;1;3)$.'
+        },
+        {
+            id: 'ct_m2_7', ch: 2, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Trong không gian $Oxyz$, cho $\\vec{a}=(2;-1;3)$ và $\\vec{b}=(1;0;-2)$. Tọa độ của vectơ $\\vec{a}-2\\vec{b}$ là',
+            options: ['$(1;-1;5)$', '$(4;-1;-1)$', '$(3;-1;1)$', '$(0;-1;7)$'],
+            answer: 3, cols2: true,
+            sol: '$2\\vec{b}=(2;0;-4) \\Rightarrow \\vec{a}-2\\vec{b}=(0;-1;7)$.'
+        },
+        {
+            id: 'ct_m2_8', ch: 2, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Trong không gian $Oxyz$, cho hình bình hành $ABCD$ với $A(1;-1;2),\\; B(3;3;3),\\; C(-1;-2;2)$. Tọa độ điểm $D$ là',
+            options: ['$(3;-6;1)$', '$(3;-6;-1)$', '$(-3;-6;1)$', '$(-3;-6;-1)$'],
+            answer: 2, cols2: true,
+            sol: '$\\overrightarrow{AD}=\\overrightarrow{BC}=(-4;-5;-1) \\Rightarrow D=(-3;-6;1)$.'
+        },
+        {
+            id: 'ct_m2_10', ch: 2, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Cho tứ diện đều $ABCD$ có cạnh bằng $a$. Tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ bằng',
+            options: ['$\\dfrac{\\sqrt{3}a^2}{2}$', '$\\dfrac{a^2}{2}$', '$-\\dfrac{\\sqrt{3}a^2}{2}$', '$-\\dfrac{a^2}{2}$'],
+            answer: 1, cols2: true,
+            sol: '$\\triangle ABC$ đều cạnh $a \\Rightarrow \\overrightarrow{AB}\\cdot\\overrightarrow{AC}=a^2\\cos 60^\\circ=\\dfrac{a^2}{2}$.'
+        },
+        {
+            id: 'ct_m2_12', ch: 2, src: 'Sở GD&ĐT Cần Thơ 2025–2026',
+            q: 'Trên phần mềm mô phỏng điều khiển drone giao hàng trong $Oxyz$, một đội ba drone đang có tọa độ $A(1;1;1),\\; B(5;7;9),\\; C(9;11;14)$. Gọi $d_1,d_2,d_3$ là khoảng cách giữa mỗi cặp drone. Giá trị $d_1+d_2+d_3$ bằng (làm tròn hàng phần chục)',
+            options: ['$40{,}5$', '$37{,}1$', '$36{,}6$', '$30{,}1$'],
+            answer: 2, cols2: true,
+            sol: '$AB=2\\sqrt{29},\\; BC=\\sqrt{57},\\; CA=3\\sqrt{37} \\Rightarrow AB+BC+CA \\approx 36{,}6$.'
+        },
+        {
+            id: 'ctg_m2_7', ch: 2, src: 'Sở GD&ĐT Cần Thơ (GDTX) 2025–2026',
+            q: 'Trong không gian $Oxyz$, cho $\\vec{a}=(2;-1;3)$ và $\\vec{b}=(1;0;-2)$. Tọa độ của vectơ $\\vec{a}+\\vec{b}$ là',
+            options: ['$(4;-1;-1)$', '$(1;-1;5)$', '$(3;-1;1)$', '$(0;-1;7)$'],
+            answer: 2, cols2: true,
+            sol: '$\\vec{a}+\\vec{b}=(2+1;-1+0;3-2)=(3;-1;1)$.'
+        },
+        {
+            id: 'ctg_m2_10', ch: 2, src: 'Sở GD&ĐT Cần Thơ (GDTX) 2025–2026',
+            q: 'Cho hai vectơ $\\vec{a},\\vec{b}$ thỏa mãn $|\\vec{a}|=|\\vec{b}|=4$ và $(\\vec{a},\\vec{b})=60^\\circ$. Tích vô hướng $\\vec{a}\\cdot\\vec{b}$ bằng',
+            options: ['$-8\\sqrt{3}$', '$8$', '$-8$', '$8\\sqrt{3}$'],
+            answer: 1, cols2: true,
+            sol: '$\\vec{a}\\cdot\\vec{b}=4\\cdot 4\\cdot\\cos 60^\\circ=8$.'
+        },
+        {
+            id: 'ctg_m2_12', ch: 2, src: 'Sở GD&ĐT Cần Thơ (GDTX) 2025–2026',
+            q: 'Trên phần mềm mô phỏng điều khiển drone giao hàng trong $Oxyz$, ba drone đang ở tọa độ $A(1;1;2),\\; B(6;7;9),\\; C(8;11;14)$. Gọi $d_1=AB,\\, d_2=AC,\\, d_3=BC$. Giá trị $d_1+d_2+d_3$ bằng (làm tròn hàng phần chục)',
+            options: ['$34{,}3$', '$37{,}1$', '$36{,}6$', '$35{,}4$'],
+            answer: 0, cols2: true,
+            sol: '$AB=\\sqrt{110},\\; AC=\\sqrt{293},\\; BC=\\sqrt{45} \\Rightarrow d_1+d_2+d_3 \\approx 34{,}3$.'
+        },
+
+        // ===== THPT BÌNH MINH – VĨNH LONG 2025–2026 (Mã đề 1101) =====
+        {
+            id: 'bm_m2_1', ch: 2, src: 'THPT Bình Minh – Vĩnh Long 2025–2026',
+            q: 'Trong không gian $Oxyz$, cho vectơ $\\vec{u}=\\vec{j}-4\\vec{k}$. Tọa độ của vectơ $\\vec{u}$ là',
+            options: ['$(0;-1;4)$', '$(0;1;-4)$', '$(1;-4)$', '$(1;0;-4)$'],
+            answer: 1, cols2: true,
+            sol: '$\\vec{u}=0\\vec{i}+1\\vec{j}-4\\vec{k} \\Rightarrow \\vec{u}=(0;1;-4)$.'
+        },
+        {
+            id: 'bm_m2_9', ch: 2, src: 'THPT Bình Minh – Vĩnh Long 2025–2026',
+            q: 'Chọn mệnh đề sai. Trong không gian, cho hình hộp $ABCD.A\'B\'C\'D\'$.',
+            diagram: SVG_BOX,
+            options: [
+                '$\\overrightarrow{CA\'}=\\overrightarrow{CB}+\\overrightarrow{CD}+\\overrightarrow{CC\'}$',
+                '$\\overrightarrow{AC\'}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA\'}$',
+                '$\\overrightarrow{BD}=\\overrightarrow{BA}+\\overrightarrow{BC}+\\overrightarrow{BB\'}$',
+                '$\\overrightarrow{C\'A}=\\overrightarrow{C\'B\'}+\\overrightarrow{C\'D\'}+\\overrightarrow{C\'C}$'
+            ],
+            answer: 2, cols2: false,
+            sol: 'Theo quy tắc hình hộp tại $B$: $\\overrightarrow{BA}+\\overrightarrow{BC}+\\overrightarrow{BB\'}=\\overrightarrow{BD\'}\\neq\\overrightarrow{BD}$.'
+        },
+        {
+            id: 'bm_m2_12', ch: 2, src: 'THPT Bình Minh – Vĩnh Long 2025–2026',
+            q: 'Cho hình lập phương $ABCD.A\'B\'C\'D\'$. Khẳng định nào sau đây là sai?',
+            diagram: SVG_BOX,
+            options: [
+                '$(\\overrightarrow{AB};\\overrightarrow{A\'D\'})=90^\\circ$',
+                '$(\\overrightarrow{AC};\\overrightarrow{B\'D\'})=90^\\circ$',
+                '$(\\overrightarrow{A\'A};\\overrightarrow{CB\'})=45^\\circ$',
+                '$(\\overrightarrow{AB};\\overrightarrow{A\'C\'})=45^\\circ$'
+            ],
+            answer: 2, cols2: true,
+            sol: '$\\overrightarrow{A\'A}=\\overrightarrow{B\'B}$ ngược hướng lên trên nên $(\\overrightarrow{A\'A};\\overrightarrow{CB\'})=(\\overrightarrow{B\'B};\\overrightarrow{CB\'})=135^\\circ\\neq 45^\\circ$.'
+        }
+    ];
 
     window.BANK_TF_CH1 = [
         // ===== THPT KON TUM 2024–2025 =====
