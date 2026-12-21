@@ -647,6 +647,7 @@
             }
         }
     </style>
+    <script src="/public/bank-sync.js?v=1"></script>
 </head>
 <body>
 
@@ -1301,13 +1302,25 @@
         window.addEventListener('pagehide', saveState);
         document.addEventListener('visibilitychange', () => { if (document.hidden) saveState(); });
 
-        if (loadState()) {
-            renderAll();
-            restoreUI();
-            startTimer();
-        } else {
-            generateExam();
-        }
+        (async function bootExam() {
+            const ovMap = window.BEOS_APPLY_QUESTION_OVERRIDES
+                ? await window.BEOS_APPLY_QUESTION_OVERRIDES('vatly_ontap', {
+                    TN: [BANK_MCQ],
+                    DS: [BANK_TF],
+                    TLN: [BANK_SA]
+                })
+                : false;
+            if (loadState()) {
+                if (ovMap && window.BEOS_PATCH_CURRENT_EXAM) {
+                    window.BEOS_PATCH_CURRENT_EXAM('vatly_ontap', { TN: currentMcq, DS: currentTf, TLN: currentSa }, ovMap);
+                }
+                renderAll();
+                restoreUI();
+                startTimer();
+            } else {
+                generateExam();
+            }
+        })();
 
         window.addEventListener('load', () => renderMath(document.body));
 

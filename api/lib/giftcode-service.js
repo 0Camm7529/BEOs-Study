@@ -209,6 +209,27 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
   }
 
   try {
+    // Public read-only endpoint for published question bank overrides (never exposes admin UID)
+    if (pathname === '/api/giftcode/questions/overrides' && method === 'GET') {
+      const allowedSubjects = new Set(['lichsu_hk1', 'tinhoc_hk1', 'toan_ontap', 'vatly_ontap']);
+      const rawSubject = (url.searchParams.get('subject') || '').trim();
+      if (rawSubject && !allowedSubjects.has(rawSubject)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_SUBJECT', error: 'Môn học không hợp lệ.' });
+      }
+      const storePublic = getStore(env, options);
+      const list = await storePublic.listQuestionOverrides(rawSubject || null);
+      const overrides = list.map((ov) => ({
+        subject: ov.subject,
+        section: ov.section,
+        questionId: ov.questionId,
+        action: ov.action === 'delete' ? 'delete' : 'upsert',
+        isCustom: Boolean(ov.isCustom),
+        data: ov.action === 'delete' ? null : ov.data || null,
+        updatedAt: ov.updatedAt || null,
+      }));
+      return jsonResponse(request, 200, { ok: true, overrides });
+    }
+
     // 1. Authenticate user via Firebase ID Token
     const idToken = extractBearerToken(request);
     const user = await verifyFirebaseIdToken(idToken, projectId, {
@@ -1152,6 +1173,252 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
 
       const result = await store.updateUserVipTransaction({ uid, action, days, nowMs });
       return jsonResponse(request, 200, { ok: true, result });
+    }
+
+    // --- Live Question Bank Management (Admin only) ---
+    const Q_ALLOWED_SUBJECTS = new Set(['lichsu_hk1', 'tinhoc_hk1', 'toan_ontap', 'vatly_ontap']);
+    const Q_ALLOWED_SECTIONS = new Set(['TN', 'DS', 'TLN']);
+    const Q_ID_REGEX = /^[a-zA-Z0-9_-]{2,64}$/;
+
+    const sanitizeQuestionMarkup = (raw, maxLen) => {
+      if (typeof raw !== 'string') return '';
+      return raw
+        .slice(0, maxLen)
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/<\/?script[^>]*>/gi, '')
+        .replace(/\bon[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(/javascript\s*:/gi, '');
+    };
+
+    const normalizeQuestionPayload = (subject, section, questionId, rawData) => {
+      if (!Q_ALLOWED_SUBJECTS.has(subject)) {
+        return { error: 'Môn học không hợp lệ.', code: 'INVALID_SUBJECT' };
+      }
+      if (!Q_ALLOWED_SECTIONS.has(section)) {
+        return { error: 'Phần câu hỏi không hợp lệ.', code: 'INVALID_SECTION' };
+      }
+      if (section === 'TLN' && subject !== 'toan_ontap' && subject !== 'vatly_ontap') {
+        return { error: 'Môn này chỉ hỗ trợ câu Trắc nghiệm (TN) và Đúng/Sai (ĐS).', code: 'INVALID_SECTION' };
+      }
+      if (!Q_ID_REGEX.test(questionId)) {
+        return { error: 'ID câu hỏi chỉ gồm chữ, số, "_" hoặc "-" (2–64 ký tự).', code: 'INVALID_QUESTION_ID' };
+      }
+      if (!rawData || typeof rawData !== 'object') {
+        return { error: 'Thiếu dữ liệu câu hỏi.', code: 'INVALID_DATA' };
+      }
+
+      const qText = sanitizeQuestionMarkup(String(rawData.q || '').trim(), 4000);
+      if (!qText) {
+        return { error: 'Nội dung câu hỏi không được để trống.', code: 'EMPTY_QUESTION' };
+      }
+
+      const usesSrc = subject === 'toan_ontap' || subject === 'vatly_ontap';
+      const srcVal = String(rawData.source ?? rawData.src ?? '').trim().slice(0, 160);
+      const normalized = { id: questionId, q: qText };
+      if (usesSrc) {
+        normalized.src = srcVal;
+        if (subject === 'toan_ontap') {
+          normalized.ch = Number(rawData.ch) === 2 ? 2 : 1;
+        }
+        if (subject === 'vatly_ontap') {
+          const topic = String(rawData.topic || '').trim().slice(0, 160);
+          if (topic) normalized.topic = topic;
+        }
+        if (typeof rawData.sol === 'string' && rawData.sol.trim()) {
+          normalized.sol = sanitizeQuestionMarkup(rawData.sol.trim(), 4000);
+        }
+        if (typeof rawData.diagram === 'string' && rawData.diagram.trim()) {
+          normalized.diagram = sanitizeQuestionMarkup(rawData.diagram.trim(), 16000);
+        } else if (rawData.diagram === null) {
+          normalized.diagram = null;
+        }
+      } else if (srcVal) {
+        normalized.source = srcVal;
+      }
+
+      if (section === 'TN') {
+        if (!Array.isArray(rawData.options) || rawData.options.length !== 4) {
+          return { error: 'Câu Trắc nghiệm phải có đúng 4 đáp án A, B, C, D.', code: 'INVALID_OPTIONS' };
+        }
+        const opts = rawData.options.map((o) => sanitizeQuestionMarkup(String(o ?? '').trim(), 1200));
+        if (opts.some((o) => !o)) {
+          return { error: 'Các đáp án A, B, C, D không được để trống.', code: 'INVALID_OPTIONS' };
+        }
+        const ans = Number(rawData.answer);
+        if (!Number.isInteger(ans) || ans < 0 || ans > 3) {
+          return { error: 'Đáp án đúng phải là 0 (A), 1 (B), 2 (C) hoặc 3 (D).', code: 'INVALID_ANSWER' };
+        }
+        normalized.options = opts;
+        normalized.answer = ans;
+        if (usesSrc) normalized.cols2 = Boolean(rawData.cols2);
+      } else if (section === 'DS') {
+        const rawItems = Array.isArray(rawData.items)
+          ? rawData.items
+          : Array.isArray(rawData.statements)
+            ? rawData.statements
+            : null;
+        if (!rawItems || rawItems.length !== 4) {
+          return { error: 'Câu Đúng/Sai phải có đúng 4 ý a, b, c, d.', code: 'INVALID_ITEMS' };
+        }
+        const items = rawItems.map((it) => sanitizeQuestionMarkup(String(it ?? '').trim(), 1200));
+        if (items.some((it) => !it)) {
+          return { error: 'Các ý a, b, c, d không được để trống.', code: 'INVALID_ITEMS' };
+        }
+        if (!Array.isArray(rawData.answers) || rawData.answers.length !== 4) {
+          return { error: 'Câu Đúng/Sai phải có đúng 4 đáp án Đúng/Sai.', code: 'INVALID_ANSWERS' };
+        }
+        if (usesSrc) normalized.statements = items;
+        else normalized.items = items;
+        normalized.answers = rawData.answers.map((a) => Boolean(a));
+      } else if (section === 'TLN') {
+        const ansRaw = rawData.answer !== undefined && rawData.answer !== null ? String(rawData.answer).trim() : '';
+        if (!ansRaw || ansRaw.length > 40) {
+          return { error: 'Đáp án Trả lời ngắn không hợp lệ (1–40 ký tự).', code: 'INVALID_ANSWER' };
+        }
+        const numVal = Number(ansRaw.replace(',', '.'));
+        normalized.answer = Number.isFinite(numVal) && /^-?\d+(?:[.,]\d+)?$/.test(ansRaw) ? numVal : ansRaw;
+        const disp = String(rawData.displayAnswer ?? ansRaw).trim().slice(0, 60);
+        normalized.displayAnswer = disp || ansRaw;
+      }
+
+      return { data: normalized };
+    };
+
+    // --- GET /api/giftcode/questions/admin-overrides ---
+    if (pathname === '/api/giftcode/questions/admin-overrides' && method === 'GET') {
+      const overrides = await store.listQuestionOverrides();
+      return jsonResponse(request, 200, { ok: true, overrides });
+    }
+
+    // --- POST /api/giftcode/questions/save ---
+    if (pathname === '/api/giftcode/questions/save' && method === 'POST') {
+      const body = await readJsonBody(request);
+      if (!body) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_BODY', error: 'Dữ liệu gửi lên không hợp lệ.' });
+      }
+      const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+      const section = typeof body.section === 'string' ? body.section.trim().toUpperCase() : '';
+      const questionId = typeof body.questionId === 'string' ? body.questionId.trim() : '';
+      const isCustom = Boolean(body.isCustom);
+
+      const validated = normalizeQuestionPayload(subject, section, questionId, body.data);
+      if (validated.error) {
+        return jsonResponse(request, 400, { ok: false, code: validated.code, error: validated.error });
+      }
+
+      const key = `${subject}__${questionId}`;
+      const nowIso = new Date(nowMs).toISOString();
+      const saved = await store.upsertQuestionOverride(key, {
+        key,
+        subject,
+        section,
+        questionId,
+        action: 'upsert',
+        isCustom,
+        data: validated.data,
+        updatedAt: nowIso,
+        updatedBy: user.uid,
+      });
+
+      return jsonResponse(request, 200, { ok: true, override: saved });
+    }
+
+    // --- POST /api/giftcode/questions/bulk-save ---
+    if (pathname === '/api/giftcode/questions/bulk-save' && method === 'POST') {
+      const body = await readJsonBody(request);
+      if (!body || !Array.isArray(body.items) || !body.items.length) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_BODY', error: 'Danh sách câu hỏi cần nhập đang trống.' });
+      }
+      if (body.items.length > 100) {
+        return jsonResponse(request, 400, { ok: false, code: 'TOO_MANY_ITEMS', error: 'Mỗi lần chỉ nhập tối đa 100 câu hỏi.' });
+      }
+
+      const nowIso = new Date(nowMs).toISOString();
+      const writes = [];
+      const seenKeys = new Set();
+
+      for (let i = 0; i < body.items.length; i++) {
+        const entry = body.items[i] || {};
+        const subject = typeof entry.subject === 'string' ? entry.subject.trim() : '';
+        const section = typeof entry.section === 'string' ? entry.section.trim().toUpperCase() : '';
+        const questionId = typeof entry.questionId === 'string' ? entry.questionId.trim() : '';
+        const validated = normalizeQuestionPayload(subject, section, questionId, entry.data);
+        if (validated.error) {
+          return jsonResponse(request, 400, {
+            ok: false,
+            code: validated.code,
+            error: `Lỗi ở mục #${i + 1} (${questionId || 'chưa có ID'}): ${validated.error}`,
+          });
+        }
+        const key = `${subject}__${questionId}`;
+        if (seenKeys.has(key)) {
+          return jsonResponse(request, 400, {
+            ok: false,
+            code: 'DUPLICATE_ID',
+            error: `Trùng ID "${questionId}" trong danh sách nhập.`,
+          });
+        }
+        seenKeys.add(key);
+        writes.push({
+          key,
+          data: {
+            key,
+            subject,
+            section,
+            questionId,
+            action: 'upsert',
+            isCustom: entry.isCustom !== false,
+            data: validated.data,
+            updatedAt: nowIso,
+            updatedBy: user.uid,
+          },
+        });
+      }
+
+      const res = await store.bulkUpsertQuestionOverrides(writes);
+      return jsonResponse(request, 200, { ok: true, saved: res.saved, items: writes.map((w) => w.data) });
+    }
+
+    // --- POST /api/giftcode/questions/delete ---
+    if (pathname === '/api/giftcode/questions/delete' && method === 'POST') {
+      const body = await readJsonBody(request);
+      const subject = body && typeof body.subject === 'string' ? body.subject.trim() : '';
+      const section = body && typeof body.section === 'string' ? body.section.trim().toUpperCase() : '';
+      const questionId = body && typeof body.questionId === 'string' ? body.questionId.trim() : '';
+      if (!Q_ALLOWED_SUBJECTS.has(subject) || !Q_ALLOWED_SECTIONS.has(section) || !Q_ID_REGEX.test(questionId)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_PARAMS', error: 'Thông tin câu hỏi cần xoá không hợp lệ.' });
+      }
+      const key = `${subject}__${questionId}`;
+      if (body.hardDelete === true) {
+        await store.deleteQuestionOverride(key);
+        return jsonResponse(request, 200, { ok: true, key, hardDeleted: true });
+      }
+      const nowIso = new Date(nowMs).toISOString();
+      const saved = await store.upsertQuestionOverride(key, {
+        key,
+        subject,
+        section,
+        questionId,
+        action: 'delete',
+        isCustom: false,
+        data: null,
+        updatedAt: nowIso,
+        updatedBy: user.uid,
+      });
+      return jsonResponse(request, 200, { ok: true, override: saved });
+    }
+
+    // --- POST /api/giftcode/questions/restore ---
+    if (pathname === '/api/giftcode/questions/restore' && method === 'POST') {
+      const body = await readJsonBody(request);
+      const subject = body && typeof body.subject === 'string' ? body.subject.trim() : '';
+      const questionId = body && typeof body.questionId === 'string' ? body.questionId.trim() : '';
+      if (!Q_ALLOWED_SUBJECTS.has(subject) || !Q_ID_REGEX.test(questionId)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_PARAMS', error: 'Thông tin câu hỏi cần khôi phục không hợp lệ.' });
+      }
+      const key = `${subject}__${questionId}`;
+      await store.deleteQuestionOverride(key);
+      return jsonResponse(request, 200, { ok: true, key, restored: true });
     }
 
     return jsonResponse(request, 404, { ok: false, code: 'NOT_FOUND', error: 'Endpoint không tồn tại.' });

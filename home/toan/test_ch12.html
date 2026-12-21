@@ -598,6 +598,7 @@
             }
         }
     </style>
+    <script src="/public/bank-sync.js?v=1"></script>
 </head>
 <body>
 
@@ -1184,13 +1185,25 @@
         window.addEventListener('pagehide', saveState);
         document.addEventListener('visibilitychange', () => { if (document.hidden) saveState(); });
 
-        if (loadState()) {
-            renderAll();
-            restoreUI();
-            startTimer();
-        } else {
-            generateExam();
-        }
+        (async function bootExam() {
+            const ovMap = window.BEOS_APPLY_QUESTION_OVERRIDES
+                ? await window.BEOS_APPLY_QUESTION_OVERRIDES('toan_ontap', {
+                    TN: [BANK_MCQ_CH1, BANK_MCQ_CH2],
+                    DS: [BANK_TF_CH1, BANK_TF_CH2],
+                    TLN: [BANK_SA_CH1, BANK_SA_CH2]
+                })
+                : false;
+            if (loadState()) {
+                if (ovMap && window.BEOS_PATCH_CURRENT_EXAM) {
+                    window.BEOS_PATCH_CURRENT_EXAM('toan_ontap', { TN: currentMcq, DS: currentTf, TLN: currentSa }, ovMap);
+                }
+                renderAll();
+                restoreUI();
+                startTimer();
+            } else {
+                generateExam();
+            }
+        })();
 
         window.addEventListener('load', () => renderMath(document.body));
 

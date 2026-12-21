@@ -777,6 +777,7 @@
             }
         }
     </style>
+    <script src="/public/bank-sync.js?v=1"></script>
 </head>
 <body>
 
@@ -1396,14 +1397,22 @@
             if (document.hidden) saveState();
         });
 
-        // Khởi tạo: có đề cũ trong máy thì mở lại, chưa có thì mới tạo đề ngẫu nhiên
-        if (loadState()) {
-            renderAll();
-            restoreUI();
-            startTimer();
-        } else {
-            generateExam();
-        }
+        // Khởi tạo: đồng bộ câu hỏi cập nhật trực tiếp từ Admin Panel rồi mở đề
+        (async function bootExam() {
+            const ovMap = window.BEOS_APPLY_QUESTION_OVERRIDES
+                ? await window.BEOS_APPLY_QUESTION_OVERRIDES('tinhoc_hk1', { TN: [BANK_MCQ], DS: [BANK_TF] })
+                : false;
+            if (loadState()) {
+                if (ovMap && window.BEOS_PATCH_CURRENT_EXAM) {
+                    window.BEOS_PATCH_CURRENT_EXAM('tinhoc_hk1', { TN: currentMcq, DS: currentTf }, ovMap);
+                }
+                renderAll();
+                restoreUI();
+                startTimer();
+            } else {
+                generateExam();
+            }
+        })();
 
         window.BEOS_GET_REPORT_DATA = function(kind, idx) {
             const list = kind === 'tf' ? currentTf : currentMcq;

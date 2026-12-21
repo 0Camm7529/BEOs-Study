@@ -64,5 +64,9 @@ service cloud.firestore {
     match /question_reports/{reportId} {
       allow read, write: if false;
     }
+
+    match /question_overrides/{overrideKey} {
+      allow read, write: if false;
+    }
   }
 }

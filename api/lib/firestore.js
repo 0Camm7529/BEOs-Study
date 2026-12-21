@@ -1946,6 +1946,63 @@ export class FirestoreRestStore {
     throw new StoreError('Không thể hoàn tất cập nhật VIP.', 'CONCURRENT_CONFLICT', 409);
   }
 
+  async listQuestionOverrides(subject = null) {
+    const all = await this.listAllCollection('question_overrides');
+    if (!subject) return all;
+    return all.filter((item) => item.subject === subject);
+  }
+
+  async upsertQuestionOverride(key, data) {
+    const commitRes = await this.request(':commit', {
+      method: 'POST',
+      body: JSON.stringify({
+        writes: [
+          {
+            update: {
+              name: this.docName('question_overrides', key),
+              fields: toFirestoreFields(data),
+            },
+          },
+        ],
+      }),
+    });
+    if (!commitRes.ok) {
+      throw new StoreError('Không thể lưu thay đổi câu hỏi lên Firestore.', 'FIRESTORE_ERROR', 502);
+    }
+    return { id: key, ...data };
+  }
+
+  async bulkUpsertQuestionOverrides(items) {
+    const CHUNK_SIZE = 200;
+    for (let i = 0; i < items.length; i += CHUNK_SIZE) {
+      const chunk = items.slice(i, i + CHUNK_SIZE);
+      const writes = chunk.map(({ key, data }) => ({
+        update: {
+          name: this.docName('question_overrides', key),
+          fields: toFirestoreFields(data),
+        },
+      }));
+      const commitRes = await this.request(':commit', {
+        method: 'POST',
+        body: JSON.stringify({ writes }),
+      });
+      if (!commitRes.ok) {
+        throw new StoreError('Không thể nhập hàng loạt câu hỏi lên Firestore.', 'FIRESTORE_ERROR', 502);
+      }
+    }
+    return { saved: items.length };
+  }
+
+  async deleteQuestionOverride(key) {
+    const res = await this.request(`/question_overrides/${encodeURIComponent(key)}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok && res.status !== 404) {
+      throw new StoreError('Không thể khôi phục/xoá bản ghi câu hỏi.', 'FIRESTORE_ERROR', 502);
+    }
+    return { deleted: true, id: key };
+  }
+
   async rollback(transaction) {
     if (!transaction) return;
     await this.request(':rollback', {

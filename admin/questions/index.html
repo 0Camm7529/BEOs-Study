@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ngân hàng câu hỏi - Admin | BEOs Study</title>
+    <title>Ngân hàng câu hỏi (CMS) - Admin | BEOs Study</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
         }
 
         .gate-card {
@@ -197,21 +197,43 @@
             border-color: var(--border-hover);
         }
 
-        .btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
         .btn-primary {
             background: var(--primary);
             border-color: rgba(96, 165, 250, 0.35);
             color: #fff;
         }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+        .btn-emerald {
+            background: var(--emerald-bg);
+            border-color: var(--emerald-border);
+            color: var(--emerald);
+        }
+
+        .btn-amber {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+            color: var(--amber);
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        .btn-xs {
+            padding: 4px 8px;
+            font-size: 0.72rem;
+            border-radius: 7px;
+        }
 
         .page-header {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
+            align-items: flex-end;
             justify-content: space-between;
             gap: 12px;
         }
@@ -237,6 +259,12 @@
             margin-top: 4px;
         }
 
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -245,7 +273,7 @@
 
         @media (min-width: 820px) {
             .stats-grid {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
+                grid-template-columns: repeat(6, minmax(0, 1fr));
             }
         }
 
@@ -253,14 +281,14 @@
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 13px 15px;
+            padding: 12px 14px;
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
 
         .stat-label {
-            font-size: 0.71rem;
+            font-size: 0.69rem;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -268,7 +296,7 @@
         }
 
         .stat-value {
-            font-size: 1.38rem;
+            font-size: 1.32rem;
             font-weight: 800;
             color: #fff;
             font-variant-numeric: tabular-nums;
@@ -277,11 +305,12 @@
         .stat-value.accent { color: var(--accent-soft); }
         .stat-value.emerald { color: var(--emerald); }
         .stat-value.amber { color: var(--amber); }
+        .stat-value.danger { color: var(--danger); }
 
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 9px;
             background: var(--bg-surface);
             border: 1px solid var(--border);
             border-radius: 14px;
@@ -290,28 +319,19 @@
 
         .filter-bar select,
         .filter-bar input {
-            padding: 9px 12px;
+            padding: 9px 11px;
             border-radius: 10px;
             border: 1px solid var(--border);
             background: var(--bg-inner);
             color: var(--text-main);
             font-family: inherit;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             outline: none;
         }
 
-        .filter-bar select {
-            max-width: 100%;
-        }
-
-        .filter-bar input {
-            flex: 1 1 240px;
-        }
-
+        .filter-bar input { flex: 1 1 220px; }
         .filter-bar select:focus,
-        .filter-bar input:focus {
-            border-color: var(--accent);
-        }
+        .filter-bar input:focus { border-color: var(--accent); }
 
         .result-bar {
             display: flex;
@@ -323,14 +343,23 @@
             color: var(--text-muted);
         }
 
-        .alert-error {
+        .alert-banner {
             padding: 11px 14px;
             border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .alert-banner.error {
             background: var(--danger-bg);
             border: 1px solid var(--danger-border);
             color: #fecaca;
-            font-size: 0.84rem;
-            font-weight: 600;
+        }
+
+        .alert-banner.success {
+            background: var(--emerald-bg);
+            border: 1px solid var(--emerald-border);
+            color: #a7f3d0;
         }
 
         .q-list {
@@ -349,12 +378,33 @@
             gap: 10px;
         }
 
+        .q-card.state-deleted {
+            opacity: 0.72;
+            border-style: dashed;
+            border-color: var(--danger-border);
+        }
+
+        .q-card.state-edited {
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+
+        .q-card.state-custom {
+            border-color: rgba(52, 211, 153, 0.36);
+        }
+
         .q-top {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
+        }
+
+        .q-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
         }
 
         .badge-row {
@@ -368,38 +418,22 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 3px 9px;
+            padding: 3px 8px;
             border-radius: 7px;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 700;
             background: rgba(148, 163, 184, 0.12);
             border: 1px solid rgba(148, 163, 184, 0.24);
             color: #cbd5e1;
         }
 
-        .tag.subject {
-            background: rgba(37, 99, 235, 0.18);
-            border-color: rgba(96, 165, 250, 0.32);
-            color: #bfdbfe;
-        }
-
-        .tag.sec-tn {
-            background: rgba(16, 185, 129, 0.12);
-            border-color: rgba(52, 211, 153, 0.3);
-            color: #6ee7b7;
-        }
-
-        .tag.sec-ds {
-            background: var(--amber-bg);
-            border-color: var(--amber-border);
-            color: var(--amber);
-        }
-
-        .tag.sec-tln {
-            background: rgba(168, 85, 247, 0.14);
-            border-color: rgba(192, 132, 252, 0.35);
-            color: #d8b4fe;
-        }
+        .tag.subject { background: rgba(37, 99, 235, 0.18); border-color: rgba(96, 165, 250, 0.32); color: #bfdbfe; }
+        .tag.sec-tn { background: rgba(16, 185, 129, 0.12); border-color: rgba(52, 211, 153, 0.3); color: #6ee7b7; }
+        .tag.sec-ds { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+        .tag.sec-tln { background: rgba(168, 85, 247, 0.14); border-color: rgba(192, 132, 252, 0.35); color: #d8b4fe; }
+        .tag.st-edited { background: rgba(37, 99, 235, 0.22); border-color: var(--accent); color: #dbeafe; }
+        .tag.st-custom { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald); }
+        .tag.st-deleted { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
 
         .tag.tag-id {
             padding-right: 4px;
@@ -420,18 +454,9 @@
             color: #cbd5e1;
             font-size: 0.7rem;
             cursor: pointer;
-            transition: background-color 0.14s ease, color 0.14s ease;
         }
-
-        .copy-id-btn:hover {
-            background: rgba(96, 165, 250, 0.25);
-            color: #ffffff;
-        }
-
-        .copy-id-btn.copied {
-            background: var(--emerald-bg);
-            color: var(--emerald);
-        }
+        .copy-id-btn:hover { background: rgba(96, 165, 250, 0.25); color: #fff; }
+        .copy-id-btn.copied { background: var(--emerald-bg); color: var(--emerald); }
 
         .q-stem {
             font-size: 0.9rem;
@@ -448,9 +473,7 @@
         }
 
         @media (min-width: 720px) {
-            .q-options.mcq {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+            .q-options.mcq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
         .q-opt {
@@ -464,18 +487,8 @@
             word-break: break-word;
         }
 
-        .q-opt.correct {
-            background: var(--emerald-bg);
-            border-color: var(--emerald-border);
-            color: #d1fae5;
-            font-weight: 600;
-        }
-
-        .q-opt.false-item {
-            background: rgba(239, 68, 68, 0.08);
-            border-color: rgba(248, 113, 113, 0.25);
-            color: #fecaca;
-        }
+        .q-opt.correct { background: var(--emerald-bg); border-color: var(--emerald-border); color: #d1fae5; font-weight: 600; }
+        .q-opt.false-item { background: rgba(239, 68, 68, 0.08); border-color: rgba(248, 113, 113, 0.25); color: #fecaca; }
 
         .q-answer-sa {
             display: inline-flex;
@@ -491,11 +504,7 @@
             align-self: flex-start;
         }
 
-        .load-more-wrap {
-            display: flex;
-            justify-content: center;
-            padding-top: 8px;
-        }
+        .load-more-wrap { display: flex; justify-content: center; padding-top: 8px; }
 
         .empty-state {
             background: var(--bg-surface);
@@ -505,6 +514,228 @@
             text-align: center;
             color: var(--text-muted);
             font-size: 0.9rem;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(2, 6, 14, 0.82);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 720px;
+            max-height: 92dvh;
+            background: var(--bg-surface);
+            border: 1px solid rgba(96, 165, 250, 0.34);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 24px 68px rgba(0, 0, 0, 0.72);
+        }
+
+        .modal-dialog.wide { max-width: 920px; }
+
+        .modal-head {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-head h2 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-body {
+            padding: 16px 18px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-foot {
+            padding: 12px 18px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            background: rgba(6, 12, 24, 0.6);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .form-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-inner);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.84rem;
+            line-height: 1.45;
+            outline: none;
+        }
+
+        .field textarea { resize: vertical; min-height: 76px; }
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus { border-color: var(--accent); }
+
+        .input-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .opt-edit-row {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .radio-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-width: 58px;
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-inner);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .radio-pill.active {
+            background: var(--emerald-bg);
+            border-color: var(--emerald-border);
+            color: var(--emerald);
+        }
+
+        .radio-pill.is-false {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        .dup-warn {
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            color: #fde68a;
+            font-size: 0.79rem;
+            line-height: 1.45;
+        }
+
+        .tab-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-inner);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: rgba(37, 99, 235, 0.22);
+            border-color: var(--accent);
+            color: #dbeafe;
+        }
+
+        .preview-item {
+            background: var(--bg-inner);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.81rem;
+        }
+
+        .preview-item.is-dup {
+            border-color: var(--amber-border);
+            background: rgba(245, 158, 11, 0.06);
+        }
+
+        .dup-group {
+            background: var(--bg-inner);
+            border: 1px solid var(--amber-border);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dup-entry {
+            padding: 9px 10px;
+            border-radius: 9px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 0.8rem;
         }
     </style>
 </head>
@@ -516,6 +747,7 @@
                 <span>Ngân hàng câu hỏi</span>
             </a>
             <div class="topbar-links">
+                <a href="../reports/index.html" class="nav-link"><i class="fa-solid fa-flag"></i><span>Báo lỗi</span></a>
                 <a href="../index.html" class="nav-link"><i class="fa-solid fa-shield-halved"></i><span>Admin Panel</span></a>
                 <a href="../../home/index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
             </div>
@@ -531,7 +763,7 @@
         <section id="gate-login" class="gate-card hidden">
             <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
             <h2>Yêu cầu đăng nhập</h2>
-            <p style="font-size:0.86rem; color:var(--text-muted);">Vui lòng đăng nhập bằng tài khoản quản trị để tra cứu ngân hàng câu hỏi.</p>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Vui lòng đăng nhập bằng tài khoản quản trị để quản lý ngân hàng câu hỏi.</p>
             <a href="../../index.html?next=/admin/questions/" class="btn btn-primary">Đăng nhập ngay</a>
         </section>
 
@@ -542,24 +774,37 @@
             <a href="../../home/index.html" class="btn">Quay về Trang chủ</a>
         </section>
 
-        <div id="bank-app" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <div id="bank-app" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
             <div class="page-header">
                 <div>
-                    <div class="page-kicker">Kho dữ liệu đề thi • TEACHER</div>
+                    <div class="page-kicker">Quản trị trực tiếp (Live CMS) • TEACHER</div>
                     <h1>Ngân hàng câu hỏi</h1>
-                    <p class="page-sub">Tra cứu trực tiếp toàn bộ câu hỏi, đáp án, nguồn đề và sao chép ID nhanh trên cả 4 môn.</p>
+                    <p class="page-sub">Thêm câu, sửa đáp án, xoá/khôi phục, nhập cả đề và quét câu trùng tự động — thay đổi áp dụng ngay lên đề thi học sinh.</p>
                 </div>
-                <button type="button" id="reload-btn" class="btn">
-                    <i class="fa-solid fa-rotate"></i>
-                    <span>Tải lại dữ liệu</span>
-                </button>
+                <div class="action-bar">
+                    <button type="button" id="btn-add-q" class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i><span>Thêm câu hỏi</span>
+                    </button>
+                    <button type="button" id="btn-import" class="btn btn-emerald">
+                        <i class="fa-solid fa-file-import"></i><span>Thêm cả đề</span>
+                    </button>
+                    <button type="button" id="btn-scan-dup" class="btn btn-amber">
+                        <i class="fa-solid fa-clone"></i><span>Quét câu trùng</span>
+                    </button>
+                    <button type="button" id="btn-export" class="btn">
+                        <i class="fa-solid fa-download"></i><span>Xuất JSON</span>
+                    </button>
+                    <button type="button" id="reload-btn" class="btn">
+                        <i class="fa-solid fa-rotate"></i><span>Làm mới</span>
+                    </button>
+                </div>
             </div>
 
-            <div id="error-box" class="alert-error hidden" role="alert"></div>
+            <div id="banner-box" class="alert-banner hidden" role="alert"></div>
 
             <section class="stats-grid">
                 <div class="stat-card">
-                    <span class="stat-label">Tổng câu hỏi</span>
+                    <span class="stat-label">Tổng câu (đang dùng)</span>
                     <span class="stat-value" id="st-total">0</span>
                 </div>
                 <div class="stat-card">
@@ -578,6 +823,10 @@
                     <span class="stat-label">Vật Lý 12</span>
                     <span class="stat-value accent" id="st-vl">0</span>
                 </div>
+                <div class="stat-card">
+                    <span class="stat-label">Đã chỉnh / Thêm / Ẩn</span>
+                    <span class="stat-value amber" id="st-overrides">0</span>
+                </div>
             </section>
 
             <section class="filter-bar">
@@ -594,10 +843,17 @@
                     <option value="DS">Đúng / Sai (ĐS)</option>
                     <option value="TLN">Trả lời ngắn (TLN)</option>
                 </select>
+                <select id="filter-state" aria-label="Lọc trạng thái">
+                    <option value="active">Đang hiển thị trên đề</option>
+                    <option value="custom">Câu mới thêm (CMS)</option>
+                    <option value="edited">Câu gốc đã sửa</option>
+                    <option value="deleted">Đã xoá (ẩn khỏi đề)</option>
+                    <option value="all">Tất cả (gồm đã xoá)</option>
+                </select>
                 <select id="filter-source" aria-label="Lọc nguồn đề">
                     <option value="all">Tất cả nguồn đề</option>
                 </select>
-                <input type="search" id="filter-search" placeholder="Tìm theo ID câu (vd: ls_ltv6121_ds3), từ khóa nội dung, đáp án...">
+                <input type="search" id="filter-search" placeholder="Tìm theo ID câu, từ khóa nội dung, đáp án...">
             </section>
 
             <div class="result-bar">
@@ -615,6 +871,219 @@
             </div>
         </div>
     </main>
+
+    <!-- Add / Edit Question Modal -->
+    <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h2 id="edit-modal-title"><i class="fa-solid fa-pen-to-square" style="color:var(--accent);"></i> Thêm / Sửa câu hỏi</h2>
+                <button type="button" class="btn btn-xs" id="edit-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid cols-3">
+                    <div class="field">
+                        <label for="ed-subject">Môn học</label>
+                        <select id="ed-subject">
+                            <option value="lichsu_hk1">Lịch sử 12 – HK1</option>
+                            <option value="tinhoc_hk1">Tin học 12 – HK1</option>
+                            <option value="toan_ontap">Toán - Ôn Tập HK 1</option>
+                            <option value="vatly_ontap">Vật Lý - Ôn Tập HK 1</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="ed-section">Phần câu hỏi</label>
+                        <select id="ed-section">
+                            <option value="TN">Trắc nghiệm (TN)</option>
+                            <option value="DS">Đúng / Sai (ĐS)</option>
+                            <option value="TLN">Trả lời ngắn (TLN)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="ed-id">ID câu hỏi</label>
+                        <div class="input-row">
+                            <input type="text" id="ed-id" placeholder="vd: ls_otph_tn350">
+                            <button type="button" class="btn btn-xs" id="btn-gen-id" title="Tự động tạo ID chuẩn">Auto</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid cols-2">
+                    <div class="field">
+                        <label for="ed-source">Nguồn đề</label>
+                        <input type="text" id="ed-source" list="source-suggestions" placeholder="vd: THPT Duy Tân - QN">
+                        <datalist id="source-suggestions"></datalist>
+                    </div>
+                    <div class="field" id="ed-extra-wrap">
+                        <label for="ed-extra" id="ed-extra-label">Mã nguồn để tạo ID (tùy chọn)</label>
+                        <input type="text" id="ed-extra" placeholder="vd: dt121 hoặc otph">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="ed-stem">Nội dung câu hỏi</label>
+                    <textarea id="ed-stem" rows="3" placeholder="Nhập nội dung câu hỏi..."></textarea>
+                </div>
+
+                <div id="ed-dup-warn" class="dup-warn hidden"></div>
+
+                <!-- Dynamic Answers Area -->
+                <div id="ed-tn-area" style="display:flex; flex-direction:column; gap:8px;">
+                    <label style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">4 đáp án (chọn chữ cái là đáp án đúng)</label>
+                    <div class="opt-edit-row"><button type="button" class="radio-pill active" data-tn-ans="0">A</button><input type="text" class="js-tn-opt" data-idx="0" placeholder="Nội dung đáp án A"></div>
+                    <div class="opt-edit-row"><button type="button" class="radio-pill" data-tn-ans="1">B</button><input type="text" class="js-tn-opt" data-idx="1" placeholder="Nội dung đáp án B"></div>
+                    <div class="opt-edit-row"><button type="button" class="radio-pill" data-tn-ans="2">C</button><input type="text" class="js-tn-opt" data-idx="2" placeholder="Nội dung đáp án C"></div>
+                    <div class="opt-edit-row"><button type="button" class="radio-pill" data-tn-ans="3">D</button><input type="text" class="js-tn-opt" data-idx="3" placeholder="Nội dung đáp án D"></div>
+                </div>
+
+                <div id="ed-ds-area" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+                    <label style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">4 phát biểu (chạm ĐÚNG / SAI để đảo)</label>
+                    <div class="opt-edit-row"><button type="button" class="radio-pill active" data-ds-idx="0">a) ĐÚNG</button><input type="text" class="js-ds-item" data-idx="0" placeholder="Phát biểu a"></div>
+                    <div class="opt-edit-row"><button type="button" class="radio-pill active" data-ds-idx="1">b) ĐÚNG</button><input type="text" class="js-ds-item" data-idx="1" placeholder="Phát biểu b"></div>
+                    <div class="opt-edit-row"><button type="button" class="radio-pill is-false" data-ds-idx="2">c) SAI</button><input type="text" class="js-ds-item" data-idx="2" placeholder="Phát biểu c"></div>
+                    <div class="opt-edit-row"><button type="button" class="radio-pill is-false" data-ds-idx="3">d) SAI</button><input type="text" class="js-ds-item" data-idx="3" placeholder="Phát biểu d"></div>
+                </div>
+
+                <div id="ed-tln-area" class="hidden form-grid cols-2">
+                    <div class="field">
+                        <label for="ed-tln-ans">Đáp án chuẩn</label>
+                        <input type="text" id="ed-tln-ans" placeholder="vd: 12.5 hoặc 40">
+                    </div>
+                    <div class="field">
+                        <label for="ed-tln-disp">Hiển thị đáp án (tùy chọn)</label>
+                        <input type="text" id="ed-tln-disp" placeholder="vd: 12,5">
+                    </div>
+                </div>
+
+                <div id="ed-math-area" class="hidden form-grid cols-2">
+                    <div class="field">
+                        <label for="ed-sol">Lời giải (tùy chọn)</label>
+                        <textarea id="ed-sol" rows="2" placeholder="Hướng dẫn giải ngắn..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="ed-diagram">SVG / HTML hình minh hoạ (tùy chọn)</label>
+                        <textarea id="ed-diagram" rows="2" placeholder="<svg ...>...</svg>"></textarea>
+                    </div>
+                </div>
+
+                <div id="ed-err" class="alert-banner error hidden"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn" id="edit-cancel">Hủy</button>
+                <button type="button" class="btn btn-primary" id="edit-save">
+                    <i class="fa-solid fa-floppy-disk"></i><span>Lưu câu hỏi</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Import / Add Whole Exam Modal -->
+    <div id="import-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-dialog wide">
+            <div class="modal-head">
+                <h2><i class="fa-solid fa-file-import" style="color:var(--emerald);"></i> Thêm cả đề / Nhập hàng loạt</h2>
+                <button type="button" class="btn btn-xs" id="imp-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="tab-row">
+                    <button type="button" class="tab-btn active" data-imp-mode="text">Dán đề văn bản (tự tách câu)</button>
+                    <button type="button" class="tab-btn" data-imp-mode="json">Dán mảng JSON</button>
+                </div>
+
+                <div class="form-grid cols-3">
+                    <div class="field">
+                        <label for="imp-subject">Môn học</label>
+                        <select id="imp-subject">
+                            <option value="lichsu_hk1">Lịch sử 12 – HK1</option>
+                            <option value="tinhoc_hk1">Tin học 12 – HK1</option>
+                            <option value="toan_ontap">Toán - Ôn Tập HK 1</option>
+                            <option value="vatly_ontap">Vật Lý - Ôn Tập HK 1</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="imp-source">Tên đề / Nguồn chung</label>
+                        <input type="text" id="imp-source" placeholder="vd: THPT ABC - HCM 26-27">
+                    </div>
+                    <div class="field">
+                        <label for="imp-prefix">Mã đề để tự đặt ID</label>
+                        <input type="text" id="imp-prefix" placeholder="vd: abc101">
+                    </div>
+                </div>
+
+                <div id="imp-text-pane" style="display:flex; flex-direction:column; gap:10px;">
+                    <div class="field">
+                        <label for="imp-raw-text">Nội dung đề (hỗ trợ TN: <code>Câu 1: ... A. ... B. ... C. ... D. ...</code> và ĐS: <code>a) ... b) ... c) ... d) ...</code> — có thể đánh dấu <code>*A.</code> hoặc nhập bảng đáp án bên dưới)</label>
+                        <textarea id="imp-raw-text" rows="7" placeholder="Câu 1: Năm 1945 diễn ra sự kiện nào?&#10;*A. Cách mạng tháng Tám.&#10;B. Chiến dịch Điện Biên Phủ.&#10;C. Hiệp định Pa-ri.&#10;D. Tổng tiến công Xuân 1975."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="imp-ans-key">Bảng đáp án nhanh (tùy chọn — vd: <code>1A 2B 3C 4D</code> hoặc ĐS: <code>1:Đ-S-Đ-Đ 2:S-Đ-S-S</code>)</label>
+                        <input type="text" id="imp-ans-key" placeholder="1A 2C 3B 4D ...">
+                    </div>
+                </div>
+
+                <div id="imp-json-pane" class="hidden field">
+                    <label for="imp-raw-json">Mảng JSON câu hỏi (tự động nhận dạng TN / ĐS / TLN, tối đa 100 câu mỗi lần)</label>
+                    <textarea id="imp-raw-json" rows="8" placeholder='[{"q":"Câu hỏi...","options":["A","B","C","D"],"answer":0}]'></textarea>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <button type="button" class="btn btn-primary" id="imp-parse-btn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i><span>Phân tích &amp; kiểm tra trùng</span>
+                    </button>
+                    <span id="imp-summary" style="font-size:0.8rem; color:var(--text-muted);"></span>
+                </div>
+
+                <div id="imp-err" class="alert-banner error hidden"></div>
+                <div id="imp-preview" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn" id="imp-cancel">Đóng</button>
+                <button type="button" class="btn btn-emerald" id="imp-submit-btn" disabled>
+                    <i class="fa-solid fa-cloud-arrow-up"></i><span>Nhập các câu đã chọn</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Duplicate Scanner Modal -->
+    <div id="dup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-dialog wide">
+            <div class="modal-head">
+                <h2><i class="fa-solid fa-clone" style="color:var(--amber);"></i> Tự động quét câu trùng</h2>
+                <button type="button" class="btn btn-xs" id="dup-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid cols-3">
+                    <div class="field">
+                        <label for="dup-subject">Môn quét</label>
+                        <select id="dup-subject">
+                            <option value="all">Tất cả 4 môn</option>
+                            <option value="lichsu_hk1">Lịch sử 12 – HK1</option>
+                            <option value="tinhoc_hk1">Tin học 12 – HK1</option>
+                            <option value="toan_ontap">Toán - Ôn Tập HK 1</option>
+                            <option value="vatly_ontap">Vật Lý - Ôn Tập HK 1</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="dup-mode">Độ nhạy</label>
+                        <select id="dup-mode">
+                            <option value="exact">Trùng chính xác nội dung</option>
+                            <option value="near">Gần giống (≥ 82%)</option>
+                        </select>
+                    </div>
+                    <div class="field" style="justify-content:flex-end;">
+                        <button type="button" class="btn btn-amber" id="dup-run-btn" style="height:37px;">
+                            <i class="fa-solid fa-magnifying-glass"></i><span>Bắt đầu quét</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="dup-summary" style="font-size:0.82rem; color:var(--text-muted);"></div>
+                <div id="dup-results" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn" id="dup-done">Đóng</button>
+            </div>
+        </div>
+    </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -645,28 +1114,46 @@
             vatly_ontap: "Vật Lý - Ôn Tập HK 1"
         };
 
+        const SUBJECT_PREFIX = {
+            lichsu_hk1: "ls",
+            tinhoc_hk1: "th",
+            toan_ontap: "toan",
+            vatly_ontap: "vl"
+        };
+
         const PAGE_SIZE = 40;
+        let currentUser = null;
+        let baseQuestions = [];
+        let overrideMap = new Map();
         let allQuestions = [];
         let filteredQuestions = [];
         let visibleCount = PAGE_SIZE;
         let banksLoaded = false;
         let searchTimer = null;
 
+        // Edit modal state
+        let editState = { isEdit: false, isCustom: false, origId: "", origSubject: "", tnAns: 0, dsAns: [true, true, false, false] };
+        let importMode = "text";
+        let parsedImportItems = [];
+
+        // DOM refs
         const gateLoading = document.getElementById("gate-loading");
         const gateLogin = document.getElementById("gate-login");
         const gateDenied = document.getElementById("gate-denied");
         const deniedMsg = document.getElementById("denied-msg");
         const appEl = document.getElementById("bank-app");
-        const errorBox = document.getElementById("error-box");
+        const bannerBox = document.getElementById("banner-box");
 
         const stTotal = document.getElementById("st-total");
         const stLs = document.getElementById("st-ls");
         const stTh = document.getElementById("st-th");
         const stToan = document.getElementById("st-toan");
         const stVl = document.getElementById("st-vl");
+        const stOverrides = document.getElementById("st-overrides");
 
         const filterSubject = document.getElementById("filter-subject");
         const filterSection = document.getElementById("filter-section");
+        const filterState = document.getElementById("filter-state");
         const filterSource = document.getElementById("filter-source");
         const filterSearch = document.getElementById("filter-search");
         const reloadBtn = document.getElementById("reload-btn");
@@ -676,28 +1163,51 @@
         const loadMoreWrap = document.getElementById("load-more-wrap");
         const loadMoreBtn = document.getElementById("load-more-btn");
 
-        function escapeHTML(str) {
-            return String(str ?? "")
+        const escapeHTML = (str) =>
+            String(str ?? "")
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;");
-        }
 
         function stripHtmlToPlain(raw) {
-            const text = String(raw ?? "")
-                .replace(/<br\s*\/?>/gi, "\n")
-                .replace(/<\/p>/gi, "\n");
+            const text = String(raw ?? "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n");
             const div = document.createElement("div");
             div.innerHTML = text;
             return (div.textContent || div.innerText || "").trim();
         }
 
-        function formatToanSource(src) {
-            return String(src || "")
-                .replace(/\b20(\d{2})\s*[-–]\s*20(\d{2})\b/g, "$1-$2")
-                .replace(/–/g, "-")
+        function normalizeStem(raw) {
+            return stripHtmlToPlain(raw)
+                .toLowerCase()
+                .replace(/[^\p{L}\p{N}\s]/gu, " ")
+                .replace(/\s+/g, " ")
                 .trim();
+        }
+
+        function stemSimilarity(a, b) {
+            if (!a || !b) return 0;
+            if (a === b) return 1;
+            const sa = new Set(a.split(" ").filter((w) => w.length > 1));
+            const sb = new Set(b.split(" ").filter((w) => w.length > 1));
+            if (!sa.size || !sb.size) return 0;
+            let inter = 0;
+            sa.forEach((w) => { if (sb.has(w)) inter++; });
+            return inter / (sa.size + sb.size - inter);
+        }
+
+        function slugCode(str) {
+            return String(str || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/gi, "d")
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, "")
+                .slice(0, 14) || "moi";
+        }
+
+        function formatToanSource(src) {
+            return String(src || "").replace(/\b20(\d{2})\s*[-–]\s*20(\d{2})\b/g, "$1-$2").replace(/–/g, "-").trim();
         }
 
         function formatVlSource(src) {
@@ -713,23 +1223,56 @@
             appEl.classList.toggle("hidden", target !== "app");
         }
 
-        function showError(msg) {
+        let bannerTimer = null;
+        function showBanner(msg, type = "error") {
+            clearTimeout(bannerTimer);
             if (!msg) {
-                errorBox.classList.add("hidden");
-                errorBox.textContent = "";
+                bannerBox.classList.add("hidden");
+                bannerBox.textContent = "";
                 return;
             }
-            errorBox.textContent = msg;
-            errorBox.classList.remove("hidden");
+            bannerBox.className = `alert-banner ${type}`;
+            bannerBox.textContent = msg;
+            if (type === "success") bannerTimer = setTimeout(() => showBanner(""), 3600);
+        }
+
+        async function copyTextSafe(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try { await navigator.clipboard.writeText(text); return true; } catch {}
+            }
+            try {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand("copy");
+                document.body.removeChild(ta);
+                return ok;
+            } catch { return false; }
+        }
+
+        async function callAdminApi(url, options = {}) {
+            const token = await currentUser.getIdToken();
+            const res = await fetch(url, {
+                ...options,
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    ...(options.body ? { "Content-Type": "application/json" } : {}),
+                    ...(options.headers || {})
+                }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) {
+                throw new Error(data.error || "Yêu cầu thất bại.");
+            }
+            return data;
         }
 
         function loadScriptOnce(src) {
             return new Promise((resolve, reject) => {
-                const existing = document.querySelector(`script[data-bank-src="${src}"]`);
-                if (existing) {
-                    resolve();
-                    return;
-                }
+                if (document.querySelector(`script[data-bank-src="${src}"]`)) { resolve(); return; }
                 const s = document.createElement("script");
                 s.src = src;
                 s.async = true;
@@ -745,186 +1288,163 @@
                 ? /const BANK_MCQ = (\[.*?\]);\s*\n\s*const BANK_TF = (\[.*?\]);/
                 : /const BANK_MCQ = (\[[\s\S]*?\n\s*\]);\s*\n\s*const BANK_TF = (\[[\s\S]*?\n\s*\]);/;
             const match = html.match(pattern);
-            if (!match) {
-                throw new Error("Không tìm thấy cấu trúc ngân hàng câu hỏi.");
-            }
-            const mcqText = match[1].replace(/<\\\//g, "</");
-            const tfText = match[2].replace(/<\\\//g, "</");
+            if (!match) throw new Error("Không tìm thấy cấu trúc ngân hàng câu hỏi.");
             return {
-                mcq: JSON.parse(mcqText),
-                tf: JSON.parse(tfText)
+                mcq: JSON.parse(match[1].replace(/<\\\//g, "</")),
+                tf: JSON.parse(match[2].replace(/<\\\//g, "</"))
             };
+        }
+
+        function normalizeItemRecord(subject, section, raw, meta = {}) {
+            const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap";
+            const srcRaw = raw.source ?? raw.src ?? "";
+            const source = subject === "toan_ontap"
+                ? formatToanSource(srcRaw)
+                : subject === "vatly_ontap"
+                    ? formatVlSource(srcRaw)
+                    : String(srcRaw || (subject === "tinhoc_hk1" ? "Đề ÔT - Sở GD&ĐT Vĩnh Long 26-27" : "Đề Ôn - THPT Phạm Hùng 26-27"));
+
+            const extra = subject === "toan_ontap"
+                ? (raw.ch ? `Chương ${raw.ch}` : "")
+                : subject === "vatly_ontap"
+                    ? String(raw.topic || "")
+                    : "";
+
+            const item = {
+                key: `${subject}__${raw.id}`,
+                subject,
+                section,
+                id: String(raw.id || ""),
+                source,
+                extra,
+                qRaw: String(raw.q || ""),
+                q: stripHtmlToPlain(raw.q),
+                qNorm: normalizeStem(raw.q),
+                sol: String(raw.sol || ""),
+                diagram: raw.diagram || null,
+                hasDiagram: Boolean(raw.diagram),
+                ch: Number(raw.ch) === 2 ? 2 : 1,
+                topic: String(raw.topic || ""),
+                cols2: Boolean(raw.cols2),
+                state: meta.state || "base", // base | edited | custom | deleted
+                isCustom: Boolean(meta.isCustom),
+                raw
+            };
+
+            if (section === "TN") {
+                const opts = Array.isArray(raw.options) ? raw.options : [];
+                item.optionsRaw = opts.map((x) => String(x ?? ""));
+                item.options = item.optionsRaw.map(stripHtmlToPlain);
+                item.answer = Number.isInteger(Number(raw.answer)) ? Number(raw.answer) : 0;
+            } else if (section === "DS") {
+                const st = Array.isArray(raw.items) ? raw.items : Array.isArray(raw.statements) ? raw.statements : [];
+                item.itemsRaw = st.map((x) => String(x ?? ""));
+                item.items = item.itemsRaw.map(stripHtmlToPlain);
+                item.answers = Array.isArray(raw.answers) ? raw.answers.map(Boolean) : [false, false, false, false];
+            } else {
+                item.answerText = String(raw.displayAnswer ?? raw.answer ?? "");
+                item.answerRaw = raw.answer !== undefined && raw.answer !== null ? String(raw.answer) : "";
+            }
+            return item;
+        }
+
+        function rebuildMergedBank() {
+            const byKey = new Map();
+            baseQuestions.forEach((b) => byKey.set(b.key, b));
+
+            overrideMap.forEach((ov, key) => {
+                if (ov.action === "delete") {
+                    const base = byKey.get(key);
+                    if (base) {
+                        byKey.set(key, { ...base, state: "deleted", isCustom: false });
+                    }
+                } else if (ov.action === "upsert" && ov.data) {
+                    const isBase = byKey.has(key);
+                    const rec = normalizeItemRecord(ov.subject, ov.section, { ...ov.data, id: ov.questionId }, {
+                        state: isBase ? "edited" : "custom",
+                        isCustom: !isBase && Boolean(ov.isCustom !== false)
+                    });
+                    byKey.set(key, rec);
+                }
+            });
+
+            allQuestions = Array.from(byKey.values());
+            const active = allQuestions.filter((x) => x.state !== "deleted");
+
+            stTotal.textContent = active.length.toLocaleString("vi-VN");
+            stLs.textContent = active.filter((x) => x.subject === "lichsu_hk1").length.toLocaleString("vi-VN");
+            stTh.textContent = active.filter((x) => x.subject === "tinhoc_hk1").length.toLocaleString("vi-VN");
+            stToan.textContent = active.filter((x) => x.subject === "toan_ontap").length.toLocaleString("vi-VN");
+            stVl.textContent = active.filter((x) => x.subject === "vatly_ontap").length.toLocaleString("vi-VN");
+            stOverrides.textContent = overrideMap.size.toLocaleString("vi-VN");
+
+            rebuildSourceOptions();
+            applyFilters();
         }
 
         async function loadAllBanks(force = false) {
             if (banksLoaded && !force) return;
-            showError("");
+            showBanner("");
             reloadBtn.disabled = true;
-            resultSummary.textContent = "Đang tải dữ liệu từ 4 môn học...";
+            resultSummary.textContent = "Đang tải dữ liệu gốc & bản cập nhật trực tiếp...";
 
             try {
                 const bust = force ? `?t=${Date.now()}` : "";
-                const [lsRes, thRes] = await Promise.all([
+                const [lsRes, thRes, ovData] = await Promise.all([
                     fetch(`../../home/lichsu/testck1.html${bust}`),
                     fetch(`../../home/tinhoc/testck1.html${bust}`),
+                    callAdminApi("/api/giftcode/questions/admin-overrides"),
                     loadScriptOnce("../../home/toan/bank_ch12.js"),
                     loadScriptOnce("../../home/vatly/bank_vl12.js")
                 ]);
 
-                if (!lsRes.ok || !thRes.ok) {
-                    throw new Error("Không thể tải tệp đề Lịch sử hoặc Tin học.");
-                }
-
+                if (!lsRes.ok || !thRes.ok) throw new Error("Không thể tải tệp đề Lịch sử hoặc Tin học.");
                 const [lsHtml, thHtml] = await Promise.all([lsRes.text(), thRes.text()]);
                 const ls = parseHtmlBank(lsHtml, false);
                 const th = parseHtmlBank(thHtml, true);
 
                 const items = [];
+                ls.mcq.forEach((q) => items.push(normalizeItemRecord("lichsu_hk1", "TN", q)));
+                ls.tf.forEach((q) => items.push(normalizeItemRecord("lichsu_hk1", "DS", q)));
+                th.mcq.forEach((q) => items.push(normalizeItemRecord("tinhoc_hk1", "TN", q)));
+                th.tf.forEach((q) => items.push(normalizeItemRecord("tinhoc_hk1", "DS", q)));
+                [...(window.BANK_MCQ_CH1 || []), ...(window.BANK_MCQ_CH2 || [])].forEach((q) => items.push(normalizeItemRecord("toan_ontap", "TN", q)));
+                [...(window.BANK_TF_CH1 || []), ...(window.BANK_TF_CH2 || [])].forEach((q) => items.push(normalizeItemRecord("toan_ontap", "DS", q)));
+                [...(window.BANK_SA_CH1 || []), ...(window.BANK_SA_CH2 || [])].forEach((q) => items.push(normalizeItemRecord("toan_ontap", "TLN", q)));
+                (window.VL12_MCQ || []).forEach((q) => items.push(normalizeItemRecord("vatly_ontap", "TN", q)));
+                (window.VL12_TF || []).forEach((q) => items.push(normalizeItemRecord("vatly_ontap", "DS", q)));
+                (window.VL12_SA || []).forEach((q) => items.push(normalizeItemRecord("vatly_ontap", "TLN", q)));
 
-                ls.mcq.forEach((q) => items.push({
-                    subject: "lichsu_hk1",
-                    section: "TN",
-                    id: String(q.id || ""),
-                    source: String(q.source || "Đề Ôn - THPT Phạm Hùng 26-27"),
-                    extra: "",
-                    q: stripHtmlToPlain(q.q),
-                    options: (q.options || []).map(stripHtmlToPlain),
-                    answer: q.answer,
-                    hasDiagram: false,
-                    raw: q
-                }));
-                ls.tf.forEach((q) => items.push({
-                    subject: "lichsu_hk1",
-                    section: "DS",
-                    id: String(q.id || ""),
-                    source: String(q.source || "Đề Ôn - THPT Phạm Hùng 26-27"),
-                    extra: "",
-                    q: stripHtmlToPlain(q.q),
-                    items: (q.items || []).map(stripHtmlToPlain),
-                    answers: q.answers || [],
-                    hasDiagram: false,
-                    raw: q
-                }));
+                baseQuestions = items;
+                overrideMap = new Map();
+                (ovData.overrides || []).forEach((ov) => {
+                    if (ov && ov.key) overrideMap.set(ov.key, ov);
+                });
 
-                th.mcq.forEach((q) => items.push({
-                    subject: "tinhoc_hk1",
-                    section: "TN",
-                    id: String(q.id || ""),
-                    source: "Đề ÔT - Sở GD&ĐT Vĩnh Long 26-27",
-                    extra: "",
-                    q: stripHtmlToPlain(q.q),
-                    options: (q.options || []).map(stripHtmlToPlain),
-                    answer: q.answer,
-                    hasDiagram: false,
-                    raw: q
-                }));
-                th.tf.forEach((q) => items.push({
-                    subject: "tinhoc_hk1",
-                    section: "DS",
-                    id: String(q.id || ""),
-                    source: "Đề ÔT - Sở GD&ĐT Vĩnh Long 26-27",
-                    extra: "",
-                    q: stripHtmlToPlain(q.q),
-                    items: (q.items || []).map(stripHtmlToPlain),
-                    answers: q.answers || [],
-                    hasDiagram: false,
-                    raw: q
-                }));
-
-                const toanMcq = [...(window.BANK_MCQ_CH1 || []), ...(window.BANK_MCQ_CH2 || [])];
-                const toanTf = [...(window.BANK_TF_CH1 || []), ...(window.BANK_TF_CH2 || [])];
-                const toanSa = [...(window.BANK_SA_CH1 || []), ...(window.BANK_SA_CH2 || [])];
-                toanMcq.forEach((q) => items.push({
-                    subject: "toan_ontap",
-                    section: "TN",
-                    id: String(q.id || ""),
-                    source: formatToanSource(q.src),
-                    extra: q.ch ? `Chương ${q.ch}` : "",
-                    q: stripHtmlToPlain(q.q),
-                    options: (q.options || []).map(stripHtmlToPlain),
-                    answer: q.answer,
-                    hasDiagram: Boolean(q.diagram),
-                    raw: q
-                }));
-                toanTf.forEach((q) => items.push({
-                    subject: "toan_ontap",
-                    section: "DS",
-                    id: String(q.id || ""),
-                    source: formatToanSource(q.src),
-                    extra: q.ch ? `Chương ${q.ch}` : "",
-                    q: stripHtmlToPlain(q.q),
-                    items: (q.statements || []).map(stripHtmlToPlain),
-                    answers: q.answers || [],
-                    hasDiagram: Boolean(q.diagram),
-                    raw: q
-                }));
-                toanSa.forEach((q) => items.push({
-                    subject: "toan_ontap",
-                    section: "TLN",
-                    id: String(q.id || ""),
-                    source: formatToanSource(q.src),
-                    extra: q.ch ? `Chương ${q.ch}` : "",
-                    q: stripHtmlToPlain(q.q),
-                    answerText: String(q.displayAnswer ?? q.answer ?? ""),
-                    hasDiagram: Boolean(q.diagram),
-                    raw: q
-                }));
-
-                const vlMcq = window.VL12_MCQ || [];
-                const vlTf = window.VL12_TF || [];
-                const vlSa = window.VL12_SA || [];
-                vlMcq.forEach((q) => items.push({
-                    subject: "vatly_ontap",
-                    section: "TN",
-                    id: String(q.id || ""),
-                    source: formatVlSource(q.src),
-                    extra: q.topic ? String(q.topic) : "",
-                    q: stripHtmlToPlain(q.q),
-                    options: (q.options || []).map(stripHtmlToPlain),
-                    answer: q.answer,
-                    hasDiagram: Boolean(q.diagram),
-                    raw: q
-                }));
-                vlTf.forEach((q) => items.push({
-                    subject: "vatly_ontap",
-                    section: "DS",
-                    id: String(q.id || ""),
-                    source: formatVlSource(q.src),
-                    extra: q.topic ? String(q.topic) : "",
-                    q: stripHtmlToPlain(q.q),
-                    items: (q.statements || []).map(stripHtmlToPlain),
-                    answers: q.answers || [],
-                    hasDiagram: Boolean(q.diagram),
-                    raw: q
-                }));
-                vlSa.forEach((q) => items.push({
-                    subject: "vatly_ontap",
-                    section: "TLN",
-                    id: String(q.id || ""),
-                    source: formatVlSource(q.src),
-                    extra: q.topic ? String(q.topic) : "",
-                    q: stripHtmlToPlain(q.q),
-                    answerText: String(q.displayAnswer ?? q.answer ?? ""),
-                    hasDiagram: Boolean(q.diagram),
-                    raw: q
-                }));
-
-                allQuestions = items;
                 banksLoaded = true;
-
-                stTotal.textContent = items.length.toLocaleString("vi-VN");
-                stLs.textContent = (ls.mcq.length + ls.tf.length).toLocaleString("vi-VN");
-                stTh.textContent = (th.mcq.length + th.tf.length).toLocaleString("vi-VN");
-                stToan.textContent = (toanMcq.length + toanTf.length + toanSa.length).toLocaleString("vi-VN");
-                stVl.textContent = (vlMcq.length + vlTf.length + vlSa.length).toLocaleString("vi-VN");
-
-                rebuildSourceOptions();
-                applyFilters();
+                rebuildMergedBank();
+                handleDeepLinkEdit();
             } catch (err) {
-                showError(err.message || "Không thể tải ngân hàng câu hỏi.");
+                showBanner(err.message || "Không thể tải ngân hàng câu hỏi.", "error");
                 resultSummary.textContent = "Đã xảy ra lỗi khi tải dữ liệu.";
             } finally {
                 reloadBtn.disabled = false;
+            }
+        }
+
+        function handleDeepLinkEdit() {
+            const params = new URLSearchParams(window.location.search);
+            const editId = (params.get("edit") || "").trim();
+            const sub = (params.get("subject") || "").trim();
+            if (!editId) return;
+            const found = allQuestions.find((x) => x.id === editId && (!sub || x.subject === sub))
+                || allQuestions.find((x) => x.id === editId);
+            if (found) {
+                if (sub) filterSubject.value = sub;
+                filterSearch.value = editId;
+                applyFilters();
+                openEditModal(found);
+                history.replaceState(null, "", window.location.pathname);
             }
         }
 
@@ -933,39 +1453,36 @@
             const prev = filterSource.value;
             const sources = new Set();
             allQuestions.forEach((item) => {
-                if (sub === "all" || item.subject === sub) {
-                    if (item.source) sources.add(item.source);
-                }
+                if ((sub === "all" || item.subject === sub) && item.source) sources.add(item.source);
             });
             const sorted = Array.from(sources).sort((a, b) => a.localeCompare(b, "vi"));
             filterSource.innerHTML = `<option value="all">Tất cả nguồn đề (${sorted.length})</option>` +
                 sorted.map((s) => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
-            if (prev !== "all" && sources.has(prev)) {
-                filterSource.value = prev;
-            } else {
-                filterSource.value = "all";
-            }
+            filterSource.value = prev !== "all" && sources.has(prev) ? prev : "all";
+
+            const datalist = document.getElementById("source-suggestions");
+            if (datalist) datalist.innerHTML = sorted.map((s) => `<option value="${escapeHTML(s)}"></option>`).join("");
         }
 
         function applyFilters() {
             const sub = filterSubject.value;
             const sec = filterSection.value;
+            const state = filterState.value;
             const src = filterSource.value;
             const q = filterSearch.value.trim().toLowerCase();
 
             filteredQuestions = allQuestions.filter((item) => {
+                if (state === "active" && item.state === "deleted") return false;
+                if (state === "custom" && item.state !== "custom") return false;
+                if (state === "edited" && item.state !== "edited") return false;
+                if (state === "deleted" && item.state !== "deleted") return false;
                 if (sub !== "all" && item.subject !== sub) return false;
                 if (sec !== "all" && item.section !== sec) return false;
                 if (src !== "all" && item.source !== src) return false;
                 if (q) {
                     const hay = [
-                        item.id,
-                        item.source,
-                        item.extra,
-                        item.q,
-                        ...(item.options || []),
-                        ...(item.items || []),
-                        item.answerText || ""
+                        item.id, item.source, item.extra, item.q,
+                        ...(item.options || []), ...(item.items || []), item.answerText || ""
                     ].join(" ").toLowerCase();
                     if (!hay.includes(q)) return false;
                 }
@@ -976,10 +1493,7 @@
             const tn = filteredQuestions.filter((x) => x.section === "TN").length;
             const ds = filteredQuestions.filter((x) => x.section === "DS").length;
             const tln = filteredQuestions.filter((x) => x.section === "TLN").length;
-
-            resultSummary.textContent = `Hiển thị ${Math.min(visibleCount, filteredQuestions.length).toLocaleString("vi-VN")} / ${filteredQuestions.length.toLocaleString("vi-VN")} câu hỏi`;
             sectionSummary.textContent = `TN: ${tn} • ĐS: ${ds} • TLN: ${tln}`;
-
             renderList();
         }
 
@@ -987,8 +1501,16 @@
             const letters = ["A", "B", "C", "D"];
             const secClass = item.section === "TN" ? "sec-tn" : item.section === "DS" ? "sec-ds" : "sec-tln";
             const safeId = escapeHTML(item.id);
-            let answerHtml = "";
+            const stateClass = item.state !== "base" ? `state-${item.state}` : "";
+            const stateTag = item.state === "edited"
+                ? `<span class="tag st-edited">Đã sửa</span>`
+                : item.state === "custom"
+                    ? `<span class="tag st-custom">Thêm mới</span>`
+                    : item.state === "deleted"
+                        ? `<span class="tag st-deleted">Đã xoá</span>`
+                        : "";
 
+            let answerHtml = "";
             if (item.section === "TN") {
                 answerHtml = `<div class="q-options mcq">${(item.options || []).map((opt, i) =>
                     `<div class="q-opt${i === item.answer ? " correct" : ""}"><strong>${letters[i] || i + 1}.</strong> ${escapeHTML(opt)}</div>`
@@ -1003,25 +1525,29 @@
                 answerHtml = `<div class="q-answer-sa"><i class="fa-solid fa-check"></i> Đáp án: ${escapeHTML(item.answerText || "—")}</div>`;
             }
 
+            const hasBase = baseQuestions.some((b) => b.key === item.key);
             return `
-                <article class="q-card" data-qidx="${idx}">
+                <article class="q-card ${stateClass}" data-idx="${idx}">
                     <div class="q-top">
                         <div class="badge-row">
                             <span class="tag subject">${escapeHTML(SUBJECT_LABEL[item.subject] || item.subject)}</span>
                             <span class="tag ${secClass}">${escapeHTML(item.section === "DS" ? "ĐS" : item.section)}</span>
                             <span class="tag tag-id">
                                 <span>${safeId}</span>
-                                <button type="button" class="copy-id-btn" data-copy-id="${safeId}" title="Sao chép ID" aria-label="Sao chép ID">
-                                    <i class="fa-regular fa-copy"></i>
-                                </button>
+                                <button type="button" class="copy-id-btn" data-copy-id="${safeId}" title="Sao chép ID"><i class="fa-regular fa-copy"></i></button>
                             </span>
+                            ${stateTag}
                             ${item.source ? `<span class="tag">${escapeHTML(item.source)}</span>` : ""}
                             ${item.extra ? `<span class="tag">${escapeHTML(item.extra)}</span>` : ""}
                             ${item.hasDiagram ? `<span class="tag"><i class="fa-regular fa-image"></i> Có hình/SVG</span>` : ""}
                         </div>
-                        <button type="button" class="btn" data-copy-json="${idx}" style="padding:4px 9px; font-size:0.72rem;">
-                            <i class="fa-solid fa-code"></i> Sao chép JSON
-                        </button>
+                        <div class="q-actions">
+                            ${item.state !== "deleted" ? `<button type="button" class="btn btn-xs" data-act="edit"><i class="fa-solid fa-pen"></i> Sửa</button>` : ""}
+                            ${item.state === "deleted" && hasBase ? `<button type="button" class="btn btn-emerald btn-xs" data-act="restore"><i class="fa-solid fa-rotate-left"></i> Khôi phục</button>` : ""}
+                            ${item.state === "edited" && hasBase ? `<button type="button" class="btn btn-amber btn-xs" data-act="restore" title="Hoàn tác về bản gốc trong mã nguồn"><i class="fa-solid fa-rotate-left"></i> Bản gốc</button>` : ""}
+                            ${item.state !== "deleted" ? `<button type="button" class="btn btn-danger btn-xs" data-act="delete"><i class="fa-regular fa-trash-can"></i> ${item.isCustom ? "Xoá hẳn" : "Xoá"}</button>` : ""}
+                            <button type="button" class="btn btn-xs" data-copy-json="${idx}" title="Sao chép JSON"><i class="fa-solid fa-code"></i></button>
+                        </div>
                     </div>
                     <div class="q-stem">${escapeHTML(item.q)}</div>
                     ${answerHtml}
@@ -1033,6 +1559,7 @@
             if (!filteredQuestions.length) {
                 qListEl.innerHTML = `<div class="empty-state">Không tìm thấy câu hỏi nào phù hợp bộ lọc.</div>`;
                 loadMoreWrap.classList.add("hidden");
+                resultSummary.textContent = "0 câu hỏi phù hợp";
                 return;
             }
             const slice = filteredQuestions.slice(0, visibleCount);
@@ -1041,35 +1568,636 @@
             loadMoreWrap.classList.toggle("hidden", visibleCount >= filteredQuestions.length);
         }
 
-        async function copyTextSafe(text) {
-            if (navigator.clipboard && window.isSecureContext) {
-                try {
-                    await navigator.clipboard.writeText(text);
-                    return true;
-                } catch {}
-            }
-            try {
-                const ta = document.createElement("textarea");
-                ta.value = text;
-                ta.style.position = "fixed";
-                ta.style.opacity = "0";
-                document.body.appendChild(ta);
-                ta.select();
-                const ok = document.execCommand("copy");
-                document.body.removeChild(ta);
-                return ok;
-            } catch {
-                return false;
-            }
+        function generateNextId(subject, section, codeHint = "") {
+            const subPrefix = SUBJECT_PREFIX[subject] || "q";
+            const secPrefix = section === "DS" ? "ds" : section === "TLN" ? "tln" : "tn";
+            const code = slugCode(codeHint || (subject === "tinhoc_hk1" ? "otvl" : "otph"));
+            const prefix = `${subPrefix}_${code}_${secPrefix}`;
+            let maxN = 0;
+            allQuestions.forEach((q) => {
+                if (q.subject === subject && q.id.startsWith(prefix)) {
+                    const rest = q.id.slice(prefix.length);
+                    if (/^\d+$/.test(rest)) maxN = Math.max(maxN, Number(rest));
+                }
+            });
+            return `${prefix}${maxN + 1}`;
         }
 
+        // ===== Edit / Add Modal =====
+        const editModal = document.getElementById("edit-modal");
+        const edTitle = document.getElementById("edit-modal-title");
+        const edSubject = document.getElementById("ed-subject");
+        const edSection = document.getElementById("ed-section");
+        const edId = document.getElementById("ed-id");
+        const edSource = document.getElementById("ed-source");
+        const edExtra = document.getElementById("ed-extra");
+        const edExtraLabel = document.getElementById("ed-extra-label");
+        const edStem = document.getElementById("ed-stem");
+        const edDupWarn = document.getElementById("ed-dup-warn");
+        const edErr = document.getElementById("ed-err");
+        const edTnArea = document.getElementById("ed-tn-area");
+        const edDsArea = document.getElementById("ed-ds-area");
+        const edTlnArea = document.getElementById("ed-tln-area");
+        const edMathArea = document.getElementById("ed-math-area");
+        const edTlnAns = document.getElementById("ed-tln-ans");
+        const edTlnDisp = document.getElementById("ed-tln-disp");
+        const edSol = document.getElementById("ed-sol");
+        const edDiagram = document.getElementById("ed-diagram");
+        const editSaveBtn = document.getElementById("edit-save");
+
+        function syncEditSections() {
+            const sub = edSubject.value;
+            const allowsTln = sub === "toan_ontap" || sub === "vatly_ontap";
+            const tlnOpt = edSection.querySelector('option[value="TLN"]');
+            if (tlnOpt) tlnOpt.disabled = !allowsTln;
+            if (!allowsTln && edSection.value === "TLN") edSection.value = "TN";
+
+            const sec = edSection.value;
+            edTnArea.classList.toggle("hidden", sec !== "TN");
+            edDsArea.classList.toggle("hidden", sec !== "DS");
+            edTlnArea.classList.toggle("hidden", sec !== "TLN");
+            edMathArea.classList.toggle("hidden", !allowsTln);
+
+            if (sub === "toan_ontap") edExtraLabel.textContent = "Chương (1 hoặc 2)";
+            else if (sub === "vatly_ontap") edExtraLabel.textContent = "Chủ đề (tùy chọn)";
+            else edExtraLabel.textContent = "Mã nguồn để tạo ID (vd: otph, dt121)";
+        }
+
+        function syncTnRadios() {
+            editModal.querySelectorAll("[data-tn-ans]").forEach((btn) => {
+                btn.classList.toggle("active", Number(btn.dataset.tnAns) === editState.tnAns);
+            });
+        }
+
+        function syncDsToggles() {
+            const labels = ["a)", "b)", "c)", "d)"];
+            editModal.querySelectorAll("[data-ds-idx]").forEach((btn) => {
+                const i = Number(btn.dataset.dsIdx);
+                const val = Boolean(editState.dsAns[i]);
+                btn.textContent = `${labels[i]} ${val ? "ĐÚNG" : "SAI"}`;
+                btn.classList.toggle("active", val);
+                btn.classList.toggle("is-false", !val);
+            });
+        }
+
+        function checkStemDupLive() {
+            const norm = normalizeStem(edStem.value);
+            if (norm.length < 18) { edDupWarn.classList.add("hidden"); return; }
+            const matches = allQuestions.filter((q) =>
+                q.state !== "deleted" &&
+                q.subject === edSubject.value &&
+                q.id !== (editState.isEdit ? editState.origId : "") &&
+                (q.qNorm === norm || stemSimilarity(q.qNorm, norm) >= 0.85)
+            ).slice(0, 3);
+            if (!matches.length) { edDupWarn.classList.add("hidden"); return; }
+            edDupWarn.textContent = `Cảnh báo nghi trùng câu: ${matches.map((m) => `${m.id} (${m.q.slice(0, 58)}...)`).join(" • ")}`;
+            edDupWarn.classList.remove("hidden");
+        }
+
+        function openEditModal(item = null) {
+            edErr.classList.add("hidden");
+            edDupWarn.classList.add("hidden");
+
+            if (!item) {
+                const sub = filterSubject.value !== "all" ? filterSubject.value : "lichsu_hk1";
+                const sec = filterSection.value !== "all" ? filterSection.value : "TN";
+                editState = { isEdit: false, isCustom: true, origId: "", origSubject: "", tnAns: 0, dsAns: [true, true, false, false] };
+                edTitle.innerHTML = `<i class="fa-solid fa-plus" style="color:var(--emerald);"></i> Thêm câu hỏi mới`;
+                edSubject.value = sub;
+                edSubject.disabled = false;
+                edSection.value = sec;
+                edSection.disabled = false;
+                edId.disabled = false;
+                edSource.value = sub === "tinhoc_hk1" ? "Đề ÔT - Sở GD&ĐT Vĩnh Long 26-27" : "";
+                edExtra.value = sub === "toan_ontap" ? "1" : "";
+                edId.value = generateNextId(sub, sec, "");
+                edStem.value = "";
+                editModal.querySelectorAll(".js-tn-opt").forEach((el) => el.value = "");
+                editModal.querySelectorAll(".js-ds-item").forEach((el) => el.value = "");
+                edTlnAns.value = "";
+                edTlnDisp.value = "";
+                edSol.value = "";
+                edDiagram.value = "";
+            } else {
+                const hasBase = baseQuestions.some((b) => b.key === item.key);
+                editState = {
+                    isEdit: true,
+                    isCustom: !hasBase,
+                    origId: item.id,
+                    origSubject: item.subject,
+                    tnAns: item.answer || 0,
+                    dsAns: item.answers ? item.answers.slice(0, 4) : [true, true, false, false]
+                };
+                edTitle.innerHTML = `<i class="fa-solid fa-pen-to-square" style="color:var(--accent);"></i> Sửa câu hỏi: ${escapeHTML(item.id)}`;
+                edSubject.value = item.subject;
+                edSubject.disabled = true;
+                edSection.value = item.section;
+                edSection.disabled = true;
+                edId.value = item.id;
+                edId.disabled = true;
+                edSource.value = item.source || "";
+                edExtra.value = item.subject === "toan_ontap" ? String(item.ch || 1) : item.topic || "";
+                edStem.value = item.qRaw || item.q || "";
+                editModal.querySelectorAll(".js-tn-opt").forEach((el, i) => { el.value = item.optionsRaw?.[i] || ""; });
+                editModal.querySelectorAll(".js-ds-item").forEach((el, i) => { el.value = item.itemsRaw?.[i] || ""; });
+                edTlnAns.value = item.answerRaw || "";
+                edTlnDisp.value = item.answerText || "";
+                edSol.value = item.sol || "";
+                edDiagram.value = item.diagram || "";
+            }
+
+            syncEditSections();
+            syncTnRadios();
+            syncDsToggles();
+            editModal.classList.remove("hidden");
+        }
+
+        function closeEditModal() { editModal.classList.add("hidden"); }
+
+        edSubject.addEventListener("change", () => {
+            syncEditSections();
+            if (!editState.isEdit) edId.value = generateNextId(edSubject.value, edSection.value, edExtra.value);
+            checkStemDupLive();
+        });
+        edSection.addEventListener("change", () => {
+            syncEditSections();
+            if (!editState.isEdit) edId.value = generateNextId(edSubject.value, edSection.value, edExtra.value);
+        });
+        document.getElementById("btn-gen-id").addEventListener("click", () => {
+            if (!editState.isEdit) edId.value = generateNextId(edSubject.value, edSection.value, edExtra.value || edSource.value);
+        });
+        edStem.addEventListener("input", checkStemDupLive);
+        editModal.querySelectorAll("[data-tn-ans]").forEach((btn) => {
+            btn.addEventListener("click", () => { editState.tnAns = Number(btn.dataset.tnAns); syncTnRadios(); });
+        });
+        editModal.querySelectorAll("[data-ds-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const i = Number(btn.dataset.dsIdx);
+                editState.dsAns[i] = !editState.dsAns[i];
+                syncDsToggles();
+            });
+        });
+
+        editSaveBtn.addEventListener("click", async () => {
+            edErr.classList.add("hidden");
+            const subject = edSubject.value;
+            const section = edSection.value;
+            const questionId = edId.value.trim();
+            const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap";
+
+            const payloadData = {
+                id: questionId,
+                q: edStem.value.trim(),
+                ...(usesSrc ? { src: edSource.value.trim() } : { source: edSource.value.trim() })
+            };
+            if (subject === "toan_ontap") payloadData.ch = Number(edExtra.value) === 2 ? 2 : 1;
+            if (subject === "vatly_ontap" && edExtra.value.trim()) payloadData.topic = edExtra.value.trim();
+            if (usesSrc && edSol.value.trim()) payloadData.sol = edSol.value.trim();
+            if (usesSrc && edDiagram.value.trim()) payloadData.diagram = edDiagram.value.trim();
+
+            if (section === "TN") {
+                payloadData.options = Array.from(editModal.querySelectorAll(".js-tn-opt")).map((el) => el.value.trim());
+                payloadData.answer = editState.tnAns;
+            } else if (section === "DS") {
+                const arr = Array.from(editModal.querySelectorAll(".js-ds-item")).map((el) => el.value.trim());
+                if (usesSrc) payloadData.statements = arr; else payloadData.items = arr;
+                payloadData.answers = editState.dsAns.slice(0, 4);
+            } else {
+                payloadData.answer = edTlnAns.value.trim();
+                payloadData.displayAnswer = edTlnDisp.value.trim() || payloadData.answer;
+            }
+
+            editSaveBtn.disabled = true;
+            try {
+                const res = await callAdminApi("/api/giftcode/questions/save", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        subject,
+                        section,
+                        questionId,
+                        isCustom: editState.isCustom,
+                        data: payloadData
+                    })
+                });
+                overrideMap.set(res.override.key, res.override);
+                rebuildMergedBank();
+                closeEditModal();
+                showBanner(`Đã lưu câu "${questionId}". Thay đổi có hiệu lực ngay trên đề thi học sinh!`, "success");
+            } catch (err) {
+                edErr.textContent = err.message || "Không thể lưu câu hỏi.";
+                edErr.classList.remove("hidden");
+            } finally {
+                editSaveBtn.disabled = false;
+            }
+        });
+
+        document.getElementById("btn-add-q").addEventListener("click", () => openEditModal(null));
+        document.getElementById("edit-close").addEventListener("click", closeEditModal);
+        document.getElementById("edit-cancel").addEventListener("click", closeEditModal);
+
+        // ===== Bulk Import / Add Whole Exam =====
+        const importModal = document.getElementById("import-modal");
+        const impSubject = document.getElementById("imp-subject");
+        const impSource = document.getElementById("imp-source");
+        const impPrefix = document.getElementById("imp-prefix");
+        const impTextPane = document.getElementById("imp-text-pane");
+        const impJsonPane = document.getElementById("imp-json-pane");
+        const impRawText = document.getElementById("imp-raw-text");
+        const impAnsKey = document.getElementById("imp-ans-key");
+        const impRawJson = document.getElementById("imp-raw-json");
+        const impSummary = document.getElementById("imp-summary");
+        const impErr = document.getElementById("imp-err");
+        const impPreview = document.getElementById("imp-preview");
+        const impSubmitBtn = document.getElementById("imp-submit-btn");
+
+        importModal.querySelectorAll("[data-imp-mode]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                importMode = btn.dataset.impMode;
+                importModal.querySelectorAll("[data-imp-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+                impTextPane.classList.toggle("hidden", importMode !== "text");
+                impJsonPane.classList.toggle("hidden", importMode !== "json");
+            });
+        });
+
+        function parseAnswerKeyMap(keyText) {
+            const mcqMap = new Map();
+            const tfMap = new Map();
+            const s = String(keyText || "");
+            const tfRe = /(\d+)\s*[:.]?\s*([ĐDSđds](?:\s*[-,\/\s]\s*[ĐDSđds]){3})/g;
+            let m;
+            while ((m = tfRe.exec(s)) !== null) {
+                const toks = m[2].match(/[ĐDSđds]/g) || [];
+                if (toks.length === 4) tfMap.set(Number(m[1]), toks.map((t) => /đ|d/i.test(t)));
+            }
+            const mcqRe = /(\d+)\s*[.:)-]?\s*([A-D])\b/gi;
+            while ((m = mcqRe.exec(s)) !== null) {
+                const idx = "ABCD".indexOf(m[2].toUpperCase());
+                if (idx !== -1) mcqMap.set(Number(m[1]), idx);
+            }
+            return { mcqMap, tfMap };
+        }
+
+        function parseVietnameseExamText(text, keyText) {
+            const { mcqMap, tfMap } = parseAnswerKeyMap(keyText);
+            const cleaned = String(text || "").replace(/\r\n/g, "\n").trim();
+            if (!cleaned) return [];
+            const blocks = cleaned.split(/(?=^|\n)(?=(?:Câu|Bài)\s+\d+\s*[.:])/im).map((b) => b.trim()).filter(Boolean);
+            const out = [];
+
+            blocks.forEach((blk) => {
+                const headMatch = blk.match(/^(?:Câu|Bài)\s+(\d+)\s*[.:]\s*([\s\S]*)/i);
+                if (!headMatch) return;
+                const qNum = Number(headMatch[1]);
+                const body = headMatch[2].trim();
+
+                // Detect MCQ A/B/C/D
+                const optMatches = [...body.matchAll(/(?:^|\n|\s)(\*?\s*[A-D])\.\s*/g)];
+                const hasABCD = optMatches.length >= 4 &&
+                    optMatches.slice(-4).map((x) => x[1].replace(/[\s*]/g, "")).join("") === "ABCD";
+
+                if (hasABCD) {
+                    const last4 = optMatches.slice(-4);
+                    const stem = body.slice(0, last4[0].index).trim();
+                    const options = [];
+                    let ans = mcqMap.has(qNum) ? mcqMap.get(qNum) : 0;
+                    for (let i = 0; i < 4; i++) {
+                        const marker = last4[i][1];
+                        if (marker.includes("*")) ans = i;
+                        const start = last4[i].index + last4[i][0].length;
+                        const end = i < 3 ? last4[i + 1].index : body.length;
+                        options.push(body.slice(start, end).trim());
+                    }
+                    if (stem && options.every(Boolean)) {
+                        out.push({ section: "TN", qNum, q: stem, options, answer: ans });
+                    }
+                    return;
+                }
+
+                // Detect True/False a) b) c) d)
+                const dsMatches = [...body.matchAll(/(?:^|\n)\s*(\*?\s*[a-d])\)\s*/g)];
+                if (dsMatches.length >= 4 && dsMatches.slice(-4).map((x) => x[1].replace(/[\s*]/g, "")).join("") === "abcd") {
+                    const last4 = dsMatches.slice(-4);
+                    const stem = body.slice(0, last4[0].index).trim();
+                    const items = [];
+                    const answers = tfMap.has(qNum) ? tfMap.get(qNum) : [true, true, false, false];
+                    for (let i = 0; i < 4; i++) {
+                        if (last4[i][1].includes("*") && !tfMap.has(qNum)) answers[i] = true;
+                        const start = last4[i].index + last4[i][0].length;
+                        const end = i < 3 ? last4[i + 1].index : body.length;
+                        items.push(body.slice(start, end).trim());
+                    }
+                    if (stem && items.every(Boolean)) {
+                        out.push({ section: "DS", qNum, q: stem, items, answers });
+                    }
+                }
+            });
+            return out;
+        }
+
+        function renderImportPreview() {
+            const sub = impSubject.value;
+            const dupCount = parsedImportItems.filter((x) => x.dupOf).length;
+            const activeCount = parsedImportItems.filter((x) => x.selected).length;
+            impSummary.textContent = `Đã tách ${parsedImportItems.length} câu • Nghi trùng: ${dupCount} • Sẽ nhập: ${activeCount}`;
+            impSubmitBtn.disabled = activeCount === 0;
+
+            impPreview.innerHTML = parsedImportItems.map((it, idx) => {
+                const letters = ["A", "B", "C", "D"];
+                const ansText = it.section === "TN"
+                    ? `Đáp án: ${letters[it.answer] || "A"}`
+                    : it.section === "DS"
+                        ? `Đ/S: ${it.answers.map((v) => v ? "Đ" : "S").join("-")}`
+                        : `TLN: ${it.answer}`;
+                return `
+                    <div class="preview-item ${it.dupOf ? "is-dup" : ""}">
+                        <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <label style="display:flex; align-items:center; gap:7px; cursor:pointer; font-weight:700;">
+                                <input type="checkbox" data-imp-check="${idx}" ${it.selected ? "checked" : ""}>
+                                <span class="tag subject">${escapeHTML(it.section === "DS" ? "ĐS" : it.section)}</span>
+                                <span class="tag">${escapeHTML(it.questionId)}</span>
+                                <span class="tag sec-tn">${escapeHTML(ansText)}</span>
+                            </label>
+                            ${it.dupOf ? `<span class="tag st-deleted">Nghi trùng: ${escapeHTML(it.dupOf)}</span>` : `<span class="tag st-custom">Mới</span>`}
+                        </div>
+                        <div style="color:#e2e8f0; line-height:1.45;">${escapeHTML(it.q.slice(0, 220))}${it.q.length > 220 ? "..." : ""}</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("imp-parse-btn").addEventListener("click", () => {
+            impErr.classList.add("hidden");
+            const sub = impSubject.value;
+            const src = impSource.value.trim();
+            const prefix = slugCode(impPrefix.value.trim() || src || (sub === "tinhoc_hk1" ? "otvl" : "otph"));
+            const subPre = SUBJECT_PREFIX[sub] || "q";
+
+            let rawList = [];
+            try {
+                if (importMode === "text") {
+                    rawList = parseVietnameseExamText(impRawText.value, impAnsKey.value);
+                } else {
+                    const parsed = JSON.parse(impRawJson.value.trim());
+                    if (!Array.isArray(parsed)) throw new Error("JSON phải là một mảng [ ... ].");
+                    rawList = parsed.map((q) => {
+                        const sec = Array.isArray(q.items) || Array.isArray(q.statements)
+                            ? "DS"
+                            : Array.isArray(q.options)
+                                ? "TN"
+                                : "TLN";
+                        return { ...q, section: sec };
+                    });
+                }
+            } catch (err) {
+                impErr.textContent = err.message || "Không phân tích được dữ liệu đầu vào.";
+                impErr.classList.remove("hidden");
+                return;
+            }
+
+            if (!rawList.length) {
+                impErr.textContent = "Không nhận dạng được câu hỏi nào. Hãy kiểm tra lại định dạng Câu 1: ... A. ... B. ... C. ... D. ...";
+                impErr.classList.remove("hidden");
+                return;
+            }
+
+            const counters = { TN: 0, DS: 0, TLN: 0 };
+            const existingBySub = allQuestions.filter((x) => x.subject === sub && x.state !== "deleted");
+            const usedIds = new Set(allQuestions.filter((x) => x.subject === sub).map((x) => x.id));
+
+            parsedImportItems = rawList.slice(0, 100).map((r) => {
+                const sec = r.section;
+                const secCode = sec === "DS" ? "ds" : sec === "TLN" ? "tln" : "tn";
+                let qid = typeof r.id === "string" && r.id.trim() ? r.id.trim() : "";
+                if (!qid || usedIds.has(qid)) {
+                    let n = r.qNum || ++counters[sec];
+                    qid = `${subPre}_${prefix}_${secCode}${n}`;
+                    while (usedIds.has(qid)) {
+                        n++;
+                        qid = `${subPre}_${prefix}_${secCode}${n}`;
+                    }
+                }
+                usedIds.add(qid);
+
+                const norm = normalizeStem(r.q);
+                const dup = existingBySub.find((e) => e.qNorm === norm || stemSimilarity(e.qNorm, norm) >= 0.86);
+                const usesSrc = sub === "toan_ontap" || sub === "vatly_ontap";
+                const data = {
+                    id: qid,
+                    q: String(r.q || "").trim(),
+                    ...(usesSrc ? { src: String(r.src || r.source || src).trim() } : { source: String(r.source || r.src || src).trim() })
+                };
+                if (sub === "toan_ontap") data.ch = Number(r.ch) === 2 ? 2 : 1;
+                if (sub === "vatly_ontap" && r.topic) data.topic = String(r.topic);
+                if (sec === "TN") {
+                    data.options = r.options;
+                    data.answer = Number.isInteger(Number(r.answer)) ? Number(r.answer) : 0;
+                } else if (sec === "DS") {
+                    const st = r.items || r.statements || [];
+                    if (usesSrc) data.statements = st; else data.items = st;
+                    data.answers = (r.answers || [true, true, false, false]).map(Boolean);
+                } else {
+                    data.answer = r.answer ?? "";
+                    data.displayAnswer = String(r.displayAnswer ?? r.answer ?? "");
+                }
+                return {
+                    subject: sub,
+                    section: sec,
+                    questionId: qid,
+                    q: data.q,
+                    answer: data.answer,
+                    answers: data.answers,
+                    data,
+                    dupOf: dup ? dup.id : null,
+                    selected: !dup
+                };
+            });
+
+            renderImportPreview();
+        });
+
+        impPreview.addEventListener("change", (e) => {
+            const cb = e.target.closest("input[data-imp-check]");
+            if (!cb) return;
+            const idx = Number(cb.dataset.impCheck);
+            if (parsedImportItems[idx]) parsedImportItems[idx].selected = cb.checked;
+            const activeCount = parsedImportItems.filter((x) => x.selected).length;
+            const dupCount = parsedImportItems.filter((x) => x.dupOf).length;
+            impSummary.textContent = `Đã tách ${parsedImportItems.length} câu • Nghi trùng: ${dupCount} • Sẽ nhập: ${activeCount}`;
+            impSubmitBtn.disabled = activeCount === 0;
+        });
+
+        impSubmitBtn.addEventListener("click", async () => {
+            const chosen = parsedImportItems.filter((x) => x.selected);
+            if (!chosen.length) return;
+            impErr.classList.add("hidden");
+            impSubmitBtn.disabled = true;
+            try {
+                const res = await callAdminApi("/api/giftcode/questions/bulk-save", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        items: chosen.map((c) => ({
+                            subject: c.subject,
+                            section: c.section,
+                            questionId: c.questionId,
+                            isCustom: true,
+                            data: c.data
+                        }))
+                    })
+                });
+                (res.items || []).forEach((ov) => overrideMap.set(ov.key, ov));
+                rebuildMergedBank();
+                importModal.classList.add("hidden");
+                showBanner(`Đã nhập thành công ${res.saved} câu hỏi mới vào ngân hàng!`, "success");
+            } catch (err) {
+                impErr.textContent = err.message || "Không thể nhập hàng loạt.";
+                impErr.classList.remove("hidden");
+            } finally {
+                impSubmitBtn.disabled = false;
+            }
+        });
+
+        document.getElementById("btn-import").addEventListener("click", () => {
+            impErr.classList.add("hidden");
+            impSummary.textContent = "";
+            impPreview.innerHTML = "";
+            parsedImportItems = [];
+            impSubmitBtn.disabled = true;
+            if (filterSubject.value !== "all") impSubject.value = filterSubject.value;
+            importModal.classList.remove("hidden");
+        });
+        document.getElementById("imp-close").addEventListener("click", () => importModal.classList.add("hidden"));
+        document.getElementById("imp-cancel").addEventListener("click", () => importModal.classList.add("hidden"));
+
+        // ===== Duplicate Scanner Modal =====
+        const dupModal = document.getElementById("dup-modal");
+        const dupSubject = document.getElementById("dup-subject");
+        const dupMode = document.getElementById("dup-mode");
+        const dupSummary = document.getElementById("dup-summary");
+        const dupResults = document.getElementById("dup-results");
+
+        function runDuplicateScan() {
+            const sub = dupSubject.value;
+            const exact = dupMode.value === "exact";
+            const pool = allQuestions.filter((x) => x.state !== "deleted" && (sub === "all" || x.subject === sub));
+            const groups = [];
+
+            if (exact) {
+                const map = new Map();
+                pool.forEach((item) => {
+                    const key = `${item.subject}__${item.section}__${item.qNorm}`;
+                    if (!item.qNorm) return;
+                    if (!map.has(key)) map.set(key, []);
+                    map.get(key).push(item);
+                });
+                map.forEach((arr) => { if (arr.length > 1) groups.push(arr); });
+            } else {
+                const visited = new Set();
+                for (let i = 0; i < pool.length; i++) {
+                    if (visited.has(pool[i].key) || pool[i].qNorm.length < 18) continue;
+                    const group = [pool[i]];
+                    for (let j = i + 1; j < pool.length; j++) {
+                        if (visited.has(pool[j].key)) continue;
+                        if (pool[i].subject !== pool[j].subject || pool[i].section !== pool[j].section) continue;
+                        if (stemSimilarity(pool[i].qNorm, pool[j].qNorm) >= 0.82) {
+                            group.push(pool[j]);
+                            visited.add(pool[j].key);
+                        }
+                    }
+                    if (group.length > 1) groups.push(group);
+                }
+            }
+
+            dupSummary.textContent = groups.length
+                ? `Tìm thấy ${groups.length} nhóm nghi trùng nhau (${pool.length} câu đã quét).`
+                : `Tuyệt vời! Không phát hiện câu nào trùng (${pool.length} câu đã quét).`;
+
+            dupResults.innerHTML = groups.slice(0, 50).map((g, gi) => `
+                <div class="dup-group">
+                    <div style="font-size:0.78rem; font-weight:800; color:var(--amber);">Nhóm #${gi + 1} — ${g.length} câu giống nhau (${escapeHTML(SUBJECT_LABEL[g[0].subject])} • ${escapeHTML(g[0].section)})</div>
+                    ${g.map((it) => `
+                        <div class="dup-entry">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <div class="badge-row">
+                                    <span class="tag tag-id">${escapeHTML(it.id)}</span>
+                                    <span class="tag">${escapeHTML(it.source)}</span>
+                                </div>
+                                <div style="display:flex; gap:5px;">
+                                    <button type="button" class="btn btn-xs" data-dup-edit="${escapeHTML(it.key)}"><i class="fa-solid fa-pen"></i> Sửa</button>
+                                    <button type="button" class="btn btn-danger btn-xs" data-dup-del="${escapeHTML(it.key)}"><i class="fa-regular fa-trash-can"></i> Xoá câu này</button>
+                                </div>
+                            </div>
+                            <div style="color:#e2e8f0; line-height:1.4;">${escapeHTML(it.q.slice(0, 200))}${it.q.length > 200 ? "..." : ""}</div>
+                        </div>
+                    `).join("")}
+                </div>
+            `).join("");
+        }
+
+        document.getElementById("btn-scan-dup").addEventListener("click", () => {
+            dupSubject.value = filterSubject.value;
+            dupModal.classList.remove("hidden");
+            runDuplicateScan();
+        });
+        document.getElementById("dup-run-btn").addEventListener("click", runDuplicateScan);
+        document.getElementById("dup-close").addEventListener("click", () => dupModal.classList.add("hidden"));
+        document.getElementById("dup-done").addEventListener("click", () => dupModal.classList.add("hidden"));
+
+        dupResults.addEventListener("click", async (e) => {
+            const editBtn = e.target.closest("[data-dup-edit]");
+            if (editBtn) {
+                const it = allQuestions.find((x) => x.key === editBtn.dataset.dupEdit);
+                if (it) { dupModal.classList.add("hidden"); openEditModal(it); }
+                return;
+            }
+            const delBtn = e.target.closest("[data-dup-del]");
+            if (delBtn) {
+                const it = allQuestions.find((x) => x.key === delBtn.dataset.dupDel);
+                if (!it) return;
+                delBtn.disabled = true;
+                try {
+                    await deleteQuestionItem(it);
+                    runDuplicateScan();
+                } finally {
+                    delBtn.disabled = false;
+                }
+            }
+        });
+
+        // ===== Delete & Restore =====
+        async function deleteQuestionItem(item) {
+            const hasBase = baseQuestions.some((b) => b.key === item.key);
+            const hardDelete = !hasBase;
+            const res = await callAdminApi("/api/giftcode/questions/delete", {
+                method: "POST",
+                body: JSON.stringify({
+                    subject: item.subject,
+                    section: item.section,
+                    questionId: item.id,
+                    hardDelete
+                })
+            });
+            if (hardDelete) overrideMap.delete(item.key);
+            else overrideMap.set(res.override.key, res.override);
+            rebuildMergedBank();
+            showBanner(hardDelete ? `Đã xoá vĩnh viễn câu "${item.id}".` : `Đã ẩn câu "${item.id}" khỏi đề thi (có thể khôi phục bất cứ lúc nào).`, "success");
+        }
+
+        async function restoreQuestionItem(item) {
+            await callAdminApi("/api/giftcode/questions/restore", {
+                method: "POST",
+                body: JSON.stringify({ subject: item.subject, questionId: item.id })
+            });
+            overrideMap.delete(item.key);
+            rebuildMergedBank();
+            showBanner(`Đã khôi phục bản gốc của câu "${item.id}".`, "success");
+        }
+
+        // ===== List Events =====
         qListEl.addEventListener("click", async (e) => {
             const copyIdBtn = e.target.closest("button[data-copy-id]");
             if (copyIdBtn) {
                 const id = copyIdBtn.getAttribute("data-copy-id") || "";
-                if (!id) return;
-                const ok = await copyTextSafe(id);
-                if (ok) {
+                if (id && await copyTextSafe(id)) {
                     copyIdBtn.classList.add("copied");
                     copyIdBtn.innerHTML = `<i class="fa-solid fa-check"></i>`;
                     setTimeout(() => {
@@ -1082,30 +2210,54 @@
 
             const copyJsonBtn = e.target.closest("button[data-copy-json]");
             if (copyJsonBtn) {
-                const idx = Number(copyJsonBtn.getAttribute("data-copy-json"));
-                const item = filteredQuestions[idx];
-                if (!item) return;
-                const ok = await copyTextSafe(JSON.stringify(item.raw, null, 2));
-                if (ok) {
+                const item = filteredQuestions[Number(copyJsonBtn.getAttribute("data-copy-json"))];
+                if (item && await copyTextSafe(JSON.stringify(item.raw, null, 2))) {
                     const prev = copyJsonBtn.innerHTML;
-                    copyJsonBtn.innerHTML = `<i class="fa-solid fa-check"></i> Đã sao chép`;
-                    setTimeout(() => {
-                        copyJsonBtn.innerHTML = prev;
-                    }, 1400);
+                    copyJsonBtn.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                    setTimeout(() => { copyJsonBtn.innerHTML = prev; }, 1200);
                 }
+                return;
+            }
+
+            const actBtn = e.target.closest("button[data-act]");
+            if (!actBtn) return;
+            const card = actBtn.closest(".q-card");
+            const item = filteredQuestions[Number(card?.dataset?.idx)];
+            if (!item) return;
+
+            const act = actBtn.dataset.act;
+            if (act === "edit") {
+                openEditModal(item);
+                return;
+            }
+            actBtn.disabled = true;
+            showBanner("");
+            try {
+                if (act === "delete") await deleteQuestionItem(item);
+                else if (act === "restore") await restoreQuestionItem(item);
+            } catch (err) {
+                showBanner(err.message || "Thao tác thất bại.", "error");
+            } finally {
+                actBtn.disabled = false;
             }
         });
 
-        loadMoreBtn.addEventListener("click", () => {
-            visibleCount += PAGE_SIZE;
-            renderList();
+        // Export JSON backup
+        document.getElementById("btn-export").addEventListener("click", () => {
+            const payload = filteredQuestions.map((x) => x.raw);
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `beos-questions-${filterSubject.value}-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
         });
 
-        filterSubject.addEventListener("change", () => {
-            rebuildSourceOptions();
-            applyFilters();
-        });
+        loadMoreBtn.addEventListener("click", () => { visibleCount += PAGE_SIZE; renderList(); });
+        filterSubject.addEventListener("change", () => { rebuildSourceOptions(); applyFilters(); });
         filterSection.addEventListener("change", applyFilters);
+        filterState.addEventListener("change", applyFilters);
         filterSource.addEventListener("change", applyFilters);
         filterSearch.addEventListener("input", () => {
             clearTimeout(searchTimer);
@@ -1117,10 +2269,8 @@
             .catch(() => {})
             .finally(() => {
                 onAuthStateChanged(auth, async (user) => {
-                    if (!user) {
-                        showGate("login");
-                        return;
-                    }
+                    currentUser = user;
+                    if (!user) { showGate("login"); return; }
                     showGate("loading");
                     try {
                         const token = await user.getIdToken();

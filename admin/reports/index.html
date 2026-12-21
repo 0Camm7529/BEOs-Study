@@ -745,6 +745,7 @@
                         </div>
                         <div class="report-controls">
                             <input type="text" class="admin-note-input" maxlength="300" placeholder="Ghi chú admin..." value="${escapeHTML(r.adminNote || "")}">
+                            ${r.questionId ? `<a class="btn" href="../questions/index.html?subject=${encodeURIComponent(r.subject || "")}&edit=${encodeURIComponent(r.questionId)}"><i class="fa-solid fa-pen-to-square"></i> Sửa câu hỏi</a>` : ""}
                             ${st !== "resolved" ? `<button type="button" class="btn btn-emerald" data-act="resolved"><i class="fa-solid fa-check"></i> Đã xử lý</button>` : ""}
                             ${st !== "dismissed" ? `<button type="button" class="btn btn-amber" data-act="dismissed"><i class="fa-solid fa-minus"></i> Bỏ qua</button>` : ""}
                             ${st !== "pending" ? `<button type="button" class="btn" data-act="pending"><i class="fa-solid fa-rotate-left"></i> Mở lại</button>` : ""}
