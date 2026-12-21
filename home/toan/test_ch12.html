@@ -598,7 +598,7 @@
             }
         }
     </style>
-    <script src="/public/bank-sync.js?v=1"></script>
+    <script src="/public/bank-sync.js?v=2"></script>
 </head>
 <body>
 
@@ -782,9 +782,12 @@
         }
 
         function generateExam() {
+            const pickPool = (key, arr, n) => window.BEOS_PICK_FAIR
+                ? window.BEOS_PICK_FAIR(key, arr, n, { cooldown: 3 })
+                : shuffleArray(arr).slice(0, n);
             const pickedMcq = shuffleArray([
-                ...shuffleArray(BANK_MCQ_CH1).slice(0, NUM_MCQ_CH1),
-                ...shuffleArray(BANK_MCQ_CH2).slice(0, NUM_MCQ_CH2)
+                ...pickPool('toan_mcq_ch1', BANK_MCQ_CH1, NUM_MCQ_CH1),
+                ...pickPool('toan_mcq_ch2', BANK_MCQ_CH2, NUM_MCQ_CH2)
             ]);
             currentMcq = pickedMcq.map(item => {
                 const indexed = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
@@ -796,12 +799,12 @@
                 };
             });
             currentTf = shuffleArray([
-                ...shuffleArray(BANK_TF_CH1).slice(0, NUM_TF_CH1),
-                ...shuffleArray(BANK_TF_CH2).slice(0, NUM_TF_CH2)
+                ...pickPool('toan_tf_ch1', BANK_TF_CH1, NUM_TF_CH1),
+                ...pickPool('toan_tf_ch2', BANK_TF_CH2, NUM_TF_CH2)
             ]);
             currentSa = shuffleArray([
-                ...shuffleArray(BANK_SA_CH1).slice(0, NUM_SA_CH1),
-                ...shuffleArray(BANK_SA_CH2).slice(0, NUM_SA_CH2)
+                ...pickPool('toan_sa_ch1', BANK_SA_CH1, NUM_SA_CH1),
+                ...pickPool('toan_sa_ch2', BANK_SA_CH2, NUM_SA_CH2)
             ]);
 
             ansMcq = new Array(currentMcq.length).fill(null);

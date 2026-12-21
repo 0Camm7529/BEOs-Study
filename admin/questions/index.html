@@ -786,6 +786,84 @@
             font-size: 0.75rem;
             color: var(--text-muted);
         }
+
+        .collapsed-list-box {
+            padding: 20px 18px;
+            border-radius: 14px;
+            border: 1px dashed var(--border-strong);
+            background: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .txt-dropzone {
+            border: 1.5px dashed var(--border-strong);
+            background: var(--bg-inner);
+            border-radius: 12px;
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            transition: border-color 0.15s ease, background 0.15s ease;
+            cursor: pointer;
+        }
+
+        .txt-dropzone:hover,
+        .txt-dropzone.is-drag {
+            border-color: var(--emerald);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .txt-drop-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .txt-drop-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--emerald-bg);
+            border: 1px solid var(--emerald-border);
+            color: var(--emerald);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+
+        .txt-drop-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .txt-drop-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .txt-file-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: var(--emerald);
+            font-weight: 700;
+            flex-wrap: wrap;
+        }
     </style>
 </head>
 <body>
@@ -906,11 +984,23 @@
             </section>
 
             <div class="result-bar">
-                <span id="result-summary">Đang tải ngân hàng câu hỏi...</span>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span id="result-summary">Đang tải ngân hàng câu hỏi...</span>
+                    <button type="button" id="toggle-list-btn" class="btn btn-xs" aria-expanded="false">
+                        <i class="fa-regular fa-eye"></i><span>Hiện danh sách</span>
+                    </button>
+                </div>
                 <span id="section-summary"></span>
             </div>
 
-            <section id="q-list" class="q-list"></section>
+            <div id="q-list-collapsed" class="collapsed-list-box">
+                <span><i class="fa-regular fa-eye-slash" style="margin-right:6px;"></i>Danh sách đề &amp; câu hỏi đang được ẩn mặc định để gọn giao diện. Bấm <strong>Hiện danh sách</strong> hoặc gõ vào ô tìm kiếm để mở.</span>
+                <button type="button" id="toggle-list-btn-2" class="btn btn-primary btn-xs">
+                    <i class="fa-regular fa-eye"></i><span>Hiện danh sách</span>
+                </button>
+            </div>
+
+            <section id="q-list" class="q-list hidden"></section>
 
             <div id="load-more-wrap" class="load-more-wrap hidden">
                 <button type="button" id="load-more-btn" class="btn btn-primary">
@@ -1081,6 +1171,25 @@
                 </div>
 
                 <div id="imp-text-pane" style="display:flex; flex-direction:column; gap:10px;">
+                    <div id="imp-txt-dropzone" class="txt-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả file .txt">
+                        <div class="txt-drop-main">
+                            <span class="txt-drop-icon"><i class="fa-solid fa-file-arrow-up"></i></span>
+                            <div class="txt-drop-text">
+                                <strong>Nhập trực tiếp file .txt (bấm chọn hoặc kéo thả vào đây)</strong>
+                                <span class="txt-drop-sub">Hỗ trợ chọn 1 hoặc nhiều file <code>.txt</code> chuẩn UTF-8 — tự đọc tên trường, mã đề, đáp án và kiểm tra trùng.</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <button type="button" class="btn btn-emerald btn-xs" id="imp-txt-pick-btn">
+                                <i class="fa-solid fa-folder-open"></i><span>Chọn file .txt</span>
+                            </button>
+                            <button type="button" class="btn btn-danger btn-xs hidden" id="imp-txt-clear-btn">
+                                <i class="fa-solid fa-xmark"></i><span>Bỏ</span>
+                            </button>
+                        </div>
+                        <input type="file" id="imp-txt-file" accept=".txt,text/plain" multiple class="hidden">
+                    </div>
+                    <div id="imp-txt-meta" class="txt-file-meta hidden"></div>
                     <div class="field">
                         <label for="imp-raw-text">Nội dung đề — hỗ trợ định dạng <code>#TN / #DS / #DA</code> có dấu <code>|</code> (tự nhận tên trường &amp; mã đề) HOẶC định dạng <code>Câu 1: ... A. ... B. ... C. ... D. ...</code></label>
                         <textarea id="imp-raw-text" rows="8" placeholder="THPT Lê Hồng Phong - Đăk Lăk&#10;&#10;=== MÃ ĐỀ 2121 ===&#10;#TN&#10;1. Câu hỏi... | A. ... | B. ... | C. ... | D. ...&#10;#DS&#10;1. Đoạn tư liệu... | a) ... | b) ... | c) ... | d) ...&#10;#DA&#10;TN: 1B 2A 3C ...&#10;DS: 1DSDD 2SSDD ..."></textarea>
@@ -1230,7 +1339,11 @@
         const reloadBtn = document.getElementById("reload-btn");
         const resultSummary = document.getElementById("result-summary");
         const sectionSummary = document.getElementById("section-summary");
+        let isListVisible = false;
         const qListEl = document.getElementById("q-list");
+        const qListCollapsed = document.getElementById("q-list-collapsed");
+        const toggleListBtn = document.getElementById("toggle-list-btn");
+        const toggleListBtn2 = document.getElementById("toggle-list-btn-2");
         const loadMoreWrap = document.getElementById("load-more-wrap");
         const loadMoreBtn = document.getElementById("load-more-btn");
 
@@ -1576,6 +1689,7 @@
             if (found) {
                 if (sub) filterSubject.value = sub;
                 filterSearch.value = editId;
+                setListVisible(true, false);
                 applyFilters();
                 openEditModal(found);
                 history.replaceState(null, "", window.location.pathname);
@@ -1690,7 +1804,31 @@
             `;
         }
 
+        function setListVisible(show, rerender = true) {
+            isListVisible = Boolean(show);
+            qListEl.classList.toggle("hidden", !isListVisible);
+            qListCollapsed.classList.toggle("hidden", isListVisible);
+            if (toggleListBtn) {
+                toggleListBtn.setAttribute("aria-expanded", String(isListVisible));
+                toggleListBtn.innerHTML = isListVisible
+                    ? `<i class="fa-regular fa-eye-slash"></i><span>Ẩn danh sách</span>`
+                    : `<i class="fa-regular fa-eye"></i><span>Hiện danh sách</span>`;
+            }
+            if (rerender) renderList();
+        }
+
         function renderList() {
+            if (!isListVisible) {
+                qListEl.classList.add("hidden");
+                qListCollapsed.classList.remove("hidden");
+                loadMoreWrap.classList.add("hidden");
+                resultSummary.textContent = filteredQuestions.length
+                    ? `${filteredQuestions.length.toLocaleString("vi-VN")} câu hỏi (đang ẩn)`
+                    : "0 câu hỏi phù hợp (đang ẩn)";
+                return;
+            }
+            qListEl.classList.remove("hidden");
+            qListCollapsed.classList.add("hidden");
             if (!filteredQuestions.length) {
                 qListEl.innerHTML = `<div class="empty-state">Không tìm thấy câu hỏi nào phù hợp bộ lọc.</div>`;
                 loadMoreWrap.classList.add("hidden");
@@ -2270,12 +2408,85 @@
             }).join("");
         }
 
-        document.getElementById("imp-parse-btn").addEventListener("click", () => {
+        const impTxtDropzone = document.getElementById("imp-txt-dropzone");
+        const impTxtFile = document.getElementById("imp-txt-file");
+        const impTxtPickBtn = document.getElementById("imp-txt-pick-btn");
+        const impTxtClearBtn = document.getElementById("imp-txt-clear-btn");
+        const impTxtMeta = document.getElementById("imp-txt-meta");
+
+        function resetTxtFileUi() {
+            impTxtFile.value = "";
+            impTxtMeta.textContent = "";
+            impTxtMeta.classList.add("hidden");
+            impTxtClearBtn.classList.add("hidden");
+        }
+
+        function buildParsedPreview(rawList, defaultSrc, defaultPrefix) {
+            const sub = impSubject.value;
+            const subPre = SUBJECT_PREFIX[sub] || "q";
+            const counters = { TN: 0, DS: 0, TLN: 0 };
+            const existingBySub = allQuestions.filter((x) => x.subject === sub && x.state !== "deleted");
+            const usedIds = new Set(allQuestions.filter((x) => x.subject === sub).map((x) => x.id));
+            const fallbackPrefix = slugCode(defaultPrefix || defaultSrc || (sub === "tinhoc_hk1" ? "otvl" : "otph"));
+
+            parsedImportItems = rawList.slice(0, 100).map((r) => {
+                const sec = r.section;
+                const secCode = sec === "DS" ? "ds" : sec === "TLN" ? "tln" : "tn";
+                const itemSrc = String(r.src || r.source || r._src || defaultSrc || "").trim();
+                const itemPrefix = slugCode(r._prefix || fallbackPrefix);
+                let qid = typeof r.id === "string" && r.id.trim() ? r.id.trim() : "";
+                if (!qid || usedIds.has(qid)) {
+                    let n = r.qNum || ++counters[sec];
+                    qid = `${subPre}_${itemPrefix}_${secCode}${n}`;
+                    while (usedIds.has(qid)) {
+                        n++;
+                        qid = `${subPre}_${itemPrefix}_${secCode}${n}`;
+                    }
+                }
+                usedIds.add(qid);
+
+                const norm = normalizeStem(r.q);
+                const dup = existingBySub.find((e) => e.qNorm === norm || stemSimilarity(e.qNorm, norm) >= 0.86);
+                const usesSrc = sub === "toan_ontap" || sub === "vatly_ontap";
+                const data = {
+                    id: qid,
+                    q: String(r.q || "").trim(),
+                    ...(usesSrc ? { src: itemSrc } : { source: itemSrc })
+                };
+                if (sub === "toan_ontap") data.ch = Number(r.ch) === 2 ? 2 : 1;
+                if (sub === "vatly_ontap" && r.topic) data.topic = String(r.topic);
+                if (sec === "TN") {
+                    data.options = r.options;
+                    data.answer = Number.isInteger(Number(r.answer)) ? Number(r.answer) : 0;
+                } else if (sec === "DS") {
+                    const st = r.items || r.statements || [];
+                    if (usesSrc) data.statements = st; else data.items = st;
+                    data.answers = (r.answers || [true, true, false, false]).map(Boolean);
+                } else {
+                    data.answer = r.answer ?? "";
+                    data.displayAnswer = String(r.displayAnswer ?? r.answer ?? "");
+                }
+                return {
+                    subject: sub,
+                    section: sec,
+                    questionId: qid,
+                    q: data.q,
+                    answer: data.answer,
+                    answers: data.answers,
+                    data,
+                    dupOf: dup ? dup.id : null,
+                    selected: !dup
+                };
+            });
+
+            renderImportPreview();
+        }
+
+        function runParseFromInputs() {
             impErr.classList.add("hidden");
             const sub = impSubject.value;
             let src = impSource.value.trim();
             let rawPrefix = impPrefix.value.trim();
-            const subPre = SUBJECT_PREFIX[sub] || "q";
 
             let rawList = [];
             try {
@@ -2314,62 +2525,109 @@
                 return;
             }
 
-            const prefix = slugCode(rawPrefix || src || (sub === "tinhoc_hk1" ? "otvl" : "otph"));
+            buildParsedPreview(rawList, src, rawPrefix || src || (sub === "tinhoc_hk1" ? "otvl" : "otph"));
+        }
 
-            const counters = { TN: 0, DS: 0, TLN: 0 };
-            const existingBySub = allQuestions.filter((x) => x.subject === sub && x.state !== "deleted");
-            const usedIds = new Set(allQuestions.filter((x) => x.subject === sub).map((x) => x.id));
+        async function handleTxtFiles(fileList) {
+            const files = Array.from(fileList || []).filter((f) =>
+                /\.txt$/i.test(f.name) || /^text\/plain/i.test(f.type || "")
+            );
+            if (!files.length) {
+                impErr.textContent = "Vui lòng chọn đúng file văn bản định dạng .txt.";
+                impErr.classList.remove("hidden");
+                return;
+            }
+            impErr.classList.add("hidden");
+            // Switch to text tab automatically if user dropped a .txt while on JSON tab
+            if (importMode !== "text") {
+                const txtTab = importModal.querySelector('[data-imp-mode="text"]');
+                if (txtTab) txtTab.click();
+            }
 
-            parsedImportItems = rawList.slice(0, 100).map((r) => {
-                const sec = r.section;
-                const secCode = sec === "DS" ? "ds" : sec === "TLN" ? "tln" : "tn";
-                let qid = typeof r.id === "string" && r.id.trim() ? r.id.trim() : "";
-                if (!qid || usedIds.has(qid)) {
-                    let n = r.qNum || ++counters[sec];
-                    qid = `${subPre}_${prefix}_${secCode}${n}`;
-                    while (usedIds.has(qid)) {
-                        n++;
-                        qid = `${subPre}_${prefix}_${secCode}${n}`;
+            try {
+                const contents = await Promise.all(files.map(async (f) => {
+                    const raw = await f.text();
+                    return { name: f.name, size: f.size, text: raw.replace(/^\uFEFF/, "") };
+                }));
+
+                const totalKB = Math.max(1, Math.round(contents.reduce((s, c) => s + c.size, 0) / 1024));
+                impTxtMeta.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>Đã tải ${contents.length} file: ${escapeHTML(contents.map((c) => c.name).join(", "))} (~${totalKB} KB)</span>`;
+                impTxtMeta.classList.remove("hidden");
+                impTxtClearBtn.classList.remove("hidden");
+
+                if (contents.length === 1) {
+                    impRawText.value = contents[0].text;
+                    impSource.value = "";
+                    impPrefix.value = "";
+                    runParseFromInputs();
+                } else {
+                    const mergedRaw = [];
+                    const detectedLabels = [];
+                    contents.forEach((c) => {
+                        const res = parseVietnameseExamText(c.text, impAnsKey.value);
+                        if (res.detectedSource) detectedLabels.push(res.detectedSource);
+                        res.items.forEach((it) => {
+                            mergedRaw.push({
+                                ...it,
+                                _src: res.detectedSource || impSource.value.trim() || c.name.replace(/\.txt$/i, ""),
+                                _prefix: res.detectedPrefix || impPrefix.value.trim() || slugCode(c.name.replace(/\.txt$/i, ""))
+                            });
+                        });
+                    });
+                    impRawText.value = contents.map((c) => `/* ${c.name} */\n${c.text.trim()}`).join("\n\n");
+                    if (!mergedRaw.length) {
+                        impErr.textContent = "Không nhận dạng được câu hỏi nào trong các file .txt vừa chọn.";
+                        impErr.classList.remove("hidden");
+                        return;
+                    }
+                    impSource.value = detectedLabels.length === 1 ? detectedLabels[0] : "";
+                    impPrefix.value = "";
+                    buildParsedPreview(mergedRaw, impSource.value.trim(), impPrefix.value.trim());
+                    if (mergedRaw.length > 100) {
+                        impSummary.textContent += ` (giới hạn 100/${mergedRaw.length} câu mỗi lần nhập)`;
                     }
                 }
-                usedIds.add(qid);
+            } catch (err) {
+                impErr.textContent = err.message || "Không thể đọc file .txt.";
+                impErr.classList.remove("hidden");
+            } finally {
+                impTxtFile.value = "";
+            }
+        }
 
-                const norm = normalizeStem(r.q);
-                const dup = existingBySub.find((e) => e.qNorm === norm || stemSimilarity(e.qNorm, norm) >= 0.86);
-                const usesSrc = sub === "toan_ontap" || sub === "vatly_ontap";
-                const data = {
-                    id: qid,
-                    q: String(r.q || "").trim(),
-                    ...(usesSrc ? { src: String(r.src || r.source || src).trim() } : { source: String(r.source || r.src || src).trim() })
-                };
-                if (sub === "toan_ontap") data.ch = Number(r.ch) === 2 ? 2 : 1;
-                if (sub === "vatly_ontap" && r.topic) data.topic = String(r.topic);
-                if (sec === "TN") {
-                    data.options = r.options;
-                    data.answer = Number.isInteger(Number(r.answer)) ? Number(r.answer) : 0;
-                } else if (sec === "DS") {
-                    const st = r.items || r.statements || [];
-                    if (usesSrc) data.statements = st; else data.items = st;
-                    data.answers = (r.answers || [true, true, false, false]).map(Boolean);
-                } else {
-                    data.answer = r.answer ?? "";
-                    data.displayAnswer = String(r.displayAnswer ?? r.answer ?? "");
-                }
-                return {
-                    subject: sub,
-                    section: sec,
-                    questionId: qid,
-                    q: data.q,
-                    answer: data.answer,
-                    answers: data.answers,
-                    data,
-                    dupOf: dup ? dup.id : null,
-                    selected: !dup
-                };
-            });
-
-            renderImportPreview();
+        impTxtPickBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            impTxtFile.click();
         });
+        impTxtDropzone.addEventListener("click", () => impTxtFile.click());
+        impTxtDropzone.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); impTxtFile.click(); }
+        });
+        impTxtClearBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            resetTxtFileUi();
+        });
+        impTxtFile.addEventListener("change", () => handleTxtFiles(impTxtFile.files));
+        ["dragenter", "dragover"].forEach((evt) => {
+            impTxtDropzone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                impTxtDropzone.classList.add("is-drag");
+            });
+        });
+        ["dragleave", "drop"].forEach((evt) => {
+            impTxtDropzone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                impTxtDropzone.classList.remove("is-drag");
+            });
+        });
+        impTxtDropzone.addEventListener("drop", (e) => {
+            const files = e.dataTransfer?.files;
+            if (files && files.length) handleTxtFiles(files);
+        });
+
+        document.getElementById("imp-parse-btn").addEventListener("click", runParseFromInputs);
 
         impPreview.addEventListener("change", (e) => {
             const cb = e.target.closest("input[data-imp-check]");
@@ -2418,6 +2676,7 @@
             impPreview.innerHTML = "";
             parsedImportItems = [];
             impSubmitBtn.disabled = true;
+            resetTxtFileUi();
             if (filterSubject.value !== "all") impSubject.value = filterSubject.value;
             importModal.classList.remove("hidden");
         });
@@ -2610,6 +2869,8 @@
             URL.revokeObjectURL(url);
         });
 
+        toggleListBtn.addEventListener("click", () => setListVisible(!isListVisible));
+        toggleListBtn2.addEventListener("click", () => setListVisible(true));
         loadMoreBtn.addEventListener("click", () => { visibleCount += PAGE_SIZE; renderList(); });
         filterSubject.addEventListener("change", () => { rebuildSourceOptions(); applyFilters(); });
         filterSection.addEventListener("change", applyFilters);
@@ -2617,7 +2878,10 @@
         filterSource.addEventListener("change", applyFilters);
         filterSearch.addEventListener("input", () => {
             clearTimeout(searchTimer);
-            searchTimer = setTimeout(applyFilters, 220);
+            searchTimer = setTimeout(() => {
+                if (filterSearch.value.trim() && !isListVisible) setListVisible(true, false);
+                applyFilters();
+            }, 220);
         });
         reloadBtn.addEventListener("click", () => loadAllBanks(true));
 

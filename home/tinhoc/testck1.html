@@ -778,7 +778,7 @@
         }
         .q-img { display: block; max-width: 100%; height: auto; margin: 10px auto 4px; border-radius: 10px; border: 1px solid rgba(96, 165, 250, 0.28); background: #fff; }
     </style>
-    <script src="/public/bank-sync.js?v=1"></script>
+    <script src="/public/bank-sync.js?v=2"></script>
 </head>
 <body>
 
@@ -1021,7 +1021,10 @@
         window.addEventListener('resize', () => placePalette());
 
         function generateExam() {
-            currentMcq = shuffleArray(BANK_MCQ).slice(0, NUM_MCQ).map(item => {
+            const pickMcq = window.BEOS_PICK_FAIR
+                ? window.BEOS_PICK_FAIR('tinhoc_mcq', BANK_MCQ, NUM_MCQ, { cooldown: 3 })
+                : shuffleArray(BANK_MCQ).slice(0, NUM_MCQ);
+            currentMcq = pickMcq.map(item => {
                 const indexed = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
                 const shuffledOpts = shuffleArray(indexed);
                 return {
@@ -1032,7 +1035,10 @@
                 };
             });
 
-            currentTf = shuffleArray(BANK_TF).slice(0, NUM_TF).map(item => ({
+            const pickTf = window.BEOS_PICK_FAIR
+                ? window.BEOS_PICK_FAIR('tinhoc_tf', BANK_TF, NUM_TF, { cooldown: 3 })
+                : shuffleArray(BANK_TF).slice(0, NUM_TF);
+            currentTf = pickTf.map(item => ({
                 origId: item.id,
                 q: item.q,
                 items: item.items.slice(),

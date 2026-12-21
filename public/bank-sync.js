@@ -206,6 +206,98 @@
         }
     };
 
+    function fyShuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = a[i];
+            a[i] = a[j];
+            a[j] = tmp;
+        }
+        return a;
+    }
+
+    function readFairState(storageKey) {
+        try {
+            const raw = localStorage.getItem(storageKey);
+            if (!raw) return { examNo: 0, stats: {} };
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") return { examNo: 0, stats: {} };
+            return {
+                examNo: Number.isInteger(Number(parsed.examNo)) ? Math.max(0, Number(parsed.examNo)) : 0,
+                stats: parsed.stats && typeof parsed.stats === "object" ? parsed.stats : {}
+            };
+        } catch {
+            return { examNo: 0, stats: {} };
+        }
+    }
+
+    function writeFairState(storageKey, state) {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(state));
+        } catch {}
+    }
+
+    /**
+     * Picks `count` questions from `bank` with:
+     * 1) No repeats from the previous `cooldown` exams (default 3) whenever mathematically possible.
+     * 2) Even cycle coverage across the entire bank (max appearances - min appearances <= 1).
+     */
+    window.BEOS_PICK_FAIR = function (poolKey, bank, count, options) {
+        if (!Array.isArray(bank) || !bank.length || count <= 0) return [];
+        const take = Math.min(count, bank.length);
+        const cooldown = Math.max(0, Number.isInteger(Number(options && options.cooldown)) ? Number(options.cooldown) : 3);
+        const storageKey = `beos_fair_pool_v1:${poolKey}`;
+
+        const validItems = bank.map((item, idx) => ({
+            item,
+            id: String((item && item.id) || `idx_${idx}`)
+        }));
+
+        const state = readFairState(storageKey);
+        const nextExam = state.examNo + 1;
+        const prevStats = state.stats || {};
+
+        const validIdSet = new Set();
+        const eligible = [];
+        const cooled = [];
+
+        // Randomize first so ties within the same count / recency are strictly uniform
+        fyShuffle(validItems).forEach((entry) => {
+            validIdSet.add(entry.id);
+            const rec = prevStats[entry.id];
+            const c = rec && Number.isFinite(Number(rec.c)) ? Math.max(0, Number(rec.c)) : 0;
+            const l = rec && Number.isFinite(Number(rec.l)) ? Math.max(0, Number(rec.l)) : 0;
+            const blocked = l > 0 && (nextExam - l) <= cooldown;
+            const row = { item: entry.item, id: entry.id, c, l };
+            if (blocked) cooled.push(row);
+            else eligible.push(row);
+        });
+
+        // Eligible (not seen in last 3 exams): pick lowest appearance count first so every item gets equal coverage
+        eligible.sort((a, b) => a.c - b.c);
+        // Cooldown fallback (only used if bank size < (cooldown + 1) * take): oldest exam first, then lowest count
+        cooled.sort((a, b) => (a.l - b.l) || (a.c - b.c));
+
+        const chosen = eligible.concat(cooled).slice(0, take);
+
+        // Persist updated stats, pruning IDs no longer in bank
+        const nextStats = {};
+        validIdSet.forEach((id) => {
+            const rec = prevStats[id];
+            if (rec && (Number(rec.c) > 0 || Number(rec.l) > 0)) {
+                nextStats[id] = { c: Math.max(0, Number(rec.c) || 0), l: Math.max(0, Number(rec.l) || 0) };
+            }
+        });
+        chosen.forEach((row) => {
+            nextStats[row.id] = { c: row.c + 1, l: nextExam };
+        });
+
+        writeFairState(storageKey, { examNo: nextExam, stats: nextStats });
+
+        return fyShuffle(chosen.map((row) => row.item));
+    };
+
     window.BEOS_PATCH_CURRENT_EXAM = function (subject, lists, overrideMap) {
         if (!overrideMap || !overrideMap.size || !lists) return false;
         let any = false;

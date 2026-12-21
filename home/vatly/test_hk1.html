@@ -647,7 +647,7 @@
             }
         }
     </style>
-    <script src="/public/bank-sync.js?v=1"></script>
+    <script src="/public/bank-sync.js?v=2"></script>
 </head>
 <body>
 
@@ -831,7 +831,10 @@
         }
 
         function generateExam() {
-            const pickedMcq = shuffleArray(BANK_MCQ).slice(0, NUM_MCQ);
+            const pickPool = (key, arr, n) => window.BEOS_PICK_FAIR
+                ? window.BEOS_PICK_FAIR(key, arr, n, { cooldown: 3 })
+                : shuffleArray(arr).slice(0, n);
+            const pickedMcq = pickPool('vatly_mcq', BANK_MCQ, NUM_MCQ);
             currentMcq = pickedMcq.map(item => {
                 const indexed = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
                 const shuffledOpts = shuffleArray(indexed);
@@ -841,8 +844,8 @@
                     answer: shuffledOpts.findIndex(o => o.isCorrect)
                 };
             });
-            currentTf = shuffleArray(BANK_TF).slice(0, NUM_TF);
-            currentSa = shuffleArray(BANK_SA).slice(0, NUM_SA);
+            currentTf = pickPool('vatly_tf', BANK_TF, NUM_TF);
+            currentSa = pickPool('vatly_sa', BANK_SA, NUM_SA);
 
             ansMcq = new Array(currentMcq.length).fill(null);
             ansTf = currentTf.map(() => [null, null, null, null]);
