@@ -7066,7 +7066,7 @@
   },
   {
     "id": "ls_otph_ds58",
-    "q": "Cho đoạn tư liệu sau đây:<br>“Nhiệm vụ cách mạng xã hội chủ nghĩa ở miền Bắc[... ] là nhiệm vụ quyết định nhất đối với sự phát triển của toàn bộ cách mạng nước ta, đối với sự nghiệp thống nhất nước nhà của nhân dân ta”. Còn “cách mạng miền Nam có vị trí rất quan trọng. Nó có tác dụng quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam khỏi ách thống trị của đế quốc Mỹ và bè lũ tay sai, thực hiện hoà bình thống nhất nước nhà, hoàn thành nhiệm vụ cách mạng dân tộc dân chủ nhân dân trong cả nước”.<br>(https://daihoi13.dangcongsan.vn/cac-ky-dai-hoi/tu-dai-hoi-den-dai-hoi/dai-hoi-dai-bieu-toan-quoc lan-thu-iii-175)",
+    "q": "Cho đoạn tư liệu sau đây:<br>“Nhiệm vụ cách mạng xã hội chủ nghĩa ở miền Bắc [...] là nhiệm vụ quyết định nhất đối với sự phát triển của toàn bộ cách mạng nước ta, đối với sự nghiệp thống nhất nước nhà của nhân dân ta”. Còn “cách mạng miền Nam có vị trí rất quan trọng. Nó có tác dụng quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam khỏi ách thống trị của đế quốc Mỹ và bè lũ tay sai, thực hiện hoà bình thống nhất nước nhà, hoàn thành nhiệm vụ cách mạng dân tộc dân chủ nhân dân trong cả nước”.<br>(https://daihoi13.dangcongsan.vn/cac-ky-dai-hoi/tu-dai-hoi-den-dai-hoi/dai-hoi-dai-bieu-toan-quoc-lan-thu-iii-175)",
     "items": [
       "Trong thời kì 1954 – 1975 ở Việt Nam, cách mạng miền Bắc có vai trò quyết định nhất đối với cách mạng cả nước.",
       "Cách mạng miền Nam có tác động tích cực đối với cách mạng miền Bắc trong thời kì 1954 – 1975 ở Việt Nam.",
@@ -7851,7 +7851,18 @@
                         if (decoded[i] === '“') depth++;
                         else if (decoded[i] === '”') {
                             depth--;
-                            if (depth === 0) { closeIdx = i; break; }
+                            if (depth === 0) {
+                                // Keep chained quoted excerpts (e.g. "”. Còn “...") together inside one quote box
+                                const nextPart = decoded.slice(i + 1);
+                                const chainMatch = nextPart.match(/^[.,;]?\s*(?:Còn|Và|Hay|Rồi|Đồng thời|Bên cạnh đó|\.{2,3}|…)?\s*“/i);
+                                if (chainMatch && nextPart.indexOf('”', chainMatch[0].length) !== -1) {
+                                    depth = 1;
+                                    i += chainMatch[0].length;
+                                    continue;
+                                }
+                                closeIdx = i;
+                                break;
+                            }
                         }
                     }
                     // Fallback for malformed missing inner/outer closing quote (e.g. ending before citation)
