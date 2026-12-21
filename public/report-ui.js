@@ -1076,3 +1076,154 @@ function initExamFab() {
 
 initExamFab();
 
+/* ===== Perfect 10-Point Fireworks Celebration ===== */
+function launchPerfectScoreFireworks() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+    const existing = document.getElementById("beos-fireworks-canvas");
+    if (existing) existing.remove();
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "beos-fireworks-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2400;";
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+        canvas.remove();
+        return;
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    const resize = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const colors = ["#fbbf24", "#fde68a", "#60a5fa", "#34d399", "#fb7185", "#a78bfa"];
+    const particles = [];
+
+    const spawnBurst = (cx, cy, count = 28) => {
+        const baseColor = colors[Math.floor(Math.random() * colors.length)];
+        const altColor = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+            const speed = 1.8 + Math.random() * 3.8;
+            particles.push({
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 0.6,
+                alpha: 1,
+                decay: 0.012 + Math.random() * 0.012,
+                size: 2.2 + Math.random() * 2.2,
+                color: i % 3 === 0 ? altColor : baseColor
+            });
+        }
+    };
+
+    const schedule = [
+        { delay: 0, x: 0.28, y: 0.28, count: 30 },
+        { delay: 240, x: 0.72, y: 0.24, count: 30 },
+        { delay: 560, x: 0.5, y: 0.2, count: 36 },
+        { delay: 920, x: 0.36, y: 0.34, count: 24 },
+        { delay: 1180, x: 0.65, y: 0.32, count: 24 }
+    ];
+
+    const timers = schedule.map((b) =>
+        setTimeout(() => {
+            spawnBurst(width * b.x, height * b.y, b.count);
+        }, b.delay)
+    );
+
+    const startTime = performance.now();
+    const maxDuration = 3400;
+    let rafId = 0;
+
+    const tick = (now) => {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.065;
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+                particles.splice(i, 1);
+                continue;
+            }
+
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (now - startTime < maxDuration || particles.length > 0) {
+            rafId = requestAnimationFrame(tick);
+        } else {
+            cleanup();
+        }
+    };
+
+    const cleanup = () => {
+        cancelAnimationFrame(rafId);
+        timers.forEach(clearTimeout);
+        window.removeEventListener("resize", resize);
+        canvas.remove();
+    };
+
+    rafId = requestAnimationFrame(tick);
+}
+
+function initPerfectScoreFireworks() {
+    const resultCard = document.getElementById("result-card");
+    const resultScore = document.getElementById("result-score");
+    if (!resultCard || !resultScore) return;
+
+    const parseScore = () => {
+        const raw = (resultScore.textContent || "").trim().replace(",", ".");
+        const m = raw.match(/(\d+(?:\.\d+)?)/);
+        return m ? parseFloat(m[1]) : NaN;
+    };
+
+    let wasVisible = resultCard.classList.contains("show");
+    let celebrated = false;
+
+    const checkState = () => {
+        const isVisible = resultCard.classList.contains("show");
+        if (!isVisible) {
+            wasVisible = false;
+            celebrated = false;
+            return;
+        }
+        if (wasVisible && celebrated) return;
+        wasVisible = true;
+        const score = parseScore();
+        if (Number.isFinite(score) && score >= 9.999 && !celebrated) {
+            celebrated = true;
+            setTimeout(launchPerfectScoreFireworks, 120);
+        }
+    };
+
+    const observer = new MutationObserver(checkState);
+    observer.observe(resultCard, { attributes: true, attributeFilter: ["class"] });
+    observer.observe(resultScore, { childList: true, characterData: true, subtree: true });
+}
+
+initPerfectScoreFireworks();

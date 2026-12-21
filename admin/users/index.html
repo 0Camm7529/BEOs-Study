@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Người dùng - Admin | BEOs Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-black: #05080f;
+            --bg-surface: #0b1426;
+            --bg-surface-hover: #101e38;
+            --bg-inner: #060c18;
+            --border: rgba(59, 130, 246, 0.16);
+            --border-hover: rgba(96, 165, 250, 0.45);
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #60a5fa;
+            --accent-soft: #93c5fd;
+            --emerald: #34d399;
+            --emerald-bg: rgba(16, 185, 129, 0.14);
+            --emerald-border: rgba(52, 211, 153, 0.35);
+            --amber: #fbbf24;
+            --amber-bg: rgba(245, 158, 11, 0.14);
+            --amber-border: rgba(251, 191, 36, 0.35);
+            --danger: #f87171;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+            --danger-border: rgba(248, 113, 113, 0.35);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-black);
+            overflow-x: clip;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(ellipse 70% 45% at 50% -10%, rgba(37, 99, 235, 0.2) 0%, transparent 70%),
+                linear-gradient(180deg, #060b16 0%, #05080f 100%);
+        }
+
+        .hidden { display: none !important; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+            background-color: rgba(6, 11, 22, 0.92);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .topbar-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 13px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.84rem;
+        }
+
+        .topbar-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 28px 20px 56px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .gate-card {
+            max-width: 480px;
+            margin: 40px auto;
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .gate-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .gate-icon.loading {
+            background: rgba(37, 99, 235, 0.16);
+            border-color: var(--border-hover);
+            color: var(--accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.79rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: rgba(96, 165, 250, 0.35);
+            color: #fff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+        }
+
+        .btn-emerald {
+            background: var(--emerald-bg);
+            border-color: var(--emerald-border);
+            color: var(--emerald);
+        }
+
+        .btn-amber {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+            color: var(--amber);
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        .btn-xs {
+            padding: 5px 8px;
+            font-size: 0.73rem;
+            border-radius: 7px;
+        }
+
+        .page-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .page-kicker {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 4px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.35rem, 4vw, 1.85rem);
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (min-width: 720px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .stat-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #fff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-value.amber { color: var(--amber); }
+        .stat-value.emerald { color: var(--emerald); }
+        .stat-value.accent { color: var(--accent-soft); }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-inner);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+        }
+
+        .filter-bar input {
+            flex: 1 1 240px;
+        }
+
+        .filter-bar select:focus,
+        .filter-bar input:focus {
+            border-color: var(--accent);
+        }
+
+        .alert-banner {
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .alert-banner.error {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: #fecaca;
+        }
+
+        .alert-banner.success {
+            background: var(--emerald-bg);
+            border: 1px solid var(--emerald-border);
+            color: #a7f3d0;
+        }
+
+        .user-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .user-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .user-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .user-identity {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .user-email {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #fff;
+            word-break: break-word;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 7px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: rgba(148, 163, 184, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            color: #cbd5e1;
+        }
+
+        .tag.role-teacher {
+            background: rgba(239, 68, 68, 0.14);
+            border-color: rgba(248, 113, 113, 0.35);
+            color: #fca5a5;
+        }
+
+        .tag.role-vip {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+            color: var(--amber);
+        }
+
+        .tag.role-student {
+            background: rgba(37, 99, 235, 0.16);
+            border-color: rgba(96, 165, 250, 0.32);
+            color: #bfdbfe;
+        }
+
+        .tag.tag-id {
+            padding-right: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.7rem;
+        }
+
+        .copy-id-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            border: 0;
+            border-radius: 5px;
+            background: rgba(148, 163, 184, 0.14);
+            color: #cbd5e1;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .copy-id-btn:hover {
+            background: rgba(96, 165, 250, 0.25);
+            color: #ffffff;
+        }
+
+        .copy-id-btn.copied {
+            background: var(--emerald-bg);
+            color: var(--emerald);
+        }
+
+        .user-balances {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .balance-pill {
+            padding: 7px 11px;
+            border-radius: 10px;
+            background: var(--bg-inner);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 112px;
+        }
+
+        .balance-pill .lbl {
+            font-size: 0.67rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            letter-spacing: 0.04em;
+        }
+
+        .balance-pill .val {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #fff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .balance-pill .val.amber { color: var(--amber); }
+        .balance-pill .val.emerald { color: var(--emerald); }
+
+        .user-meta {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .user-controls {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (min-width: 820px) {
+            .user-controls {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .control-group {
+            background: var(--bg-inner);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .control-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .control-input {
+            width: 112px;
+            padding: 6px 9px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            outline: none;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .control-input:focus {
+            border-color: var(--accent);
+        }
+
+        .empty-state {
+            background: var(--bg-surface);
+            border: 1px dashed rgba(96, 165, 250, 0.28);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-users-gear"></i></span>
+                <span>Quản lý Người dùng</span>
+            </a>
+            <div class="topbar-links">
+                <a href="../index.html" class="nav-link"><i class="fa-solid fa-shield-halved"></i><span>Admin Panel</span></a>
+                <a href="../../home/index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="gate-loading" class="gate-card">
+            <div class="gate-icon loading"><i class="fa-solid fa-spinner fa-spin"></i></div>
+            <h2>Đang xác minh quyền quản trị...</h2>
+        </section>
+
+        <section id="gate-login" class="gate-card hidden">
+            <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+            <h2>Yêu cầu đăng nhập</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Vui lòng đăng nhập bằng tài khoản quản trị để quản lý người dùng.</p>
+            <a href="../../index.html?next=/admin/users/" class="btn btn-primary">Đăng nhập ngay</a>
+        </section>
+
+        <section id="gate-denied" class="gate-card hidden">
+            <div class="gate-icon"><i class="fa-solid fa-ban"></i></div>
+            <h2>Không có quyền truy cập</h2>
+            <p id="denied-msg" style="font-size:0.86rem; color:var(--text-muted);">Tài khoản hiện tại không phải quản trị viên.</p>
+            <a href="../../home/index.html" class="btn">Quay về Trang chủ</a>
+        </section>
+
+        <div id="users-app" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+            <div class="page-header">
+                <div>
+                    <div class="page-kicker">Quản trị tài khoản • TEACHER</div>
+                    <h1>Quản lý Người dùng</h1>
+                </div>
+                <button type="button" id="refresh-btn" class="btn">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>Làm mới</span>
+                </button>
+            </div>
+
+            <div id="banner-box" class="alert-banner hidden" role="alert"></div>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Tổng người dùng</span>
+                    <span class="stat-value" id="st-total">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">VIP hoạt động</span>
+                    <span class="stat-value amber" id="st-vip">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Quản trị viên</span>
+                    <span class="stat-value accent" id="st-admin">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Tổng Coins lưu hành</span>
+                    <span class="stat-value emerald" id="st-coins">0</span>
+                </div>
+            </section>
+
+            <section class="filter-bar">
+                <select id="filter-role" aria-label="Lọc vai trò">
+                    <option value="all">Tất cả vai trò</option>
+                    <option value="student">Học sinh (STUDENT)</option>
+                    <option value="vip">Đang có VIP</option>
+                    <option value="admin">Quản trị viên (TEACHER)</option>
+                </select>
+                <input type="search" id="filter-search" placeholder="Tìm theo email, tên hiển thị hoặc Firebase UID...">
+            </section>
+
+            <section id="user-list" class="user-list"></section>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            getAuth,
+            setPersistence,
+            browserSessionPersistence,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDJL_n10kSDc1qa0BQK1bArF40Toundrcg",
+            authDomain: "beos-34c67.firebaseapp.com",
+            projectId: "beos-34c67",
+            storageBucket: "beos-34c67.firebasestorage.app",
+            messagingSenderId: "189164399322",
+            appId: "1:189164399322:web:ac83d4c779820e668293e3",
+            measurementId: "G-FH14Z9T85N"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        let currentUser = null;
+        let searchTimer = null;
+
+        const gateLoading = document.getElementById("gate-loading");
+        const gateLogin = document.getElementById("gate-login");
+        const gateDenied = document.getElementById("gate-denied");
+        const deniedMsg = document.getElementById("denied-msg");
+        const appEl = document.getElementById("users-app");
+        const bannerBox = document.getElementById("banner-box");
+        const listEl = document.getElementById("user-list");
+
+        const stTotal = document.getElementById("st-total");
+        const stVip = document.getElementById("st-vip");
+        const stAdmin = document.getElementById("st-admin");
+        const stCoins = document.getElementById("st-coins");
+
+        const filterRole = document.getElementById("filter-role");
+        const filterSearch = document.getElementById("filter-search");
+        const refreshBtn = document.getElementById("refresh-btn");
+
+        function escapeHTML(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function fmtNum(val) {
+            const safe = Number.isFinite(Number(val)) ? Math.max(0, Math.floor(Number(val))) : 0;
+            return safe.toLocaleString("vi-VN");
+        }
+
+        function fmtDate(iso) {
+            if (!iso) return "—";
+            const d = new Date(iso);
+            if (Number.isNaN(d.getTime())) return "—";
+            return d.toLocaleString("vi-VN");
+        }
+
+        function showGate(target) {
+            gateLoading.classList.toggle("hidden", target !== "loading");
+            gateLogin.classList.toggle("hidden", target !== "login");
+            gateDenied.classList.toggle("hidden", target !== "denied");
+            appEl.classList.toggle("hidden", target !== "app");
+        }
+
+        let bannerTimer = null;
+        function showBanner(msg, type = "error") {
+            clearTimeout(bannerTimer);
+            if (!msg) {
+                bannerBox.classList.add("hidden");
+                bannerBox.textContent = "";
+                return;
+            }
+            bannerBox.className = `alert-banner ${type}`;
+            bannerBox.textContent = msg;
+            if (type === "success") {
+                bannerTimer = setTimeout(() => showBanner(""), 3200);
+            }
+        }
+
+        async function copyTextSafe(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch {}
+            }
+            try {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand("copy");
+                document.body.removeChild(ta);
+                return ok;
+            } catch {
+                return false;
+            }
+        }
+
+        async function loadUsers() {
+            if (!currentUser) return;
+            refreshBtn.disabled = true;
+            try {
+                const token = await currentUser.getIdToken();
+                const params = new URLSearchParams({
+                    role: filterRole.value,
+                    search: filterSearch.value.trim()
+                });
+                const res = await fetch(`/api/giftcode/users/list?${params.toString()}`, {
+                    headers: { "Authorization": `Bearer ${token}` }
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.ok) {
+                    showBanner(data.error || "Không thể tải danh sách người dùng.", "error");
+                    return;
+                }
+                const stats = data.stats || {};
+                stTotal.textContent = fmtNum(stats.total);
+                stVip.textContent = fmtNum(stats.vipActive);
+                stAdmin.textContent = fmtNum(stats.adminCount);
+                stCoins.textContent = fmtNum(stats.totalCoins);
+                renderUsers(data.users || []);
+            } catch {
+                showBanner("Lỗi kết nối máy chủ.", "error");
+            } finally {
+                refreshBtn.disabled = false;
+            }
+        }
+
+        function renderUsers(users) {
+            if (!users.length) {
+                listEl.innerHTML = `<div class="empty-state">Không tìm thấy tài khoản nào phù hợp bộ lọc.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = users.map((u) => {
+                const safeUid = escapeHTML(u.uid);
+                const roleClass = u.isAdmin ? "role-teacher" : u.isVip ? "role-vip" : "role-student";
+                const vipText = u.isVip ? fmtDate(u.vipUntil) : "Chưa kích hoạt";
+                return `
+                    <article class="user-card" data-uid="${safeUid}">
+                        <div class="user-top">
+                            <div class="user-identity">
+                                <div class="user-email">${escapeHTML(u.email || u.displayName || "Người dùng ẩn danh")}</div>
+                                <div class="badge-row">
+                                    <span class="tag ${roleClass}">${escapeHTML(u.role || "STUDENT")}</span>
+                                    ${u.displayName && u.email ? `<span class="tag">${escapeHTML(u.displayName)}</span>` : ""}
+                                    <span class="tag tag-id">
+                                        <span>${safeUid}</span>
+                                        <button type="button" class="copy-id-btn" data-copy-uid="${safeUid}" title="Sao chép UID" aria-label="Sao chép UID">
+                                            <i class="fa-regular fa-copy"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="user-balances">
+                                <div class="balance-pill">
+                                    <span class="lbl">Số dư Coins</span>
+                                    <span class="val emerald">${fmtNum(u.coins)}</span>
+                                </div>
+                                <div class="balance-pill">
+                                    <span class="lbl">Hạn VIP</span>
+                                    <span class="val ${u.isVip ? "amber" : ""}">${escapeHTML(vipText)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="user-meta">
+                            <span><i class="fa-regular fa-calendar"></i> Tạo lúc: ${escapeHTML(fmtDate(u.createdAt))}</span>
+                            <span><i class="fa-regular fa-clock"></i> Cập nhật: ${escapeHTML(fmtDate(u.updatedAt))}</span>
+                            <a href="../giftcode/index.html?uid=${encodeURIComponent(u.uid)}" class="btn btn-xs">
+                                <i class="fa-solid fa-ticket"></i> Lịch sử Giftcode
+                            </a>
+                        </div>
+
+                        <div class="user-controls">
+                            <div class="control-group">
+                                <div class="control-title"><i class="fa-solid fa-coins" style="color:var(--emerald);"></i> Điều chỉnh Coins</div>
+                                <div class="control-row">
+                                    <input type="number" class="control-input js-coins-input" value="100" step="1" min="-10000000" max="10000000" aria-label="Số Coins">
+                                    <button type="button" class="btn btn-emerald btn-xs" data-act="coins-add">
+                                        <i class="fa-solid fa-plus-minus"></i> Cộng / Trừ
+                                    </button>
+                                    <button type="button" class="btn btn-xs" data-act="coins-set">
+                                        <i class="fa-solid fa-equals"></i> Đặt số dư
+                                    </button>
+                                </div>
+                                <div class="control-row">
+                                    <button type="button" class="btn btn-xs" data-quick-coins="50">+50</button>
+                                    <button type="button" class="btn btn-xs" data-quick-coins="100">+100</button>
+                                    <button type="button" class="btn btn-xs" data-quick-coins="500">+500</button>
+                                    <button type="button" class="btn btn-xs" data-quick-coins="-50">-50</button>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <div class="control-title"><i class="fa-solid fa-crown" style="color:var(--amber);"></i> Quản lý VIP</div>
+                                <div class="control-row">
+                                    <input type="number" class="control-input js-vip-days" value="7" step="1" min="1" max="365" aria-label="Số ngày VIP">
+                                    <button type="button" class="btn btn-amber btn-xs" data-act="vip-grant">
+                                        <i class="fa-solid fa-crown"></i> Cấp / Gia hạn
+                                    </button>
+                                    ${u.isVip ? `<button type="button" class="btn btn-danger btn-xs" data-act="vip-revoke"><i class="fa-solid fa-ban"></i> Thu hồi VIP</button>` : ""}
+                                </div>
+                                <div class="control-row">
+                                    <button type="button" class="btn btn-xs" data-quick-vip="1">1 ngày</button>
+                                    <button type="button" class="btn btn-xs" data-quick-vip="7">7 ngày</button>
+                                    <button type="button" class="btn btn-xs" data-quick-vip="15">15 ngày</button>
+                                    <button type="button" class="btn btn-xs" data-quick-vip="30">30 ngày</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        async function callAdminPost(url, payload) {
+            const token = await currentUser.getIdToken();
+            const res = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) {
+                throw new Error(data.error || "Thao tác không thành công.");
+            }
+            return data;
+        }
+
+        listEl.addEventListener("click", async (e) => {
+            const copyBtn = e.target.closest("button[data-copy-uid]");
+            if (copyBtn) {
+                const uid = copyBtn.getAttribute("data-copy-uid") || "";
+                if (!uid) return;
+                const ok = await copyTextSafe(uid);
+                if (ok) {
+                    copyBtn.classList.add("copied");
+                    copyBtn.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                    setTimeout(() => {
+                        copyBtn.classList.remove("copied");
+                        copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i>`;
+                    }, 1400);
+                }
+                return;
+            }
+
+            const card = e.target.closest(".user-card");
+            if (!card || !currentUser) return;
+            const uid = card.dataset.uid;
+            if (!uid) return;
+
+            const quickCoinsBtn = e.target.closest("button[data-quick-coins]");
+            if (quickCoinsBtn) {
+                const delta = Number(quickCoinsBtn.getAttribute("data-quick-coins"));
+                quickCoinsBtn.disabled = true;
+                showBanner("");
+                try {
+                    const data = await callAdminPost("/api/giftcode/users/adjust-coins", {
+                        uid,
+                        mode: "add",
+                        amount: delta
+                    });
+                    showBanner(`Đã cập nhật Coins: ${fmtNum(data.result.previousCoins)} → ${fmtNum(data.result.coins)}.`, "success");
+                    await loadUsers();
+                } catch (err) {
+                    showBanner(err.message || "Lỗi cập nhật Coins.", "error");
+                } finally {
+                    quickCoinsBtn.disabled = false;
+                }
+                return;
+            }
+
+            const quickVipBtn = e.target.closest("button[data-quick-vip]");
+            if (quickVipBtn) {
+                const days = Number(quickVipBtn.getAttribute("data-quick-vip"));
+                quickVipBtn.disabled = true;
+                showBanner("");
+                try {
+                    const data = await callAdminPost("/api/giftcode/users/update-vip", {
+                        uid,
+                        action: "grant",
+                        days
+                    });
+                    showBanner(`Đã cấp thêm ${days} ngày VIP (hạn mới: ${fmtDate(data.result.vipUntil)}).`, "success");
+                    await loadUsers();
+                } catch (err) {
+                    showBanner(err.message || "Lỗi cập nhật VIP.", "error");
+                } finally {
+                    quickVipBtn.disabled = false;
+                }
+                return;
+            }
+
+            const actBtn = e.target.closest("button[data-act]");
+            if (!actBtn) return;
+            const act = actBtn.dataset.act;
+
+            actBtn.disabled = true;
+            showBanner("");
+            try {
+                if (act === "coins-add" || act === "coins-set") {
+                    const raw = Number(card.querySelector(".js-coins-input")?.value);
+                    if (!Number.isInteger(raw)) {
+                        showBanner("Số Coins phải là số nguyên hợp lệ.", "error");
+                        return;
+                    }
+                    const mode = act === "coins-set" ? "set" : "add";
+                    const data = await callAdminPost("/api/giftcode/users/adjust-coins", {
+                        uid,
+                        mode,
+                        amount: raw
+                    });
+                    showBanner(`Đã cập nhật Coins: ${fmtNum(data.result.previousCoins)} → ${fmtNum(data.result.coins)}.`, "success");
+                    await loadUsers();
+                } else if (act === "vip-grant") {
+                    const days = Number(card.querySelector(".js-vip-days")?.value);
+                    if (!Number.isInteger(days) || days < 1 || days > 365) {
+                        showBanner("Số ngày VIP phải từ 1 đến 365.", "error");
+                        return;
+                    }
+                    const data = await callAdminPost("/api/giftcode/users/update-vip", {
+                        uid,
+                        action: "grant",
+                        days
+                    });
+                    showBanner(`Đã cấp thêm ${days} ngày VIP (hạn mới: ${fmtDate(data.result.vipUntil)}).`, "success");
+                    await loadUsers();
+                } else if (act === "vip-revoke") {
+                    await callAdminPost("/api/giftcode/users/update-vip", {
+                        uid,
+                        action: "revoke"
+                    });
+                    showBanner("Đã thu hồi VIP của tài khoản.", "success");
+                    await loadUsers();
+                }
+            } catch (err) {
+                showBanner(err.message || "Thao tác thất bại.", "error");
+            } finally {
+                actBtn.disabled = false;
+            }
+        });
+
+        refreshBtn.addEventListener("click", loadUsers);
+        filterRole.addEventListener("change", loadUsers);
+        filterSearch.addEventListener("input", () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(loadUsers, 280);
+        });
+
+        setPersistence(auth, browserSessionPersistence)
+            .catch(() => {})
+            .finally(() => {
+                onAuthStateChanged(auth, async (user) => {
+                    currentUser = user;
+                    if (!user) {
+                        showGate("login");
+                        return;
+                    }
+                    showGate("loading");
+                    try {
+                        const token = await user.getIdToken();
+                        const res = await fetch("/api/giftcode/me", {
+                            headers: { "Authorization": `Bearer ${token}` }
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (!res.ok || !data.ok || data.isAdmin !== true) {
+                            deniedMsg.textContent = data.error || "Tài khoản hiện tại không có quyền quản trị.";
+                            showGate("denied");
+                            return;
+                        }
+                        showGate("app");
+                        await loadUsers();
+                    } catch {
+                        deniedMsg.textContent = "Lỗi kết nối máy chủ.";
+                        showGate("denied");
+                    }
+                });
+            });
+    </script>
+</body>
+</html>

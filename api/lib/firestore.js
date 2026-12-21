@@ -1762,6 +1762,190 @@ export class FirestoreRestStore {
     return { deleted: true, id: reportId };
   }
 
+  async listUsers() {
+    return this.listAllCollection('users');
+  }
+
+  async adjustUserCoinsTransaction({ uid, mode = 'add', amount = 0, nowMs = Date.now() }) {
+    const MAX_COINS = 10_000_000;
+    const maxAttempts = 3;
+    const userName = this.docName('users', uid);
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const beginRes = await this.request(':beginTransaction', {
+        method: 'POST',
+        body: JSON.stringify({ options: { readWrite: {} } }),
+      });
+      if (!beginRes.ok) {
+        throw new StoreError('Không thể bắt đầu giao dịch cập nhật Coins.', 'FIRESTORE_ERROR', 502);
+      }
+      const { transaction } = await beginRes.json();
+
+      try {
+        const batchRes = await this.request(':batchGet', {
+          method: 'POST',
+          body: JSON.stringify({ documents: [userName], transaction }),
+        });
+        if (!batchRes.ok) {
+          throw new StoreError('Không thể đọc thông tin người dùng.', 'FIRESTORE_ERROR', 502);
+        }
+        const batchItems = await batchRes.json();
+        const userDoc = batchItems.find((item) => item.found && item.found.name === userName)?.found;
+        if (!userDoc) {
+          await this.rollback(transaction);
+          throw new StoreError('Không tìm thấy tài khoản người dùng.', 'USER_NOT_FOUND', 404);
+        }
+
+        const userData = fromFirestoreFields(userDoc.fields);
+        const currentCoins = Number.isFinite(Number(userData.coins)) ? Math.max(0, Math.floor(Number(userData.coins))) : 0;
+        const newCoins = mode === 'set' ? amount : currentCoins + amount;
+
+        if (newCoins < 0) {
+          await this.rollback(transaction);
+          throw new StoreError('Số dư Coins sau khi trừ không thể nhỏ hơn 0.', 'INSUFFICIENT_COINS', 400);
+        }
+        if (newCoins > MAX_COINS) {
+          await this.rollback(transaction);
+          throw new StoreError('Số dư Coins tối đa là 10.000.000.', 'COINS_LIMIT_EXCEEDED', 400);
+        }
+
+        const nowIso = new Date(nowMs).toISOString();
+        const commitRes = await this.request(':commit', {
+          method: 'POST',
+          body: JSON.stringify({
+            transaction,
+            writes: [
+              {
+                update: {
+                  name: userName,
+                  fields: toFirestoreFields({
+                    coins: newCoins,
+                    updatedAt: nowIso,
+                  }),
+                },
+                updateMask: { fieldPaths: ['coins', 'updatedAt'] },
+                currentDocument: { updateTime: userDoc.updateTime },
+              },
+            ],
+          }),
+        });
+
+        if (commitRes.ok) {
+          return {
+            uid,
+            previousCoins: currentCoins,
+            coins: newCoins,
+            delta: newCoins - currentCoins,
+            updatedAt: nowIso,
+          };
+        }
+
+        if (commitRes.status === 409 || commitRes.status === 412) {
+          if (attempt < maxAttempts) continue;
+          throw new StoreError('Giao dịch đang bận, vui lòng thử lại.', 'CONCURRENT_CONFLICT', 409);
+        }
+
+        throw new StoreError('Không thể cập nhật số dư Coins.', 'FIRESTORE_ERROR', 502);
+      } catch (err) {
+        if (err instanceof StoreError) throw err;
+        await this.rollback(transaction).catch(() => {});
+        throw new StoreError('Lỗi hệ thống khi cập nhật Coins.', 'FIRESTORE_ERROR', 502);
+      }
+    }
+
+    throw new StoreError('Không thể hoàn tất cập nhật Coins.', 'CONCURRENT_CONFLICT', 409);
+  }
+
+  async updateUserVipTransaction({ uid, action, days = 0, nowMs = Date.now() }) {
+    const maxAttempts = 3;
+    const userName = this.docName('users', uid);
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const beginRes = await this.request(':beginTransaction', {
+        method: 'POST',
+        body: JSON.stringify({ options: { readWrite: {} } }),
+      });
+      if (!beginRes.ok) {
+        throw new StoreError('Không thể bắt đầu giao dịch cập nhật VIP.', 'FIRESTORE_ERROR', 502);
+      }
+      const { transaction } = await beginRes.json();
+
+      try {
+        const batchRes = await this.request(':batchGet', {
+          method: 'POST',
+          body: JSON.stringify({ documents: [userName], transaction }),
+        });
+        if (!batchRes.ok) {
+          throw new StoreError('Không thể đọc thông tin người dùng.', 'FIRESTORE_ERROR', 502);
+        }
+        const batchItems = await batchRes.json();
+        const userDoc = batchItems.find((item) => item.found && item.found.name === userName)?.found;
+        if (!userDoc) {
+          await this.rollback(transaction);
+          throw new StoreError('Không tìm thấy tài khoản người dùng.', 'USER_NOT_FOUND', 404);
+        }
+
+        const userData = fromFirestoreFields(userDoc.fields);
+        const existingVip = resolveVipState(userData.vipUntil, nowMs);
+        let newVipUntil = null;
+        let isVip = false;
+
+        if (action === 'grant') {
+          const baseMs = existingVip.isVip ? Date.parse(existingVip.vipUntil) : nowMs;
+          newVipUntil = new Date(baseMs + days * DAY_MS).toISOString();
+          isVip = true;
+        } else if (action === 'revoke') {
+          newVipUntil = null;
+          isVip = false;
+        }
+
+        const nowIso = new Date(nowMs).toISOString();
+        const commitRes = await this.request(':commit', {
+          method: 'POST',
+          body: JSON.stringify({
+            transaction,
+            writes: [
+              {
+                update: {
+                  name: userName,
+                  fields: toFirestoreFields({
+                    vipUntil: newVipUntil,
+                    updatedAt: nowIso,
+                  }),
+                },
+                updateMask: { fieldPaths: ['vipUntil', 'updatedAt'] },
+                currentDocument: { updateTime: userDoc.updateTime },
+              },
+            ],
+          }),
+        });
+
+        if (commitRes.ok) {
+          return {
+            uid,
+            previousVipUntil: existingVip.vipUntil,
+            vipUntil: newVipUntil,
+            isVip,
+            updatedAt: nowIso,
+          };
+        }
+
+        if (commitRes.status === 409 || commitRes.status === 412) {
+          if (attempt < maxAttempts) continue;
+          throw new StoreError('Giao dịch đang bận, vui lòng thử lại.', 'CONCURRENT_CONFLICT', 409);
+        }
+
+        throw new StoreError('Không thể cập nhật trạng thái VIP.', 'FIRESTORE_ERROR', 502);
+      } catch (err) {
+        if (err instanceof StoreError) throw err;
+        await this.rollback(transaction).catch(() => {});
+        throw new StoreError('Lỗi hệ thống khi cập nhật VIP.', 'FIRESTORE_ERROR', 502);
+      }
+    }
+
+    throw new StoreError('Không thể hoàn tất cập nhật VIP.', 'CONCURRENT_CONFLICT', 409);
+  }
+
   async rollback(transaction) {
     if (!transaction) return;
     await this.request(':rollback', {

@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngân hàng câu hỏi - Admin | BEOs Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-black: #05080f;
+            --bg-surface: #0b1426;
+            --bg-surface-hover: #101e38;
+            --bg-inner: #060c18;
+            --border: rgba(59, 130, 246, 0.16);
+            --border-hover: rgba(96, 165, 250, 0.45);
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #60a5fa;
+            --accent-soft: #93c5fd;
+            --emerald: #34d399;
+            --emerald-bg: rgba(16, 185, 129, 0.14);
+            --emerald-border: rgba(52, 211, 153, 0.35);
+            --amber: #fbbf24;
+            --amber-bg: rgba(245, 158, 11, 0.14);
+            --amber-border: rgba(251, 191, 36, 0.35);
+            --danger: #f87171;
+            --danger-bg: rgba(239, 68, 68, 0.12);
+            --danger-border: rgba(248, 113, 113, 0.35);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-black);
+            overflow-x: clip;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(ellipse 70% 45% at 50% -10%, rgba(37, 99, 235, 0.2) 0%, transparent 70%),
+                linear-gradient(180deg, #060b16 0%, #05080f 100%);
+        }
+
+        .hidden { display: none !important; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+            background-color: rgba(6, 11, 22, 0.92);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .topbar-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 13px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.84rem;
+        }
+
+        .topbar-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 28px 20px 56px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .gate-card {
+            max-width: 480px;
+            margin: 40px auto;
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .gate-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .gate-icon.loading {
+            background: rgba(37, 99, 235, 0.16);
+            border-color: var(--border-hover);
+            color: var(--accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.79rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: rgba(96, 165, 250, 0.35);
+            color: #fff;
+        }
+
+        .page-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .page-kicker {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 4px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.35rem, 4vw, 1.85rem);
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .page-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (min-width: 820px) {
+            .stats-grid {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.71rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .stat-value {
+            font-size: 1.38rem;
+            font-weight: 800;
+            color: #fff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-value.accent { color: var(--accent-soft); }
+        .stat-value.emerald { color: var(--emerald); }
+        .stat-value.amber { color: var(--amber); }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-inner);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+        }
+
+        .filter-bar select {
+            max-width: 100%;
+        }
+
+        .filter-bar input {
+            flex: 1 1 240px;
+        }
+
+        .filter-bar select:focus,
+        .filter-bar input:focus {
+            border-color: var(--accent);
+        }
+
+        .result-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .alert-error {
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: #fecaca;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .q-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .q-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 7px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: rgba(148, 163, 184, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            color: #cbd5e1;
+        }
+
+        .tag.subject {
+            background: rgba(37, 99, 235, 0.18);
+            border-color: rgba(96, 165, 250, 0.32);
+            color: #bfdbfe;
+        }
+
+        .tag.sec-tn {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(52, 211, 153, 0.3);
+            color: #6ee7b7;
+        }
+
+        .tag.sec-ds {
+            background: var(--amber-bg);
+            border-color: var(--amber-border);
+            color: var(--amber);
+        }
+
+        .tag.sec-tln {
+            background: rgba(168, 85, 247, 0.14);
+            border-color: rgba(192, 132, 252, 0.35);
+            color: #d8b4fe;
+        }
+
+        .tag.tag-id {
+            padding-right: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.71rem;
+        }
+
+        .copy-id-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            border: 0;
+            border-radius: 5px;
+            background: rgba(148, 163, 184, 0.14);
+            color: #cbd5e1;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .copy-id-btn:hover {
+            background: rgba(96, 165, 250, 0.25);
+            color: #ffffff;
+        }
+
+        .copy-id-btn.copied {
+            background: var(--emerald-bg);
+            color: var(--emerald);
+        }
+
+        .q-stem {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #f1f5f9;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .q-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        @media (min-width: 720px) {
+            .q-options.mcq {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .q-opt {
+            padding: 8px 11px;
+            border-radius: 10px;
+            background: var(--bg-inner);
+            border: 1px solid var(--border);
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: #cbd5e1;
+            word-break: break-word;
+        }
+
+        .q-opt.correct {
+            background: var(--emerald-bg);
+            border-color: var(--emerald-border);
+            color: #d1fae5;
+            font-weight: 600;
+        }
+
+        .q-opt.false-item {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: rgba(248, 113, 113, 0.25);
+            color: #fecaca;
+        }
+
+        .q-answer-sa {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border-radius: 9px;
+            background: var(--emerald-bg);
+            border: 1px solid var(--emerald-border);
+            color: #d1fae5;
+            font-size: 0.82rem;
+            font-weight: 700;
+            align-self: flex-start;
+        }
+
+        .load-more-wrap {
+            display: flex;
+            justify-content: center;
+            padding-top: 8px;
+        }
+
+        .empty-state {
+            background: var(--bg-surface);
+            border: 1px dashed rgba(96, 165, 250, 0.28);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-database"></i></span>
+                <span>Ngân hàng câu hỏi</span>
+            </a>
+            <div class="topbar-links">
+                <a href="../index.html" class="nav-link"><i class="fa-solid fa-shield-halved"></i><span>Admin Panel</span></a>
+                <a href="../../home/index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="gate-loading" class="gate-card">
+            <div class="gate-icon loading"><i class="fa-solid fa-spinner fa-spin"></i></div>
+            <h2>Đang xác minh quyền quản trị...</h2>
+        </section>
+
+        <section id="gate-login" class="gate-card hidden">
+            <div class="gate-icon"><i class="fa-solid fa-lock"></i></div>
+            <h2>Yêu cầu đăng nhập</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Vui lòng đăng nhập bằng tài khoản quản trị để tra cứu ngân hàng câu hỏi.</p>
+            <a href="../../index.html?next=/admin/questions/" class="btn btn-primary">Đăng nhập ngay</a>
+        </section>
+
+        <section id="gate-denied" class="gate-card hidden">
+            <div class="gate-icon"><i class="fa-solid fa-ban"></i></div>
+            <h2>Không có quyền truy cập</h2>
+            <p id="denied-msg" style="font-size:0.86rem; color:var(--text-muted);">Tài khoản hiện tại không phải quản trị viên.</p>
+            <a href="../../home/index.html" class="btn">Quay về Trang chủ</a>
+        </section>
+
+        <div id="bank-app" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+            <div class="page-header">
+                <div>
+                    <div class="page-kicker">Kho dữ liệu đề thi • TEACHER</div>
+                    <h1>Ngân hàng câu hỏi</h1>
+                    <p class="page-sub">Tra cứu trực tiếp toàn bộ câu hỏi, đáp án, nguồn đề và sao chép ID nhanh trên cả 4 môn.</p>
+                </div>
+                <button type="button" id="reload-btn" class="btn">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>Tải lại dữ liệu</span>
+                </button>
+            </div>
+
+            <div id="error-box" class="alert-error hidden" role="alert"></div>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Tổng câu hỏi</span>
+                    <span class="stat-value" id="st-total">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Lịch sử 12</span>
+                    <span class="stat-value accent" id="st-ls">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Tin học 12</span>
+                    <span class="stat-value emerald" id="st-th">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Toán 12</span>
+                    <span class="stat-value amber" id="st-toan">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Vật Lý 12</span>
+                    <span class="stat-value accent" id="st-vl">0</span>
+                </div>
+            </section>
+
+            <section class="filter-bar">
+                <select id="filter-subject" aria-label="Lọc môn học">
+                    <option value="all">Tất cả môn học</option>
+                    <option value="lichsu_hk1">Lịch sử 12 – HK1</option>
+                    <option value="tinhoc_hk1">Tin học 12 – HK1</option>
+                    <option value="toan_ontap">Toán - Ôn Tập HK 1</option>
+                    <option value="vatly_ontap">Vật Lý - Ôn Tập HK 1</option>
+                </select>
+                <select id="filter-section" aria-label="Lọc phần">
+                    <option value="all">Tất cả phần</option>
+                    <option value="TN">Trắc nghiệm (TN)</option>
+                    <option value="DS">Đúng / Sai (ĐS)</option>
+                    <option value="TLN">Trả lời ngắn (TLN)</option>
+                </select>
+                <select id="filter-source" aria-label="Lọc nguồn đề">
+                    <option value="all">Tất cả nguồn đề</option>
+                </select>
+                <input type="search" id="filter-search" placeholder="Tìm theo ID câu (vd: ls_ltv6121_ds3), từ khóa nội dung, đáp án...">
+            </section>
+
+            <div class="result-bar">
+                <span id="result-summary">Đang tải ngân hàng câu hỏi...</span>
+                <span id="section-summary"></span>
+            </div>
+
+            <section id="q-list" class="q-list"></section>
+
+            <div id="load-more-wrap" class="load-more-wrap hidden">
+                <button type="button" id="load-more-btn" class="btn btn-primary">
+                    <i class="fa-solid fa-chevron-down"></i>
+                    <span>Xem thêm câu hỏi</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            getAuth,
+            setPersistence,
+            browserSessionPersistence,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDJL_n10kSDc1qa0BQK1bArF40Toundrcg",
+            authDomain: "beos-34c67.firebaseapp.com",
+            projectId: "beos-34c67",
+            storageBucket: "beos-34c67.firebasestorage.app",
+            messagingSenderId: "189164399322",
+            appId: "1:189164399322:web:ac83d4c779820e668293e3",
+            measurementId: "G-FH14Z9T85N"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const SUBJECT_LABEL = {
+            lichsu_hk1: "Lịch sử 12 – HK1",
+            tinhoc_hk1: "Tin học 12 – HK1",
+            toan_ontap: "Toán - Ôn Tập HK 1",
+            vatly_ontap: "Vật Lý - Ôn Tập HK 1"
+        };
+
+        const PAGE_SIZE = 40;
+        let allQuestions = [];
+        let filteredQuestions = [];
+        let visibleCount = PAGE_SIZE;
+        let banksLoaded = false;
+        let searchTimer = null;
+
+        const gateLoading = document.getElementById("gate-loading");
+        const gateLogin = document.getElementById("gate-login");
+        const gateDenied = document.getElementById("gate-denied");
+        const deniedMsg = document.getElementById("denied-msg");
+        const appEl = document.getElementById("bank-app");
+        const errorBox = document.getElementById("error-box");
+
+        const stTotal = document.getElementById("st-total");
+        const stLs = document.getElementById("st-ls");
+        const stTh = document.getElementById("st-th");
+        const stToan = document.getElementById("st-toan");
+        const stVl = document.getElementById("st-vl");
+
+        const filterSubject = document.getElementById("filter-subject");
+        const filterSection = document.getElementById("filter-section");
+        const filterSource = document.getElementById("filter-source");
+        const filterSearch = document.getElementById("filter-search");
+        const reloadBtn = document.getElementById("reload-btn");
+        const resultSummary = document.getElementById("result-summary");
+        const sectionSummary = document.getElementById("section-summary");
+        const qListEl = document.getElementById("q-list");
+        const loadMoreWrap = document.getElementById("load-more-wrap");
+        const loadMoreBtn = document.getElementById("load-more-btn");
+
+        function escapeHTML(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function stripHtmlToPlain(raw) {
+            const text = String(raw ?? "")
+                .replace(/<br\s*\/?>/gi, "\n")
+                .replace(/<\/p>/gi, "\n");
+            const div = document.createElement("div");
+            div.innerHTML = text;
+            return (div.textContent || div.innerText || "").trim();
+        }
+
+        function formatToanSource(src) {
+            return String(src || "")
+                .replace(/\b20(\d{2})\s*[-–]\s*20(\d{2})\b/g, "$1-$2")
+                .replace(/–/g, "-")
+                .trim();
+        }
+
+        function formatVlSource(src) {
+            const raw = String(src || "").trim();
+            const m = raw.match(/Đề\s*(\d+)/i);
+            return m ? `Đề Ôn ${m[1]} - THPT Phạm Hùng 26-27` : raw;
+        }
+
+        function showGate(target) {
+            gateLoading.classList.toggle("hidden", target !== "loading");
+            gateLogin.classList.toggle("hidden", target !== "login");
+            gateDenied.classList.toggle("hidden", target !== "denied");
+            appEl.classList.toggle("hidden", target !== "app");
+        }
+
+        function showError(msg) {
+            if (!msg) {
+                errorBox.classList.add("hidden");
+                errorBox.textContent = "";
+                return;
+            }
+            errorBox.textContent = msg;
+            errorBox.classList.remove("hidden");
+        }
+
+        function loadScriptOnce(src) {
+            return new Promise((resolve, reject) => {
+                const existing = document.querySelector(`script[data-bank-src="${src}"]`);
+                if (existing) {
+                    resolve();
+                    return;
+                }
+                const s = document.createElement("script");
+                s.src = src;
+                s.async = true;
+                s.setAttribute("data-bank-src", src);
+                s.onload = () => resolve();
+                s.onerror = () => reject(new Error(`Không tải được ${src}`));
+                document.head.appendChild(s);
+            });
+        }
+
+        function parseHtmlBank(html, isSingleLine) {
+            const pattern = isSingleLine
+                ? /const BANK_MCQ = (\[.*?\]);\s*\n\s*const BANK_TF = (\[.*?\]);/
+                : /const BANK_MCQ = (\[[\s\S]*?\n\s*\]);\s*\n\s*const BANK_TF = (\[[\s\S]*?\n\s*\]);/;
+            const match = html.match(pattern);
+            if (!match) {
+                throw new Error("Không tìm thấy cấu trúc ngân hàng câu hỏi.");
+            }
+            const mcqText = match[1].replace(/<\\\//g, "</");
+            const tfText = match[2].replace(/<\\\//g, "</");
+            return {
+                mcq: JSON.parse(mcqText),
+                tf: JSON.parse(tfText)
+            };
+        }
+
+        async function loadAllBanks(force = false) {
+            if (banksLoaded && !force) return;
+            showError("");
+            reloadBtn.disabled = true;
+            resultSummary.textContent = "Đang tải dữ liệu từ 4 môn học...";
+
+            try {
+                const bust = force ? `?t=${Date.now()}` : "";
+                const [lsRes, thRes] = await Promise.all([
+                    fetch(`../../home/lichsu/testck1.html${bust}`),
+                    fetch(`../../home/tinhoc/testck1.html${bust}`),
+                    loadScriptOnce("../../home/toan/bank_ch12.js"),
+                    loadScriptOnce("../../home/vatly/bank_vl12.js")
+                ]);
+
+                if (!lsRes.ok || !thRes.ok) {
+                    throw new Error("Không thể tải tệp đề Lịch sử hoặc Tin học.");
+                }
+
+                const [lsHtml, thHtml] = await Promise.all([lsRes.text(), thRes.text()]);
+                const ls = parseHtmlBank(lsHtml, false);
+                const th = parseHtmlBank(thHtml, true);
+
+                const items = [];
+
+                ls.mcq.forEach((q) => items.push({
+                    subject: "lichsu_hk1",
+                    section: "TN",
+                    id: String(q.id || ""),
+                    source: String(q.source || "Đề Ôn - THPT Phạm Hùng 26-27"),
+                    extra: "",
+                    q: stripHtmlToPlain(q.q),
+                    options: (q.options || []).map(stripHtmlToPlain),
+                    answer: q.answer,
+                    hasDiagram: false,
+                    raw: q
+                }));
+                ls.tf.forEach((q) => items.push({
+                    subject: "lichsu_hk1",
+                    section: "DS",
+                    id: String(q.id || ""),
+                    source: String(q.source || "Đề Ôn - THPT Phạm Hùng 26-27"),
+                    extra: "",
+                    q: stripHtmlToPlain(q.q),
+                    items: (q.items || []).map(stripHtmlToPlain),
+                    answers: q.answers || [],
+                    hasDiagram: false,
+                    raw: q
+                }));
+
+                th.mcq.forEach((q) => items.push({
+                    subject: "tinhoc_hk1",
+                    section: "TN",
+                    id: String(q.id || ""),
+                    source: "Đề ÔT - Sở GD&ĐT Vĩnh Long 26-27",
+                    extra: "",
+                    q: stripHtmlToPlain(q.q),
+                    options: (q.options || []).map(stripHtmlToPlain),
+                    answer: q.answer,
+                    hasDiagram: false,
+                    raw: q
+                }));
+                th.tf.forEach((q) => items.push({
+                    subject: "tinhoc_hk1",
+                    section: "DS",
+                    id: String(q.id || ""),
+                    source: "Đề ÔT - Sở GD&ĐT Vĩnh Long 26-27",
+                    extra: "",
+                    q: stripHtmlToPlain(q.q),
+                    items: (q.items || []).map(stripHtmlToPlain),
+                    answers: q.answers || [],
+                    hasDiagram: false,
+                    raw: q
+                }));
+
+                const toanMcq = [...(window.BANK_MCQ_CH1 || []), ...(window.BANK_MCQ_CH2 || [])];
+                const toanTf = [...(window.BANK_TF_CH1 || []), ...(window.BANK_TF_CH2 || [])];
+                const toanSa = [...(window.BANK_SA_CH1 || []), ...(window.BANK_SA_CH2 || [])];
+                toanMcq.forEach((q) => items.push({
+                    subject: "toan_ontap",
+                    section: "TN",
+                    id: String(q.id || ""),
+                    source: formatToanSource(q.src),
+                    extra: q.ch ? `Chương ${q.ch}` : "",
+                    q: stripHtmlToPlain(q.q),
+                    options: (q.options || []).map(stripHtmlToPlain),
+                    answer: q.answer,
+                    hasDiagram: Boolean(q.diagram),
+                    raw: q
+                }));
+                toanTf.forEach((q) => items.push({
+                    subject: "toan_ontap",
+                    section: "DS",
+                    id: String(q.id || ""),
+                    source: formatToanSource(q.src),
+                    extra: q.ch ? `Chương ${q.ch}` : "",
+                    q: stripHtmlToPlain(q.q),
+                    items: (q.statements || []).map(stripHtmlToPlain),
+                    answers: q.answers || [],
+                    hasDiagram: Boolean(q.diagram),
+                    raw: q
+                }));
+                toanSa.forEach((q) => items.push({
+                    subject: "toan_ontap",
+                    section: "TLN",
+                    id: String(q.id || ""),
+                    source: formatToanSource(q.src),
+                    extra: q.ch ? `Chương ${q.ch}` : "",
+                    q: stripHtmlToPlain(q.q),
+                    answerText: String(q.displayAnswer ?? q.answer ?? ""),
+                    hasDiagram: Boolean(q.diagram),
+                    raw: q
+                }));
+
+                const vlMcq = window.VL12_MCQ || [];
+                const vlTf = window.VL12_TF || [];
+                const vlSa = window.VL12_SA || [];
+                vlMcq.forEach((q) => items.push({
+                    subject: "vatly_ontap",
+                    section: "TN",
+                    id: String(q.id || ""),
+                    source: formatVlSource(q.src),
+                    extra: q.topic ? String(q.topic) : "",
+                    q: stripHtmlToPlain(q.q),
+                    options: (q.options || []).map(stripHtmlToPlain),
+                    answer: q.answer,
+                    hasDiagram: Boolean(q.diagram),
+                    raw: q
+                }));
+                vlTf.forEach((q) => items.push({
+                    subject: "vatly_ontap",
+                    section: "DS",
+                    id: String(q.id || ""),
+                    source: formatVlSource(q.src),
+                    extra: q.topic ? String(q.topic) : "",
+                    q: stripHtmlToPlain(q.q),
+                    items: (q.statements || []).map(stripHtmlToPlain),
+                    answers: q.answers || [],
+                    hasDiagram: Boolean(q.diagram),
+                    raw: q
+                }));
+                vlSa.forEach((q) => items.push({
+                    subject: "vatly_ontap",
+                    section: "TLN",
+                    id: String(q.id || ""),
+                    source: formatVlSource(q.src),
+                    extra: q.topic ? String(q.topic) : "",
+                    q: stripHtmlToPlain(q.q),
+                    answerText: String(q.displayAnswer ?? q.answer ?? ""),
+                    hasDiagram: Boolean(q.diagram),
+                    raw: q
+                }));
+
+                allQuestions = items;
+                banksLoaded = true;
+
+                stTotal.textContent = items.length.toLocaleString("vi-VN");
+                stLs.textContent = (ls.mcq.length + ls.tf.length).toLocaleString("vi-VN");
+                stTh.textContent = (th.mcq.length + th.tf.length).toLocaleString("vi-VN");
+                stToan.textContent = (toanMcq.length + toanTf.length + toanSa.length).toLocaleString("vi-VN");
+                stVl.textContent = (vlMcq.length + vlTf.length + vlSa.length).toLocaleString("vi-VN");
+
+                rebuildSourceOptions();
+                applyFilters();
+            } catch (err) {
+                showError(err.message || "Không thể tải ngân hàng câu hỏi.");
+                resultSummary.textContent = "Đã xảy ra lỗi khi tải dữ liệu.";
+            } finally {
+                reloadBtn.disabled = false;
+            }
+        }
+
+        function rebuildSourceOptions() {
+            const sub = filterSubject.value;
+            const prev = filterSource.value;
+            const sources = new Set();
+            allQuestions.forEach((item) => {
+                if (sub === "all" || item.subject === sub) {
+                    if (item.source) sources.add(item.source);
+                }
+            });
+            const sorted = Array.from(sources).sort((a, b) => a.localeCompare(b, "vi"));
+            filterSource.innerHTML = `<option value="all">Tất cả nguồn đề (${sorted.length})</option>` +
+                sorted.map((s) => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+            if (prev !== "all" && sources.has(prev)) {
+                filterSource.value = prev;
+            } else {
+                filterSource.value = "all";
+            }
+        }
+
+        function applyFilters() {
+            const sub = filterSubject.value;
+            const sec = filterSection.value;
+            const src = filterSource.value;
+            const q = filterSearch.value.trim().toLowerCase();
+
+            filteredQuestions = allQuestions.filter((item) => {
+                if (sub !== "all" && item.subject !== sub) return false;
+                if (sec !== "all" && item.section !== sec) return false;
+                if (src !== "all" && item.source !== src) return false;
+                if (q) {
+                    const hay = [
+                        item.id,
+                        item.source,
+                        item.extra,
+                        item.q,
+                        ...(item.options || []),
+                        ...(item.items || []),
+                        item.answerText || ""
+                    ].join(" ").toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            visibleCount = PAGE_SIZE;
+            const tn = filteredQuestions.filter((x) => x.section === "TN").length;
+            const ds = filteredQuestions.filter((x) => x.section === "DS").length;
+            const tln = filteredQuestions.filter((x) => x.section === "TLN").length;
+
+            resultSummary.textContent = `Hiển thị ${Math.min(visibleCount, filteredQuestions.length).toLocaleString("vi-VN")} / ${filteredQuestions.length.toLocaleString("vi-VN")} câu hỏi`;
+            sectionSummary.textContent = `TN: ${tn} • ĐS: ${ds} • TLN: ${tln}`;
+
+            renderList();
+        }
+
+        function renderQuestionCard(item, idx) {
+            const letters = ["A", "B", "C", "D"];
+            const secClass = item.section === "TN" ? "sec-tn" : item.section === "DS" ? "sec-ds" : "sec-tln";
+            const safeId = escapeHTML(item.id);
+            let answerHtml = "";
+
+            if (item.section === "TN") {
+                answerHtml = `<div class="q-options mcq">${(item.options || []).map((opt, i) =>
+                    `<div class="q-opt${i === item.answer ? " correct" : ""}"><strong>${letters[i] || i + 1}.</strong> ${escapeHTML(opt)}</div>`
+                ).join("")}</div>`;
+            } else if (item.section === "DS") {
+                const subLabels = ["a)", "b)", "c)", "d)"];
+                answerHtml = `<div class="q-options">${(item.items || []).map((st, i) => {
+                    const isTrue = Boolean(item.answers?.[i]);
+                    return `<div class="q-opt ${isTrue ? "correct" : "false-item"}"><strong>${subLabels[i] || i + 1}</strong> [${isTrue ? "ĐÚNG" : "SAI"}] ${escapeHTML(st)}</div>`;
+                }).join("")}</div>`;
+            } else {
+                answerHtml = `<div class="q-answer-sa"><i class="fa-solid fa-check"></i> Đáp án: ${escapeHTML(item.answerText || "—")}</div>`;
+            }
+
+            return `
+                <article class="q-card" data-qidx="${idx}">
+                    <div class="q-top">
+                        <div class="badge-row">
+                            <span class="tag subject">${escapeHTML(SUBJECT_LABEL[item.subject] || item.subject)}</span>
+                            <span class="tag ${secClass}">${escapeHTML(item.section === "DS" ? "ĐS" : item.section)}</span>
+                            <span class="tag tag-id">
+                                <span>${safeId}</span>
+                                <button type="button" class="copy-id-btn" data-copy-id="${safeId}" title="Sao chép ID" aria-label="Sao chép ID">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </span>
+                            ${item.source ? `<span class="tag">${escapeHTML(item.source)}</span>` : ""}
+                            ${item.extra ? `<span class="tag">${escapeHTML(item.extra)}</span>` : ""}
+                            ${item.hasDiagram ? `<span class="tag"><i class="fa-regular fa-image"></i> Có hình/SVG</span>` : ""}
+                        </div>
+                        <button type="button" class="btn" data-copy-json="${idx}" style="padding:4px 9px; font-size:0.72rem;">
+                            <i class="fa-solid fa-code"></i> Sao chép JSON
+                        </button>
+                    </div>
+                    <div class="q-stem">${escapeHTML(item.q)}</div>
+                    ${answerHtml}
+                </article>
+            `;
+        }
+
+        function renderList() {
+            if (!filteredQuestions.length) {
+                qListEl.innerHTML = `<div class="empty-state">Không tìm thấy câu hỏi nào phù hợp bộ lọc.</div>`;
+                loadMoreWrap.classList.add("hidden");
+                return;
+            }
+            const slice = filteredQuestions.slice(0, visibleCount);
+            qListEl.innerHTML = slice.map((item, idx) => renderQuestionCard(item, idx)).join("");
+            resultSummary.textContent = `Hiển thị ${slice.length.toLocaleString("vi-VN")} / ${filteredQuestions.length.toLocaleString("vi-VN")} câu hỏi`;
+            loadMoreWrap.classList.toggle("hidden", visibleCount >= filteredQuestions.length);
+        }
+
+        async function copyTextSafe(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch {}
+            }
+            try {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand("copy");
+                document.body.removeChild(ta);
+                return ok;
+            } catch {
+                return false;
+            }
+        }
+
+        qListEl.addEventListener("click", async (e) => {
+            const copyIdBtn = e.target.closest("button[data-copy-id]");
+            if (copyIdBtn) {
+                const id = copyIdBtn.getAttribute("data-copy-id") || "";
+                if (!id) return;
+                const ok = await copyTextSafe(id);
+                if (ok) {
+                    copyIdBtn.classList.add("copied");
+                    copyIdBtn.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                    setTimeout(() => {
+                        copyIdBtn.classList.remove("copied");
+                        copyIdBtn.innerHTML = `<i class="fa-regular fa-copy"></i>`;
+                    }, 1400);
+                }
+                return;
+            }
+
+            const copyJsonBtn = e.target.closest("button[data-copy-json]");
+            if (copyJsonBtn) {
+                const idx = Number(copyJsonBtn.getAttribute("data-copy-json"));
+                const item = filteredQuestions[idx];
+                if (!item) return;
+                const ok = await copyTextSafe(JSON.stringify(item.raw, null, 2));
+                if (ok) {
+                    const prev = copyJsonBtn.innerHTML;
+                    copyJsonBtn.innerHTML = `<i class="fa-solid fa-check"></i> Đã sao chép`;
+                    setTimeout(() => {
+                        copyJsonBtn.innerHTML = prev;
+                    }, 1400);
+                }
+            }
+        });
+
+        loadMoreBtn.addEventListener("click", () => {
+            visibleCount += PAGE_SIZE;
+            renderList();
+        });
+
+        filterSubject.addEventListener("change", () => {
+            rebuildSourceOptions();
+            applyFilters();
+        });
+        filterSection.addEventListener("change", applyFilters);
+        filterSource.addEventListener("change", applyFilters);
+        filterSearch.addEventListener("input", () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(applyFilters, 220);
+        });
+        reloadBtn.addEventListener("click", () => loadAllBanks(true));
+
+        setPersistence(auth, browserSessionPersistence)
+            .catch(() => {})
+            .finally(() => {
+                onAuthStateChanged(auth, async (user) => {
+                    if (!user) {
+                        showGate("login");
+                        return;
+                    }
+                    showGate("loading");
+                    try {
+                        const token = await user.getIdToken();
+                        const res = await fetch("/api/giftcode/me", {
+                            headers: { "Authorization": `Bearer ${token}` }
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (!res.ok || !data.ok || data.isAdmin !== true) {
+                            deniedMsg.textContent = data.error || "Tài khoản hiện tại không có quyền quản trị.";
+                            showGate("denied");
+                            return;
+                        }
+                        showGate("app");
+                        await loadAllBanks(false);
+                    } catch {
+                        deniedMsg.textContent = "Lỗi kết nối máy chủ.";
+                        showGate("denied");
+                    }
+                });
+            });
+    </script>
+</body>
+</html>

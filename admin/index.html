@@ -585,27 +585,45 @@
                     </span>
                 </a>
 
-                <div class="module-card upcoming">
+                <a href="users/index.html" class="module-card featured">
                     <div class="module-top">
-                        <div class="module-icon muted"><i class="fa-solid fa-users-gear"></i></div>
-                        <span class="module-state soon">Sắp ra mắt</span>
+                        <div class="module-icon"><i class="fa-solid fa-users-gear"></i></div>
+                        <span class="module-state active">Đang hoạt động</span>
                     </div>
                     <div class="module-body">
                         <h3>Quản lý Người dùng</h3>
-                        <p>Tra cứu tài khoản học sinh, xem lịch sử Coins, cấp hoặc thu hồi VIP thủ công.</p>
+                        <p>Tra cứu tài khoản học sinh, cộng/trừ hoặc đặt lại số dư Coins, cấp hoặc thu hồi VIP thủ công.</p>
                     </div>
-                </div>
+                    <div class="module-meta">
+                        <span>Người dùng: <strong id="meta-users-total">0</strong></span>
+                        <span>•</span>
+                        <span>VIP hoạt động: <strong id="meta-users-vip">0</strong></span>
+                    </div>
+                    <span class="module-cta">
+                        <span>Mở trang Quản lý Người dùng</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
 
-                <div class="module-card upcoming">
+                <a href="questions/index.html" class="module-card featured">
                     <div class="module-top">
-                        <div class="module-icon muted"><i class="fa-solid fa-rectangle-ad"></i></div>
-                        <span class="module-state soon">Sắp ra mắt</span>
+                        <div class="module-icon gold"><i class="fa-solid fa-database"></i></div>
+                        <span class="module-state active">Đang hoạt động</span>
                     </div>
                     <div class="module-body">
-                        <h3>Cấu hình Quảng cáo &amp; Thưởng</h3>
-                        <p>Điều chỉnh mức thưởng coins cho từng quảng cáo và giới hạn nhận thưởng mỗi ngày.</p>
+                        <h3>Ngân hàng câu hỏi</h3>
+                        <p>Tra cứu trực tiếp câu hỏi, đáp án, nguồn đề của cả 4 môn, sao chép ID và xuất dữ liệu JSON nhanh.</p>
                     </div>
-                </div>
+                    <div class="module-meta">
+                        <span>Tổng: <strong>1.204</strong> câu</span>
+                        <span>•</span>
+                        <span>4 môn: Lịch sử, Tin học, Toán, Vật Lý</span>
+                    </div>
+                    <span class="module-cta">
+                        <span>Mở trang Ngân hàng câu hỏi</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
             </section>
         </div>
     </main>
@@ -691,9 +709,14 @@
                 metaActive.textContent = fmt(stats.activeCodes);
                 metaTotal.textContent = fmt(stats.totalCodes);
 
-                const repRes = await fetch("/api/giftcode/reports/list", {
-                    headers: { "Authorization": `Bearer ${token}` }
-                }).catch(() => null);
+                const [repRes, usrRes] = await Promise.all([
+                    fetch("/api/giftcode/reports/list", {
+                        headers: { "Authorization": `Bearer ${token}` }
+                    }).catch(() => null),
+                    fetch("/api/giftcode/users/list", {
+                        headers: { "Authorization": `Bearer ${token}` }
+                    }).catch(() => null)
+                ]);
                 if (repRes && repRes.ok) {
                     const repData = await repRes.json().catch(() => ({}));
                     const rs = repData.stats || {};
@@ -701,6 +724,14 @@
                     const tEl = document.getElementById("meta-reports-total");
                     if (pEl) pEl.textContent = fmt(rs.pending);
                     if (tEl) tEl.textContent = fmt(rs.total);
+                }
+                if (usrRes && usrRes.ok) {
+                    const usrData = await usrRes.json().catch(() => ({}));
+                    const us = usrData.stats || {};
+                    const utEl = document.getElementById("meta-users-total");
+                    const uvEl = document.getElementById("meta-users-vip");
+                    if (utEl) utEl.textContent = fmt(us.total);
+                    if (uvEl) uvEl.textContent = fmt(us.vipActive);
                 }
             } catch {
                 statsError.textContent = "Lỗi kết nối máy chủ khi tải số liệu.";

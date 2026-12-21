@@ -1028,6 +1028,132 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       return jsonResponse(request, 200, { ok: true, id: reportId });
     }
 
+    // --- GET /api/giftcode/users/list ---
+    if (pathname === '/api/giftcode/users/list' && method === 'GET') {
+      const search = (url.searchParams.get('search') || '').trim().toLowerCase();
+      const roleFilter = (url.searchParams.get('role') || 'all').trim().toLowerCase();
+      const adminUidSet = getAdminUidSet(env);
+
+      const rawUsers = await store.listUsers();
+      const normalized = rawUsers.map((u) => {
+        const uid = String(u.id || u.uid || '');
+        const isAdmin = adminUidSet.has(uid);
+        const vipState = resolveVipState(u.vipUntil, nowMs);
+        const coins = Number.isFinite(Number(u.coins)) ? Math.max(0, Math.floor(Number(u.coins))) : 0;
+        const role = resolveAccountRole({ isAdmin, isVip: vipState.isVip });
+        return {
+          uid,
+          email: typeof u.email === 'string' ? u.email : null,
+          displayName: typeof u.displayName === 'string' ? u.displayName : null,
+          coins,
+          isAdmin,
+          isVip: vipState.isVip,
+          vipUntil: vipState.vipUntil,
+          role,
+          createdAt: typeof u.createdAt === 'string' ? u.createdAt : null,
+          updatedAt: typeof u.updatedAt === 'string' ? u.updatedAt : null,
+        };
+      });
+
+      normalized.sort((a, b) => {
+        const ta = Date.parse(a.updatedAt || a.createdAt || 0) || 0;
+        const tb = Date.parse(b.updatedAt || b.createdAt || 0) || 0;
+        return tb - ta;
+      });
+
+      const stats = {
+        total: normalized.length,
+        vipActive: normalized.filter((u) => u.isVip).length,
+        adminCount: normalized.filter((u) => u.isAdmin).length,
+        totalCoins: normalized.reduce((sum, u) => sum + u.coins, 0),
+      };
+
+      const filtered = normalized.filter((u) => {
+        if (roleFilter === 'admin' && !u.isAdmin) return false;
+        if (roleFilter === 'vip' && !u.isVip) return false;
+        if (roleFilter === 'student' && (u.isAdmin || u.isVip)) return false;
+        if (search) {
+          const hay = [u.uid, u.email, u.displayName, u.role]
+            .map((v) => String(v || '').toLowerCase())
+            .join(' ');
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      return jsonResponse(request, 200, {
+        ok: true,
+        stats,
+        users: filtered,
+      });
+    }
+
+    // --- POST /api/giftcode/users/adjust-coins ---
+    if (pathname === '/api/giftcode/users/adjust-coins' && method === 'POST') {
+      const body = await readJsonBody(request);
+      const uid = body && typeof body.uid === 'string' ? body.uid.trim() : '';
+      if (!uid || !/^[a-zA-Z0-9_-]{1,128}$/.test(uid)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_UID', error: 'UID người dùng không hợp lệ.' });
+      }
+
+      const mode = body.mode === 'set' ? 'set' : body.mode === 'add' ? 'add' : '';
+      if (!mode) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_MODE', error: 'Chế độ cập nhật Coins không hợp lệ.' });
+      }
+
+      const amount = Number(body.amount);
+      if (!Number.isInteger(amount)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_AMOUNT', error: 'Số Coins phải là số nguyên.' });
+      }
+      if (mode === 'set' && (amount < 0 || amount > 10_000_000)) {
+        return jsonResponse(request, 400, {
+          ok: false,
+          code: 'INVALID_AMOUNT',
+          error: 'Số Coins đặt trực tiếp phải từ 0 đến 10.000.000.',
+        });
+      }
+      if (mode === 'add' && (amount === 0 || amount < -10_000_000 || amount > 10_000_000)) {
+        return jsonResponse(request, 400, {
+          ok: false,
+          code: 'INVALID_AMOUNT',
+          error: 'Số Coins cộng/trừ phải khác 0 và trong khoảng -10.000.000 đến 10.000.000.',
+        });
+      }
+
+      const result = await store.adjustUserCoinsTransaction({ uid, mode, amount, nowMs });
+      return jsonResponse(request, 200, { ok: true, result });
+    }
+
+    // --- POST /api/giftcode/users/update-vip ---
+    if (pathname === '/api/giftcode/users/update-vip' && method === 'POST') {
+      const body = await readJsonBody(request);
+      const uid = body && typeof body.uid === 'string' ? body.uid.trim() : '';
+      if (!uid || !/^[a-zA-Z0-9_-]{1,128}$/.test(uid)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_UID', error: 'UID người dùng không hợp lệ.' });
+      }
+
+      const action = body.action === 'grant' ? 'grant' : body.action === 'revoke' ? 'revoke' : '';
+      if (!action) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_ACTION', error: 'Thao tác VIP không hợp lệ.' });
+      }
+
+      let days = 0;
+      if (action === 'grant') {
+        const parsedDays = Number(body.days);
+        if (!Number.isInteger(parsedDays) || parsedDays < 1 || parsedDays > 365) {
+          return jsonResponse(request, 400, {
+            ok: false,
+            code: 'INVALID_VIP_DAYS',
+            error: 'Số ngày VIP cấp thêm phải là số nguyên từ 1 đến 365.',
+          });
+        }
+        days = parsedDays;
+      }
+
+      const result = await store.updateUserVipTransaction({ uid, action, days, nowMs });
+      return jsonResponse(request, 200, { ok: true, result });
+    }
+
     return jsonResponse(request, 404, { ok: false, code: 'NOT_FOUND', error: 'Endpoint không tồn tại.' });
   } catch (err) {
     if (err instanceof AuthError || err instanceof StoreError) {
