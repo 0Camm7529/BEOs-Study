@@ -516,17 +516,17 @@ function initExamFab() {
         style.textContent = `
             .beos-exam-fab {
                 position: fixed;
-                right: 14px;
-                bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+                right: 16px;
+                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
                 z-index: 1800;
-                width: 40px;
-                height: 40px;
+                width: 48px;
+                height: 48px;
                 padding: 0;
                 border-radius: 50%;
                 border: 1px solid rgba(96, 165, 250, 0.42);
-                background: rgba(15, 29, 56, 0.92);
+                background: rgba(15, 29, 56, 0.94);
                 color: #e2e8f0;
-                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(15, 23, 42, 0.35);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(15, 23, 42, 0.35);
                 backdrop-filter: blur(10px);
                 -webkit-backdrop-filter: blur(10px);
                 display: inline-flex;
@@ -534,6 +534,11 @@ function initExamFab() {
                 justify-content: center;
                 cursor: pointer;
                 transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+            }
+
+            .beos-exam-fab svg {
+                width: 20px;
+                height: 20px;
             }
 
             .beos-exam-fab:hover,
@@ -545,20 +550,20 @@ function initExamFab() {
             }
 
             .beos-exam-fab:active {
-                transform: scale(0.92);
+                transform: scale(0.93);
             }
 
             .beos-fab-backdrop {
                 position: fixed;
                 inset: 0;
                 z-index: 2050;
-                background: rgba(2, 6, 14, 0.72);
-                backdrop-filter: blur(5px);
-                -webkit-backdrop-filter: blur(5px);
+                background: rgba(2, 6, 14, 0.6);
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
                 display: none;
                 align-items: flex-end;
-                justify-content: center;
-                padding: 12px;
+                justify-content: flex-end;
+                padding: 12px 14px calc(72px + env(safe-area-inset-bottom, 0px));
             }
 
             .beos-fab-backdrop.open {
@@ -567,16 +572,16 @@ function initExamFab() {
 
             .beos-fab-sheet {
                 width: 100%;
-                max-width: 460px;
-                max-height: 82vh;
+                max-width: 320px;
+                max-height: 62vh;
                 background: #0b1426;
-                border: 1px solid rgba(96, 165, 250, 0.28);
-                border-radius: 18px;
-                padding: 14px;
-                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+                border: 1px solid rgba(96, 165, 250, 0.3);
+                border-radius: 16px;
+                padding: 12px;
+                box-shadow: 0 20px 52px rgba(0, 0, 0, 0.7);
                 display: flex;
                 flex-direction: column;
-                gap: 10px;
+                gap: 8px;
                 color: #f1f5f9;
                 font-family: 'Plus Jakarta Sans', sans-serif;
             }
@@ -585,33 +590,33 @@ function initExamFab() {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                gap: 8px;
-                padding-bottom: 10px;
+                gap: 6px;
+                padding-bottom: 8px;
                 border-bottom: 1px solid rgba(59, 130, 246, 0.14);
             }
 
             .beos-fab-title-wrap {
                 display: flex;
                 align-items: center;
-                gap: 7px;
+                gap: 6px;
                 min-width: 0;
                 flex-wrap: wrap;
             }
 
             .beos-fab-title {
-                font-size: 0.92rem;
+                font-size: 0.85rem;
                 font-weight: 800;
                 color: #ffffff;
                 white-space: nowrap;
             }
 
             .beos-fab-count {
-                font-size: 0.71rem;
+                font-size: 0.68rem;
                 font-weight: 700;
                 color: #93c5fd;
                 background: rgba(37, 99, 235, 0.18);
                 border: 1px solid rgba(96, 165, 250, 0.28);
-                padding: 2px 7px;
+                padding: 1px 6px;
                 border-radius: 999px;
                 white-space: nowrap;
             }
@@ -619,7 +624,7 @@ function initExamFab() {
             .beos-fab-head-actions {
                 display: flex;
                 align-items: center;
-                gap: 6px;
+                gap: 5px;
                 flex-shrink: 0;
             }
 
@@ -627,14 +632,14 @@ function initExamFab() {
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                gap: 5px;
-                padding: 6px 11px;
-                border-radius: 9px;
+                gap: 4px;
+                padding: 5px 9px;
+                border-radius: 8px;
                 border: 1px solid rgba(96, 165, 250, 0.42);
                 background: #2563eb;
                 color: #ffffff;
                 font-family: inherit;
-                font-size: 0.76rem;
+                font-size: 0.72rem;
                 font-weight: 700;
                 line-height: 1.2;
                 white-space: nowrap;
@@ -651,12 +656,13 @@ function initExamFab() {
             }
 
             .beos-fab-close {
-                width: 30px;
-                height: 30px;
-                border-radius: 9px;
+                width: 26px;
+                height: 26px;
+                border-radius: 8px;
                 border: 1px solid rgba(59, 130, 246, 0.2);
                 background: transparent;
                 color: #94a3b8;
+                font-size: 0.78rem;
                 cursor: pointer;
                 display: inline-flex;
                 align-items: center;
@@ -672,25 +678,35 @@ function initExamFab() {
                 overflow-y: auto;
                 display: flex;
                 flex-direction: column;
-                gap: 10px;
+                gap: 7px;
                 padding-right: 2px;
             }
 
             .beos-fab-body .palette-grid {
                 display: grid;
                 grid-template-columns: repeat(6, minmax(0, 1fr));
-                gap: 7px;
+                gap: 5px;
+            }
+
+            .beos-fab-body .p-btn {
+                height: 29px;
+                min-height: 29px;
+                padding: 0;
+                font-size: 0.73rem;
+                border-radius: 7px;
             }
 
             .beos-fab-body .palette-label {
-                font-size: 0.76rem;
+                font-size: 0.7rem;
                 font-weight: 700;
                 color: #94a3b8;
                 margin-top: 2px;
             }
 
             .beos-fab-body .palette-legend {
-                margin-top: 4px;
+                margin-top: 2px;
+                gap: 8px;
+                font-size: 0.68rem;
             }
 
             /* Unanswered Warning Modal */
