@@ -217,9 +217,22 @@
         return a;
     }
 
-    function readFairState(storageKey) {
+    let fairUid = "guest";
+    let fairSubject = "";
+    let fairAdapter = null;
+    let fairLoadedPools = new Set();
+    let fairDirtyPools = {}; // poolKey -> { examNo, stats }
+    let fairFlushTimer = null;
+    let fairReadyDone = false;
+    let fairReadyResolvers = [];
+
+    function fairStorageKey(poolKey) {
+        return `beos_fair_pool_v1:${fairUid}:${poolKey}`;
+    }
+
+    function readFairState(poolKey) {
         try {
-            const raw = localStorage.getItem(storageKey);
+            const raw = localStorage.getItem(fairStorageKey(poolKey));
             if (!raw) return { examNo: 0, stats: {} };
             const parsed = JSON.parse(raw);
             if (!parsed || typeof parsed !== "object") return { examNo: 0, stats: {} };
@@ -232,29 +245,157 @@
         }
     }
 
-    function writeFairState(storageKey, state) {
+    function writeFairState(poolKey, state) {
         try {
-            localStorage.setItem(storageKey, JSON.stringify(state));
+            localStorage.setItem(fairStorageKey(poolKey), JSON.stringify(state));
         } catch {}
     }
+
+    function totalAppearances(st) {
+        if (!st || !st.stats) return 0;
+        let sum = 0;
+        for (const k in st.stats) {
+            sum += Math.max(0, Number(st.stats[k] && st.stats[k].c) || 0);
+        }
+        return sum;
+    }
+
+    function resolveFairReadyOnce() {
+        if (fairReadyDone) return;
+        fairReadyDone = true;
+        const list = fairReadyResolvers.splice(0, fairReadyResolvers.length);
+        list.forEach((fn) => fn());
+    }
+
+    function flushFairDirty() {
+        if (fairFlushTimer) {
+            clearTimeout(fairFlushTimer);
+            fairFlushTimer = null;
+        }
+        if (!fairAdapter || typeof fairAdapter.save !== "function" || fairUid === "guest") return;
+        const keys = Object.keys(fairDirtyPools);
+        if (!keys.length) return;
+        const payload = {};
+        keys.forEach((k) => { payload[k] = fairDirtyPools[k]; });
+        fairDirtyPools = {};
+        Promise.resolve(fairAdapter.save(payload)).catch(() => {
+            // Re-queue failed keys silently so next flush can retry
+            Object.keys(payload).forEach((k) => {
+                if (!fairDirtyPools[k]) fairDirtyPools[k] = payload[k];
+            });
+        });
+    }
+
+    function scheduleFairFlush(poolKey, state) {
+        if (fairUid === "guest") return;
+        fairDirtyPools[poolKey] = state;
+        if (!fairAdapter || typeof fairAdapter.save !== "function") return;
+        if (fairFlushTimer) clearTimeout(fairFlushTimer);
+        fairFlushTimer = setTimeout(flushFairDirty, 250);
+    }
+
+    window.addEventListener("pagehide", flushFairDirty);
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) flushFairDirty();
+    });
+
+    window.BEOS_WAIT_FAIR_SYNC = function (timeoutMs) {
+        if (fairReadyDone) return Promise.resolve();
+        const ms = Number.isFinite(Number(timeoutMs)) ? Number(timeoutMs) : 2500;
+        return new Promise((resolve) => {
+            let settled = false;
+            const done = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                resolve();
+            };
+            const timer = setTimeout(done, ms);
+            fairReadyResolvers.push(done);
+        });
+    };
+
+    window.BEOS_SET_FAIR_USER = async function (subject, uid, adapter) {
+        fairSubject = String(subject || "");
+        const nextUid = uid ? String(uid) : "guest";
+
+        if (nextUid === "guest") {
+            fairUid = "guest";
+            fairAdapter = null;
+            fairDirtyPools = {};
+            fairLoadedPools.clear();
+            resolveFairReadyOnce();
+            return;
+        }
+
+        if (fairUid !== nextUid) {
+            fairUid = nextUid;
+            fairDirtyPools = {};
+            fairLoadedPools.clear();
+        }
+        fairAdapter = adapter || null;
+
+        if (!fairAdapter || typeof fairAdapter.load !== "function") {
+            resolveFairReadyOnce();
+            return;
+        }
+
+        try {
+            const remoteDoc = await fairAdapter.load();
+            const remotePools = remoteDoc && remoteDoc.pools && typeof remoteDoc.pools === "object" ? remoteDoc.pools : {};
+            const allKeys = new Set([...Object.keys(remotePools), ...Object.keys(fairDirtyPools)]);
+            let needPush = false;
+
+            allKeys.forEach((poolKey) => {
+                const remote = remotePools[poolKey] && typeof remotePools[poolKey] === "object"
+                    ? {
+                        examNo: Math.max(0, Number(remotePools[poolKey].examNo) || 0),
+                        stats: remotePools[poolKey].stats && typeof remotePools[poolKey].stats === "object" ? remotePools[poolKey].stats : {}
+                    }
+                    : null;
+                const local = readFairState(poolKey);
+                fairLoadedPools.add(poolKey);
+
+                if (remote && remote.examNo > local.examNo) {
+                    writeFairState(poolKey, remote);
+                    delete fairDirtyPools[poolKey];
+                } else if (local.examNo > 0 && (!remote || local.examNo > remote.examNo || totalAppearances(local) > totalAppearances(remote))) {
+                    fairDirtyPools[poolKey] = local;
+                    needPush = true;
+                } else if (remote && local.examNo === remote.examNo && totalAppearances(remote) >= totalAppearances(local)) {
+                    writeFairState(poolKey, remote);
+                }
+            });
+
+            if (needPush || Object.keys(fairDirtyPools).length > 0) {
+                flushFairDirty();
+            }
+        } catch {
+            // Fall back cleanly to local per-user cache when offline
+        } finally {
+            resolveFairReadyOnce();
+        }
+    };
+
+    window.BEOS_FLUSH_FAIR_SYNC = flushFairDirty;
 
     /**
      * Picks `count` questions from `bank` with:
      * 1) No repeats from the previous `cooldown` exams (default 3) whenever mathematically possible.
      * 2) Even cycle coverage across the entire bank (max appearances - min appearances <= 1).
+     * 3) Stored per account (local cache + synced to Firestore users/{uid}/progress/fair_pools_<subject>).
      */
     window.BEOS_PICK_FAIR = function (poolKey, bank, count, options) {
         if (!Array.isArray(bank) || !bank.length || count <= 0) return [];
         const take = Math.min(count, bank.length);
         const cooldown = Math.max(0, Number.isInteger(Number(options && options.cooldown)) ? Number(options.cooldown) : 3);
-        const storageKey = `beos_fair_pool_v1:${poolKey}`;
 
         const validItems = bank.map((item, idx) => ({
             item,
             id: String((item && item.id) || `idx_${idx}`)
         }));
 
-        const state = readFairState(storageKey);
+        const state = readFairState(poolKey);
         const nextExam = state.examNo + 1;
         const prevStats = state.stats || {};
 
@@ -293,7 +434,9 @@
             nextStats[row.id] = { c: row.c + 1, l: nextExam };
         });
 
-        writeFairState(storageKey, { examNo: nextExam, stats: nextStats });
+        const nextState = { examNo: nextExam, stats: nextStats };
+        writeFairState(poolKey, nextState);
+        scheduleFairFlush(poolKey, nextState);
 
         return fyShuffle(chosen.map((row) => row.item));
     };

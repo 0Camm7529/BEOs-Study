@@ -778,7 +778,7 @@
         }
         .q-img { display: block; max-width: 100%; height: auto; margin: 10px auto 4px; border-radius: 10px; border: 1px solid rgba(96, 165, 250, 0.28); background: #fff; }
     </style>
-    <script src="/public/bank-sync.js?v=2"></script>
+    <script src="/public/bank-sync.js?v=3"></script>
 </head>
 <body>
 
@@ -1419,6 +1419,7 @@
                 restoreUI();
                 startTimer();
             } else {
+                if (window.BEOS_WAIT_FAIR_SYNC) await window.BEOS_WAIT_FAIR_SYNC(2500);
                 generateExam();
             }
         })();
@@ -1441,7 +1442,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, doc, addDoc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDJL_n10kSDc1qa0BQK1bArF40Toundrcg",
@@ -1460,6 +1461,22 @@
         let currentUser = null;
         onAuthStateChanged(auth, (user) => {
             currentUser = user;
+            if (window.BEOS_SET_FAIR_USER) {
+                if (user) {
+                    const ref = doc(db, 'users', user.uid, 'progress', 'fair_pools_tinhoc_hk1');
+                    window.BEOS_SET_FAIR_USER('tinhoc_hk1', user.uid, {
+                        load: async () => {
+                            const snap = await getDoc(ref);
+                            return snap.exists() ? snap.data() : null;
+                        },
+                        save: async (pools) => {
+                            await setDoc(ref, { pools, updatedAt: serverTimestamp() }, { merge: true });
+                        }
+                    });
+                } else {
+                    window.BEOS_SET_FAIR_USER('tinhoc_hk1', null, null);
+                }
+            }
         });
         window.BEOS_GET_ID_TOKEN = async () => currentUser ? currentUser.getIdToken() : null;
 

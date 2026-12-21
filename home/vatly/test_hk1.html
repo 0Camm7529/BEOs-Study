@@ -647,7 +647,7 @@
             }
         }
     </style>
-    <script src="/public/bank-sync.js?v=2"></script>
+    <script src="/public/bank-sync.js?v=3"></script>
 </head>
 <body>
 
@@ -1321,6 +1321,7 @@
                 restoreUI();
                 startTimer();
             } else {
+                if (window.BEOS_WAIT_FAIR_SYNC) await window.BEOS_WAIT_FAIR_SYNC(2500);
                 generateExam();
             }
         })();
@@ -1345,7 +1346,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, doc, addDoc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDJL_n10kSDc1qa0BQK1bArF40Toundrcg",
@@ -1361,7 +1362,25 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
         let currentUser = null;
-        onAuthStateChanged(auth, (user) => { currentUser = user; });
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (window.BEOS_SET_FAIR_USER) {
+                if (user) {
+                    const ref = doc(db, 'users', user.uid, 'progress', 'fair_pools_vatly_ontap');
+                    window.BEOS_SET_FAIR_USER('vatly_ontap', user.uid, {
+                        load: async () => {
+                            const snap = await getDoc(ref);
+                            return snap.exists() ? snap.data() : null;
+                        },
+                        save: async (pools) => {
+                            await setDoc(ref, { pools, updatedAt: serverTimestamp() }, { merge: true });
+                        }
+                    });
+                } else {
+                    window.BEOS_SET_FAIR_USER('vatly_ontap', null, null);
+                }
+            }
+        });
         window.BEOS_GET_ID_TOKEN = async () => currentUser ? currentUser.getIdToken() : null;
 
         window.saveResultToFirestore = async function(summary) {
