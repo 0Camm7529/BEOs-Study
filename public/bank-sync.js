@@ -10,14 +10,27 @@
             q: String(raw.q || "")
         };
 
+        const safeImg = (v) => {
+            const s = String(v || "").trim();
+            return /^(\/assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s) ? s : "";
+        };
+        const escAttr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
         if (usesSrc) {
             out.src = srcText;
             if (subject === "toan_ontap") out.ch = Number(raw.ch) === 2 ? 2 : 1;
             if (subject === "vatly_ontap" && raw.topic) out.topic = String(raw.topic);
             if (raw.diagram) out.diagram = String(raw.diagram);
+            else if (safeImg(raw.image)) {
+                out.diagram = `<img src="${escAttr(safeImg(raw.image))}" alt="Hình minh hoạ" style="max-width:100%;height:auto;display:block;margin:8px auto;border-radius:10px;background:#fff;">`;
+            } else if (raw.image === null && raw.diagram === null) {
+                out.diagram = null;
+            }
             if (raw.sol) out.sol = String(raw.sol);
-        } else if (srcText) {
-            out.source = srcText;
+        } else {
+            if (srcText) out.source = srcText;
+            if (raw.image === null) out.image = null;
+            else if (safeImg(raw.image)) out.image = safeImg(raw.image);
         }
 
         if (section === "TN") {
@@ -145,6 +158,20 @@
             }
             if (typeof d.sol === "string") {
                 item.sol = d.sol;
+            }
+            if (typeof d.image === "string" || d.image === null) {
+                if (usesSrc) {
+                    const s = String(d.image || "").trim();
+                    if (/^(\/assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s)) {
+                        const esc = s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                        item.diagram = `<img src="${esc}" alt="Hình minh hoạ" style="max-width:100%;height:auto;display:block;margin:8px auto;border-radius:10px;background:#fff;">`;
+                    } else if (!d.diagram) {
+                        item.diagram = null;
+                    }
+                } else {
+                    item.image = d.image;
+                }
+                changed = true;
             }
             if (typeof d.diagram === "string" || d.diagram === null) {
                 item.diagram = d.diagram;

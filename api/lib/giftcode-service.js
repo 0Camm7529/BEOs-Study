@@ -1212,9 +1212,24 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         return { error: 'Nội dung câu hỏi không được để trống.', code: 'EMPTY_QUESTION' };
       }
 
+      const isSafeImageSrc = (val) => {
+        if (typeof val !== 'string') return false;
+        const s = val.trim();
+        if (!s || s.length > 350_000) return false;
+        return /^(\/assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s);
+      };
+
       const usesSrc = subject === 'toan_ontap' || subject === 'vatly_ontap';
       const srcVal = String(rawData.source ?? rawData.src ?? '').trim().slice(0, 160);
       const normalized = { id: questionId, q: qText };
+      if (rawData.image === null) {
+        normalized.image = null;
+      } else if (typeof rawData.image === 'string' && rawData.image.trim()) {
+        if (!isSafeImageSrc(rawData.image)) {
+          return { error: 'Đường dẫn/dữ liệu ảnh không hợp lệ (hỗ trợ /assets/..., https://..., hoặc ảnh PNG/JPG/WebP tải lên dưới ~250KB).', code: 'INVALID_IMAGE' };
+        }
+        normalized.image = rawData.image.trim();
+      }
       if (usesSrc) {
         normalized.src = srcVal;
         if (subject === 'toan_ontap') {

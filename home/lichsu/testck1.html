@@ -809,6 +809,7 @@
         .q-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; }
         .q-tbl th, .q-tbl td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: left; }
         .q-tbl th { background: rgba(29, 78, 216, 0.22); font-weight: 700; color: #dbeafe; }
+        .q-img { display: block; max-width: 100%; height: auto; margin: 10px auto 4px; border-radius: 10px; border: 1px solid rgba(96, 165, 250, 0.28); background: #fff; }
 
     </style>
     <script src="/public/bank-sync.js?v=1"></script>
@@ -8263,7 +8264,7 @@
   },
   {
     "id": "ls_nt601_ds3",
-    "q": "Đọc bảng dữ liệu sau đây:<table class=\"q-tbl\"><tr><th>Quân Sự</th><th>Chính trị</th><th>Ngoại giao</th></tr><tr><td>- Năm 1970, Quân Giải phóng đánh bại cuộc hành quân xâm lược Campuchia\n- Năm 1971, Quân Giải phóng đánh bại cuộc hành quân Lam Sơn 719 Đường 9 – Nam Lào\n- Năm 1972, Quân Giải phóng chọc thủng 3 phòng tuyến quan trọng của quân đội Sài Gòn: Quảng Trị, Tây Nguyên, Đông Nam Bộ, buộc Mỹ phải tuyên bố “Mỹ hóa” trở lại chiến tranh</td><td>- Chính phủ Lâm thời Cộng hòa miền Nam Việt Nam ra đời (1969)\n- Hội nghị cấp cao ba nước Đông Dương họp (4/1970)</td><td>- Đàm phán bốn bên chính thức diễn ra tại Pari (25-1-1969)\n- Hiệp định Pari về chấm dứt chiến tranh lập lại hòa bình ở miền Nam Việt Nam được kí kết (27 – 1 – 1973)</td></tr></table>(Theo SGK Lịch sử 12 Cánh Diều, NXB Đại học Sư phạm, 2025, tr. 46)",
+    "q": "Đọc bảng dữ liệu sau đây:",
     "items": [
       "Bảng dữ liệu cho thấy chủ trương kết hợp linh hoạt đấu tranh quân sự, chính trị, đối ngoại của Đảng Cộng sản Việt Nam trong kháng chiến chống Mỹ, cứu nước.",
       "Hội nghị cấp cao ba nước Đông Dương họp (4/1970) hướng tới mục tiêu cùng đoàn kết trong cuộc kháng chiến chống Mỹ, cứu nước.",
@@ -8276,7 +8277,8 @@
       true,
       false
     ],
-    "source": "THPT Nguyễn Trãi - Đà Nẵng"
+    "source": "THPT Nguyễn Trãi - Đà Nẵng",
+    "image": "/assets/aistudio/Screenshot_2026-12-21-21-49-18-258_com.coccoc.trinhduyet_669fe393.png"
   },
   {
     "id": "ls_nt601_ds4",
@@ -8384,6 +8386,14 @@
                 .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
                 .replace(/(<br>)+$/gi, '')
                 .replace(/^(<br>)+/gi, '');
+        }
+
+                function renderSafeImage(srcRaw) {
+            const s = String(srcRaw || "").trim();
+            if (!s) return "";
+            const isSafe = /^(\/assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s);
+            if (!isSafe) return "";
+            return `<img class="q-img" src="${escapeHTML(s)}" alt="Hình minh hoạ" loading="lazy">`;
         }
 
         function formatStem(rawText) {
@@ -8584,6 +8594,7 @@
                             <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                         <div class="q-stem">${formatStem(item.q)}</div>
+                        ${renderSafeImage(item.image || item.diagram || (BANK_MCQ.find(b => b.id === item.id) || {}).image)}
                     </div>
                     <div class="options-list">
                         ${item.options.map((opt, optIdx) => `
@@ -8606,6 +8617,7 @@
                             <button type="button" class="q-report-btn" data-report-kind="tf" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                         <div class="q-stem">${formatStem(item.q)}</div>
+                        ${renderSafeImage(item.image || item.diagram || (BANK_TF.find(b => b.id === item.id) || {}).image)}
                     </div>
                     <div class="tf-list">
                         ${item.items.map((txt, sIdx) => `
