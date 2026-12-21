@@ -368,6 +368,38 @@
             color: #cbd5e1;
         }
 
+        .tag.tag-id {
+            gap: 5px;
+            padding-right: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .copy-id-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            border: 0;
+            border-radius: 5px;
+            background: rgba(148, 163, 184, 0.14);
+            color: #cbd5e1;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .copy-id-btn:hover {
+            background: rgba(96, 165, 250, 0.25);
+            color: #ffffff;
+        }
+
+        .copy-id-btn.copied {
+            background: var(--emerald-bg);
+            color: var(--emerald);
+        }
+
         .tag.subject {
             background: rgba(37, 99, 235, 0.18);
             border-color: rgba(96, 165, 250, 0.32);
@@ -698,7 +730,7 @@
                                 <span class="tag subject">${escapeHTML(SUBJECT_LABEL[r.subject] || r.subject)}</span>
                                 <span class="tag">${escapeHTML(r.section || "TN")}</span>
                                 ${r.questionNum ? `<span class="tag">Câu ${escapeHTML(r.questionNum)}</span>` : ""}
-                                <span class="tag">ID: ${escapeHTML(r.questionId)}</span>
+                                ${r.questionId ? `<span class="tag tag-id"><span>ID: ${escapeHTML(r.questionId)}</span><button type="button" class="copy-id-btn" data-copy-id="${escapeHTML(r.questionId)}" title="Sao chép ID" aria-label="Sao chép ID"><i class="fa-regular fa-copy"></i></button></span>` : ""}
                                 ${r.source ? `<span class="tag">${escapeHTML(r.source)}</span>` : ""}
                                 <span class="tag reason">${escapeHTML(REASON_LABEL[r.reason] || r.reason)}</span>
                                 <span class="tag status-${escapeHTML(st)}">${escapeHTML(STATUS_LABEL[st] || st)}</span>
@@ -723,7 +755,47 @@
             }).join("");
         }
 
+        async function copyTextSafe(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch {}
+            }
+            try {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand("copy");
+                document.body.removeChild(ta);
+                return ok;
+            } catch {
+                return false;
+            }
+        }
+
         listEl.addEventListener("click", async (e) => {
+            const copyBtn = e.target.closest("button[data-copy-id]");
+            if (copyBtn) {
+                const qid = copyBtn.getAttribute("data-copy-id") || "";
+                if (!qid) return;
+                const ok = await copyTextSafe(qid);
+                if (ok) {
+                    copyBtn.classList.add("copied");
+                    copyBtn.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                    copyBtn.title = "Đã sao chép";
+                    setTimeout(() => {
+                        copyBtn.classList.remove("copied");
+                        copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i>`;
+                        copyBtn.title = "Sao chép ID";
+                    }, 1400);
+                }
+                return;
+            }
+
             const btn = e.target.closest("button[data-act]");
             if (!btn || !currentUser) return;
             const card = btn.closest(".report-card");
