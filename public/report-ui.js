@@ -504,3 +504,302 @@ document.addEventListener("click", (e) => {
         if (data) window.openQuestionReport(data);
     }
 });
+
+/* ===== Floating Quick Palette & Submit Button (Mobile / Tablet) ===== */
+function initExamFab() {
+    const paletteBox = document.getElementById("palette-box");
+    if (!paletteBox || document.getElementById("beos-exam-fab")) return;
+
+    if (!document.getElementById("beos-exam-fab-styles")) {
+        const style = document.createElement("style");
+        style.id = "beos-exam-fab-styles";
+        style.textContent = `
+            .beos-exam-fab {
+                position: fixed;
+                right: 16px;
+                bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+                z-index: 1800;
+                width: 52px;
+                height: 52px;
+                padding: 0;
+                border-radius: 50%;
+                border: 1px solid rgba(96, 165, 250, 0.42);
+                background: rgba(15, 29, 56, 0.94);
+                color: #e2e8f0;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(15, 23, 42, 0.4);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+            }
+
+            .beos-exam-fab:hover,
+            .beos-exam-fab:focus-visible {
+                background: rgba(23, 42, 79, 0.98);
+                border-color: #60a5fa;
+                color: #ffffff;
+                outline: none;
+            }
+
+            .beos-exam-fab:active {
+                transform: scale(0.94);
+            }
+
+            .beos-fab-backdrop {
+                position: fixed;
+                inset: 0;
+                z-index: 2050;
+                background: rgba(2, 6, 14, 0.72);
+                backdrop-filter: blur(5px);
+                -webkit-backdrop-filter: blur(5px);
+                display: none;
+                align-items: flex-end;
+                justify-content: center;
+                padding: 12px;
+            }
+
+            .beos-fab-backdrop.open {
+                display: flex;
+            }
+
+            .beos-fab-sheet {
+                width: 100%;
+                max-width: 460px;
+                max-height: 82vh;
+                background: #0b1426;
+                border: 1px solid rgba(96, 165, 250, 0.28);
+                border-radius: 20px;
+                padding: 16px;
+                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                color: #f1f5f9;
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+
+            .beos-fab-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .beos-fab-title-wrap {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .beos-fab-title {
+                font-size: 0.96rem;
+                font-weight: 800;
+                color: #ffffff;
+            }
+
+            .beos-fab-count {
+                font-size: 0.75rem;
+                font-weight: 700;
+                color: #93c5fd;
+                background: rgba(37, 99, 235, 0.18);
+                border: 1px solid rgba(96, 165, 250, 0.28);
+                padding: 2px 8px;
+                border-radius: 999px;
+            }
+
+            .beos-fab-close {
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
+                border: 1px solid rgba(59, 130, 246, 0.2);
+                background: transparent;
+                color: #94a3b8;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .beos-fab-close:hover {
+                background: #101e38;
+                color: #ffffff;
+            }
+
+            .beos-fab-body {
+                overflow-y: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding-right: 2px;
+            }
+
+            .beos-fab-body .palette-grid {
+                display: grid;
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 7px;
+            }
+
+            .beos-fab-body .palette-label {
+                font-size: 0.76rem;
+                font-weight: 700;
+                color: #94a3b8;
+                margin-top: 2px;
+            }
+
+            .beos-fab-body .palette-legend {
+                margin-top: 4px;
+            }
+
+            .beos-fab-footer {
+                padding-top: 4px;
+                border-top: 1px solid rgba(59, 130, 246, 0.14);
+                display: flex;
+            }
+
+            .beos-fab-footer .btn-primary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            @media (min-width: 1024px) {
+                .beos-exam-fab,
+                .beos-fab-backdrop {
+                    display: none !important;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    const fab = document.createElement("button");
+    fab.type = "button";
+    fab.id = "beos-exam-fab";
+    fab.className = "beos-exam-fab";
+    fab.setAttribute("aria-label", "Mở bảng câu hỏi và nộp bài");
+    fab.title = "Bảng câu hỏi & Nộp bài";
+    fab.innerHTML = `
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.7"></rect>
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.7"></rect>
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.7"></rect>
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.7"></rect>
+        </svg>
+    `;
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "beos-fab-backdrop";
+    backdrop.id = "beos-fab-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-labelledby", "beos-fab-heading");
+    backdrop.innerHTML = `
+        <div class="beos-fab-sheet">
+            <div class="beos-fab-head">
+                <div class="beos-fab-title-wrap">
+                    <span class="beos-fab-title" id="beos-fab-heading">Bảng câu hỏi</span>
+                    <span class="beos-fab-count" id="beos-fab-count"></span>
+                </div>
+                <button type="button" class="beos-fab-close" id="beos-fab-close" aria-label="Đóng">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="beos-fab-body" id="beos-fab-body"></div>
+            <div class="beos-fab-footer" id="beos-fab-footer"></div>
+        </div>
+    `;
+
+    const bodyEl = backdrop.querySelector("#beos-fab-body");
+    const countEl = backdrop.querySelector("#beos-fab-count");
+    const footerEl = backdrop.querySelector("#beos-fab-footer");
+
+    const closeSheet = () => {
+        backdrop.classList.remove("open");
+        bodyEl.innerHTML = "";
+        footerEl.innerHTML = "";
+    };
+
+    const openSheet = () => {
+        bodyEl.innerHTML = "";
+        footerEl.innerHTML = "";
+
+        let total = 0;
+        let done = 0;
+
+        // Clone labels, grids, and legend from the live #palette-box in order
+        Array.from(paletteBox.children).forEach((child) => {
+            if (child.classList.contains("palette-label")) {
+                const lbl = child.cloneNode(true);
+                lbl.style.marginTop = "";
+                bodyEl.appendChild(lbl);
+            } else if (child.classList.contains("palette-grid")) {
+                const grid = document.createElement("div");
+                grid.className = "palette-grid";
+                Array.from(child.querySelectorAll(".p-btn")).forEach((origBtn) => {
+                    total++;
+                    if (
+                        origBtn.classList.contains("answered") ||
+                        origBtn.classList.contains("correct") ||
+                        origBtn.classList.contains("wrong") ||
+                        origBtn.classList.contains("partial")
+                    ) {
+                        done++;
+                    }
+                    const clone = document.createElement("button");
+                    clone.type = "button";
+                    clone.className = origBtn.className;
+                    clone.textContent = origBtn.textContent;
+                    clone.addEventListener("click", () => {
+                        closeSheet();
+                        origBtn.click();
+                    });
+                    grid.appendChild(clone);
+                });
+                bodyEl.appendChild(grid);
+            } else if (child.classList.contains("palette-legend")) {
+                bodyEl.appendChild(child.cloneNode(true));
+            }
+        });
+
+        countEl.textContent = total > 0 ? `${done}/${total} câu` : "";
+
+        const origSubmit = document.getElementById("submit-btn");
+        const origNew = document.getElementById("new-exam-btn-bottom");
+        const submitVisible = origSubmit && window.getComputedStyle(origSubmit).display !== "none";
+        const sourceAction = submitVisible ? origSubmit : origNew;
+        if (sourceAction) {
+            const actionBtn = document.createElement("button");
+            actionBtn.type = "button";
+            actionBtn.className = sourceAction.className || "btn-primary";
+            actionBtn.innerHTML = sourceAction.innerHTML;
+            actionBtn.addEventListener("click", () => {
+                closeSheet();
+                sourceAction.click();
+            });
+            footerEl.appendChild(actionBtn);
+            footerEl.style.display = "flex";
+        } else {
+            footerEl.style.display = "none";
+        }
+
+        backdrop.classList.add("open");
+    };
+
+    fab.addEventListener("click", openSheet);
+    backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeSheet();
+    });
+    backdrop.querySelector("#beos-fab-close").addEventListener("click", closeSheet);
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && backdrop.classList.contains("open")) closeSheet();
+    });
+
+    document.body.appendChild(fab);
+    document.body.appendChild(backdrop);
+}
+
+initExamFab();
+
