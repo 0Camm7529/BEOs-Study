@@ -1,6 +1,6 @@
 /* Ngân hàng câu hỏi Sinh Học 12 - HK 1
  * Phạm vi: Đến hết Bài 12 (Đột biến nhiễm sắc thể) + Đề Ôn Tập
- * Nguồn: Sở GD&ĐT Nam Định (301), THPT Đỗ Đăng Tuyển - Đà Nẵng (1201), THPT Duy Tân - Quảng Ngãi (121), Đề Ôn Tập (Sở GD&ĐT Vĩnh Long)
+ * Nguồn: Sở GD&ĐT Nam Định (301), THPT Đỗ Đăng Tuyển - Đà Nẵng (1201), THPT Duy Tân - Quảng Ngãi (121), Đề Ôn Tập
  * Số lượng: 88 TN + 17 Đ/S + 23 TLN = 128 câu
  */
 
