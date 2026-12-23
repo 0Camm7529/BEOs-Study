@@ -1,0 +1,83 @@
+Sở GD&ĐT Vĩnh Long
+
+=== ĐỀ ÔN TẬP CUỐI HK1 ===
+#TN
+1. Trong phân tử DNA, các nucleotide trên hai mạch liên kết với nhau bằng loại liên kết nào sau đây? | A. Cộng hóa trị. | B. Hydrogen. | C. Peptide. | D. Ion.
+2. Theo nguyên tắc bổ sung trong cấu trúc của DNA mạch kép, số lượng nucleotide loại A luôn bằng số lượng nucleotide loại | A. G. | B. C. | C. T. | D. U.
+3. Chức năng chính của phân tử mRNA trong tế bào là | A. vận chuyển amino acid đến ribosome. | B. cấu tạo nên ribosome. | C. làm khuôn cho quá trình dịch mã. | D. lưu giữ và bảo quản thông tin di truyền.
+4. Quá trình tái bản DNA diễn ra theo nguyên tắc bổ sung và nguyên tắc | A. bán bảo toàn. | B. bảo toàn. | C. phân tán. | D. khuếch tán.
+5. Trong quá trình tái bản DNA, enzyme có vai trò tổng hợp mạch DNA mới theo chiều 5' → 3' là | A. DNA ligase. | B. DNA polymerase. | C. RNA polymerase. | D. helicase.
+6. Trong quá trình tái bản DNA, trên mạch khuôn có chiều 5' → 3', mạch mới được tổng hợp như thế nào? | A. Liên tục theo chiều 5' → 3'. | B. Gián đoạn tạo các đoạn Okazaki. | C. Liên tục theo chiều 3' → 5'. | D. Không được tổng hợp.
+7. Một đoạn của phân tử DNA có trình tự nucleotide trên mạch khuôn là 3'-ATG-GCA-5'. Trình tự của phân tử mRNA được phiên mã từ đoạn gene này là | A. 5'-UAC-CGU-3'. | B. 5'-TAC-CGT-3'. | C. 3'-UAC-CGU-5'. | D. 5'-AUG-GCA-3'.
+8. Loại enzyme nào sau đây trực tiếp tham gia vào quá trình phiên mã? | A. DNA polymerase. | B. RNA polymerase. | C. DNA ligase. | D. Amylase.
+9. Trong mã di truyền, bộ ba nào sau đây làm nhiệm vụ mở đầu dịch mã? | A. 5'UAA3'. | B. 5'UAG3'. | C. 5'AUG3'. | D. 5'UGA3'.
+10. Đặc điểm nào sau đây thể hiện tính thoái hóa của mã di truyền? | A. Một bộ ba chỉ mã hóa cho một amino acid. | B. Nhiều bộ ba khác nhau cùng mã hóa cho một amino acid. | C. Các loài đều dùng chung một bộ mã di truyền. | D. Mã di truyền được đọc liên tục từ một điểm xác định.
+11. Trong cấu trúc của operon Lac ở vi khuẩn E. coli, vùng nào là nơi bám của protein ức chế? | A. Vùng khởi động (P). | B. Vùng vận hành (O). | C. Gene Z, Y, A. | D. Gene điều hòa lacI.
+12. Trong cơ chế điều hòa hoạt động của operon Lac, khi môi trường không có lactose, điều gì xảy ra? | A. Protein ức chế bám vào vùng O ngăn phiên mã. | B. Các gene cấu trúc Z, Y, A phiên mã bình thường. | C. Lactose liên kết làm bất hoạt protein ức chế. | D. RNA polymerase bám vào vùng O để phiên mã.
+13. Chất cảm ứng làm bất hoạt protein ức chế của operon Lac ở vi khuẩn E. coli là | A. glucose. | B. allolactose (lactose). | C. saccharose. | D. galactose.
+14. Những biến đổi trong cấu trúc của gene, liên quan đến một hoặc một số cặp nucleotide gọi là | A. đột biến gene. | B. đột biến NST. | C. thường biến. | D. hoán vị gene.
+15. Dạng đột biến điểm nào sau đây làm thay đổi chiều dài của gene? | A. Thay thế một cặp A-T bằng G-C. | B. Thêm hoặc mất một cặp nucleotide. | C. Thay thế một cặp G-C bằng A-T. | D. Đảo vị trí hai cặp nucleotide.
+16. Trong các dạng đột biến điểm, dạng nào thường gây hậu quả nghiêm trọng nhất đối với chuỗi polypeptide? | A. Đột biến đồng nghĩa. | B. Mất hoặc thêm 1 cặp nucleotide ở đầu vùng mã hóa. | C. Thay thế 1 cặp nucleotide ở cuối gene. | D. Thay thế 1 cặp nucleotide không làm đổi amino acid.
+17. Hóa chất 5-bromouracil (5-BU) thường gây đột biến gene theo dạng | A. mất một cặp nucleotide. | B. thêm một cặp nucleotide. | C. thay thế cặp A-T bằng cặp G-C. | D. thay thế cặp G-C bằng cặp T-A.
+18. Cơ thể mang gene đột biến nhưng biểu hiện thành kiểu hình được gọi là | A. thể đột biến. | B. allele đột biến. | C. biến dị tổ hợp. | D. thường biến.
+19. Đơn vị cấu trúc cơ bản đầu tiên của nhiễm sắc thể ở sinh vật nhân thực là | A. nucleosome. | B. sợi cơ bản. | C. sợi nhiễm sắc. | D. chromatid.
+20. Hình thái của nhiễm sắc thể được quan sát rõ nhất ở kì nào của quá trình phân bào? | A. Kì đầu. | B. Kì giữa. | C. Kì sau. | D. Kì cuối.
+21. Dạng đột biến cấu trúc nhiễm sắc thể nào sau đây làm tăng số lượng gene trên một nhiễm sắc thể? | A. Mất đoạn. | B. Lặp đoạn. | C. Đảo đoạn. | D. Chuyển đoạn nội NST.
+22. Ở người, hội chứng tiếng mèo kêu (Cri-du-chat) do đột biến cấu trúc nhiễm sắc thể dạng | A. mất đoạn vai ngắn NST số 5. | B. lặp đoạn NST số 21. | C. đảo đoạn NST giới tính X. | D. chuyển đoạn giữa NST 9 và 22.
+23. Dạng đột biến cấu trúc nhiễm sắc thể nào sau đây không làm thay đổi hàm lượng DNA trong nhân tế bào? | A. Mất đoạn. | B. Lặp đoạn. | C. Đảo đoạn. | D. Mất một NST.
+24. Người mắc hội chứng Down có bộ nhiễm sắc thể trong tế bào sinh dưỡng là | A. 2n = 45 (OX). | B. 3 NST số 21. | C. 3 NST số 18. | D. 3 NST số 13.
+25. Kí hiệu bộ nhiễm sắc thể của thể một nhiễm là | A. 2n + 1. | B. 2n - 1. | C. 2n - 2. | D. 2n + 2.
+26. Dạng đột biến số lượng NST làm tăng số lượng của tất cả các cặp NST theo một bội số nguyên (lớn hơn 2n) là | A. lệch bội. | B. tự đa bội. | C. thể một. | D. thể ba.
+27. Hóa chất colchicine thường được dùng để gây đột biến đa bội vì nó có khả năng | A. ngăn cản sự hình thành thoi phân bào. | B. phá vỡ màng nhân tế bào. | C. ngăn cản quá trình tái bản DNA. | D. gây đứt gãy nhiễm sắc thể.
+28. Trong chọn giống cây trồng, giống dưa hấu không hạt, nho không hạt thường là thể | A. lưỡng bội (2n). | B. tam bội (3n). | C. tứ bội (4n). | D. lệch bội (2n + 1).
+29. Một loài có bộ NST lưỡng bội 2n = 24. Số lượng NST có trong tế bào sinh dưỡng của thể ba (2n + 1) thuộc loài này là | A. 23. | B. 24. | C. 25. | D. 36.
+30. Người mắc hội chứng Turner có cặp nhiễm sắc thể giới tính là | A. XXY. | B. XO. | C. XXX. | D. XYY.
+31. Đối tượng nghiên cứu chính của G. Mendel để phát hiện ra quy luật phân li và phân li độc lập là | A. ruồi giấm. | B. đậu Hà Lan. | C. cây hoa phấn. | D. vi khuẩn E. coli.
+32. Theo quy luật phân li của Mendel, phép lai Aa × Aa cho tỉ lệ kiểu hình ở đời con (biết trội hoàn toàn) là | A. 1 : 1. | B. 3 : 1. | C. 1 : 2 : 1. | D. 100% trội.
+33. Cơ sở tế bào học của quy luật phân li độc lập là | A. sự phân li độc lập và tổ hợp tự do của các cặp NST tương đồng. | B. sự tiếp hợp và trao đổi chéo giữa các chromatid. | C. các gene nằm trên cùng một nhiễm sắc thể. | D. sự nhân đôi DNA diễn ra ở kì trung gian.
+34. Phép lai nào sau đây là phép lai phân tích? | A. Aa × Aa. | B. AA × Aa. | C. Aa × aa. | D. AA × AA.
+35. Biết mỗi gene quy định một tính trạng, trội hoàn toàn. Phép lai AaBb × AaBb cho số loại kiểu gen tối đa ở đời con là | A. 4. | B. 9. | C. 16. | D. 6.
+36. Ở người, nhóm máu ABO được quy định bởi 3 allele (IA, IB, IO). Hiện tượng IA và IB cùng biểu hiện ở kiểu gen IAIB gọi là | A. trội không hoàn toàn. | B. đồng trội. | C. tương tác bổ sung. | D. tác động đa hiệu.
+37. Hiện tượng một gene chi phối sự biểu hiện của nhiều tính trạng khác nhau được gọi là | A. gene đa hiệu. | B. tương tác gene. | C. liên kết gene. | D. hoán vị gene.
+38. Bệnh mù màu đỏ - lục và bệnh máu khó đông ở người do gene lặn nằm trên nhiễm sắc thể nào quy định? | A. NST thường số 21. | B. NST giới tính X. | C. NST giới tính Y. | D. DNA ti thể.
+39. Đặc điểm di truyền của tính trạng do gene ngoài nhân (trong ti thể, lục lạp) quy định là | A. luôn di truyền theo dòng mẹ. | B. chỉ biểu hiện ở giới đực. | C. tuân theo quy luật Mendel. | D. kết quả lai thuận và lai nghịch giống nhau.
+40. Thí nghiệm phát hiện ra quy luật liên kết gene và hoán vị gene của T.H. Morgan được thực hiện trên đối tượng nào? | A. Đậu Hà Lan. | B. Ruồi giấm. | C. Chuột bạch. | D. Cây ngô.
+41. Nhóm gene liên kết là tập hợp các gene | A. cùng nằm trên một nhiễm sắc thể. | B. nằm trên các cặp NST tương đồng khác nhau. | C. có cùng chức năng sinh học. | D. luôn phân li độc lập khi giảm phân.
+42. Số nhóm gene liên kết ở một loài sinh vật lưỡng bội thường bằng số lượng | A. NST trong bộ đơn bội (n). | B. NST trong bộ lưỡng bội (2n). | C. cặp gene dị hợp. | D. gene có trong tế bào.
+43. Cơ thể có kiểu gene AB/ab (liên kết gene hoàn toàn) khi giảm phân tạo ra những loại giao tử nào? | A. AB và ab. | B. Ab và aB. | C. AB, Ab, aB, ab. | D. A, a, B, b.
+44. Cơ sở tế bào học của hiện tượng hoán vị gene là | A. trao đổi chéo giữa các chromatid không chị em ở kì đầu giảm phân I. | B. sự phân li độc lập của các cặp NST. | C. đột biến mất đoạn nhiễm sắc thể. | D. sự không phân li NST ở kì sau giảm phân II.
+45. Tần số hoán vị gene (f) giữa hai gene luôn có giá trị | A. 0% < f ≤ 50%. | B. 50% ≤ f ≤ 100%. | C. f > 50%. | D. f = 100%.
+46. Trong bản đồ di truyền, đơn vị đo khoảng cách giữa hai gene là centiMorgan (cM). 1 cM tương ứng với tần số hoán vị gene là | A. 0,1%. | B. 1%. | C. 10%. | D. 50%.
+47. Hai gene A và B cách nhau 20 cM trên cùng một nhiễm sắc thể. Cơ thể có kiểu gene AB/ab khi giảm phân cho tỉ lệ giao tử Ab bằng | A. 40%. | B. 20%. | C. 10%. | D. 5%.
+48. Ý nghĩa quan trọng nhất của hiện tượng liên kết gene hoàn toàn là | A. đảm bảo sự di truyền bền vững của từng nhóm tính trạng. | B. tạo ra vô số biến dị tổ hợp. | C. giúp lập bản đồ di truyền. | D. làm tăng tốc độ tiến hóa nhờ đột biến.
+49. Ở ruồi giấm, hiện tượng hoán vị gene chỉ xảy ra ở giới nào? | A. Chỉ ở con đực. | B. Chỉ ở con cái. | C. Cả đực và cái. | D. Không xảy ra.
+50. Cơ thể có kiểu gene Ab/aB khi giảm phân có hoán vị gene với tần số f = 30% sẽ tạo ra giao tử AB chiếm tỉ lệ | A. 35%. | B. 30%. | C. 15%. | D. 25%.
+
+#DS
+1. Tái bản DNA: | a) Quá trình tái bản DNA ở sinh vật nhân thực chỉ diễn ra tại một điểm khởi đầu duy nhất. | b) Enzyme DNA polymerase chỉ có thể tổng hợp mạch mới theo chiều 5' → 3'. | c) Trên mạch khuôn có chiều 3' → 5' mạch DNA mới được tổng hợp liên tục. | d) Enzyme DNA ligase có vai trò nối các đoạn Okazaki lại với nhau.
+2. Phiên mã & Dịch mã: | a) Phiên mã là quá trình tổng hợp phân tử RNA dựa trên mạch khuôn của DNA. | b) Trong quá trình dịch mã, anticodon trên tRNA khớp bổ sung với codon trên mRNA. | c) Trên một phân tử mRNA có thể có nhiều ribosome cùng trượt qua (polyribosome). | d) Ở sinh vật nhân sơ, quá trình phiên mã xảy ra trong nhân tế bào còn dịch mã ở tế bào chất.
+3. Điều hòa biểu hiện gene - Operon Lac: | a) Gene điều hòa lacI nằm trong cấu trúc của operon Lac. | b) Khi môi trường có lactose, lactose liên kết với protein ức chế làm nó thay đổi cấu hình không gian. | c) Các gene cấu trúc Z, Y, A có chung một vùng khởi động (P) và một vùng vận hành (O). | d) Nếu xảy ra đột biến mất vùng vận hành (O), các gene cấu trúc Z, Y, A sẽ không bao giờ được phiên mã.
+4. Đột biến gene: | a) Đột biến gene có thể làm phát sinh các allele mới trong quần thể. | b) Tất cả các đột biến gene đều gây hại cho thể đột biến. | c) Đột biến thay thế một cặp nucleotide luôn làm thay đổi thành phần amino acid của chuỗi polypeptide. | d) Mức độ gây hại của đột biến gene phụ thuộc vào loại đột biến, điều kiện môi trường và tổ hợp gene.
+5. Đột biến cấu trúc nhiễm sắc thể: | a) Đột biến mất đoạn NST thường gây chết hoặc giảm sức sống cho sinh vật. | b) Lặp đoạn NST làm tăng hoạt tính của enzyme amylase ở đại mạch, có lợi trong sản xuất bia. | c) Đảo đoạn NST làm thay đổi số lượng gene có trên một nhiễm sắc thể. | d) Chuyển đoạn giữa hai NST không tương đồng không làm thay đổi nhóm gene liên kết.
+6. Đột biến số lượng nhiễm sắc thể: | a) Thể lệch bội là cơ thể mà trong tế bào sinh dưỡng có sự thay đổi số lượng ở một hoặc một số cặp NST. | b) Thể tự đa bội lẻ (3n, 5n) thường có khả năng sinh sản hữu tính bình thường. | c) Các thể đa bội thường gặp ở thực vật hơn là ở động vật. | d) Nguyên nhân phát sinh thể lệch bội chủ yếu là do rối loạn phân li NST trong giảm phân.
+7. Quy luật phân li độc lập của Mendel: | a) Điều kiện để hai cặp gene phân li độc lập là chúng nằm trên hai cặp NST tương đồng khác nhau. | b) Phép lai AaBb × aabb (trội hoàn toàn) cho tỉ lệ kiểu hình ở đời con là 1:1:1:1. | c) Ở F2 của phép lai hai cặp tính trạng của Mendel, tỉ lệ kiểu hình 9:3:3:1 luôn xuất hiện khi có liên kết gene. | d) Quy luật phân li độc lập góp phần giải thích sự xuất hiện biến dị tổ hợp trong tự nhiên.
+8. Di truyền liên kết giới tính & ngoài nhân: | a) Tính trạng do gene lặn trên vùng không tương đồng của NST X quy định thường gặp ở nam nhiều hơn nữ. | b) Tính trạng do gene nằm trên vùng không tương đồng của NST Y chỉ truyền trực tiếp từ bố cho con trai. | c) Trong di truyền ngoài nhân, kiểu hình của đời con luôn giống kiểu hình của bố. | d) Ở người, bệnh động kinh di truyền theo dòng mẹ là do gene nằm trong DNA ti thể quy định.
+9. Liên kết gene & Hoán vị gene: | a) Hai gene càng nằm xa nhau trên một NST thì tần số hoán vị gene giữa chúng càng lớn. | b) Hoán vị gene làm tăng số lượng biến dị tổ hợp so với liên kết gene hoàn toàn. | c) Tần số hoán vị gene có thể lớn hơn 50% nếu trao đổi chéo xảy ra ở 100% tế bào. | d) Trong giảm phân tạo giao tử của cá thể AB/ab, giao tử AB và ab luôn là giao tử liên kết.
+10. Ứng dụng bản đồ di truyền & lai tế bào: | a) Người ta có thể dựa vào tần số hoán vị gene để xác định vị trí tương đối của các gene trên NST. | b) Phép lai phân tích cơ thể dị hợp hai cặp gene cho biết tỉ lệ các loại giao tử của cơ thể đó. | c) Cơ thể dị hợp 2 cặp gene AB/ab lai phân tích cho 4 loại kiểu hình bằng nhau chứng tỏ hai gene liên kết hoàn toàn. | d) Hiện tượng hoán vị gene giúp tạo ra nguồn nguyên liệu phong phú cho tiến hóa và chọn giống.
+
+#TLN
+1. Một phân tử DNA mạch kép có tổng số 3 000 nucleotide, trong đó số nucleotide loại A chiếm 20%. Số nucleotide loại G của phân tử DNA này là bao nhiêu?
+2. Một gene có chiều dài 510 nm. Tổng số nucleotide trên cả hai mạch của gene là bao nhiêu?
+3. Một gene có 600 nucleotide loại A và 900 nucleotide loại G. Tổng số liên kết hydrogen của gene này là bao nhiêu?
+4. Một phân tử DNA tái bản liên tiếp 3 lần sẽ tạo ra tổng cộng bao nhiêu phân tử DNA con?
+5. Một phân tử mRNA trưởng thành gồm 150 bộ ba (gồm 1 bộ ba mở đầu và 1 bộ ba kết thúc). Số amino acid có trong chuỗi polypeptide hoàn chỉnh (sau khi cắt bỏ amino acid mở đầu) là bao nhiêu?
+6. Một loài thực vật có bộ NST lưỡng bội 2n = 16. Số lượng NST có trong tế bào sinh dưỡng của thể tứ bội (4n) thuộc loài này là bao nhiêu?
+7. Ở đậu Hà Lan, xét phép lai P: AaBb × AaBb (các gene phân li độc lập, trội hoàn toàn). Tỉ lệ kiểu hình mang cả hai tính trạng trội (A-B-) ở đời con F1 chiếm bao nhiêu phần trăm? (Làm tròn đến 2 chữ số thập phân, ví dụ: 56,25).
+8. Xét phép lai phân tích cơ thể dị hợp 2 cặp gene: (P) AB/ab × ab/ab. Đời con thu được tổng số 1000 cá thể, trong đó có 400 cá thể mang kiểu hình trội về 2 tính trạng, 400 cá thể lặn về 2 tính trạng, 100 cá thể trội A lặn B và 100 cá thể lặn A trội B. Tần số hoán vị gene (f) bằng bao nhiêu phần trăm?
+9. Một cơ thể có kiểu gene AB/ab giảm phân có hoán vị gene với tần số f = 30%. Tỉ lệ giao tử hoán vị Ab tạo ra bằng bao nhiêu phần trăm?
+10. Hai gene A và B nằm trên cùng một NST cách nhau 40 cM. Cho cơ thể Ab/aB tự thụ phấn (giả sử hoán vị xảy ra ở cả 2 giới với tần số bằng nhau, trội hoàn toàn). Tỉ lệ cá thể mang kiểu hình đồng hợp lặn (ab/ab) ở đời con chiếm bao nhiêu phần trăm?
+
+#DA
+TN: 1B 2C 3C 4A 5B 6B 7A 8B 9C 10B 11B 12A 13B 14A 15B 16B 17C 18A 19A 20B 21B 22A 23C 24B 25B 26B 27A 28B 29C 30B 31B 32B 33A 34C 35B 36B 37A 38B 39A 40B 41A 42A 43A 44A 45A 46B 47C 48A 49B 50C
+DS: 1SDDD 2DDDS 3SDDS 4DSSD 5DDSS 6DSDD 7DDSD 8DDSD 9DDSD 10DDSD
+TLN: 1:900 2:3000 3:3900 4:8 5:148 6:32 7:56,25 8:20 9:15 10:4

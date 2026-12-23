@@ -1,6 +1,7 @@
 /* Ngân hàng câu hỏi Sinh Học 12 - HK 1
- * Nguồn: Sở GD&ĐT Nam Định (301), THPT Đỗ Đăng Tuyển - Đà Nẵng (1201), THPT Duy Tân - Quảng Ngãi (121)
- * Số lượng: 48 TN + 9 Đ/S + 16 TLN = 73 câu
+ * Phạm vi: Đến hết Bài 12 (Đột biến nhiễm sắc thể) + Đề Ôn Tập
+ * Nguồn: Sở GD&ĐT Nam Định (301), THPT Đỗ Đăng Tuyển - Đà Nẵng (1201), THPT Duy Tân - Quảng Ngãi (121), Đề Ôn Tập (Sở GD&ĐT Vĩnh Long)
+ * Số lượng: 88 TN + 17 Đ/S + 23 TLN = 128 câu
  */
 
 window.SH12_MCQ = [
@@ -215,20 +216,6 @@ window.SH12_MCQ = [
     "cols2": true
   },
   {
-    "id": "sh_nd301_tn16",
-    "src": "Sở GD&ĐT Nam Định (301)",
-    "q": "Một loài thực vật, tính trạng màu sắc hoa do 1 gene có 2 allele là E và e nằm ở lục lạp quy định, trong đó allele E quy định hoa đỏ trội hoàn toàn so với allele e quy định hoa trắng. Thực hiện phép lai (P): ♂ cây hoa trắng × ♀ cây hoa đỏ, thu được hợp tử F<sub>1</sub>. Sơ đồ nào sau đây mô tả đúng sự thụ tinh của tinh tử (giao tử đực) và trứng (giao tử cái) để tạo thành hợp tử F<sub>1</sub> của phép lai trên? Biết gene này không tồn tại thành cặp allele.",
-    "diagram": null,
-    "options": [
-      "<img src=\"/public/assets/aistudio/TN16a_7dcd6e1a.png\" alt=\"Sơ đồ TN16a\" class=\"opt-img\">",
-      "<img src=\"/public/assets/aistudio/TN16b_775c37d9.png\" alt=\"Sơ đồ TN16b\" class=\"opt-img\">",
-      "<img src=\"/public/assets/aistudio/TN16c_1704e533.png\" alt=\"Sơ đồ TN16c\" class=\"opt-img\">",
-      "<img src=\"/public/assets/aistudio/TN16d_903cd44f.png\" alt=\"Sơ đồ TN16d\" class=\"opt-img\">"
-    ],
-    "answer": 3,
-    "cols2": true
-  },
-  {
     "id": "sh_nd301_tn17",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Hình bên mô tả trạng thái của operon Lac ở vi khuẩn <i>E. coli</i> trong môi trường nuôi cấy. Phân tích hình, hãy cho biết phát biểu nào sau đây là đúng?",
@@ -425,34 +412,6 @@ window.SH12_MCQ = [
     "cols2": true
   },
   {
-    "id": "sh_dt121_tn1",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Ngành khoa học nào sau đây nghiên cứu sự di truyền và biểu hiện của các tính trạng ở người?",
-    "diagram": null,
-    "options": [
-      "Di truyền y học.",
-      "Di truyền học người.",
-      "Di truyền học quần thể.",
-      "Sinh học người."
-    ],
-    "answer": 1,
-    "cols2": true
-  },
-  {
-    "id": "sh_dt121_tn2",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Một lĩnh vực thuộc ngành y học, có chức năng cung cấp thông tin về bệnh, tật; đề xuất các phương pháp phòng ngừa, điều trị và đưa ra lời khuyên phù hợp thông qua việc trao đổi giữa người làm công tác tư vấn và người cần được tư vấn là",
-    "diagram": null,
-    "options": [
-      "tư vấn tâm lý.",
-      "y học tư vấn.",
-      "di truyền y học.",
-      "giám định pháp y."
-    ],
-    "answer": 1,
-    "cols2": true
-  },
-  {
     "id": "sh_dt121_tn3",
     "src": "THPT Duy Tân - Quảng Ngãi (121)",
     "q": "Thành tựu nào sau đây là thành tựu của công nghệ gene?",
@@ -467,20 +426,6 @@ window.SH12_MCQ = [
     "cols2": false
   },
   {
-    "id": "sh_dt121_tn4",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Khi nói về cấu trúc di truyền của quần thể tự thụ phấn, phát biểu nào sau đây <b>sai</b>?",
-    "diagram": null,
-    "options": [
-      "Qua các thế hệ tự thụ phấn, các allele lặn trong quần thể có xu hướng được biểu hiện ra kiểu hình.",
-      "Quần thể tự thụ phấn thường bao gồm các dòng thuần chủng khác nhau về kiểu gene.",
-      "Tỉ lệ kiểu gene dị hợp tăng dần, tỉ lệ kiểu gene đồng hợp giảm dần qua mỗi thế hệ tự thụ phấn.",
-      "Nếu không có tác động của các nhân tố tiến hóa khác thì tần số các allele trong quần thể tự thụ phấn không thay đổi qua các thế hệ."
-    ],
-    "answer": 2,
-    "cols2": false
-  },
-  {
     "id": "sh_dt121_tn5",
     "src": "THPT Duy Tân - Quảng Ngãi (121)",
     "q": "Những biến đổi về cấu trúc hoặc số lượng nhiễm sắc thể được gọi là",
@@ -492,34 +437,6 @@ window.SH12_MCQ = [
       "đột biến cấu trúc nhiễm sắc thể."
     ],
     "answer": 0,
-    "cols2": false
-  },
-  {
-    "id": "sh_dt121_tn6",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Mức phản ứng của kiểu gen là",
-    "diagram": null,
-    "options": [
-      "tập hợp các kiểu hình của cùng một loại kiểu gen trong những điều kiện môi trường khác nhau.",
-      "khả năng tạo ra nhiều kiểu gen khác nhau của sinh vật trong các điều kiện môi trường khác nhau.",
-      "mức độ biến đổi của kiểu hình giữa các cá thể thuộc những kiểu gen khác nhau.",
-      "khả năng thích nghi lâu dài của quần thể sinh vật trước sự thay đổi của môi trường."
-    ],
-    "answer": 0,
-    "cols2": false
-  },
-  {
-    "id": "sh_dt121_tn7",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Di truyền học quần thể là lĩnh vực của di truyền học nghiên cứu",
-    "diagram": null,
-    "options": [
-      "sự phân bố các cá thể trong quần thể theo không gian và thời gian.",
-      "cơ chế biểu hiện tính trạng của từng cá thể trong quần thể sinh vật.",
-      "những biến đổi về kiểu hình của các cá thể trong quần thể qua các thế hệ.",
-      "những thay đổi về tần số alen và tần số kiểu gen của quần thể qua các thế hệ."
-    ],
-    "answer": 3,
     "cols2": false
   },
   {
@@ -565,20 +482,6 @@ window.SH12_MCQ = [
     "cols2": true
   },
   {
-    "id": "sh_dt121_tn11",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Có bao nhiêu ví dụ sau đây là thành tựu chọn, tạo giống qua lai giống và chọn lọc?<br>(1) Giống gà Đông Tảo của tỉnh Hưng Yên.<br>(2) Giống lợn Landrace của Đan Mạch.<br>(3) Giống lúa ST5 ở Sóc Trăng.<br>(4) Giống “lúa vàng” có khả năng tổng hợp nên tiền chất của vitamin A.<br>(5) Cây trồng có gene kháng thuốc diệt cỏ.",
-    "diagram": null,
-    "options": [
-      "4.",
-      "3.",
-      "1.",
-      "2."
-    ],
-    "answer": 1,
-    "cols2": true
-  },
-  {
     "id": "sh_dt121_tn12",
     "src": "THPT Duy Tân - Quảng Ngãi (121)",
     "q": "Liên kết gen là hiện tượng",
@@ -607,48 +510,6 @@ window.SH12_MCQ = [
     "cols2": true
   },
   {
-    "id": "sh_dt121_tn14",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Kĩ thuật chữa trị các bệnh di truyền bằng cách thay thế hoặc phục hồi chức năng cho gene bệnh gọi là",
-    "diagram": null,
-    "options": [
-      "phục hồi gene.",
-      "sửa chữa sai hỏng di truyền.",
-      "liệu pháp gene.",
-      "gây hồi biến."
-    ],
-    "answer": 2,
-    "cols2": true
-  },
-  {
-    "id": "sh_dt121_tn15",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Kiểu hình của cơ thể là kết quả của",
-    "diagram": null,
-    "options": [
-      "quá trình phát sinh đột biến.",
-      "sự tương tác giữa kiểu gen với môi trường.",
-      "sự phát sinh các biến dị tổ hợp.",
-      "sự truyền đạt những tính trạng của bố mẹ cho con cái."
-    ],
-    "answer": 1,
-    "cols2": false
-  },
-  {
-    "id": "sh_dt121_tn16",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Phát biểu đúng khi nói về quần thể ngẫu phối là",
-    "diagram": null,
-    "options": [
-      "quần thể ngẫu phối làm thay đổi tần số allele của quần thể nhưng không làm thay đổi tần số kiểu gene của quần thể.",
-      "quần thể ngẫu phối làm cho tần số allele và tần số kiểu gene trong quần thể thay đổi qua các thế hệ.",
-      "quần thể ngẫu phối tạo ra nhiều đột biến gene phong phú cung cấp nguyên liệu cho chọn, tạo giống.",
-      "quần thể ngẫu phối tạo ra nhiều biến dị tổ hợp, do vậy duy trì sự đa dạng di truyền của quần thể."
-    ],
-    "answer": 3,
-    "cols2": false
-  },
-  {
     "id": "sh_dt121_tn17",
     "src": "THPT Duy Tân - Quảng Ngãi (121)",
     "q": "Đối tượng nghiên cứu của Mendel là",
@@ -675,6 +536,706 @@ window.SH12_MCQ = [
     ],
     "answer": 3,
     "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn1",
+    "src": "Đề Ôn Tập",
+    "q": "Trong phân tử DNA, các nucleotide trên hai mạch liên kết với nhau bằng loại liên kết nào sau đây?",
+    "diagram": null,
+    "options": [
+      "Cộng hóa trị.",
+      "Hydrogen.",
+      "Peptide.",
+      "Ion."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn2",
+    "src": "Đề Ôn Tập",
+    "q": "Theo nguyên tắc bổ sung trong cấu trúc của DNA mạch kép, số lượng nucleotide loại A luôn bằng số lượng nucleotide loại",
+    "diagram": null,
+    "options": [
+      "G.",
+      "C.",
+      "T.",
+      "U."
+    ],
+    "answer": 2,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn3",
+    "src": "Đề Ôn Tập",
+    "q": "Chức năng chính của phân tử mRNA trong tế bào là",
+    "diagram": null,
+    "options": [
+      "vận chuyển amino acid đến ribosome.",
+      "cấu tạo nên ribosome.",
+      "làm khuôn cho quá trình dịch mã.",
+      "lưu giữ và bảo quản thông tin di truyền."
+    ],
+    "answer": 2,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn4",
+    "src": "Đề Ôn Tập",
+    "q": "Quá trình tái bản DNA diễn ra theo nguyên tắc bổ sung và nguyên tắc",
+    "diagram": null,
+    "options": [
+      "bán bảo toàn.",
+      "bảo toàn.",
+      "phân tán.",
+      "khuếch tán."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn5",
+    "src": "Đề Ôn Tập",
+    "q": "Trong quá trình tái bản DNA, enzyme có vai trò tổng hợp mạch DNA mới theo chiều 5' → 3' là",
+    "diagram": null,
+    "options": [
+      "DNA ligase.",
+      "DNA polymerase.",
+      "RNA polymerase.",
+      "helicase."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn6",
+    "src": "Đề Ôn Tập",
+    "q": "Trong quá trình tái bản DNA, trên mạch khuôn có chiều 5' → 3', mạch mới được tổng hợp như thế nào?",
+    "diagram": null,
+    "options": [
+      "Liên tục theo chiều 5' → 3'.",
+      "Gián đoạn tạo các đoạn Okazaki.",
+      "Liên tục theo chiều 3' → 5'.",
+      "Không được tổng hợp."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn7",
+    "src": "Đề Ôn Tập",
+    "q": "Một đoạn của phân tử DNA có trình tự nucleotide trên mạch khuôn là 3'-ATG-GCA-5'. Trình tự của phân tử mRNA được phiên mã từ đoạn gene này là",
+    "diagram": null,
+    "options": [
+      "5'-UAC-CGU-3'.",
+      "5'-TAC-CGT-3'.",
+      "3'-UAC-CGU-5'.",
+      "5'-AUG-GCA-3'."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn8",
+    "src": "Đề Ôn Tập",
+    "q": "Loại enzyme nào sau đây trực tiếp tham gia vào quá trình phiên mã?",
+    "diagram": null,
+    "options": [
+      "DNA polymerase.",
+      "RNA polymerase.",
+      "DNA ligase.",
+      "Amylase."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn9",
+    "src": "Đề Ôn Tập",
+    "q": "Trong mã di truyền, bộ ba nào sau đây làm nhiệm vụ mở đầu dịch mã?",
+    "diagram": null,
+    "options": [
+      "5'UAA3'.",
+      "5'UAG3'.",
+      "5'AUG3'.",
+      "5'UGA3'."
+    ],
+    "answer": 2,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn10",
+    "src": "Đề Ôn Tập",
+    "q": "Đặc điểm nào sau đây thể hiện tính thoái hóa của mã di truyền?",
+    "diagram": null,
+    "options": [
+      "Một bộ ba chỉ mã hóa cho một amino acid.",
+      "Nhiều bộ ba khác nhau cùng mã hóa cho một amino acid.",
+      "Các loài đều dùng chung một bộ mã di truyền.",
+      "Mã di truyền được đọc liên tục từ một điểm xác định."
+    ],
+    "answer": 1,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn11",
+    "src": "Đề Ôn Tập",
+    "q": "Trong cấu trúc của operon <i>lac</i> ở vi khuẩn <i>E. coli</i>, vùng nào là nơi bám của protein ức chế?",
+    "diagram": null,
+    "options": [
+      "Vùng khởi động (P).",
+      "Vùng vận hành (O).",
+      "Gene Z, Y, A.",
+      "Gene điều hòa lacI."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn12",
+    "src": "Đề Ôn Tập",
+    "q": "Trong cơ chế điều hòa hoạt động của operon <i>lac</i>, khi môi trường không có lactose, điều gì xảy ra?",
+    "diagram": null,
+    "options": [
+      "Protein ức chế bám vào vùng O ngăn phiên mã.",
+      "Các gene cấu trúc Z, Y, A phiên mã bình thường.",
+      "Lactose liên kết làm bất hoạt protein ức chế.",
+      "RNA polymerase bám vào vùng O để phiên mã."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn13",
+    "src": "Đề Ôn Tập",
+    "q": "Chất cảm ứng làm bất hoạt protein ức chế của operon <i>lac</i> ở vi khuẩn <i>E. coli</i> là",
+    "diagram": null,
+    "options": [
+      "glucose.",
+      "allolactose (lactose).",
+      "saccharose.",
+      "galactose."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn14",
+    "src": "Đề Ôn Tập",
+    "q": "Những biến đổi trong cấu trúc của gene, liên quan đến một hoặc một số cặp nucleotide gọi là",
+    "diagram": null,
+    "options": [
+      "đột biến gene.",
+      "đột biến NST.",
+      "thường biến.",
+      "hoán vị gene."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn15",
+    "src": "Đề Ôn Tập",
+    "q": "Dạng đột biến điểm nào sau đây làm thay đổi chiều dài của gene?",
+    "diagram": null,
+    "options": [
+      "Thay thế một cặp A-T bằng G-C.",
+      "Thêm hoặc mất một cặp nucleotide.",
+      "Thay thế một cặp G-C bằng A-T.",
+      "Đảo vị trí hai cặp nucleotide."
+    ],
+    "answer": 1,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn16",
+    "src": "Đề Ôn Tập",
+    "q": "Trong các dạng đột biến điểm, dạng nào thường gây hậu quả nghiêm trọng nhất đối với chuỗi polypeptide?",
+    "diagram": null,
+    "options": [
+      "Đột biến đồng nghĩa.",
+      "Mất hoặc thêm 1 cặp nucleotide ở đầu vùng mã hóa.",
+      "Thay thế 1 cặp nucleotide ở cuối gene.",
+      "Thay thế 1 cặp nucleotide không làm đổi amino acid."
+    ],
+    "answer": 1,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn17",
+    "src": "Đề Ôn Tập",
+    "q": "Hóa chất 5-bromouracil (5-BU) thường gây đột biến gene theo dạng",
+    "diagram": null,
+    "options": [
+      "mất một cặp nucleotide.",
+      "thêm một cặp nucleotide.",
+      "thay thế cặp A-T bằng cặp G-C.",
+      "thay thế cặp G-C bằng cặp T-A."
+    ],
+    "answer": 2,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn18",
+    "src": "Đề Ôn Tập",
+    "q": "Cơ thể mang gene đột biến nhưng biểu hiện thành kiểu hình được gọi là",
+    "diagram": null,
+    "options": [
+      "thể đột biến.",
+      "allele đột biến.",
+      "biến dị tổ hợp.",
+      "thường biến."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn19",
+    "src": "Đề Ôn Tập",
+    "q": "Đơn vị cấu trúc cơ bản đầu tiên của nhiễm sắc thể ở sinh vật nhân thực là",
+    "diagram": null,
+    "options": [
+      "nucleosome.",
+      "sợi cơ bản.",
+      "sợi nhiễm sắc.",
+      "chromatid."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn20",
+    "src": "Đề Ôn Tập",
+    "q": "Hình thái của nhiễm sắc thể được quan sát rõ nhất ở kì nào của quá trình phân bào?",
+    "diagram": null,
+    "options": [
+      "Kì đầu.",
+      "Kì giữa.",
+      "Kì sau.",
+      "Kì cuối."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn21",
+    "src": "Đề Ôn Tập",
+    "q": "Dạng đột biến cấu trúc nhiễm sắc thể nào sau đây làm tăng số lượng gene trên một nhiễm sắc thể?",
+    "diagram": null,
+    "options": [
+      "Mất đoạn.",
+      "Lặp đoạn.",
+      "Đảo đoạn.",
+      "Chuyển đoạn nội NST."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn22",
+    "src": "Đề Ôn Tập",
+    "q": "Ở người, hội chứng tiếng mèo kêu (Cri-du-chat) do đột biến cấu trúc nhiễm sắc thể dạng",
+    "diagram": null,
+    "options": [
+      "mất đoạn vai ngắn NST số 5.",
+      "lặp đoạn NST số 21.",
+      "đảo đoạn NST giới tính X.",
+      "chuyển đoạn giữa NST 9 và 22."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn23",
+    "src": "Đề Ôn Tập",
+    "q": "Dạng đột biến cấu trúc nhiễm sắc thể nào sau đây không làm thay đổi hàm lượng DNA trong nhân tế bào?",
+    "diagram": null,
+    "options": [
+      "Mất đoạn.",
+      "Lặp đoạn.",
+      "Đảo đoạn.",
+      "Mất một NST."
+    ],
+    "answer": 2,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn24",
+    "src": "Đề Ôn Tập",
+    "q": "Người mắc hội chứng Down có bộ nhiễm sắc thể trong tế bào sinh dưỡng là",
+    "diagram": null,
+    "options": [
+      "2n = 45 (OX).",
+      "3 NST số 21.",
+      "3 NST số 18.",
+      "3 NST số 13."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn25",
+    "src": "Đề Ôn Tập",
+    "q": "Kí hiệu bộ nhiễm sắc thể của thể một nhiễm là",
+    "diagram": null,
+    "options": [
+      "2n + 1.",
+      "2n - 1.",
+      "2n - 2.",
+      "2n + 2."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn26",
+    "src": "Đề Ôn Tập",
+    "q": "Dạng đột biến số lượng NST làm tăng số lượng của tất cả các cặp NST theo một bội số nguyên (lớn hơn 2n) là",
+    "diagram": null,
+    "options": [
+      "lệch bội.",
+      "tự đa bội.",
+      "thể một.",
+      "thể ba."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn27",
+    "src": "Đề Ôn Tập",
+    "q": "Hóa chất colchicine thường được dùng để gây đột biến đa bội vì nó có khả năng",
+    "diagram": null,
+    "options": [
+      "ngăn cản sự hình thành thoi phân bào.",
+      "phá vỡ màng nhân tế bào.",
+      "ngăn cản quá trình tái bản DNA.",
+      "gây đứt gãy nhiễm sắc thể."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn28",
+    "src": "Đề Ôn Tập",
+    "q": "Trong chọn giống cây trồng, giống dưa hấu không hạt, nho không hạt thường là thể",
+    "diagram": null,
+    "options": [
+      "lưỡng bội (2n).",
+      "tam bội (3n).",
+      "tứ bội (4n).",
+      "lệch bội (2n + 1)."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn29",
+    "src": "Đề Ôn Tập",
+    "q": "Một loài có bộ NST lưỡng bội 2n = 24. Số lượng NST có trong tế bào sinh dưỡng của thể ba (2n + 1) thuộc loài này là",
+    "diagram": null,
+    "options": [
+      "23.",
+      "24.",
+      "25.",
+      "36."
+    ],
+    "answer": 2,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn30",
+    "src": "Đề Ôn Tập",
+    "q": "Người mắc hội chứng Turner có cặp nhiễm sắc thể giới tính là",
+    "diagram": null,
+    "options": [
+      "XXY.",
+      "XO.",
+      "XXX.",
+      "XYY."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn31",
+    "src": "Đề Ôn Tập",
+    "q": "Đối tượng nghiên cứu chính của G. Mendel để phát hiện ra quy luật phân li và phân li độc lập là",
+    "diagram": null,
+    "options": [
+      "ruồi giấm.",
+      "đậu Hà Lan.",
+      "cây hoa phấn.",
+      "vi khuẩn <i>E. coli</i>."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn32",
+    "src": "Đề Ôn Tập",
+    "q": "Theo quy luật phân li của Mendel, phép lai Aa × Aa cho tỉ lệ kiểu hình ở đời con (biết trội hoàn toàn) là",
+    "diagram": null,
+    "options": [
+      "1 : 1.",
+      "3 : 1.",
+      "1 : 2 : 1.",
+      "100% trội."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn33",
+    "src": "Đề Ôn Tập",
+    "q": "Cơ sở tế bào học của quy luật phân li độc lập là",
+    "diagram": null,
+    "options": [
+      "sự phân li độc lập và tổ hợp tự do của các cặp NST tương đồng.",
+      "sự tiếp hợp và trao đổi chéo giữa các chromatid.",
+      "các gene nằm trên cùng một nhiễm sắc thể.",
+      "sự nhân đôi DNA diễn ra ở kì trung gian."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn34",
+    "src": "Đề Ôn Tập",
+    "q": "Phép lai nào sau đây là phép lai phân tích?",
+    "diagram": null,
+    "options": [
+      "Aa × Aa.",
+      "AA × Aa.",
+      "Aa × aa.",
+      "AA × AA."
+    ],
+    "answer": 2,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn35",
+    "src": "Đề Ôn Tập",
+    "q": "Biết mỗi gene quy định một tính trạng, trội hoàn toàn. Phép lai AaBb × AaBb cho số loại kiểu gen tối đa ở đời con là",
+    "diagram": null,
+    "options": [
+      "4.",
+      "9.",
+      "16.",
+      "6."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn36",
+    "src": "Đề Ôn Tập",
+    "q": "Ở người, nhóm máu ABO được quy định bởi 3 allele (I<sup>A</sup>, I<sup>B</sup>, I<sup>O</sup>). Hiện tượng I<sup>A</sup> và I<sup>B</sup> cùng biểu hiện ở kiểu gen I<sup>A</sup>I<sup>B</sup> gọi là",
+    "diagram": null,
+    "options": [
+      "trội không hoàn toàn.",
+      "đồng trội.",
+      "tương tác bổ sung.",
+      "tác động đa hiệu."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn37",
+    "src": "Đề Ôn Tập",
+    "q": "Hiện tượng một gene chi phối sự biểu hiện của nhiều tính trạng khác nhau được gọi là",
+    "diagram": null,
+    "options": [
+      "gene đa hiệu.",
+      "tương tác gene.",
+      "liên kết gene.",
+      "hoán vị gene."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn38",
+    "src": "Đề Ôn Tập",
+    "q": "Bệnh mù màu đỏ - lục và bệnh máu khó đông ở người do gene lặn nằm trên nhiễm sắc thể nào quy định?",
+    "diagram": null,
+    "options": [
+      "NST thường số 21.",
+      "NST giới tính X.",
+      "NST giới tính Y.",
+      "DNA ti thể."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn39",
+    "src": "Đề Ôn Tập",
+    "q": "Đặc điểm di truyền của tính trạng do gene ngoài nhân (trong ti thể, lục lạp) quy định là",
+    "diagram": null,
+    "options": [
+      "luôn di truyền theo dòng mẹ.",
+      "chỉ biểu hiện ở giới đực.",
+      "tuân theo quy luật Mendel.",
+      "kết quả lai thuận và lai nghịch giống nhau."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn40",
+    "src": "Đề Ôn Tập",
+    "q": "Thí nghiệm phát hiện ra quy luật liên kết gene và hoán vị gene của T.H. Morgan được thực hiện trên đối tượng nào?",
+    "diagram": null,
+    "options": [
+      "Đậu Hà Lan.",
+      "Ruồi giấm.",
+      "Chuột bạch.",
+      "Cây ngô."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn41",
+    "src": "Đề Ôn Tập",
+    "q": "Nhóm gene liên kết là tập hợp các gene",
+    "diagram": null,
+    "options": [
+      "cùng nằm trên một nhiễm sắc thể.",
+      "nằm trên các cặp NST tương đồng khác nhau.",
+      "có cùng chức năng sinh học.",
+      "luôn phân li độc lập khi giảm phân."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn42",
+    "src": "Đề Ôn Tập",
+    "q": "Số nhóm gene liên kết ở một loài sinh vật lưỡng bội thường bằng số lượng",
+    "diagram": null,
+    "options": [
+      "NST trong bộ đơn bội (n).",
+      "NST trong bộ lưỡng bội (2n).",
+      "cặp gene dị hợp.",
+      "gene có trong tế bào."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn43",
+    "src": "Đề Ôn Tập",
+    "q": "Cơ thể có kiểu gene AB/ab (liên kết gene hoàn toàn) khi giảm phân tạo ra những loại giao tử nào?",
+    "diagram": null,
+    "options": [
+      "AB và ab.",
+      "Ab và aB.",
+      "AB, Ab, aB, ab.",
+      "A, a, B, b."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn44",
+    "src": "Đề Ôn Tập",
+    "q": "Cơ sở tế bào học của hiện tượng hoán vị gene là",
+    "diagram": null,
+    "options": [
+      "trao đổi chéo giữa các chromatid không chị em ở kì đầu giảm phân I.",
+      "sự phân li độc lập của các cặp NST.",
+      "đột biến mất đoạn nhiễm sắc thể.",
+      "sự không phân li NST ở kì sau giảm phân II."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn45",
+    "src": "Đề Ôn Tập",
+    "q": "Tần số hoán vị gene (f) giữa hai gene luôn có giá trị",
+    "diagram": null,
+    "options": [
+      "0% < f ≤ 50%.",
+      "50% ≤ f ≤ 100%.",
+      "f > 50%.",
+      "f = 100%."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn46",
+    "src": "Đề Ôn Tập",
+    "q": "Trong bản đồ di truyền, đơn vị đo khoảng cách giữa hai gene là centiMorgan (cM). 1 cM tương ứng với tần số hoán vị gene là",
+    "diagram": null,
+    "options": [
+      "0,1%.",
+      "1%.",
+      "10%.",
+      "50%."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn47",
+    "src": "Đề Ôn Tập",
+    "q": "Hai gene A và B cách nhau 20 cM trên cùng một nhiễm sắc thể. Cơ thể có kiểu gene AB/ab khi giảm phân cho tỉ lệ giao tử Ab bằng",
+    "diagram": null,
+    "options": [
+      "40%.",
+      "20%.",
+      "10%.",
+      "5%."
+    ],
+    "answer": 2,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn48",
+    "src": "Đề Ôn Tập",
+    "q": "Ý nghĩa quan trọng nhất của hiện tượng liên kết gene hoàn toàn là",
+    "diagram": null,
+    "options": [
+      "đảm bảo sự di truyền bền vững của từng nhóm tính trạng.",
+      "tạo ra vô số biến dị tổ hợp.",
+      "giúp lập bản đồ di truyền.",
+      "làm tăng tốc độ tiến hóa nhờ đột biến."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_vl_ot_tn49",
+    "src": "Đề Ôn Tập",
+    "q": "Ở ruồi giấm, hiện tượng hoán vị gene chỉ xảy ra ở giới nào?",
+    "diagram": null,
+    "options": [
+      "Chỉ ở con đực.",
+      "Chỉ ở con cái.",
+      "Cả đực và cái.",
+      "Không xảy ra."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_vl_ot_tn50",
+    "src": "Đề Ôn Tập",
+    "q": "Cơ thể có kiểu gene Ab/aB khi giảm phân có hoán vị gene với tần số f = 30% sẽ tạo ra giao tử AB chiếm tỉ lệ",
+    "diagram": null,
+    "options": [
+      "35%.",
+      "30%.",
+      "15%.",
+      "25%."
+    ],
+    "answer": 2,
+    "cols2": true
   }
 ];
 
@@ -690,7 +1251,12 @@ window.SH12_TF = [
       "Xiclohexamide ức chế sự di chuyển của ribosome.",
       "Nếu bổ sung đồng thời hai chất kháng sinh trên thì hoạt độ phóng xạ có thể gia tăng, sau đó không thay đổi."
     ],
-    "answers": [true, true, true, false]
+    "answers": [
+      true,
+      true,
+      true,
+      false
+    ]
   },
   {
     "id": "sh_nd301_ds2",
@@ -703,7 +1269,12 @@ window.SH12_TF = [
       "Để kiểm tra kiểu gene của các cây có kiểu hình trội ở F<sub>2</sub> của các phép lai trên chỉ có thể sử dụng phép lai phân tích.",
       "Nếu cho các cây có kiểu hình trội ở F<sub>2</sub> ở các phép lai trên tự thụ phấn sẽ cho tỉ lệ phân li kiểu hình ở F<sub>3</sub> giống với thế hệ F<sub>2</sub>."
     ],
-    "answers": [true, true, false, false]
+    "answers": [
+      true,
+      true,
+      false,
+      false
+    ]
   },
   {
     "id": "sh_nd301_ds3",
@@ -716,7 +1287,12 @@ window.SH12_TF = [
       "Cho ♀ F<sub>1-2</sub> × ♂ F<sub>1-2</sub> thu được ở đời con có tỉ lệ ruồi mắt đỏ gấp đôi ruồi mắt trắng.",
       "Cho các ruồi F<sub>2</sub> của phép lai 3 giao phối ngẫu nhiên thì ở F<sub>3</sub>, tỉ lệ ruồi mắt đỏ tăng thêm 12,5%."
     ],
-    "answers": [true, true, false, false]
+    "answers": [
+      true,
+      true,
+      false,
+      false
+    ]
   },
   {
     "id": "sh_nd301_ds4",
@@ -729,7 +1305,12 @@ window.SH12_TF = [
       "Cây lai <i>Raphanobrassica</i> mang bộ NST của cả cải củ và cải bắp.",
       "Cây lai <i>Raphanobrassica</i> không có khả năng sinh sản hữu tính vì chỉ được gấp đôi bộ NST từ F<sub>1</sub> bất thụ."
     ],
-    "answers": [false, true, true, false]
+    "answers": [
+      false,
+      true,
+      true,
+      false
+    ]
   },
   {
     "id": "sh_ddt1201_ds1",
@@ -742,7 +1323,12 @@ window.SH12_TF = [
       "Đây là đột biến lệch bội thuộc dạng thể ba.",
       "Cơ chế phát sinh đột biến này là do rối loạn phân bào giảm phân có thể do tinh trùng bất thường của bố và trứng của mẹ kết hợp một cách ngẫu nhiên tạo hợp tử có bộ nhiễm sắc thể kí hiệu (44A, XO)."
     ],
-    "answers": [false, true, false, true]
+    "answers": [
+      false,
+      true,
+      false,
+      true
+    ]
   },
   {
     "id": "sh_ddt1201_ds2",
@@ -755,20 +1341,12 @@ window.SH12_TF = [
       "Nếu cho các cây dị hợp về 2 cặp gene tự thụ phấn thu được F<sub>1</sub> thì cây hoa trắng ở F<sub>1</sub> chiếm tỉ lệ 7/16.",
       "Cho cây hoa tím ở F<sub>1</sub> dị hợp tử về hai cặp gene trên lai phân tích thì đời con sẽ có sự phân tính theo tỉ lệ 1 hoa tím : 3 hoa trắng."
     ],
-    "answers": [false, true, true, true]
-  },
-  {
-    "id": "sh_dt121_ds1",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Xét một quần thể thực vật, ở thế hệ xuất phát có thành phần kiểu gene là: 0,64AA : 0,32Aa : 0,04aa. Mỗi nhận định dưới đây đúng hay sai?",
-    "diagram": null,
-    "statements": [
-      "Quần thể trên đạt trạng thái cân bằng di truyền về thành phần kiểu gene.",
-      "Tần số allele A và tần số allele a của quần thể lần lượt là 0,8 và 0,2.",
-      "Do điều kiện sống thay đổi, các cá thể của quần thể trên tự thụ phấn bắt buộc làm cho các gene lặn gây hại có cơ hội biểu hiện tính trạng xấu dẫn đến thoái hóa giống.",
-      "Sau 5 thế hệ ngẫu phối, tần số allele A và tần số allele a của quần thể lần lượt là 0,7 và 0,3."
-    ],
-    "answers": [true, true, true, false]
+    "answers": [
+      false,
+      true,
+      true,
+      true
+    ]
   },
   {
     "id": "sh_dt121_ds2",
@@ -781,20 +1359,192 @@ window.SH12_TF = [
       "Đột biến đảo đoạn xảy ra trên 1 nhiễm sắc thể.",
       "Đột biến chuyển đoạn tương hỗ không làm thay đổi số lượng và nhóm gen liên kết của nhiễm sắc thể."
     ],
-    "answers": [false, true, true, false]
+    "answers": [
+      false,
+      true,
+      true,
+      false
+    ]
   },
   {
-    "id": "sh_dt121_ds3",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Dưới đây là sơ đồ quy luật di truyền ngoài nhân. Dựa vào thông tin trên sơ đồ hãy cho biết các kết luận sau đây là đúng hay sai?",
-    "diagram": "<img src=\"/public/assets/aistudio/ds3_b499ccf8.png\" alt=\"Cơ sở tế bào của di truyền ngoài nhân ở cây hoa phấn\" class=\"sh-img\">",
+    "id": "sh_vl_ot_ds1",
+    "src": "Đề Ôn Tập",
+    "q": "Tái bản DNA:",
+    "diagram": null,
     "statements": [
-      "Màu sắc lá cây con chỉ được xác định bởi cành mẹ mà không phụ thuộc vào cành bố.",
-      "Nguyên nhân các tính trạng do gene nằm trong tế bào chất di truyền theo một cách rất đặc biệt là do giao tử cái đóng góp lượng gene nằm trong tế bào chất cho hợp tử nhiều hơn so với giao tử đực.",
-      "Màu lá của cây hoa phấn do gene nằm trong ti thể quy định.",
-      "Ở các cây con lá bị đốm trắng hoặc màu trắng là do gene mã hóa protein sinh tổng hợp nên diệp lục nằm trong nhân bị đột biến mất chức năng."
+      "Quá trình tái bản DNA ở sinh vật nhân thực chỉ diễn ra tại một điểm khởi đầu duy nhất.",
+      "Enzyme DNA polymerase chỉ có thể tổng hợp mạch mới theo chiều 5' → 3'.",
+      "Trên mạch khuôn có chiều 3' → 5' mạch DNA mới được tổng hợp liên tục.",
+      "Enzyme DNA ligase có vai trò nối các đoạn Okazaki lại với nhau."
     ],
-    "answers": [true, true, false, false]
+    "answers": [
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "id": "sh_vl_ot_ds2",
+    "src": "Đề Ôn Tập",
+    "q": "Phiên mã & Dịch mã:",
+    "diagram": null,
+    "statements": [
+      "Phiên mã là quá trình tổng hợp phân tử RNA dựa trên mạch khuôn của DNA.",
+      "Trong quá trình dịch mã, anticodon trên tRNA khớp bổ sung với codon trên mRNA.",
+      "Trên một phân tử mRNA có thể có nhiều ribosome cùng trượt qua (polyribosome).",
+      "Ở sinh vật nhân sơ, quá trình phiên mã xảy ra trong nhân tế bào còn dịch mã ở tế bào chất."
+    ],
+    "answers": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "id": "sh_vl_ot_ds3",
+    "src": "Đề Ôn Tập",
+    "q": "Điều hòa biểu hiện gene - Operon Lac:",
+    "diagram": null,
+    "statements": [
+      "Gene điều hòa lacI nằm trong cấu trúc của operon <i>lac</i>.",
+      "Khi môi trường có lactose, lactose liên kết với protein ức chế làm nó thay đổi cấu hình không gian.",
+      "Các gene cấu trúc Z, Y, A có chung một vùng khởi động (P) và một vùng vận hành (O).",
+      "Nếu xảy ra đột biến mất vùng vận hành (O), các gene cấu trúc Z, Y, A sẽ không bao giờ được phiên mã."
+    ],
+    "answers": [
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "id": "sh_vl_ot_ds4",
+    "src": "Đề Ôn Tập",
+    "q": "Đột biến gene:",
+    "diagram": null,
+    "statements": [
+      "Đột biến gene có thể làm phát sinh các allele mới trong quần thể.",
+      "Tất cả các đột biến gene đều gây hại cho thể đột biến.",
+      "Đột biến thay thế một cặp nucleotide luôn làm thay đổi thành phần amino acid của chuỗi polypeptide.",
+      "Mức độ gây hại của đột biến gene phụ thuộc vào loại đột biến, điều kiện môi trường và tổ hợp gene."
+    ],
+    "answers": [
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "id": "sh_vl_ot_ds5",
+    "src": "Đề Ôn Tập",
+    "q": "Đột biến cấu trúc nhiễm sắc thể:",
+    "diagram": null,
+    "statements": [
+      "Đột biến mất đoạn NST thường gây chết hoặc giảm sức sống cho sinh vật.",
+      "Lặp đoạn NST làm tăng hoạt tính của enzyme amylase ở đại mạch, có lợi trong sản xuất bia.",
+      "Đảo đoạn NST làm thay đổi số lượng gene có trên một nhiễm sắc thể.",
+      "Chuyển đoạn giữa hai NST không tương đồng không làm thay đổi nhóm gene liên kết."
+    ],
+    "answers": [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "id": "sh_vl_ot_ds6",
+    "src": "Đề Ôn Tập",
+    "q": "Đột biến số lượng nhiễm sắc thể:",
+    "diagram": null,
+    "statements": [
+      "Thể lệch bội là cơ thể mà trong tế bào sinh dưỡng có sự thay đổi số lượng ở một hoặc một số cặp NST.",
+      "Thể tự đa bội lẻ (3n, 5n) thường có khả năng sinh sản hữu tính bình thường.",
+      "Các thể đa bội thường gặp ở thực vật hơn là ở động vật.",
+      "Nguyên nhân phát sinh thể lệch bội chủ yếu là do rối loạn phân li NST trong giảm phân."
+    ],
+    "answers": [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "id": "sh_vl_ot_ds7",
+    "src": "Đề Ôn Tập",
+    "q": "Quy luật phân li độc lập của Mendel:",
+    "diagram": null,
+    "statements": [
+      "Điều kiện để hai cặp gene phân li độc lập là chúng nằm trên hai cặp NST tương đồng khác nhau.",
+      "Phép lai AaBb × aabb (trội hoàn toàn) cho tỉ lệ kiểu hình ở đời con là 1:1:1:1.",
+      "Ở F<sub>2</sub> của phép lai hai cặp tính trạng của Mendel, tỉ lệ kiểu hình 9:3:3:1 luôn xuất hiện khi có liên kết gene.",
+      "Quy luật phân li độc lập góp phần giải thích sự xuất hiện biến dị tổ hợp trong tự nhiên."
+    ],
+    "answers": [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "id": "sh_vl_ot_ds8",
+    "src": "Đề Ôn Tập",
+    "q": "Di truyền liên kết giới tính & ngoài nhân:",
+    "diagram": null,
+    "statements": [
+      "Tính trạng do gene lặn trên vùng không tương đồng của NST X quy định thường gặp ở nam nhiều hơn nữ.",
+      "Tính trạng do gene nằm trên vùng không tương đồng của NST Y chỉ truyền trực tiếp từ bố cho con trai.",
+      "Trong di truyền ngoài nhân, kiểu hình của đời con luôn giống kiểu hình của bố.",
+      "Ở người, bệnh động kinh di truyền theo dòng mẹ là do gene nằm trong DNA ti thể quy định."
+    ],
+    "answers": [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "id": "sh_vl_ot_ds9",
+    "src": "Đề Ôn Tập",
+    "q": "Liên kết gene & Hoán vị gene:",
+    "diagram": null,
+    "statements": [
+      "Hai gene càng nằm xa nhau trên một NST thì tần số hoán vị gene giữa chúng càng lớn.",
+      "Hoán vị gene làm tăng số lượng biến dị tổ hợp so với liên kết gene hoàn toàn.",
+      "Tần số hoán vị gene có thể lớn hơn 50% nếu trao đổi chéo xảy ra ở 100% tế bào.",
+      "Trong giảm phân tạo giao tử của cá thể AB/ab, giao tử AB và ab luôn là giao tử liên kết."
+    ],
+    "answers": [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "id": "sh_vl_ot_ds10",
+    "src": "Đề Ôn Tập",
+    "q": "Ứng dụng bản đồ di truyền & lai tế bào:",
+    "diagram": null,
+    "statements": [
+      "Người ta có thể dựa vào tần số hoán vị gene để xác định vị trí tương đối của các gene trên NST.",
+      "Phép lai phân tích cơ thể dị hợp hai cặp gene cho biết tỉ lệ các loại giao tử của cơ thể đó.",
+      "Cơ thể dị hợp 2 cặp gene AB/ab lai phân tích cho 4 loại kiểu hình bằng nhau chứng tỏ hai gene liên kết hoàn toàn.",
+      "Hiện tượng hoán vị gene giúp tạo ra nguồn nguyên liệu phong phú cho tiến hóa và chọn giống."
+    ],
+    "answers": [
+      true,
+      true,
+      false,
+      true
+    ]
   }
 ];
 
@@ -904,27 +1654,83 @@ window.SH12_SA = [
     "displayAnswer": "50"
   },
   {
-    "id": "sh_dt121_tln4",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Một quần thể ngẫu phối, xét một tính trạng do một gene có 2 allele trội hoàn toàn quy định. Quần thể có 640 cá thể mang kiểu hình trội, 160 cá thể mang kiểu hình lặn. Tần số kiểu gene đồng hợp lặn trong quần thể là bao nhiêu (đáp số làm tròn đến một chữ số sau dấu phẩy)?",
+    "id": "sh_vl_ot_tln1",
+    "src": "Đề Ôn Tập",
+    "q": "Một phân tử DNA mạch kép có tổng số 3 000 nucleotide, trong đó số nucleotide loại A chiếm 20%. Số nucleotide loại G của phân tử DNA này là bao nhiêu?",
     "diagram": null,
-    "answer": 0.2,
-    "displayAnswer": "0,2"
+    "answer": 900,
+    "displayAnswer": "900"
   },
   {
-    "id": "sh_dt121_tln5",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Các cây hoa cẩm tú cầu mặc dù có cùng một kiểu gene nhưng màu hoa có thể biểu hiện ở các dạng trung gian khác nhau giữa màu tím và đỏ tùy thuộc vào độ pH của đất. Có bao nhiêu phát biểu dưới đây là đúng khi nói về hiện tượng trên?<br>(I) Màu hoa cẩm tú cầu có thể biểu hiện ở các dạng trung gian khác nhau giữa màu tím và đỏ gọi là sự mềm dẻo kiểu hình.<br>(II) Sự biểu hiện màu hoa khác nhau là do sự tác động cộng gộp.<br>(III) Tập hợp các màu sắc khác nhau của hoa cẩm tú cầu tương ứng với từng môi trường khác nhau được gọi là mức phản ứng.<br>(IV) Sự thay đổi độ pH của đất đã làm biến đổi kiểu gene các cây hoa cẩm tú cầu dẫn đến sự thay đổi kiểu hình.",
+    "id": "sh_vl_ot_tln2",
+    "src": "Đề Ôn Tập",
+    "q": "Một gene có chiều dài 510 nm. Tổng số nucleotide trên cả hai mạch của gene là bao nhiêu?",
     "diagram": null,
-    "answer": 2,
-    "displayAnswer": "2"
+    "answer": 3000,
+    "displayAnswer": "3000"
   },
   {
-    "id": "sh_dt121_tln6",
-    "src": "THPT Duy Tân - Quảng Ngãi (121)",
-    "q": "Một người mẹ mắc bệnh di truyền hiếm gặp trên DNA của ti thể. Người mẹ này sinh ra một người con trai cũng bị bệnh. Người con trai này đã kết hôn với một người phụ nữ bình thường. Xác suất để cặp vợ chồng người con trai này sinh ra người con bị bệnh này là bao nhiêu phần trăm?",
+    "id": "sh_vl_ot_tln3",
+    "src": "Đề Ôn Tập",
+    "q": "Một gene có 600 nucleotide loại A và 900 nucleotide loại G. Tổng số liên kết hydrogen của gene này là bao nhiêu?",
     "diagram": null,
-    "answer": 0,
-    "displayAnswer": "0"
+    "answer": 3900,
+    "displayAnswer": "3900"
+  },
+  {
+    "id": "sh_vl_ot_tln4",
+    "src": "Đề Ôn Tập",
+    "q": "Một phân tử DNA tái bản liên tiếp 3 lần sẽ tạo ra tổng cộng bao nhiêu phân tử DNA con?",
+    "diagram": null,
+    "answer": 8,
+    "displayAnswer": "8"
+  },
+  {
+    "id": "sh_vl_ot_tln5",
+    "src": "Đề Ôn Tập",
+    "q": "Một phân tử mRNA trưởng thành gồm 150 bộ ba (gồm 1 bộ ba mở đầu và 1 bộ ba kết thúc). Số amino acid có trong chuỗi polypeptide hoàn chỉnh (sau khi cắt bỏ amino acid mở đầu) là bao nhiêu?",
+    "diagram": null,
+    "answer": 148,
+    "displayAnswer": "148"
+  },
+  {
+    "id": "sh_vl_ot_tln6",
+    "src": "Đề Ôn Tập",
+    "q": "Một loài thực vật có bộ NST lưỡng bội 2n = 16. Số lượng NST có trong tế bào sinh dưỡng của thể tứ bội (4n) thuộc loài này là bao nhiêu?",
+    "diagram": null,
+    "answer": 32,
+    "displayAnswer": "32"
+  },
+  {
+    "id": "sh_vl_ot_tln7",
+    "src": "Đề Ôn Tập",
+    "q": "Ở đậu Hà Lan, xét phép lai P: AaBb × AaBb (các gene phân li độc lập, trội hoàn toàn). Tỉ lệ kiểu hình mang cả hai tính trạng trội (A-B-) ở đời con F<sub>1</sub> chiếm bao nhiêu phần trăm? (Làm tròn đến 2 chữ số thập phân, ví dụ: 56,25).",
+    "diagram": null,
+    "answer": 56.25,
+    "displayAnswer": "56,25"
+  },
+  {
+    "id": "sh_vl_ot_tln8",
+    "src": "Đề Ôn Tập",
+    "q": "Xét phép lai phân tích cơ thể dị hợp 2 cặp gene: (P) AB/ab × ab/ab. Đời con thu được tổng số 1000 cá thể, trong đó có 400 cá thể mang kiểu hình trội về 2 tính trạng, 400 cá thể lặn về 2 tính trạng, 100 cá thể trội A lặn B và 100 cá thể lặn A trội B. Tần số hoán vị gene (f) bằng bao nhiêu phần trăm?",
+    "diagram": null,
+    "answer": 20,
+    "displayAnswer": "20"
+  },
+  {
+    "id": "sh_vl_ot_tln9",
+    "src": "Đề Ôn Tập",
+    "q": "Một cơ thể có kiểu gene AB/ab giảm phân có hoán vị gene với tần số f = 30%. Tỉ lệ giao tử hoán vị Ab tạo ra bằng bao nhiêu phần trăm?",
+    "diagram": null,
+    "answer": 15,
+    "displayAnswer": "15"
+  },
+  {
+    "id": "sh_vl_ot_tln10",
+    "src": "Đề Ôn Tập",
+    "q": "Hai gene A và B nằm trên cùng một NST cách nhau 40 cM. Cho cơ thể Ab/aB tự thụ phấn (giả sử hoán vị xảy ra ở cả 2 giới với tần số bằng nhau, trội hoàn toàn). Tỉ lệ cá thể mang kiểu hình đồng hợp lặn (ab/ab) ở đời con chiếm bao nhiêu phần trăm?",
+    "diagram": null,
+    "answer": 4,
+    "displayAnswer": "4"
   }
 ];
