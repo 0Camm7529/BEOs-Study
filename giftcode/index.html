@@ -997,10 +997,11 @@
         import {
             getAuth,
             setPersistence,
-            browserSessionPersistence,
+            browserLocalPersistence,
             onAuthStateChanged,
             signOut
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=1";
         import {
             getFirestore,
             doc,
@@ -1185,8 +1186,14 @@
             }
         });
 
-        setPersistence(auth, browserSessionPersistence).then(() => {
-            onAuthStateChanged(auth, (user) => {
+        setPersistence(auth, browserLocalPersistence).then(() => {
+            onAuthStateChanged(auth, async (user) => {
+                if (user && isSessionExpired(user)) {
+                    clearSessionLogin();
+                    await signOut(auth).catch(() => {});
+                    return;
+                }
+                if (!user) clearSessionLogin();
                 authLoading.classList.add("hidden");
                 currentUser = user;
 

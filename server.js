@@ -83,6 +83,7 @@ app.use('/giftcode/admin', (req, res) => {
   res.redirect(301, '/admin/giftcode/');
 });
 
+app.use('/assets', express.static(path.join(__dirname, 'public', 'assets')));
 app.use(express.static(__dirname, { extensions: ['html'] }));
 
 app.listen(PORT, '0.0.0.0', () => {

@@ -64,7 +64,7 @@ window.SH12_MCQ = [
     "id": "sh_nd301_tn5",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Phát biểu nào dưới đây là đúng khi nói về cấu trúc của gene ở hình sau?",
-    "diagram": "<img src=\"/assets/aistudio/TN5_2a3005c9.png\" alt=\"Cấu trúc của gene\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/TN5_2a3005c9.png\" alt=\"Cấu trúc của gene\" class=\"sh-img\">",
     "options": [
       "Gene có trong tế bào nhân sơ.",
       "Đoạn intron mã hóa amino acid.",
@@ -162,7 +162,7 @@ window.SH12_MCQ = [
     "id": "sh_nd301_tn12",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Khi quan sát tiêu bản đột biến số lượng NST trong giờ thực hành, một học sinh đã vẽ lại bộ NST của hai tế bào sinh dưỡng (soma) ở cùng một loài (Hình bên). Nếu tế bào A là tế bào của cơ thể bình thường thì tế bào B là của thể đột biến nào sau đây?",
-    "diagram": "<img src=\"/assets/aistudio/TN12_ea607360.png\" alt=\"Bộ NST hai tế bào sinh dưỡng\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/TN12_ea607360.png\" alt=\"Bộ NST hai tế bào sinh dưỡng\" class=\"sh-img\">",
     "options": [
       "Thể một nhiễm.",
       "Thể tứ bội.",
@@ -190,7 +190,7 @@ window.SH12_MCQ = [
     "id": "sh_nd301_tn14",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Hình bên mô tả một hoạt động của NST trong quá trình giảm phân tạo giao tử, nhận định nào sau đây là đúng?",
-    "diagram": "<img src=\"/assets/aistudio/TN14_5de3b459.png\" alt=\"Hoạt động trao đổi chéo của NST\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/TN14_5de3b459.png\" alt=\"Hoạt động trao đổi chéo của NST\" class=\"sh-img\">",
     "options": [
       "Hoạt động này xảy ra ở kì đầu của lần phân bào 2.",
       "Sự trao đổi chéo xảy ra ở 2 chromatid cùng nguồn trong cặp tương đồng.",
@@ -220,10 +220,10 @@ window.SH12_MCQ = [
     "q": "Một loài thực vật, tính trạng màu sắc hoa do 1 gene có 2 allele là E và e nằm ở lục lạp quy định, trong đó allele E quy định hoa đỏ trội hoàn toàn so với allele e quy định hoa trắng. Thực hiện phép lai (P): ♂ cây hoa trắng × ♀ cây hoa đỏ, thu được hợp tử F<sub>1</sub>. Sơ đồ nào sau đây mô tả đúng sự thụ tinh của tinh tử (giao tử đực) và trứng (giao tử cái) để tạo thành hợp tử F<sub>1</sub> của phép lai trên? Biết gene này không tồn tại thành cặp allele.",
     "diagram": null,
     "options": [
-      "<img src=\"/assets/aistudio/TN16a_7dcd6e1a.png\" alt=\"Sơ đồ TN16a\" class=\"opt-img\">",
-      "<img src=\"/assets/aistudio/TN16b_775c37d9.png\" alt=\"Sơ đồ TN16b\" class=\"opt-img\">",
-      "<img src=\"/assets/aistudio/TN16c_1704e533.png\" alt=\"Sơ đồ TN16c\" class=\"opt-img\">",
-      "<img src=\"/assets/aistudio/TN16d_903cd44f.png\" alt=\"Sơ đồ TN16d\" class=\"opt-img\">"
+      "<img src=\"/public/assets/aistudio/TN16a_7dcd6e1a.png\" alt=\"Sơ đồ TN16a\" class=\"opt-img\">",
+      "<img src=\"/public/assets/aistudio/TN16b_775c37d9.png\" alt=\"Sơ đồ TN16b\" class=\"opt-img\">",
+      "<img src=\"/public/assets/aistudio/TN16c_1704e533.png\" alt=\"Sơ đồ TN16c\" class=\"opt-img\">",
+      "<img src=\"/public/assets/aistudio/TN16d_903cd44f.png\" alt=\"Sơ đồ TN16d\" class=\"opt-img\">"
     ],
     "answer": 3,
     "cols2": true
@@ -232,7 +232,7 @@ window.SH12_MCQ = [
     "id": "sh_nd301_tn17",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Hình bên mô tả trạng thái của operon Lac ở vi khuẩn <i>E. coli</i> trong môi trường nuôi cấy. Phân tích hình, hãy cho biết phát biểu nào sau đây là đúng?",
-    "diagram": "<img src=\"/assets/aistudio/TN17_5d7cc4b5.png\" alt=\"Trạng thái operon Lac\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/TN17_5d7cc4b5.png\" alt=\"Trạng thái operon Lac\" class=\"sh-img\">",
     "options": [
       "Operon Lac của <i>E. coli</i> đang ở trạng thái không hoạt động.",
       "Chất X là enzyme β-galactosidase.",
@@ -263,7 +263,7 @@ window.SH12_TF = [
     "id": "sh_nd301_ds1",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Thuốc kháng sinh Edenie có khả năng ức chế tổng hợp protein nhưng không ảnh hưởng đến sự tổng hợp DNA hoặc RNA. Khi bổ sung Edenie vào ống nghiệm chứa dịch hồng cầu lưới, người ta thấy quá trình tổng hợp bị ức chế sau một thời gian ngắn như hình bên dưới. Ngược lại, Xiclohexamide ngay lập tức làm dừng sự tổng hợp protein. Khi phân tích dịch hồng cầu lưới có Edenie, người ta thấy mRNA lại liên kết với một ribosome tiểu phần nhỏ không bình thường – chứa một lượng tương ứng tiểu đơn vị ribosome và tRNA mang amino acid mở đầu.",
-    "diagram": "<img src=\"/assets/aistudio/_S1_8c7b7268.png\" alt=\"Biểu đồ ảnh hưởng của Edenie và Xiclohexamide\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/_S1_8c7b7268.png\" alt=\"Biểu đồ ảnh hưởng của Edenie và Xiclohexamide\" class=\"sh-img\">",
     "statements": [
       "Khi bổ sung Edenie, quá trình dịch mã vẫn tiếp tục diễn ra thêm khoảng 1 phút rồi sau đó dừng lại; trong khi đó quá trình dịch mã sẽ bị dừng ngay lập tức khi bổ sung Xiclohexamide.",
       "Edenie ngăn chặn tiểu phần lớn của ribosome liên kết với phức hệ gồm tiểu phần nhỏ của ribosome, mRNA và tRNA.",
@@ -276,7 +276,7 @@ window.SH12_TF = [
     "id": "sh_nd301_ds2",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Sau khi thuyết di truyền NST ra đời, các nhà khoa học đã thực hiện lại thí nghiệm trên 7 cặp tính trạng khác nhau của cây đậu Hà Lan (<i>Pisum sativum</i>) và thu được kết quả thống kê kiểu hình tương tự với tỉ lệ thống kê của Mendel ở bảng sau:",
-    "diagram": "<img src=\"/assets/aistudio/_S2_fbbe6d7d.png\" alt=\"Bảng thống kê kết quả thí nghiệm Mendel\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/_S2_fbbe6d7d.png\" alt=\"Bảng thống kê kết quả thí nghiệm Mendel\" class=\"sh-img\">",
     "statements": [
       "Ở tất cả các phép lai, con lai F<sub>1</sub> chỉ biểu hiện tính trạng giống với một trong hai bên bố hoặc mẹ.",
       "Ở mỗi thí nghiệm, số lượng mẫu vật thống kê càng lớn thì kết quả phân li kiểu hình (trội lặn) ở F<sub>2</sub> càng gần với tỉ lệ 3:1.",
@@ -302,7 +302,7 @@ window.SH12_TF = [
     "id": "sh_nd301_ds4",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Năm 1928, Karperchenko đã tiến hành lai cây cải bắp (2n<sub>B</sub> = 18) với cây cải củ (2n<sub>R</sub> = 18) với hy vọng tạo ra được loài cây mới mang đặc điểm rễ của cải củ, ngọn của cải bắp. Đây là hai loài có họ hàng gần nên có thể giao phấn với nhau và tạo ra con lai. Hầu hết con lai khác loài được tạo ra đều bị bất thụ (không có khả năng phát sinh giao tử), tuy nhiên một số cây lai F<sub>1</sub> có được đột biến giúp gấp đôi bộ NST tạo ra cây lai <i>Raphanobrassica</i> (Hình bên).",
-    "diagram": "<img src=\"/assets/aistudio/_S4_ba34baa8.png\" alt=\"Sơ đồ lai tạo Raphanobrassica\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/_S4_ba34baa8.png\" alt=\"Sơ đồ lai tạo Raphanobrassica\" class=\"sh-img\">",
     "statements": [
       "Cây lai <i>Raphanobrassica</i> được gọi thể đa bội cùng nguồn.",
       "F<sub>1</sub> bất thụ do bộ NST của 2 loài bố mẹ không tương đồng nên cản trở sự hình thành giao tử.",
@@ -326,7 +326,7 @@ window.SH12_SA = [
     "id": "sh_nd301_tln2",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Cho sơ đồ minh họa một phần bản đồ di truyền NST giới tính X của ruồi giấm (chữ số chỉ đơn vị của bản đồ di truyền). Tần số trao đổi chéo giữa hai gene <i>w</i> và <i>rb</i> là bao nhiêu %?",
-    "diagram": "<img src=\"/assets/aistudio/TLN2_3d528a6f.png\" alt=\"Bản đồ di truyền NST X ruồi giấm\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/TLN2_3d528a6f.png\" alt=\"Bản đồ di truyền NST X ruồi giấm\" class=\"sh-img\">",
     "answer": 6,
     "displayAnswer": "6"
   },
@@ -334,7 +334,7 @@ window.SH12_SA = [
     "id": "sh_nd301_tln3",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Một loài thực vật, màu sắc hoa là do sự tác động của 2 cặp gene (A,a và B,b) phân li độc lập. Gene A và gene B tác động đến sự hình thành màu sắc hoa theo sơ đồ dưới đây. Allele a và allele b không tạo được các enzyme tương ứng. Các cây hoa màu trắng của loài này có bao nhiêu kiểu gen?",
-    "diagram": "<img src=\"/assets/aistudio/TLN3_bd431923.png\" alt=\"Sơ đồ tương tác gene màu sắc hoa\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/TLN3_bd431923.png\" alt=\"Sơ đồ tương tác gene màu sắc hoa\" class=\"sh-img\">",
     "answer": 5,
     "displayAnswer": "5"
   },
@@ -350,7 +350,7 @@ window.SH12_SA = [
     "id": "sh_nd301_tln5",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Hình bên mô tả các mức cấu trúc siêu hiển vi của NST ở sinh vật nhân thực. Cấu trúc tương ứng với chú thích số (1) có đường kính bao nhiêu nanomet (nm)?",
-    "diagram": "<img src=\"/assets/aistudio/TLN5_ce781c06.png\" alt=\"Cấu trúc siêu hiển vi của NST\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/TLN5_ce781c06.png\" alt=\"Cấu trúc siêu hiển vi của NST\" class=\"sh-img\">",
     "answer": 10,
     "displayAnswer": "10"
   },
@@ -358,7 +358,7 @@ window.SH12_SA = [
     "id": "sh_nd301_tln6",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Hình dưới mô tả cơ chế phát sinh đột biến gene khi có sự tác động của tác nhân đột biến 5-bromuracil (5BU). Tính từ khi 5BU liên kết với nucleotide adenine thì sau mấy lần nhân đôi sẽ phát sinh gene đột biến?",
-    "diagram": "<img src=\"/assets/aistudio/TLN6_ac8c7a37.png\" alt=\"Cơ chế đột biến 5BU\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/TLN6_ac8c7a37.png\" alt=\"Cơ chế đột biến 5BU\" class=\"sh-img\">",
     "answer": 2,
     "displayAnswer": "2"
   }

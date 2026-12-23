@@ -1083,7 +1083,7 @@
                             <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                         <div class="q-stem">${formatStem(item.q)}</div>
-                        ${(() => { const s = String(item.image || item.diagram || '').trim(); return /^(\/assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s) ? `<img class="q-img" src="${escapeHTML(s)}" alt="Hình minh hoạ" loading="lazy">` : ''; })()}
+                        ${(() => { const s = String(item.image || item.diagram || '').trim(); return /^(\/(?:public\/)?assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s) ? `<img class="q-img" src="${escapeHTML(s)}" alt="Hình minh hoạ" loading="lazy">` : ''; })()}
                     </div>
                     <div class="options-list">
                         ${item.options.map((opt, optIdx) => `
@@ -1106,7 +1106,7 @@
                             <button type="button" class="q-report-btn" data-report-kind="tf" data-report-idx="${qIdx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                         <div class="q-stem">${formatStem(item.q)}</div>
-                        ${(() => { const s = String(item.image || item.diagram || '').trim(); return /^(\/assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s) ? `<img class="q-img" src="${escapeHTML(s)}" alt="Hình minh hoạ" loading="lazy">` : ''; })()}
+                        ${(() => { const s = String(item.image || item.diagram || '').trim(); return /^(\/(?:public\/)?assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s) ? `<img class="q-img" src="${escapeHTML(s)}" alt="Hình minh hoạ" loading="lazy">` : ''; })()}
                     </div>
                     <div class="tf-list">
                         ${item.items.map((txt, sIdx) => `

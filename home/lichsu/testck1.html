@@ -8278,7 +8278,7 @@
       false
     ],
     "source": "THPT Nguyễn Trãi - Đà Nẵng",
-    "image": "/assets/aistudio/Screenshot_2026-12-21-21-49-18-258_com.coccoc.trinhduyet_669fe393.png"
+    "image": "/public/assets/aistudio/Screenshot_2026-12-21-21-49-18-258_com.coccoc.trinhduyet_669fe393.png"
   },
   {
     "id": "ls_nt601_ds4",
@@ -8391,7 +8391,7 @@
                 function renderSafeImage(srcRaw) {
             const s = String(srcRaw || "").trim();
             if (!s) return "";
-            const isSafe = /^(\/assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s);
+            const isSafe = /^(\/(?:public\/)?assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s);
             if (!isSafe) return "";
             return `<img class="q-img" src="${escapeHTML(s)}" alt="Hình minh hoạ" loading="lazy">`;
         }

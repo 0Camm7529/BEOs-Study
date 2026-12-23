@@ -28,6 +28,11 @@ export default {
     }
 
     if (env.ASSETS) {
+      if (pathname.startsWith('/assets/')) {
+        const rewrittenUrl = new URL(request.url);
+        rewrittenUrl.pathname = `/public${pathname}`;
+        return env.ASSETS.fetch(new Request(rewrittenUrl.toString(), request));
+      }
       return env.ASSETS.fetch(request);
     }
 

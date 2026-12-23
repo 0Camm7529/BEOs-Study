@@ -1216,7 +1216,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         if (typeof val !== 'string') return false;
         const s = val.trim();
         if (!s || s.length > 350_000) return false;
-        return /^(\/assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s);
+        return /^(\/(?:public\/)?assets\/|https:\/\/|data:image\/(?:png|jpeg|jpg|webp|gif);base64,)/i.test(s);
       };
 
       const usesSrc = subject === 'toan_ontap' || subject === 'vatly_ontap' || subject === 'sinhhoc_hk1';

@@ -1937,10 +1937,11 @@
         import {
             getAuth,
             setPersistence,
-            browserSessionPersistence,
+            browserLocalPersistence,
             onAuthStateChanged,
             signOut
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=1";
         import {
             getFirestore,
             doc,
@@ -2206,9 +2207,14 @@
             adminDrawerBox.classList.add("hidden");
         }
 
-        setPersistence(auth, browserSessionPersistence).then(() => {
-            onAuthStateChanged(auth, (user) => {
+        setPersistence(auth, browserLocalPersistence).then(() => {
+            onAuthStateChanged(auth, async (user) => {
                 if (user) {
+                    if (isSessionExpired(user)) {
+                        clearSessionLogin();
+                        await signOut(auth).catch(() => {});
+                        return;
+                    }
                     const name = user.displayName
                         || (user.email ? user.email.replace(EMAIL_DOMAIN, "") : "Người dùng");
                     usernameEl.textContent = name;
@@ -2218,6 +2224,7 @@
                     checkAdminAccess(user);
                     if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(user, { onSignOut: () => signOut(auth) });
                 } else {
+                    clearSessionLogin();
                     adminDrawerBox.classList.add("hidden");
                     if (window.BeosVipUI) window.BeosVipUI.clearAccountState();
                     if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(null);

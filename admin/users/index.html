@@ -660,9 +660,11 @@
         import {
             getAuth,
             setPersistence,
-            browserSessionPersistence,
-            onAuthStateChanged
+            browserLocalPersistence,
+            onAuthStateChanged,
+            signOut
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=1";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDJL_n10kSDc1qa0BQK1bArF40Toundrcg",
@@ -1016,10 +1018,16 @@
             searchTimer = setTimeout(loadUsers, 280);
         });
 
-        setPersistence(auth, browserSessionPersistence)
+        setPersistence(auth, browserLocalPersistence)
             .catch(() => {})
             .finally(() => {
                 onAuthStateChanged(auth, async (user) => {
+                    if (user && isSessionExpired(user)) {
+                        clearSessionLogin();
+                        await signOut(auth).catch(() => {});
+                        return;
+                    }
+                    if (!user) clearSessionLogin();
                     currentUser = user;
                     if (!user) {
                         showGate("login");
