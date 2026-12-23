@@ -1198,8 +1198,8 @@
                     </div>
                     <div id="imp-txt-meta" class="txt-file-meta hidden"></div>
                     <div class="field">
-                        <label for="imp-raw-text">Nội dung đề — hỗ trợ định dạng <code>#TN / #DS / #DA</code> có dấu <code>|</code> (tự nhận tên trường &amp; mã đề) HOẶC định dạng <code>Câu 1: ... A. ... B. ... C. ... D. ...</code></label>
-                        <textarea id="imp-raw-text" rows="8" placeholder="THPT Lê Hồng Phong - Đăk Lăk&#10;&#10;=== MÃ ĐỀ 2121 ===&#10;#TN&#10;1. Câu hỏi... | A. ... | B. ... | C. ... | D. ...&#10;#DS&#10;1. Đoạn tư liệu... | a) ... | b) ... | c) ... | d) ...&#10;#DA&#10;TN: 1B 2A 3C ...&#10;DS: 1DSDD 2SSDD ..."></textarea>
+                        <label for="imp-raw-text">Nội dung đề — hỗ trợ định dạng <code>#TN / #DS / #TLN / #DA / #HDG</code> có dấu <code>|</code> (tự nhận tên trường, mã đề &amp; hướng dẫn giải) HOẶC định dạng <code>Câu 1: ... A. ... B. ... C. ... D. ... Lời giải: ...</code></label>
+                        <textarea id="imp-raw-text" rows="8" placeholder="THPT Lê Hồng Phong - Đăk Lăk&#10;&#10;=== MÃ ĐỀ 2121 ===&#10;#TN&#10;1. Câu hỏi... | A. ... | B. ... | C. ... | D. ... | HDG: ...&#10;#DS&#10;1. Đoạn tư liệu... | a) ... | b) ... | c) ... | d) ...&#10;#TLN&#10;1. Câu hỏi...&#10;#DA&#10;TN: 1B 2A 3C ...&#10;DS: 1DSDD 2SSDD ...&#10;TLN: 1:10 2:0,33 ...&#10;#HDG&#10;TN:&#10;1: Hướng dẫn giải câu 1..."></textarea>
                     </div>
                     <div class="field">
                         <label for="imp-ans-key">Bảng đáp án nhanh (tùy chọn — vd: <code>1A 2B 3C 4D</code> hoặc ĐS: <code>1:Đ-S-Đ-Đ 2:S-Đ-S-S</code>)</label>
@@ -2212,16 +2212,46 @@
             return base.split(/\s+/).map((w) => w[0]).join("").toLowerCase().slice(0, 6);
         }
 
+        function extractInlineSolution(text) {
+            const s = String(text || "");
+            const m = s.match(/\s*\|\s*(?:hdg|hướng\s*dẫn\s*giải|lời\s*giải|giải(?:\s*thích)?|lg|sol)\s*[:.-]\s*([\s\S]+)$/i);
+            if (!m) return { rest: s.trim(), sol: "" };
+            return { rest: s.slice(0, m.index).trim(), sol: m[1].trim() };
+        }
+
+        function splitTrailingSolution(text) {
+            const s = String(text || "");
+            const m = s.match(/(?:^|\n)\s*(?:hdg|hướng\s*dẫn\s*giải|lời\s*giải|giải(?:\s*thích)?|lg|sol)\s*[:.-]\s*([\s\S]+)$/i);
+            if (!m) return { rest: s.trim(), sol: "" };
+            return { rest: s.slice(0, m.index).trim(), sol: m[1].trim() };
+        }
+
         function parsePipeExamFormat(cleaned, fallbackKeyText) {
-            if (!/(?:^|\n)\s*#(?:TN|DS|DA)\b/i.test(cleaned)) return null;
+            if (!/(?:^|\n)\s*#(?:TN|DS|TLN|DA|HDG|LG|GIAI|LOIGIAI)\b/i.test(cleaned)) return null;
 
             const lines = cleaned.split("\n");
             let detectedSchool = "";
             let detectedCode = "";
             let mode = "";
+            let hdgSubMode = "";
+            let lastItem = null;
+            let lastHdgTarget = null;
             const tnRaw = [];
             const dsRaw = [];
+            const tlnRaw = [];
             const daLines = [];
+            const hdgMaps = {
+                TN: new Map(),
+                DS: new Map(),
+                TLN: new Map(),
+            };
+
+            const appendHdg = (sec, num, text) => {
+                if (!sec || !Number.isFinite(num) || !text) return;
+                const prev = hdgMaps[sec].get(num) || "";
+                hdgMaps[sec].set(num, prev ? `${prev}\n${text}` : text);
+                lastHdgTarget = { sec, num };
+            };
 
             for (const rawLine of lines) {
                 const line = rawLine.trim();
@@ -2232,9 +2262,17 @@
                     detectedCode = codeMatch[1].trim();
                     continue;
                 }
-                if (/^#TN\b/i.test(line)) { mode = "TN"; continue; }
-                if (/^#DS\b/i.test(line)) { mode = "DS"; continue; }
-                if (/^#DA\b/i.test(line)) { mode = "DA"; continue; }
+                if (/^#TN\b/i.test(line)) { mode = "TN"; lastItem = null; lastHdgTarget = null; continue; }
+                if (/^#(?:DS|ĐS)\b/i.test(line)) { mode = "DS"; lastItem = null; lastHdgTarget = null; continue; }
+                if (/^#TLN\b/i.test(line)) { mode = "TLN"; lastItem = null; lastHdgTarget = null; continue; }
+                if (/^#DA\b/i.test(line)) { mode = "DA"; lastItem = null; lastHdgTarget = null; continue; }
+                if (/^#(?:HDG|LG|GIAI|LOIGIAI|HUONGDANGIAI)\b/i.test(line)) {
+                    mode = "HDG";
+                    hdgSubMode = "TN";
+                    lastItem = null;
+                    lastHdgTarget = null;
+                    continue;
+                }
 
                 if (!mode) {
                     if (!detectedSchool && !/^\d+[.)]/.test(line) && !/^=+$/.test(line)) {
@@ -2248,10 +2286,46 @@
                     continue;
                 }
 
+                if (mode === "HDG") {
+                    const secOnly = line.match(/^(TN|DS|ĐS|TLN)\s*:\s*(.*)$/i);
+                    if (secOnly) {
+                        const tok = secOnly[1].toUpperCase();
+                        hdgSubMode = tok === "ĐS" ? "DS" : tok;
+                        const tail = secOnly[2].trim();
+                        if (tail) {
+                            const im = tail.match(/^(?:câu\s*)?(\d+)\s*[:.)-]\s*([\s\S]+)$/i);
+                            if (im) appendHdg(hdgSubMode, Number(im[1]), im[2].trim());
+                        }
+                        continue;
+                    }
+                    const explicitMatch = line.match(/^(?:(TN|DS|ĐS|TLN)\s*)?(?:câu\s*)?(\d+)\s*[:.)-]\s*([\s\S]+)$/i);
+                    if (explicitMatch && (explicitMatch[1] || !lastHdgTarget || /^\d+\s*[:.)-]/.test(line))) {
+                        const secTok = explicitMatch[1]
+                            ? (explicitMatch[1].toUpperCase() === "ĐS" ? "DS" : explicitMatch[1].toUpperCase())
+                            : (hdgSubMode || "TN");
+                        appendHdg(secTok, Number(explicitMatch[2]), explicitMatch[3].trim());
+                        continue;
+                    }
+                    if (lastHdgTarget) {
+                        appendHdg(lastHdgTarget.sec, lastHdgTarget.num, line);
+                    }
+                    continue;
+                }
+
+                // Inline solution line placed right below a question in #TN / #DS / #TLN
+                const inlineSolLine = line.match(/^(?:hdg|hướng\s*dẫn\s*giải|lời\s*giải|giải(?:\s*thích)?|lg|sol)\s*[:.-]\s*([\s\S]+)$/i);
+                if (inlineSolLine && lastItem) {
+                    const add = inlineSolLine[1].trim();
+                    lastItem.sol = lastItem.sol ? `${lastItem.sol}\n${add}` : add;
+                    continue;
+                }
+
                 const qMatch = line.match(/^(\d+)\s*[.:)]\s*([\s\S]+)$/);
                 if (!qMatch) continue;
                 const qNum = Number(qMatch[1]);
-                const body = qMatch[2].trim();
+                const bodyWithMaybeSol = extractInlineSolution(qMatch[2].trim());
+                const body = bodyWithMaybeSol.rest;
+                const inlineSol = bodyWithMaybeSol.sol;
 
                 if (mode === "TN") {
                     const parts = body.split(/\s*\|\s*(?=\*?\s*[A-D]\.\s*)/);
@@ -2268,7 +2342,9 @@
                             options.push(om[2].trim());
                         }
                         if (valid && stem && options.every(Boolean)) {
-                            tnRaw.push({ qNum, q: stem, options, markedAns });
+                            const rec = { qNum, q: stem, options, markedAns, sol: inlineSol };
+                            tnRaw.push(rec);
+                            lastItem = rec;
                         }
                     }
                 } else if (mode === "DS") {
@@ -2287,24 +2363,35 @@
                             items.push(sm[2].trim());
                         }
                         if (valid && stem && items.every(Boolean)) {
-                            dsRaw.push({ qNum, q: stem, items, markedAns, hasStar });
+                            const rec = { qNum, q: stem, items, markedAns, hasStar, sol: inlineSol };
+                            dsRaw.push(rec);
+                            lastItem = rec;
                         }
+                    }
+                } else if (mode === "TLN") {
+                    if (body) {
+                        const rec = { qNum, q: body, sol: inlineSol };
+                        tlnRaw.push(rec);
+                        lastItem = rec;
                     }
                 }
             }
 
-            // Parse #DA lines separately for TN and DS to avoid cross-matching
+            // Parse #DA lines separately for TN, DS, and TLN to avoid cross-matching
             let tnKeyText = "";
             let dsKeyText = "";
+            let tlnKeyText = "";
             daLines.forEach((line) => {
                 if (/^TN\s*:/i.test(line)) tnKeyText += " " + line.replace(/^TN\s*:/i, "");
-                else if (/^DS\s*:/i.test(line) || /^ĐS\s*:/i.test(line)) dsKeyText += " " + line.replace(/^[DĐ]S\s*:/i, "");
+                else if (/^[DĐ]S\s*:/i.test(line)) dsKeyText += " " + line.replace(/^[DĐ]S\s*:/i, "");
+                else if (/^TLN\s*:/i.test(line)) tlnKeyText += " " + line.replace(/^TLN\s*:/i, "");
                 else tnKeyText += " " + line;
             });
 
             const fallbackMaps = parseAnswerKeyMap(fallbackKeyText);
             const mcqMap = new Map(fallbackMaps.mcqMap);
             const tfMap = new Map(fallbackMaps.tfMap);
+            const saMap = new Map();
 
             let m;
             const tnRe = /(\d+)\s*[:.)-]*\s*([A-D])\b/gi;
@@ -2317,17 +2404,30 @@
                 const toks = m[2].match(/[ĐDSđds]/g) || [];
                 if (toks.length === 4) tfMap.set(Number(m[1]), toks.map((t) => /đ|d/i.test(t)));
             }
+            const tlnRe = /(\d+)\s*[:=]\s*([^\s;|]+)/g;
+            while ((m = tlnRe.exec(tlnKeyText)) !== null) {
+                saMap.set(Number(m[1]), m[2].trim());
+            }
 
             const out = [];
             tnRaw.forEach((r) => {
                 const answer = mcqMap.has(r.qNum) ? mcqMap.get(r.qNum) : (r.markedAns !== null ? r.markedAns : 0);
-                out.push({ section: "TN", qNum: r.qNum, q: r.q, options: r.options, answer });
+                const sol = [r.sol, hdgMaps.TN.get(r.qNum)].filter(Boolean).join("\n").trim();
+                out.push({ section: "TN", qNum: r.qNum, q: r.q, options: r.options, answer, sol });
             });
             dsRaw.forEach((r) => {
                 const answers = tfMap.has(r.qNum)
                     ? tfMap.get(r.qNum)
                     : (r.hasStar ? r.markedAns : [true, true, false, false]);
-                out.push({ section: "DS", qNum: r.qNum, q: r.q, items: r.items, answers });
+                const sol = [r.sol, hdgMaps.DS.get(r.qNum)].filter(Boolean).join("\n").trim();
+                out.push({ section: "DS", qNum: r.qNum, q: r.q, items: r.items, answers, sol });
+            });
+            tlnRaw.forEach((r) => {
+                const rawAns = saMap.has(r.qNum) ? saMap.get(r.qNum) : "";
+                const numAns = Number(String(rawAns).replace(",", "."));
+                const answer = rawAns !== "" && Number.isFinite(numAns) ? numAns : rawAns;
+                const sol = [r.sol, hdgMaps.TLN.get(r.qNum)].filter(Boolean).join("\n").trim();
+                out.push({ section: "TLN", qNum: r.qNum, q: r.q, answer, displayAnswer: rawAns, sol });
             });
 
             if (!out.length) return null;
@@ -2355,7 +2455,9 @@
                 const headMatch = blk.match(/^(?:Câu|Bài)\s+(\d+)\s*[.:]\s*([\s\S]*)/i);
                 if (!headMatch) return;
                 const qNum = Number(headMatch[1]);
-                const body = headMatch[2].trim();
+                const bodySplit = splitTrailingSolution(headMatch[2].trim());
+                const body = bodySplit.rest;
+                const sol = bodySplit.sol;
 
                 // Detect MCQ A/B/C/D
                 const optMatches = [...body.matchAll(/(?:^|\n|\s)(\*?\s*[A-D])\.\s*/g)];
@@ -2375,7 +2477,7 @@
                         options.push(body.slice(start, end).trim());
                     }
                     if (stem && options.every(Boolean)) {
-                        out.push({ section: "TN", qNum, q: stem, options, answer: ans });
+                        out.push({ section: "TN", qNum, q: stem, options, answer: ans, sol });
                     }
                     return;
                 }
@@ -2394,7 +2496,7 @@
                         items.push(body.slice(start, end).trim());
                     }
                     if (stem && items.every(Boolean)) {
-                        out.push({ section: "DS", qNum, q: stem, items, answers });
+                        out.push({ section: "DS", qNum, q: stem, items, answers, sol });
                     }
                 }
             });
@@ -2405,7 +2507,8 @@
             const sub = impSubject.value;
             const dupCount = parsedImportItems.filter((x) => x.dupOf).length;
             const activeCount = parsedImportItems.filter((x) => x.selected).length;
-            impSummary.textContent = `Đã tách ${parsedImportItems.length} câu • Nghi trùng: ${dupCount} • Sẽ nhập: ${activeCount}`;
+            const solCount = parsedImportItems.filter((x) => x.sol).length;
+            impSummary.textContent = `Đã tách ${parsedImportItems.length} câu • Có lời giải: ${solCount} • Nghi trùng: ${dupCount} • Sẽ nhập: ${activeCount}`;
             impSubmitBtn.disabled = activeCount === 0;
 
             impPreview.innerHTML = parsedImportItems.map((it, idx) => {
@@ -2414,7 +2517,7 @@
                     ? `Đáp án: ${letters[it.answer] || "A"}`
                     : it.section === "DS"
                         ? `Đ/S: ${it.answers.map((v) => v ? "Đ" : "S").join("-")}`
-                        : `TLN: ${it.answer}`;
+                        : `TLN: ${it.data && it.data.displayAnswer !== undefined ? it.data.displayAnswer : it.answer}`;
                 return `
                     <div class="preview-item ${it.dupOf ? "is-dup" : ""}">
                         <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -2423,10 +2526,12 @@
                                 <span class="tag subject">${escapeHTML(it.section === "DS" ? "ĐS" : it.section)}</span>
                                 <span class="tag">${escapeHTML(it.questionId)}</span>
                                 <span class="tag sec-tn">${escapeHTML(ansText)}</span>
+                                ${it.sol ? `<span class="tag st-custom">Có lời giải</span>` : ""}
                             </label>
                             ${it.dupOf ? `<span class="tag st-deleted">Nghi trùng: ${escapeHTML(it.dupOf)}</span>` : `<span class="tag st-custom">Mới</span>`}
                         </div>
                         <div style="color:#e2e8f0; line-height:1.45;">${escapeHTML(it.q.slice(0, 220))}${it.q.length > 220 ? "..." : ""}</div>
+                        ${it.sol ? `<div style="color:#94a3b8; font-size:0.82rem; line-height:1.4; margin-top:4px;"><strong style="color:#a5b4fc;">HDG:</strong> ${escapeHTML(it.sol.slice(0, 180))}${it.sol.length > 180 ? "..." : ""}</div>` : ""}
                     </div>
                 `;
             }).join("");
@@ -2479,6 +2584,8 @@
                 };
                 if (sub === "toan_ontap") data.ch = Number(r.ch) === 2 ? 2 : 1;
                 if (sub === "vatly_ontap" && r.topic) data.topic = String(r.topic);
+                const solText = String(r.sol || "").trim();
+                if (solText) data.sol = solText;
                 if (sec === "TN") {
                     data.options = r.options;
                     data.answer = Number.isInteger(Number(r.answer)) ? Number(r.answer) : 0;
@@ -2495,6 +2602,7 @@
                     section: sec,
                     questionId: qid,
                     q: data.q,
+                    sol: solText,
                     answer: data.answer,
                     answers: data.answers,
                     data,

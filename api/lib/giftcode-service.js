@@ -1230,6 +1230,9 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         }
         normalized.image = rawData.image.trim();
       }
+      if (typeof rawData.sol === 'string' && rawData.sol.trim()) {
+        normalized.sol = sanitizeQuestionMarkup(rawData.sol.trim(), 4000);
+      }
       if (usesSrc) {
         normalized.src = srcVal;
         if (subject === 'toan_ontap') {
@@ -1238,9 +1241,6 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         if (subject === 'vatly_ontap') {
           const topic = String(rawData.topic || '').trim().slice(0, 160);
           if (topic) normalized.topic = topic;
-        }
-        if (typeof rawData.sol === 'string' && rawData.sol.trim()) {
-          normalized.sol = sanitizeQuestionMarkup(rawData.sol.trim(), 4000);
         }
         if (typeof rawData.diagram === 'string' && rawData.diagram.trim()) {
           normalized.diagram = sanitizeQuestionMarkup(rawData.diagram.trim(), 16000);
