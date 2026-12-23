@@ -835,7 +835,7 @@ window.SH12_SA = [
     "id": "sh_nd301_tln5",
     "src": "Sở GD&ĐT Nam Định (301)",
     "q": "Hình bên mô tả các mức cấu trúc siêu hiển vi của NST ở sinh vật nhân thực. Cấu trúc tương ứng với chú thích số (1) có đường kính bao nhiêu nanomet (nm)?",
-    "diagram": "<img src=\"/public/assets/aistudio/TLN5_ce781c06.png\" alt=\"Cấu trúc siêu hiển vi của NST\" class=\"sh-img\">",
+    "diagram": "<img src=\"/public/assets/aistudio/1201_tln1_efd0a9fe.png\" alt=\"Cấu trúc siêu hiển vi của NST\" class=\"sh-img\">",
     "answer": 10,
     "displayAnswer": "10"
   },
