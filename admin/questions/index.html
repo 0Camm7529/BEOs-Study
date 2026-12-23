@@ -1198,8 +1198,8 @@
                     </div>
                     <div id="imp-txt-meta" class="txt-file-meta hidden"></div>
                     <div class="field">
-                        <label for="imp-raw-text">Nội dung đề — hỗ trợ định dạng <code>#TN / #DS / #TLN / #DA / #HDG</code> có dấu <code>|</code> (tự nhận tên trường, mã đề &amp; hướng dẫn giải) HOẶC định dạng <code>Câu 1: ... A. ... B. ... C. ... D. ... Lời giải: ...</code></label>
-                        <textarea id="imp-raw-text" rows="8" placeholder="THPT Lê Hồng Phong - Đăk Lăk&#10;&#10;=== MÃ ĐỀ 2121 ===&#10;#TN&#10;1. Câu hỏi... | A. ... | B. ... | C. ... | D. ... | HDG: ...&#10;#DS&#10;1. Đoạn tư liệu... | a) ... | b) ... | c) ... | d) ...&#10;#TLN&#10;1. Câu hỏi...&#10;#DA&#10;TN: 1B 2A 3C ...&#10;DS: 1DSDD 2SSDD ...&#10;TLN: 1:10 2:0,33 ...&#10;#HDG&#10;TN:&#10;1: Hướng dẫn giải câu 1..."></textarea>
+                        <label for="imp-raw-text">Nội dung đề — hỗ trợ định dạng <code>#TN / #DS / #TLN / #DA / #G / #HDG</code> có dấu <code>|</code> (tự nhận tên trường, mã đề &amp; hướng dẫn giải) HOẶC định dạng <code>Câu 1: ... A. ... B. ... C. ... D. ... Lời giải: ...</code></label>
+                        <textarea id="imp-raw-text" rows="8" placeholder="THPT Lê Hồng Phong - Đăk Lăk&#10;&#10;=== MÃ ĐỀ 2121 ===&#10;#TN&#10;1. Câu hỏi... | A. ... | B. ... | C. ... | D. ... | HDG: ...&#10;#DS&#10;1. Đoạn tư liệu... | a) ... | b) ... | c) ... | d) ...&#10;#TLN&#10;1. Câu hỏi...&#10;#DA&#10;TN: 1B 2A 3C ...&#10;DS: 1DSDD 2SSDD ...&#10;TLN: 1:10 2:0,33 ...&#10;#G&#10;TN:&#10;1. Hướng dẫn giải câu 1..."></textarea>
                     </div>
                     <div class="field">
                         <label for="imp-ans-key">Bảng đáp án nhanh (tùy chọn — vd: <code>1A 2B 3C 4D</code> hoặc ĐS: <code>1:Đ-S-Đ-Đ 2:S-Đ-S-S</code>)</label>
@@ -2227,7 +2227,7 @@
         }
 
         function parsePipeExamFormat(cleaned, fallbackKeyText) {
-            if (!/(?:^|\n)\s*#(?:TN|DS|TLN|DA|HDG|LG|GIAI|LOIGIAI)\b/i.test(cleaned)) return null;
+            if (!/(?:^|\n)\s*#(?:TN|DS|TLN|DA|G|HDG|LG|GIAI|LOIGIAI)\b/i.test(cleaned)) return null;
 
             const lines = cleaned.split("\n");
             let detectedSchool = "";
@@ -2266,7 +2266,7 @@
                 if (/^#(?:DS|ĐS)\b/i.test(line)) { mode = "DS"; lastItem = null; lastHdgTarget = null; continue; }
                 if (/^#TLN\b/i.test(line)) { mode = "TLN"; lastItem = null; lastHdgTarget = null; continue; }
                 if (/^#DA\b/i.test(line)) { mode = "DA"; lastItem = null; lastHdgTarget = null; continue; }
-                if (/^#(?:HDG|LG|GIAI|LOIGIAI|HUONGDANGIAI)\b/i.test(line)) {
+                if (/^#(?:G|HDG|LG|GIAI|LOIGIAI|HUONGDANGIAI)\b/i.test(line)) {
                     mode = "HDG";
                     hdgSubMode = "TN";
                     lastItem = null;

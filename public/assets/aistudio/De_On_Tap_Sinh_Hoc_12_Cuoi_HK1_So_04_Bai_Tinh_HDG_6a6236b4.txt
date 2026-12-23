@@ -1,0 +1,160 @@
+Sở GD&ĐT Vĩnh Long
+
+=== ĐỀ ÔN TẬP CUỐI HK1 - ĐỀ SỐ 04 (CHUYÊN BÀI TÍNH ĐẾN BÀI 12) ===
+#TN
+1. Một phân tử DNA mạch kép có tổng số 3 000 nucleotide, số nucleotide loại A là 600. Số nucleotide loại G của phân tử DNA này là | A. 600. | B. 900. | C. 1 200. | D. 1 500.
+2. Một gene có chiều dài 510 nm (5 100 Å). Tổng số nucleotide trên cả hai mạch của gene là | A. 1 500. | B. 2 400. | C. 3 000. | D. 3 400.
+3. Một đoạn DNA có 120 chu kì xoắn (vòng xoắn). Chiều dài của đoạn DNA này là | A. 204 nm. | B. 306 nm. | C. 408 nm. | D. 510 nm.
+4. Một gene có 2 400 nucleotide, trong đó nucleotide loại G chiếm 30% tổng số nucleotide của gene. Số liên kết hydrogen của gene này là | A. 2 880. | B. 3 120. | C. 3 600. | D. 3 840.
+5. Một gene có khối lượng phân tử là 9 × 10⁵ đvC (biết khối lượng trung bình 1 nucleotide là 300 đvC). Tổng số nucleotide của gene là | A. 1 500. | B. 2 000. | C. 3 000. | D. 6 000.
+6. Một gene có tổng số 3 000 nucleotide và 3 900 liên kết hydrogen. Số nucleotide loại A của gene này là | A. 600. | B. 900. | C. 1 200. | D. 1 500.
+7. Một phân tử DNA mạch kép có tỉ lệ A / G = 3 / 2. Phần trăm số nucleotide loại G trong phân tử DNA này là | A. 15%. | B. 20%. | C. 30%. | D. 40%.
+8. Một gene có 1 200 nucleotide loại A và tỉ lệ A / G = 4 / 3. Chiều dài của gene này là | A. 357 nm. | B. 408 nm. | C. 714 nm. | D. 816 nm.
+9. Một gene có 2 400 nucleotide. Số liên kết phosphodiester (liên kết cộng hóa trị giữa các nucleotide) trên cả hai mạch của gene là | A. 2 398. | B. 2 399. | C. 2 400. | D. 4 798.
+10. Trên mạch 1 của một gene có A₁ = 150, T₁ = 250, G₁ = 300, C₁ = 400. Số nucleotide loại A trên cả hai mạch của gene là | A. 150. | B. 250. | C. 400. | D. 700.
+11. Một phân tử DNA tái bản liên tiếp 4 lần. Tổng số phân tử DNA con được tạo ra sau 4 lần tái bản là | A. 8. | B. 12. | C. 16. | D. 32.
+12. Một phân tử DNA tái bản liên tiếp 5 lần. Số phân tử DNA con có chứa hoàn toàn các nucleotide mới từ môi trường nội bào là | A. 28. | B. 30. | C. 31. | D. 32.
+13. Một gene có 600 nucleotide loại A và 900 nucleotide loại G nhân đôi liên tiếp 3 lần. Số nucleotide loại A môi trường nội bào cần cung cấp là | A. 3 600. | B. 4 200. | C. 4 800. | D. 6 300.
+14. Một gene có tổng số 2 000 nucleotide tái bản liên tiếp 2 lần. Tổng số nucleotide tự do môi trường cần cung cấp cho quá trình tái bản này là | A. 4 000. | B. 6 000. | C. 8 000. | D. 10 000.
+15. Có 3 phân tử DNA giống nhau đều tái bản liên tiếp 3 lần. Tổng số phân tử DNA con được tạo thành là | A. 18. | B. 24. | C. 27. | D. 32.
+16. Một phân tử DNA vi khuẩn chứa toàn bộ N¹⁵ được chuyển sang môi trường chỉ chứa N¹⁴ và cho tái bản 3 lần. Số phân tử DNA con chứa mạch N¹⁵ là | A. 1. | B. 2. | C. 4. | D. 6.
+17. Một gene có chiều dài 510 nm tiến hành phiên mã tạo ra 4 phân tử mRNA giống nhau. Tổng số ribonucleotide tự do môi trường cần cung cấp là | A. 3 000. | B. 4 500. | C. 6 000. | D. 12 000.
+18. Trên mạch khuôn của một gene có A = 200, T = 350, G = 400, C = 550. Số ribonucleotide loại U của phân tử mRNA do gene này phiên mã tạo ra là | A. 200. | B. 350. | C. 400. | D. 550.
+19. Một phân tử mRNA trưởng thành có chiều dài 510 nm. Số bộ ba (codon) có trên phân tử mRNA này (tính cả bộ ba mở đầu và kết thúc) là | A. 498. | B. 499. | C. 500. | D. 1 500.
+20. Một phân tử mRNA có 1 200 ribonucleotide (chỉ gồm vùng mã hóa, tính cả 1 bộ ba mở đầu và 1 bộ ba kết thúc). Số amino acid trong chuỗi polypeptide vừa tổng hợp xong (chưa cắt amino acid mở đầu) là | A. 398. | B. 399. | C. 400. | D. 401.
+21. Một phân tử mRNA trưởng thành có 300 codon thực hiện dịch mã. Nếu có 5 ribosome cùng trượt qua 1 lần trên phân tử mRNA này thì số chuỗi polypeptide được tạo ra là | A. 5. | B. 6. | C. 150. | D. 1 500.
+22. Quá trình tổng hợp một chuỗi polypeptide gồm 298 amino acid (đã cắt amino acid mở đầu) đã giải phóng bao nhiêu phân tử nước (khi hình thành các liên kết peptide)? | A. 297. | B. 298. | C. 299. | D. 300.
+23. Một gene có 3 000 nucleotide và 3 900 liên kết hydrogen bị đột biến thay thế 1 cặp A-T bằng 1 cặp G-C. Số liên kết hydrogen của gene sau đột biến là | A. 3 899. | B. 3 900. | C. 3 901. | D. 3 902.
+24. Một gene có 600 cặp A-T và 900 cặp G-C bị đột biến mất 1 cặp G-C. Số nucleotide loại A của gene sau đột biến là | A. 599. | B. 600. | C. 899. | D. 900.
+25. Một gene dài 408 nm bị đột biến thêm 2 cặp nucleotide. Chiều dài của gene sau đột biến là | A. 408,34 nm. | B. 408,68 nm. | C. 409,36 nm. | D. 410,04 nm.
+26. Một gene có 3 000 nucleotide bị đột biến mất 1 cặp nucleotide làm số liên kết hydrogen giảm đi 2 liên kết. Tổng số nucleotide của gene sau đột biến là | A. 2 996. | B. 2 997. | C. 2 998. | D. 2 999.
+27. Một allele ban đầu có A = 480, G = 720 bị đột biến điểm tạo allele mới có 3 119 liên kết hydrogen và chiều dài không đổi. Dạng đột biến đã xảy ra là | A. thay thế 1 cặp A-T bằng 1 cặp G-C. | B. thay thế 1 cặp G-C bằng 1 cặp A-T. | C. mất 1 cặp A-T. | D. thêm 1 cặp G-C.
+28. Biết mỗi gene quy định một tính trạng, trội hoàn toàn. Phép lai AaBb × AaBb (các gene phân li độc lập) cho tối đa bao nhiêu loại kiểu hình ở đời con? | A. 2. | B. 4. | C. 6. | D. 9.
+29. Cơ thể có kiểu gene AaBbDdEE giảm phân bình thường (phân li độc lập) sẽ tạo ra tối đa bao nhiêu loại giao tử? | A. 4. | B. 6. | C. 8. | D. 16.
+30. Xét phép lai P: AaBbDd × AaBbdd (phân li độc lập, trội hoàn toàn). Số loại kiểu gene tối đa thu được ở đời con F1 là | A. 9. | B. 12. | C. 18. | D. 27.
+31. Ở đậu Hà Lan, cho phép lai P: AaBb × aaBb (phân li độc lập, trội hoàn toàn). Tỉ lệ cá thể có kiểu gene dị hợp cả hai cặp gene (AaBb) ở đời con là | A. 1/2. | B. 1/4. | C. 1/8. | D. 1/16.
+32. Xét phép lai P: AaBbDd × AabbDd (phân li độc lập, trội hoàn toàn). Tỉ lệ kiểu hình mang 3 tính trạng trội (A-B-D-) ở đời con là | A. 3/16. | B. 9/32. | C. 27/64. | D. 9/16.
+33. Ở người, bố có nhóm máu A (IᴬIᴼ), mẹ có nhóm máu B (IᴮIᴼ). Xác suất sinh một người con có nhóm máu O là | A. 1/2. | B. 1/4. | C. 1/8. | D. 0.
+34. Ở một loài thực vật, màu hoa do 2 cặp gene phân li độc lập tương tác bổ sung (A-B-: đỏ; các kiểu gen còn lại: trắng). Phép lai P: AaBb × aaBb cho tỉ lệ kiểu hình ở đời con là | A. 3 đỏ : 5 trắng. | B. 5 đỏ : 3 trắng. | C. 9 đỏ : 7 trắng. | D. 1 đỏ : 3 trắng.
+35. Ở cà chua, A quy định quả đỏ trội hoàn toàn so với a quy định quả vàng. Cho các cây quả đỏ F2 (từ phép lai Aa × Aa) tự thụ phấn. Tỉ lệ cây quả vàng thu được ở đời F3 là | A. 1/3. | B. 1/4. | C. 1/6. | D. 1/12.
+36. Ở người, bệnh máu khó đông do allele lặn a trên NST X quy định. Bố bình thường (XᴬY) kết hôn với mẹ dị hợp (XᴬXᵃ). Xác suất họ sinh con bị bệnh máu khó đông là | A. 0%. | B. 25%. | C. 50%. | D. 75%.
+37. Cơ thể có kiểu gene AB/ab giảm phân có hoán vị gene với tần số f = 20%. Tỉ lệ giao tử hoán vị Ab tạo ra là | A. 10%. | B. 20%. | C. 40%. | D. 80%.
+38. Cơ thể có kiểu gene Ab/aB giảm phân có hoán vị gene với tần số f = 36%. Tỉ lệ mỗi loại giao tử liên kết (Ab và aB) là | A. 18%. | B. 32%. | C. 36%. | D. 64%.
+39. Một cá thể có kiểu gene AB/ab giảm phân tạo ra 4 loại giao tử, trong đó giao tử ab chiếm 35%. Tần số hoán vị gene (f) giữa hai gene này là | A. 15%. | B. 30%. | C. 35%. | D. 70%.
+40. Xét phép lai phân tích P: AB/ab × ab/ab. Đời con thu được 500 cá thể gồm: 180 trội cả 2 tính trạng, 180 lặn cả 2 tính trạng, 70 trội A lặn B, 70 lặn A trội B. Tần số hoán vị gene là | A. 14%. | B. 28%. | C. 36%. | D. 72%.
+41. Trong 200 tế bào sinh tinh có kiểu gene AB/ab tiến hành giảm phân, có 60 tế bào xảy ra trao đổi chéo giữa A và B. Tần số hoán vị gene là | A. 15%. | B. 30%. | C. 45%. | D. 60%.
+42. Trên một NST, 3 gene A, B, C nằm theo thứ tự A – B – C. Khoảng cách A – B là 14 cM, A – C là 32 cM. Khoảng cách B – C là | A. 18 cM. | B. 23 cM. | C. 46 cM. | D. 9 cM.
+43. Ở một loài thực vật, cho phép lai P: AB/ab × AB/ab (hoán vị xảy ra ở cả 2 giới với f = 20%, trội hoàn toàn). Tỉ lệ kiểu hình lặn cả 2 tính trạng (ab/ab) ở đời con là | A. 4%. | B. 16%. | C. 25%. | D. 36%.
+44. Ở ruồi giấm, cho phép lai P: ♀ Ab/aB × ♂ AB/ab (hoán vị chỉ xảy ra ở giới cái với f = 40%, trội hoàn toàn). Tỉ lệ ruồi thân đen, cánh cụt (ab/ab) ở đời con là | A. 4%. | B. 10%. | C. 20%. | D. 40%.
+45. Một loài có bộ NST lưỡng bội 2n = 14. Số lượng NST có trong tế bào sinh dưỡng của thể ba kép (2n + 1 + 1) thuộc loài này là | A. 12. | B. 15. | C. 16. | D. 21.
+46. Một loài thực vật có bộ NST lưỡng bội 2n = 24. Số dạng thể một nhiễm (2n - 1) tối đa có thể xuất hiện ở loài này là | A. 12. | B. 23. | C. 24. | D. 25.
+47. Cơ thể tứ bội có kiểu gene AAaa giảm phân bình thường tạo giao tử lưỡng bội (2n). Tỉ lệ loại giao tử Aa là | A. 1/6. | B. 2/6. | C. 3/6. | D. 4/6.
+48. Cơ thể tứ bội có kiểu gene Aaaa giảm phân bình thường tạo giao tử lưỡng bội (2n). Tỉ lệ giao tử aa là | A. 1/6. | B. 1/3. | C. 1/2. | D. 2/3.
+49. Biết A trội hoàn toàn so với a, các cây tứ bội giảm phân tạo giao tử 2n bình thường. Phép lai P: AAaa × aaaa cho tỉ lệ kiểu hình ở đời con là | A. 3 trội : 1 lặn. | B. 5 trội : 1 lặn. | C. 11 trội : 1 lặn. | D. 35 trội : 1 lặn.
+50. Ở một loài thực vật có bộ NST 2n = 24, người ta cho lai giữa thể tứ bội (4n) với thể lưỡng bội (2n). Số lượng NST trong tế bào sinh dưỡng của con lai thu được là | A. 18. | B. 24. | C. 36. | D. 48.
+
+#DS
+1. Một gene có chiều dài 408 nm và có 720 nucleotide loại A. Xét các nhận định sau: | a) Tổng số nucleotide của gene là 2 400. | b) Số nucleotide loại G của gene là 480. | c) Tổng số liên kết hydrogen của gene là 2 880. | d) Tỉ lệ phần trăm số nucleotide loại A là 30%.
+2. Một phân tử DNA mạch kép có tỉ lệ (A + T) / (G + C) = 1 / 4 và có 600 nucleotide loại A. Xét các nhận định sau: | a) Số nucleotide loại G của phân tử DNA này là 2 400. | b) Tổng số nucleotide của phân tử DNA này là 6 000. | c) Chiều dài của phân tử DNA là 1 020 nm. | d) Số chu kì xoắn của phân tử DNA là 150.
+3. Một gene có 480 nucleotide loại A và 720 nucleotide loại G nhân đôi liên tiếp 3 lần. Xét các nhận định sau: | a) Tổng số gene con được tạo ra sau 3 lần nhân đôi là 8. | b) Số nucleotide loại A môi trường cần cung cấp là 3 360. | c) Số nucleotide loại G môi trường cần cung cấp là 5 760. | d) Trong số các gene con tạo ra, có 6 gene con chứa hoàn toàn nucleotide mới.
+4. Một gene có tổng số 3 000 nucleotide, tiến hành phiên mã tạo ra 5 phân tử mRNA. Trên mạch khuôn của gene có A = 300, T = 400, G = 500, C = 300. Xét các nhận định sau: | a) Mỗi phân tử mRNA được tạo ra có 1 500 ribonucleotide. | b) Số ribonucleotide loại A trong mỗi phân tử mRNA là 400. | c) Tổng số ribonucleotide loại U môi trường cung cấp cho 5 lần phiên mã là 2 000. | d) Mỗi phân tử mRNA có thể mã hóa cho tối đa 498 amino acid trong chuỗi polypeptide hoàn chỉnh (đã cắt amino acid mở đầu).
+5. Một gene có chiều dài 510 nm và 3 900 liên kết hydrogen bị đột biến điểm. Xét các nhận định sau: | a) Trước khi đột biến, gene có 600 nucleotide loại A và 900 nucleotide loại G. | b) Nếu đột biến thay thế 1 cặp G-C bằng 1 cặp A-T thì gene mới có 3 899 liên kết hydrogen. | c) Nếu đột biến mất 1 cặp A-T thì chiều dài gene sau đột biến là 509,32 nm. | d) Nếu đột biến thêm 1 cặp G-C thì tổng số nucleotide của gene là 3 002.
+6. Xét phép lai P: AaBb × AaBb (các gene phân li độc lập, trội hoàn toàn). Xét các nhận định sau: | a) Đời con F1 có 9 loại kiểu gene và 4 loại kiểu hình. | b) Tỉ lệ kiểu hình mang cả hai tính trạng trội (A-B-) ở F1 chiếm 56,25%. | c) Tỉ lệ cá thể thuần chủng (đồng hợp cả 2 cặp gene) ở F1 chiếm 50%. | d) Trong số các cây mang kiểu hình trội cả 2 tính trạng ở F1, cây thuần chủng (AABB) chiếm tỉ lệ 1/9.
+7. Ở một loài thực vật, A-B- quy định hoa đỏ; các kiểu gen còn lại quy định hoa trắng (hai cặp gene phân li độc lập). Cho phép lai P: AaBb × Aabb. Xét các nhận định sau: | a) Đời con F1 có tối đa 6 loại kiểu gene. | b) Tỉ lệ kiểu hình hoa đỏ ở F1 là 37,5%. | c) Tỉ lệ kiểu hình hoa trắng ở F1 là 62,5%. | d) Nếu cho cây hoa trắng đồng hợp lặn (aabb) tự thụ phấn thì đời con có 25% hoa đỏ.
+8. Cho cơ thể có kiểu gene AB/ab tự thụ phấn (giả sử hoán vị gene xảy ra ở cả 2 giới với tần số f = 20%, trội hoàn toàn). Xét các nhận định sau: | a) Tỉ lệ mỗi loại giao tử liên kết (AB hoặc ab) bằng 40%. | b) Tỉ lệ cá thể có kiểu hình lặn cả 2 tính trạng (ab/ab) ở đời con bằng 16%. | c) Tỉ lệ cá thể có kiểu hình trội cả 2 tính trạng (A-B-) ở đời con bằng 66%. | d) Tỉ lệ cá thể có kiểu hình trội 1 tính trạng (A-bb) ở đời con bằng 9%.
+9. Ở ruồi giấm, A (thân xám) trội hoàn toàn so với a (thân đen); B (cánh dài) trội hoàn toàn so với b (cánh cụt). Cho phép lai P: ♀ AB/ab × ♂ ab/ab (hoán vị chỉ xảy ra ở giới cái với f = 18%). Xét các nhận định sau: | a) Tỉ lệ ruồi thân xám, cánh dài ở đời con là 41%. | b) Tỉ lệ ruồi thân đen, cánh cụt ở đời con là 41%. | c) Tỉ lệ ruồi thân xám, cánh cụt ở đời con là 9%. | d) Đời con thu được tỉ lệ kiểu hình xấp xỉ 4 : 4 : 1 : 1.
+10. Một loài thực vật có bộ NST lưỡng bội 2n = 24. Xét các dạng đột biến số lượng NST ở loài này: | a) Số lượng NST trong tế bào sinh dưỡng của thể một (2n - 1) là 23. | b) Số lượng NST trong tế bào sinh dưỡng của thể tam bội (3n) là 36. | c) Khi lai cơ thể tứ bội (AAaa) với cơ thể lưỡng bội (aa), đời con có kiểu hình lặn (aaa) chiếm tỉ lệ 1/6. | d) Khi cho cơ thể tứ bội AAaa tự thụ phấn (giảm phân bình thường), tỉ lệ kiểu hình lặn (aaaa) ở đời con là 1/36.
+
+#TLN
+1. Một gene có chiều dài 510 nm và số nucleotide loại A chiếm 20% tổng số nucleotide của gene. Số liên kết hydrogen của gene này là bao nhiêu?
+2. Một gene có 480 nucleotide loại A và 720 nucleotide loại G nhân đôi liên tiếp 4 lần. Số nucleotide loại A môi trường nội bào cần cung cấp là bao nhiêu?
+3. Một phân tử DNA mạch kép có 2 400 nucleotide. Số phân tử DNA con chứa hoàn toàn các nucleotide mới sau 5 lần tái bản liên tiếp là bao nhiêu?
+4. Một đoạn mạch khuôn của gene có 900 nucleotide. Phân tử mRNA do đoạn gene này phiên mã tạo ra sẽ tổng hợp được một chuỗi polypeptide hoàn chỉnh (đã cắt amino acid mở đầu) có bao nhiêu amino acid?
+5. Một gene có 3 000 nucleotide, trong đó tỉ lệ A / G = 2 / 3 bị đột biến thay thế 2 cặp G-C bằng 2 cặp A-T. Số liên kết hydrogen của gene sau đột biến là bao nhiêu?
+6. Xét phép lai P: AaBbDd × AaBbDd (các gene phân li độc lập, trội hoàn toàn). Xác suất thu được cá thể mang kiểu hình gồm 2 tính trạng trội và 1 tính trạng lặn ở đời con chiếm bao nhiêu phần trăm? (Làm tròn đến 2 chữ số thập phân, ví dụ: 42,19).
+7. Ở người, bệnh máu khó đông do allele lặn a nằm trên vùng không tương đồng của NST X quy định (A bình thường). Một cặp vợ chồng bình thường nhưng người vợ có bố bị bệnh máu khó đông sinh được 1 đứa con trai. Xác suất để đứa con trai đó bị bệnh máu khó đông là bao nhiêu phần trăm?
+8. Xét phép lai P: Ab/aB × Ab/aB (hoán vị gene xảy ra ở cả hai giới với tần số f = 30%, trội hoàn toàn). Tỉ lệ kiểu hình mang hai tính trạng trội (A-B-) ở đời con chiếm bao nhiêu phần trăm? (Điền số thập phân, ví dụ: 52,25).
+9. Trên một NST có 3 gene theo thứ tự A – B – C. Biết khoảng cách A – B là 15 cM, B – C là 25 cM. Nếu cho cơ thể dị hợp đều về hai gene A và C (AC/ac) lai phân tích thì tỉ lệ cá thể mang kiểu hình tái tổ hợp (Ac/ac và aC/ac) ở đời con chiếm bao nhiêu phần trăm?
+10. Ở cà chua, A (quả đỏ) trội hoàn toàn so với a (quả vàng). Cho cây tứ bội có kiểu gene AAaa tự thụ phấn (giảm phân bình thường, chỉ tạo giao tử 2n). Tỉ lệ cây quả đỏ thu được ở đời con chiếm bao nhiêu phần trăm? (Làm tròn đến 2 chữ số thập phân, ví dụ: 97,22).
+
+#DA
+TN: 1B 2C 3C 4B 5C 6A 7B 8C 9A 10C 11C 12B 13B 14B 15B 16B 17C 18A 19C 20B 21A 22B 23C 24B 25B 26C 27B 28B 29C 30C 31B 32B 33B 34A 35C 36B 37A 38B 39B 40B 41A 42A 43B 44B 45C 46A 47D 48C 49B 50C
+DS: 1DDDD 2DDDS 3DDSD 4DDSD 5DDSD 6DDSD 7DDDS 8DDDD 9DDDS 10DDDD
+TLN: 1:3900 2:7200 3:30 4:298 5:3898 6:42,19 7:50 8:52,25 9:40 10:97,22
+
+#G
+TN:
+1. G = N/2 - A = 3000/2 - 600 = 900. Chọn B.
+2. L = 510 nm = 5100 Å → N = 2L / 3,4 = 2 × 5100 / 3,4 = 3000. Chọn C.
+3. L = C × 34 Å = 120 × 34 = 4080 Å = 408 nm. Chọn C.
+4. G = 30% × 2400 = 720; A = 20% × 2400 = 480 → H = 2A + 3G = 2(480) + 3(720) = 3120. Chọn B.
+5. N = M / 300 = (9 × 10^5) / 300 = 3000. Chọn C.
+6. Hệ: A + G = 1500 và 2A + 3G = 3900 → G = 900, A = 600. Chọn A.
+7. %A + %G = 50% và %A / %G = 3/2 → %G = (2/5) × 50% = 20%. Chọn B.
+8. A = 1200, A/G = 4/3 → G = 900 → N = 2(1200 + 900) = 4200 → L = (N/2) × 3,4 = 2100 × 3,4 = 7140 Å = 714 nm. Chọn C.
+9. Số liên kết phosphodiester nối giữa các nucleotide trên 2 mạch = N - 2 = 2400 - 2 = 2398. Chọn A.
+10. A = A1 + T1 = 150 + 250 = 400. Chọn C.
+11. Số phân tử DNA con = 2^k = 2^4 = 16. Chọn C.
+12. Số DNA con chứa hoàn toàn nucleotide mới = 2^k - 2 = 2^5 - 2 = 30. Chọn B.
+13. A_mt = A × (2^3 - 1) = 600 × 7 = 4200. Chọn B.
+14. N_mt = N × (2^2 - 1) = 2000 × 3 = 6000. Chọn B.
+15. Số DNA con = 3 × 2^3 = 3 × 8 = 24. Chọn B.
+16. Theo nguyên tắc bán bảo toàn, 2 mạch N15 ban đầu nằm ở đúng 2 phân tử DNA con. Chọn B.
+17. N/2 = L / 0,34 = 510 / 0,34 = 1500 → Tổng ribonucleotide cung cấp = 4 × 1500 = 6000. Chọn C.
+18. Theo NTBS phiên mã: U_mRNA = A_khuôn = 200. Chọn A.
+19. rN = 510 / 0,34 = 1500 → Số bộ ba = rN / 3 = 1500 / 3 = 500. Chọn C.
+20. Số codon = 1200 / 3 = 400 → Số amino acid chưa cắt mở đầu = 400 - 1 = 399. Chọn B.
+21. Mỗi ribosome trượt qua 1 lần tạo 1 chuỗi polypeptide → 5 ribosome tạo 5 chuỗi. Chọn A.
+22. Chuỗi hoàn chỉnh có 298 aa (đã cắt aa mở đầu) → trước khi cắt có 299 aa → số liên kết peptide (số H2O giải phóng) = 299 - 1 = 298. Chọn B.
+23. Thay thế 1 cặp A-T bằng 1 cặp G-C làm tăng 1 liên kết H → H' = 3900 + 1 = 3901. Chọn C.
+24. Mất 1 cặp G-C không làm thay đổi số cặp A-T → A = 600. Chọn B.
+25. Thêm 2 cặp nucleotide làm chiều dài tăng 2 × 0,34 = 0,68 nm → L' = 408 + 0,68 = 408,68 nm. Chọn B.
+26. Mất 1 cặp nucleotide làm giảm 2 nucleotide → N' = 3000 - 2 = 2998. Chọn C.
+27. H_0 = 2(480) + 3(720) = 3120; H_1 = 3119 (giảm 1 liên kết H, chiều dài không đổi) → thay thế 1 cặp G-C bằng 1 cặp A-T. Chọn B.
+28. Số loại kiểu hình = 2 × 2 = 4. Chọn B.
+29. Kiểu gene AaBbDdEE có 3 cặp dị hợp → số loại giao tử = 2^3 = 8. Chọn C.
+30. (Aa × Aa) cho 3 KG; (Bb × Bb) cho 3 KG; (Dd × dd) cho 2 KG → 3 × 3 × 2 = 18 KG. Chọn C.
+31. Tỉ lệ AaBb = (Aa từ Aa × aa) × (Bb từ Bb × Bb) = 1/2 × 1/2 = 1/4. Chọn B.
+32. Tỉ lệ A-B-D- = (3/4) × (1/2) × (3/4) = 9/32. Chọn B.
+33. I^A I^O × I^B I^O → nhóm máu O (I^O I^O) = 1/2 × 1/2 = 1/4. Chọn B.
+34. Aa × aa → 1/2 A-; Bb × Bb → 3/4 B- → A-B- (đỏ) = 3/8 → 3 đỏ : 5 trắng. Chọn A.
+35. Quả đỏ F2 có 1/3 AA : 2/3 Aa. Khi tự thụ phấn, quả vàng F3 (aa) = (2/3) × (1/4) = 1/6. Chọn C.
+36. X^A Y × X^A X^a → 1/4 X^A X^A : 1/4 X^A X^a : 1/4 X^A Y : 1/4 X^a Y → con bị bệnh (X^a Y) = 25%. Chọn B.
+37. AB/ab có giao tử hoán vị Ab = aB = f/2 = 20%/2 = 10%. Chọn A.
+38. Ab/aB có giao tử liên kết Ab = aB = (1 - f)/2 = (100% - 36%)/2 = 32%. Chọn B.
+39. AB/ab tạo ab = 35% (> 25%) là giao tử liên kết → f = 100% - 2 × 35% = 30%. Chọn B.
+40. f = (70 + 70) / 500 = 140 / 500 = 28%. Chọn B.
+41. Tỉ lệ tế bào có trao đổi chéo = 60 / 200 = 30% → f = 30% / 2 = 15%. Chọn A.
+42. Thứ tự A – B – C → d(B, C) = d(A, C) - d(A, B) = 32 - 14 = 18 cM. Chọn A.
+43. f = 20% → giao tử ab = 0,4 → ab/ab = 0,4 × 0,4 = 0,16 = 16%. Chọn B.
+44. ♀ Ab/aB (f = 40%) cho ab = 20%; ♂ AB/ab (không hoán vị) cho ab = 50% → ab/ab = 0,2 × 0,5 = 0,1 = 10%. Chọn B.
+45. Thể ba kép (2n + 1 + 1) = 14 + 2 = 16 NST. Chọn C.
+46. Số dạng thể một nhiễm tối đa = n = 24 / 2 = 12. Chọn A.
+47. Cơ thể AAaa giảm phân tạo giao tử 2n theo tỉ lệ 1/6 AA : 4/6 Aa : 1/6 aa → Aa = 4/6. Chọn D.
+48. Cơ thể Aaaa giảm phân tạo giao tử 2n theo tỉ lệ 3/6 Aa : 3/6 aa → aa = 1/2. Chọn C.
+49. AAaa (1/6 aa) × aaaa (1 aa) → aaaa = 1/6 → 5 trội : 1 lặn. Chọn B.
+50. Thể 4n cho giao tử 2n; thể 2n cho giao tử n → hợp tử 3n = 3 × 12 = 36 NST. Chọn C.
+
+DS:
+1. L = 408 nm → N = 2 × 408 / 0,34 = 2400 (a Đúng). G = 2400/2 - 720 = 480 (b Đúng). H = 2(720) + 3(480) = 2880 (c Đúng). %A = 720/2400 = 30% (d Đúng). Đáp án: DDDD.
+2. (A + T)/(G + C) = A/G = 1/4 → G = 4A = 2400 (a Đúng). N = 2(600 + 2400) = 6000 (b Đúng). L = 3000 × 0,34 = 1020 nm (c Đúng). Số chu kì xoắn C = N/20 = 300 ≠ 150 (d Sai). Đáp án: DDDS.
+3. Số gene con = 2^3 = 8 (a Đúng). A_mt = 480 × 7 = 3360 (b Đúng). G_mt = 720 × 7 = 5040 ≠ 5760 (c Sai). Gene con hoàn toàn mới = 8 - 2 = 6 (d Đúng). Đáp án: DDSD.
+4. rN = N/2 = 1500 (a Đúng). A_mRNA = T_khuôn = 400 (b Đúng). U_mRNA = A_khuôn = 300 → 5 phân tử cần 1500 U ≠ 2000 (c Sai). Số aa hoàn chỉnh = 1500/3 - 2 = 498 (d Đúng). Đáp án: DDSD.
+5. N = 3000, H = 3900 → A = 600, G = 900 (a Đúng). Thay 1 cặp G-C bằng A-T giảm 1 H → 3899 (b Đúng). Mất 1 cặp A-T giảm 0,34 nm → 509,66 nm ≠ 509,32 nm (c Sai). Thêm 1 cặp G-C tăng 2 nu → 3002 (d Đúng). Đáp án: DDSD.
+6. AaBb × AaBb → 3 × 3 = 9 KG, 2 × 2 = 4 KH (a Đúng). A-B- = 9/16 = 56,25% (b Đúng). Tỉ lệ thuần chủng = 1/2 × 1/2 = 25% ≠ 50% (c Sai). AABB / A-B- = (1/16) / (9/16) = 1/9 (d Đúng). Đáp án: DDSD.
+7. Aa × Aa (3 KG), Bb × bb (2 KG) → 6 KG (a Đúng). A-B- (đỏ) = 3/4 × 1/2 = 3/8 = 37,5% (b Đúng). Trắng = 1 - 37,5% = 62,5% (c Đúng). aabb × aabb → 100% aabb (trắng), 0% đỏ (d Sai). Đáp án: DDDS.
+8. f = 20% → giao tử liên kết AB = ab = 40% (a Đúng). ab/ab = 0,4 × 0,4 = 16% (b Đúng). A-B- = 50% + ab/ab = 66% (c Đúng). A-bb = 25% - ab/ab = 9% (d Đúng). Đáp án: DDDD.
+9. ♀ AB/ab (f = 18%) cho 0,41 AB : 0,41 ab : 0,09 Ab : 0,09 aB; ♂ ab/ab cho 1 ab. Đời con: 41% xám, dài (a Đúng); 41% đen, cụt (b Đúng); 9% xám, cụt (c Đúng); 9% đen, dài. Tỉ lệ 41 : 41 : 9 : 9 không xấp xỉ 4 : 4 : 1 : 1 ở mức sai số bài toán (ý d Sai). Đáp án: DDDS.
+10. 2n = 24 → thể một (2n - 1) = 23 (a Đúng). Thể tam bội (3n) = 36 (b Đúng). AAaa (1/6 aa) × aa (1 a) → aaa = 1/6 (c Đúng). AAaa × AAaa → aaaa = 1/6 × 1/6 = 1/36 (d Đúng). Đáp án: DDDD.
+
+TLN:
+1. L = 510 nm → N = 2 × 510 / 0,34 = 3000. A = 20% × 3000 = 600; G = 30% × 3000 = 900 → H = 2A + 3G = 2(600) + 3(900) = 3900.
+2. A_mt = A × (2^4 - 1) = 480 × 15 = 7200.
+3. Số phân tử DNA con hoàn toàn mới = 2^k - 2 = 2^5 - 2 = 30.
+4. Số codon trên mRNA = 900 / 3 = 300 → Số amino acid hoàn chỉnh (đã cắt aa mở đầu) = 300 - 2 = 298.
+5. N = 3000, A/G = 2/3 → A = 600, G = 900 → H_0 = 2(600) + 3(900) = 3900. Thay 2 cặp G-C bằng 2 cặp A-T làm giảm 2 liên kết H → H' = 3900 - 2 = 3898.
+6. Xác suất 2 trội 1 lặn = C(3,2) × (3/4)^2 × (1/4)^1 = 3 × 9/64 = 27/64 = 42,1875% ≈ 42,19%.
+7. Vợ bình thường có bố bị bệnh (X^a Y) nên vợ chắc chắn mang kiểu gene X^A X^a. Vì đã biết sinh con trai (nhận Y từ bố), xác suất con trai nhận X^a từ mẹ là 1/2 = 50%.
+8. Ab/aB (f = 30%) → giao tử hoán vị ab = 15% = 0,15 → ab/ab = 0,15^2 = 0,0225 → A-B- = 0,5 + 0,0225 = 0,5225 = 52,25%.
+9. Thứ tự A – B – C → d(A, C) = 15 + 25 = 40 cM → f(A, C) = 40%. Lai phân tích AC/ac cho tỉ lệ kiểu hình tái tổ hợp đúng bằng f = 40%.
+10. AAaa tự thụ phấn cho giao tử aa = 1/6 → quả vàng (aaaa) = (1/6)^2 = 1/36 → quả đỏ = 1 - 1/36 = 35/36 ≈ 97,22%.
