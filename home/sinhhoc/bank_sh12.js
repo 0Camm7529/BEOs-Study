@@ -1,6 +1,6 @@
 /* Ngân hàng câu hỏi Sinh Học 12 - HK 1
- * Nguồn: Sở GD&ĐT Nam Định (Mã đề 301)
- * Số lượng: 18 TN + 4 Đ/S + 6 TLN = 28 câu
+ * Nguồn: Sở GD&ĐT Nam Định (301), THPT Đỗ Đăng Tuyển - Đà Nẵng (1201), THPT Duy Tân - Quảng Ngãi (121)
+ * Số lượng: 48 TN + 9 Đ/S + 16 TLN = 73 câu
  */
 
 window.SH12_MCQ = [
@@ -255,6 +255,426 @@ window.SH12_MCQ = [
     ],
     "answer": 2,
     "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn1",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Những thay đổi trong cấu trúc của gene được gọi là gì?",
+    "diagram": null,
+    "options": [
+      "Đột biến gene.",
+      "Đột biến điểm.",
+      "Thể đột biến.",
+      "Hệ gene."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn2",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Thành tựu nào sau đây là của công nghệ tạo thực vật biến đổi gene?",
+    "diagram": null,
+    "options": [
+      "Sản xuất thuốc insulin người được tách chiết từ các tế bào vi khuẩn.",
+      "Tạo giống lúa vàng có thêm gene tổng hợp nên tiền chất của vitamin A.",
+      "Cá hồi có gene quy định hormone sinh trưởng có tốc độ sinh trưởng cao.",
+      "Sữa cừu có chứa antithrombin được tách chiết dùng làm thuốc chống đông máu."
+    ],
+    "answer": 1,
+    "cols2": false
+  },
+  {
+    "id": "sh_ddt1201_tn3",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Trong thí nghiệm phép lai 1 tính trạng của Mendel, khi lai bố mẹ thuần chủng hoa tím với hoa trắng, ông nhận thấy ở thế hệ F<sub>2</sub> có tỉ lệ kiểu hình nào sau đây?",
+    "diagram": null,
+    "options": [
+      "3 hoa tím : 1 hoa trắng.",
+      "1 hoa tím : 1 hoa trắng.",
+      "100% hoa tím.",
+      "1 hoa tím : 2 hoa hồng : 1 hoa trắng."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn4",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Ở một loài thực vật, cho biết allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp, allele B quy định hoa đỏ trội hoàn toàn so với allele b quy định hoa trắng. Kiểu gene nào sau đây quy định kiểu hình thân cao, hoa trắng?",
+    "diagram": null,
+    "options": [
+      "Aabb.",
+      "AaBb.",
+      "aaBB.",
+      "aaBb."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn5",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Theo quan niệm của Mendel, mỗi tính trạng của cơ thể do",
+    "diagram": null,
+    "options": [
+      "một cặp gene quy định.",
+      "một cặp allele quy định.",
+      "một cặp nhân tố di truyền quy định.",
+      "một cặp nhiễm sắc thể quy định."
+    ],
+    "answer": 2,
+    "cols2": false
+  },
+  {
+    "id": "sh_ddt1201_tn6",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Hiện tượng tương tác giữa các allele của cùng một gene, trong đó kiểu gene dị hợp có kiểu hình trung gian. Đây là kiểu tương tác gì?",
+    "diagram": null,
+    "options": [
+      "Trội không hoàn toàn.",
+      "Trội hoàn toàn.",
+      "Đồng trội.",
+      "Gene đa allele."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn7",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Tính trạng nào của ruồi giấm giúp Morgan phát hiện ra quy luật di truyền liên kết giới tính?",
+    "diagram": null,
+    "options": [
+      "Màu thân.",
+      "Chiều dài cánh.",
+      "Màu mắt.",
+      "Chiều dài râu."
+    ],
+    "answer": 2,
+    "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn8",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Cặp NST giới tính ở con cái là XX, con đực là XY tồn tại ở sinh vật nào sau đây?",
+    "diagram": null,
+    "options": [
+      "Tinh tinh.",
+      "Gà.",
+      "Châu chấu.",
+      "Ong."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn9",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Ở các loài sinh vật, gene nằm trên nhiễm sắc thể Y không có allele trên X tuân theo quy luật di truyền nào sau đây?",
+    "diagram": null,
+    "options": [
+      "Thẳng.",
+      "Chéo.",
+      "Ngang.",
+      "Dọc."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn10",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Dạng đột biến nào sau đây thuộc đột biến cấu trúc nhiễm sắc thể?",
+    "diagram": null,
+    "options": [
+      "Đa bội.",
+      "Tự đa bội.",
+      "Lệch bội.",
+      "Chuyển đoạn."
+    ],
+    "answer": 3,
+    "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn11",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Mỗi DNA con sau quá trình tái bản đều có một mạch của DNA mẹ, mạch còn lại được hình thành từ các nucleotide tự do. Đây là cơ sở của nguyên tắc nào sau đây?",
+    "diagram": null,
+    "options": [
+      "Bổ sung.",
+      "Bán bảo toàn.",
+      "Bổ sung và bán bảo toàn.",
+      "Khuôn mẫu."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_ddt1201_tn12",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Bộ ba mã hóa nào sau đây quy định tín hiệu kết thúc dịch mã?",
+    "diagram": null,
+    "options": [
+      "UAA.",
+      "AUG.",
+      "AGG.",
+      "UGG."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn1",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Ngành khoa học nào sau đây nghiên cứu sự di truyền và biểu hiện của các tính trạng ở người?",
+    "diagram": null,
+    "options": [
+      "Di truyền y học.",
+      "Di truyền học người.",
+      "Di truyền học quần thể.",
+      "Sinh học người."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn2",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Một lĩnh vực thuộc ngành y học, có chức năng cung cấp thông tin về bệnh, tật; đề xuất các phương pháp phòng ngừa, điều trị và đưa ra lời khuyên phù hợp thông qua việc trao đổi giữa người làm công tác tư vấn và người cần được tư vấn là",
+    "diagram": null,
+    "options": [
+      "tư vấn tâm lý.",
+      "y học tư vấn.",
+      "di truyền y học.",
+      "giám định pháp y."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn3",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Thành tựu nào sau đây là thành tựu của công nghệ gene?",
+    "diagram": null,
+    "options": [
+      "Tạo giống cà chua chuyển gene kháng virus.",
+      "Từ một phôi động vật, người ta có thể tạo ra nhiều con vật có kiểu gen đồng nhất.",
+      "Tạo ra cừu Dolly.",
+      "Tạo ra giống nho tam bội không hạt."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_dt121_tn4",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Khi nói về cấu trúc di truyền của quần thể tự thụ phấn, phát biểu nào sau đây <b>sai</b>?",
+    "diagram": null,
+    "options": [
+      "Qua các thế hệ tự thụ phấn, các allele lặn trong quần thể có xu hướng được biểu hiện ra kiểu hình.",
+      "Quần thể tự thụ phấn thường bao gồm các dòng thuần chủng khác nhau về kiểu gene.",
+      "Tỉ lệ kiểu gene dị hợp tăng dần, tỉ lệ kiểu gene đồng hợp giảm dần qua mỗi thế hệ tự thụ phấn.",
+      "Nếu không có tác động của các nhân tố tiến hóa khác thì tần số các allele trong quần thể tự thụ phấn không thay đổi qua các thế hệ."
+    ],
+    "answer": 2,
+    "cols2": false
+  },
+  {
+    "id": "sh_dt121_tn5",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Những biến đổi về cấu trúc hoặc số lượng nhiễm sắc thể được gọi là",
+    "diagram": null,
+    "options": [
+      "đột biến nhiễm sắc thể.",
+      "đột biến mất đoạn nhiễm sắc thể.",
+      "đột biến số lượng nhiễm sắc thể.",
+      "đột biến cấu trúc nhiễm sắc thể."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_dt121_tn6",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Mức phản ứng của kiểu gen là",
+    "diagram": null,
+    "options": [
+      "tập hợp các kiểu hình của cùng một loại kiểu gen trong những điều kiện môi trường khác nhau.",
+      "khả năng tạo ra nhiều kiểu gen khác nhau của sinh vật trong các điều kiện môi trường khác nhau.",
+      "mức độ biến đổi của kiểu hình giữa các cá thể thuộc những kiểu gen khác nhau.",
+      "khả năng thích nghi lâu dài của quần thể sinh vật trước sự thay đổi của môi trường."
+    ],
+    "answer": 0,
+    "cols2": false
+  },
+  {
+    "id": "sh_dt121_tn7",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Di truyền học quần thể là lĩnh vực của di truyền học nghiên cứu",
+    "diagram": null,
+    "options": [
+      "sự phân bố các cá thể trong quần thể theo không gian và thời gian.",
+      "cơ chế biểu hiện tính trạng của từng cá thể trong quần thể sinh vật.",
+      "những biến đổi về kiểu hình của các cá thể trong quần thể qua các thế hệ.",
+      "những thay đổi về tần số alen và tần số kiểu gen của quần thể qua các thế hệ."
+    ],
+    "answer": 3,
+    "cols2": false
+  },
+  {
+    "id": "sh_dt121_tn8",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Vào đầu thế kỉ XX, Thomas Hunt Morgan đã lựa chọn đối tượng nào để tiến hành thí nghiệm?",
+    "diagram": null,
+    "options": [
+      "Chuột bạch.",
+      "Ruồi giấm.",
+      "Cây đậu Hà Lan.",
+      "Vi khuẩn."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn9",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Có nhiều bộ ba khác nhau có thể cùng mã hóa cho một loại amino acid. Điều này chứng tỏ mã di truyền có tính",
+    "diagram": null,
+    "options": [
+      "đặc hiệu.",
+      "thoái hóa.",
+      "liên tục.",
+      "phổ biến."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn10",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Quy trình kĩ thuật dựa trên nguyên lí tái tổ hợp DNA và biểu hiện gene, tạo ra sản phẩm là DNA tái tổ hợp và protein tái tổ hợp với số lượng lớn phục vụ cho đời sống con người được gọi là",
+    "diagram": null,
+    "options": [
+      "công nghệ DNA tái tổ hợp.",
+      "công nghệ DNA tái bản.",
+      "công nghệ tế bào.",
+      "công nghệ gây đột biến DNA."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn11",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Có bao nhiêu ví dụ sau đây là thành tựu chọn, tạo giống qua lai giống và chọn lọc?<br>(1) Giống gà Đông Tảo của tỉnh Hưng Yên.<br>(2) Giống lợn Landrace của Đan Mạch.<br>(3) Giống lúa ST5 ở Sóc Trăng.<br>(4) Giống “lúa vàng” có khả năng tổng hợp nên tiền chất của vitamin A.<br>(5) Cây trồng có gene kháng thuốc diệt cỏ.",
+    "diagram": null,
+    "options": [
+      "4.",
+      "3.",
+      "1.",
+      "2."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn12",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Liên kết gen là hiện tượng",
+    "diagram": null,
+    "options": [
+      "các gene cùng nằm trên một nhiễm sắc thể và luôn phân li độc lập.",
+      "các gene cùng nằm trên một nhiễm sắc thể và di truyền cùng nhau.",
+      "các gene nằm trên một nhiễm sắc thể nhưng không tham gia giảm phân.",
+      "các gene nằm trên các nhiễm sắc thể khác nhau và di truyền độc lập."
+    ],
+    "answer": 1,
+    "cols2": false
+  },
+  {
+    "id": "sh_dt121_tn13",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Bốn loại đơn phân cấu tạo DNA có kí hiệu là",
+    "diagram": null,
+    "options": [
+      "A, D, R, T.",
+      "A, T, G, C.",
+      "U, R, D, C.",
+      "A, U, G, C."
+    ],
+    "answer": 1,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn14",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Kĩ thuật chữa trị các bệnh di truyền bằng cách thay thế hoặc phục hồi chức năng cho gene bệnh gọi là",
+    "diagram": null,
+    "options": [
+      "phục hồi gene.",
+      "sửa chữa sai hỏng di truyền.",
+      "liệu pháp gene.",
+      "gây hồi biến."
+    ],
+    "answer": 2,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn15",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Kiểu hình của cơ thể là kết quả của",
+    "diagram": null,
+    "options": [
+      "quá trình phát sinh đột biến.",
+      "sự tương tác giữa kiểu gen với môi trường.",
+      "sự phát sinh các biến dị tổ hợp.",
+      "sự truyền đạt những tính trạng của bố mẹ cho con cái."
+    ],
+    "answer": 1,
+    "cols2": false
+  },
+  {
+    "id": "sh_dt121_tn16",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Phát biểu đúng khi nói về quần thể ngẫu phối là",
+    "diagram": null,
+    "options": [
+      "quần thể ngẫu phối làm thay đổi tần số allele của quần thể nhưng không làm thay đổi tần số kiểu gene của quần thể.",
+      "quần thể ngẫu phối làm cho tần số allele và tần số kiểu gene trong quần thể thay đổi qua các thế hệ.",
+      "quần thể ngẫu phối tạo ra nhiều đột biến gene phong phú cung cấp nguyên liệu cho chọn, tạo giống.",
+      "quần thể ngẫu phối tạo ra nhiều biến dị tổ hợp, do vậy duy trì sự đa dạng di truyền của quần thể."
+    ],
+    "answer": 3,
+    "cols2": false
+  },
+  {
+    "id": "sh_dt121_tn17",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Đối tượng nghiên cứu của Mendel là",
+    "diagram": null,
+    "options": [
+      "đậu Hà Lan.",
+      "ruồi giấm.",
+      "các loài động vật có vú.",
+      "cây ngô."
+    ],
+    "answer": 0,
+    "cols2": true
+  },
+  {
+    "id": "sh_dt121_tn18",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Đột biến gene là gì?",
+    "diagram": null,
+    "options": [
+      "Là sự biến đổi kiểu hình thích nghi với điều kiện môi trường luôn thay đổi.",
+      "Là sự biến đổi xảy ra trong phân tử DNA, có thể liên quan đến một hoặc một số cặp nhiễm sắc thể.",
+      "Là sự biến đổi vật chất di truyền xảy ra trong cấu trúc phân tử của nhiễm sắc thể.",
+      "Là những biến đổi trong cấu trúc của gene, có thể liên quan đến một hoặc một số cặp nucleotide."
+    ],
+    "answer": 3,
+    "cols2": false
   }
 ];
 
@@ -310,6 +730,71 @@ window.SH12_TF = [
       "Cây lai <i>Raphanobrassica</i> không có khả năng sinh sản hữu tính vì chỉ được gấp đôi bộ NST từ F<sub>1</sub> bất thụ."
     ],
     "answers": [false, true, true, false]
+  },
+  {
+    "id": "sh_ddt1201_ds1",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Hình ảnh sau chụp bộ nhiễm sắc thể bất thường của một người. Mỗi nhận định sau là đúng hay sai khi nói về tình trạng của người này?",
+    "diagram": "<img src=\"/public/assets/aistudio/1201_ds1_07a821a8.png\" alt=\"Bộ nhiễm sắc thể bất thường 44A, XO\" class=\"sh-img\">",
+    "statements": [
+      "Người này trong tế bào có 46 nhiễm sắc thể.",
+      "Đột biến này làm giảm số lượng nhiễm sắc thể trong tế bào.",
+      "Đây là đột biến lệch bội thuộc dạng thể ba.",
+      "Cơ chế phát sinh đột biến này là do rối loạn phân bào giảm phân có thể do tinh trùng bất thường của bố và trứng của mẹ kết hợp một cách ngẫu nhiên tạo hợp tử có bộ nhiễm sắc thể kí hiệu (44A, XO)."
+    ],
+    "answers": [false, true, false, true]
+  },
+  {
+    "id": "sh_ddt1201_ds2",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Màu sắc một loài hoa do hai cặp gene không allele thuộc hai cặp nhiễm sắc thể khác nhau quy định, các gene này quy định các enzyme khác nhau cùng tham gia vào một chuỗi phản ứng hóa sinh để tạo nên sắc tố ở hoa theo sơ đồ sau. Các allele a và b không có chức năng trên. Xét các phát biểu sau đây là đúng hay sai?",
+    "diagram": "<img src=\"/public/assets/aistudio/1201_ds2_354909e1.png\" alt=\"Sơ đồ tương tác gene tạo sắc tố màu tím ở hoa\" class=\"sh-img\">",
+    "statements": [
+      "Tính trạng màu sắc hoa do các allele của cùng một gene tương tác với nhau quy định.",
+      "Cây có kiểu gene AaBB sẽ cho hoa màu tím.",
+      "Nếu cho các cây dị hợp về 2 cặp gene tự thụ phấn thu được F<sub>1</sub> thì cây hoa trắng ở F<sub>1</sub> chiếm tỉ lệ 7/16.",
+      "Cho cây hoa tím ở F<sub>1</sub> dị hợp tử về hai cặp gene trên lai phân tích thì đời con sẽ có sự phân tính theo tỉ lệ 1 hoa tím : 3 hoa trắng."
+    ],
+    "answers": [false, true, true, true]
+  },
+  {
+    "id": "sh_dt121_ds1",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Xét một quần thể thực vật, ở thế hệ xuất phát có thành phần kiểu gene là: 0,64AA : 0,32Aa : 0,04aa. Mỗi nhận định dưới đây đúng hay sai?",
+    "diagram": null,
+    "statements": [
+      "Quần thể trên đạt trạng thái cân bằng di truyền về thành phần kiểu gene.",
+      "Tần số allele A và tần số allele a của quần thể lần lượt là 0,8 và 0,2.",
+      "Do điều kiện sống thay đổi, các cá thể của quần thể trên tự thụ phấn bắt buộc làm cho các gene lặn gây hại có cơ hội biểu hiện tính trạng xấu dẫn đến thoái hóa giống.",
+      "Sau 5 thế hệ ngẫu phối, tần số allele A và tần số allele a của quần thể lần lượt là 0,7 và 0,3."
+    ],
+    "answers": [true, true, true, false]
+  },
+  {
+    "id": "sh_dt121_ds2",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Hình sau mô tả cơ chế phát sinh đột biến mất đoạn, lặp đoạn, đảo đoạn, chuyển đoạn tương hỗ. Quan sát hình và cho biết phát biểu nào sau đây là đúng hay sai?",
+    "diagram": "<img src=\"/public/assets/aistudio/ds2_c17c113b.png\" alt=\"Cơ chế phát sinh đột biến cấu trúc nhiễm sắc thể\" class=\"sh-img\">",
+    "statements": [
+      "Đột biến lặp đoạn và mất đoạn không ảnh hưởng đến sinh vật.",
+      "Đột biến mất đoạn và lặp đoạn xảy ra giữa 2 nhiễm sắc thể tương đồng.",
+      "Đột biến đảo đoạn xảy ra trên 1 nhiễm sắc thể.",
+      "Đột biến chuyển đoạn tương hỗ không làm thay đổi số lượng và nhóm gen liên kết của nhiễm sắc thể."
+    ],
+    "answers": [false, true, true, false]
+  },
+  {
+    "id": "sh_dt121_ds3",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Dưới đây là sơ đồ quy luật di truyền ngoài nhân. Dựa vào thông tin trên sơ đồ hãy cho biết các kết luận sau đây là đúng hay sai?",
+    "diagram": "<img src=\"/public/assets/aistudio/ds3_b499ccf8.png\" alt=\"Cơ sở tế bào của di truyền ngoài nhân ở cây hoa phấn\" class=\"sh-img\">",
+    "statements": [
+      "Màu sắc lá cây con chỉ được xác định bởi cành mẹ mà không phụ thuộc vào cành bố.",
+      "Nguyên nhân các tính trạng do gene nằm trong tế bào chất di truyền theo một cách rất đặc biệt là do giao tử cái đóng góp lượng gene nằm trong tế bào chất cho hợp tử nhiều hơn so với giao tử đực.",
+      "Màu lá của cây hoa phấn do gene nằm trong ti thể quy định.",
+      "Ở các cây con lá bị đốm trắng hoặc màu trắng là do gene mã hóa protein sinh tổng hợp nên diệp lục nằm trong nhân bị đột biến mất chức năng."
+    ],
+    "answers": [true, true, false, false]
   }
 ];
 
@@ -361,5 +846,85 @@ window.SH12_SA = [
     "diagram": "<img src=\"/public/assets/aistudio/TLN6_ac8c7a37.png\" alt=\"Cơ chế đột biến 5BU\" class=\"sh-img\">",
     "answer": 2,
     "displayAnswer": "2"
+  },
+  {
+    "id": "sh_ddt1201_tln1",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Quan sát hình dưới đây và cho biết đơn vị cấu trúc nên nhiễm sắc thể là nucleosome tương ứng với kí hiệu số mấy trên hình?",
+    "diagram": "<img src=\"/public/assets/aistudio/1201_tln1_efd0a9fe.png\" alt=\"Cấu trúc siêu hiển vi của nhiễm sắc thể\" class=\"sh-img\">",
+    "answer": 1,
+    "displayAnswer": "1"
+  },
+  {
+    "id": "sh_ddt1201_tln2",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Khi nghiên cứu về sự di truyền của tính trạng màu sắc hoa ở đậu Hà Lan, Mendel đã tóm tắt kết quả thí nghiệm như sau: P<sub>tc</sub>: ♀ Hoa tím × ♂ Hoa trắng → F<sub>1</sub>: 100% tím → F<sub>2</sub>: 75% tím và 25% trắng. Cho các cây hoa tím F<sub>2</sub> tự thụ phấn, tỉ lệ cây hoa tím tự thụ phấn cho F<sub>3</sub> 100% hoa tím bằng bao nhiêu? (HS làm tròn đến chữ số thập phân thứ 2).",
+    "diagram": null,
+    "answer": 0.33,
+    "displayAnswer": "0,33"
+  },
+  {
+    "id": "sh_ddt1201_tln3",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Một loài thực vật có bộ nhiễm sắc thể lưỡng bội 2n = 24. Người ta đã phát hiện 4 thể đột biến có bộ nhiễm sắc thể trong tế bào sinh dưỡng có số lượng nhiễm sắc thể như sau. Thể đột biến nào thuộc dạng thể ba?",
+    "diagram": "<img src=\"/public/assets/aistudio/1201_tln3_4a37719f.png\" alt=\"Bảng số lượng NST của 4 thể đột biến\" class=\"sh-img\">",
+    "answer": 4,
+    "displayAnswer": "4"
+  },
+  {
+    "id": "sh_ddt1201_tln4",
+    "src": "THPT Đỗ Đăng Tuyển - Đà Nẵng (1201)",
+    "q": "Quá trình giảm phân ở cơ thể có kiểu gene Ab/aB đã xảy ra hoán vị gene và tạo giao tử AB = 10%. Theo lí thuyết, tần số hoán vị gene là bao nhiêu?",
+    "diagram": null,
+    "answer": 20,
+    "displayAnswer": "20"
+  },
+  {
+    "id": "sh_dt121_tln1",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Hình dưới đây mô tả cơ chế điều hòa biểu hiện gene ở operon <i>lac</i> của vi khuẩn <i>E. coli</i> trong môi trường có lactose. Khi môi trường có lactose, protein ức chế sẽ không bám được vào vùng O, RNA polymerase liên kết vào P, nhờ đó quá trình phiên mã và dịch mã xảy ra tổng hợp nên các enzyme giúp vi khuẩn chuyển hóa và sử dụng đường lactose. Enzyme này tương ứng với vị trí nào trên hình?",
+    "diagram": "<img src=\"/public/assets/aistudio/tln1_93b9af83.png\" alt=\"Cơ chế điều hòa operon lac khi có lactose\" class=\"sh-img\">",
+    "answer": 5,
+    "displayAnswer": "5"
+  },
+  {
+    "id": "sh_dt121_tln2",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Đặc điểm của hệ gene người được mô tả ở hình sau. Theo đó, các gene tham gia vào việc kiểm soát hoạt động của các gen khác, thường bằng cách mã hóa các yếu tố phiên mã, protein, hoặc RNA, nhưng không trực tiếp mã hóa protein cấu trúc chiếm tỉ lệ bao nhiêu %?",
+    "diagram": "<img src=\"/public/assets/aistudio/tln2_20ef882c.png\" alt=\"Biểu đồ tỉ lệ các loại gene trong hệ gene người\" class=\"sh-img\">",
+    "answer": 67.2,
+    "displayAnswer": "67,2"
+  },
+  {
+    "id": "sh_dt121_tln3",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Ở người bệnh máu khó đông do allele a nằm trên vùng không tương đồng của NST X quy định, allele A quy định máu đông bình thường. Một người nam bình thường lấy một người nữ bình thường mang gene bệnh, khả năng họ sinh ra được con gái khỏe mạnh trong mỗi lần sinh là bao nhiêu phần trăm?",
+    "diagram": null,
+    "answer": 50,
+    "displayAnswer": "50"
+  },
+  {
+    "id": "sh_dt121_tln4",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Một quần thể ngẫu phối, xét một tính trạng do một gene có 2 allele trội hoàn toàn quy định. Quần thể có 640 cá thể mang kiểu hình trội, 160 cá thể mang kiểu hình lặn. Tần số kiểu gene đồng hợp lặn trong quần thể là bao nhiêu (đáp số làm tròn đến một chữ số sau dấu phẩy)?",
+    "diagram": null,
+    "answer": 0.2,
+    "displayAnswer": "0,2"
+  },
+  {
+    "id": "sh_dt121_tln5",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Các cây hoa cẩm tú cầu mặc dù có cùng một kiểu gene nhưng màu hoa có thể biểu hiện ở các dạng trung gian khác nhau giữa màu tím và đỏ tùy thuộc vào độ pH của đất. Có bao nhiêu phát biểu dưới đây là đúng khi nói về hiện tượng trên?<br>(I) Màu hoa cẩm tú cầu có thể biểu hiện ở các dạng trung gian khác nhau giữa màu tím và đỏ gọi là sự mềm dẻo kiểu hình.<br>(II) Sự biểu hiện màu hoa khác nhau là do sự tác động cộng gộp.<br>(III) Tập hợp các màu sắc khác nhau của hoa cẩm tú cầu tương ứng với từng môi trường khác nhau được gọi là mức phản ứng.<br>(IV) Sự thay đổi độ pH của đất đã làm biến đổi kiểu gene các cây hoa cẩm tú cầu dẫn đến sự thay đổi kiểu hình.",
+    "diagram": null,
+    "answer": 2,
+    "displayAnswer": "2"
+  },
+  {
+    "id": "sh_dt121_tln6",
+    "src": "THPT Duy Tân - Quảng Ngãi (121)",
+    "q": "Một người mẹ mắc bệnh di truyền hiếm gặp trên DNA của ti thể. Người mẹ này sinh ra một người con trai cũng bị bệnh. Người con trai này đã kết hôn với một người phụ nữ bình thường. Xác suất để cặp vợ chồng người con trai này sinh ra người con bị bệnh này là bao nhiêu phần trăm?",
+    "diagram": null,
+    "answer": 0,
+    "displayAnswer": "0"
   }
 ];
