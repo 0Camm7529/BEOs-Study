@@ -2,7 +2,8 @@ const SUBJECT_LABELS = {
     lichsu_hk1: "Lịch sử 12 – HK1",
     tinhoc_hk1: "Tin học 12 – HK1",
     toan_ontap: "Toán - Ôn Tập HK 1",
-    vatly_ontap: "Vật Lý - Ôn Tập HK 1"
+    vatly_ontap: "Vật Lý - Ôn Tập HK 1",
+    sinhhoc_hk1: "Sinh Học - HK 1"
 };
 
 const REASON_OPTIONS = [

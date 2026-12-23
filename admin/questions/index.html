@@ -951,6 +951,10 @@
                     <span class="stat-value accent" id="st-vl">0</span>
                 </div>
                 <div class="stat-card">
+                    <span class="stat-label">Sinh Học 12</span>
+                    <span class="stat-value emerald" id="st-sh">0</span>
+                </div>
+                <div class="stat-card">
                     <span class="stat-label">Đã chỉnh / Thêm / Ẩn</span>
                     <span class="stat-value amber" id="st-overrides">0</span>
                 </div>
@@ -963,6 +967,7 @@
                     <option value="tinhoc_hk1">Tin học 12 – HK1</option>
                     <option value="toan_ontap">Toán - Ôn Tập HK 1</option>
                     <option value="vatly_ontap">Vật Lý - Ôn Tập HK 1</option>
+                            <option value="sinhhoc_hk1">Sinh Học - HK 1</option>
                 </select>
                 <select id="filter-section" aria-label="Lọc phần">
                     <option value="all">Tất cả phần</option>
@@ -1027,6 +1032,7 @@
                             <option value="tinhoc_hk1">Tin học 12 – HK1</option>
                             <option value="toan_ontap">Toán - Ôn Tập HK 1</option>
                             <option value="vatly_ontap">Vật Lý - Ôn Tập HK 1</option>
+                            <option value="sinhhoc_hk1">Sinh Học - HK 1</option>
                         </select>
                     </div>
                     <div class="field">
@@ -1158,6 +1164,7 @@
                             <option value="tinhoc_hk1">Tin học 12 – HK1</option>
                             <option value="toan_ontap">Toán - Ôn Tập HK 1</option>
                             <option value="vatly_ontap">Vật Lý - Ôn Tập HK 1</option>
+                            <option value="sinhhoc_hk1">Sinh Học - HK 1</option>
                         </select>
                     </div>
                     <div class="field">
@@ -1241,6 +1248,7 @@
                             <option value="tinhoc_hk1">Tin học 12 – HK1</option>
                             <option value="toan_ontap">Toán - Ôn Tập HK 1</option>
                             <option value="vatly_ontap">Vật Lý - Ôn Tập HK 1</option>
+                            <option value="sinhhoc_hk1">Sinh Học - HK 1</option>
                         </select>
                     </div>
                     <div class="field">
@@ -1291,14 +1299,16 @@
             lichsu_hk1: "Lịch sử 12 – HK1",
             tinhoc_hk1: "Tin học 12 – HK1",
             toan_ontap: "Toán - Ôn Tập HK 1",
-            vatly_ontap: "Vật Lý - Ôn Tập HK 1"
+            vatly_ontap: "Vật Lý - Ôn Tập HK 1",
+            sinhhoc_hk1: "Sinh Học - HK 1"
         };
 
         const SUBJECT_PREFIX = {
             lichsu_hk1: "ls",
             tinhoc_hk1: "th",
             toan_ontap: "toan",
-            vatly_ontap: "vl"
+            vatly_ontap: "vl",
+            sinhhoc_hk1: "sh"
         };
 
         const PAGE_SIZE = 40;
@@ -1329,6 +1339,7 @@
         const stTh = document.getElementById("st-th");
         const stToan = document.getElementById("st-toan");
         const stVl = document.getElementById("st-vl");
+        const stSh = document.getElementById("st-sh");
         const stOverrides = document.getElementById("st-overrides");
 
         const filterSubject = document.getElementById("filter-subject");
@@ -1542,7 +1553,7 @@
         }
 
         function normalizeItemRecord(subject, section, raw, meta = {}) {
-            const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap";
+            const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap" || subject === "sinhhoc_hk1";
             const srcRaw = raw.source ?? raw.src ?? "";
             const source = subject === "toan_ontap"
                 ? formatToanSource(srcRaw)
@@ -1623,6 +1634,7 @@
             stTh.textContent = active.filter((x) => x.subject === "tinhoc_hk1").length.toLocaleString("vi-VN");
             stToan.textContent = active.filter((x) => x.subject === "toan_ontap").length.toLocaleString("vi-VN");
             stVl.textContent = active.filter((x) => x.subject === "vatly_ontap").length.toLocaleString("vi-VN");
+            if (stSh) stSh.textContent = active.filter((x) => x.subject === "sinhhoc_hk1").length.toLocaleString("vi-VN");
             stOverrides.textContent = overrideMap.size.toLocaleString("vi-VN");
 
             rebuildSourceOptions();
@@ -1642,7 +1654,8 @@
                     fetch(`../../home/tinhoc/testck1.html${bust}`),
                     callAdminApi("/api/giftcode/questions/admin-overrides"),
                     loadScriptOnce("../../home/toan/bank_ch12.js"),
-                    loadScriptOnce("../../home/vatly/bank_vl12.js")
+                    loadScriptOnce("../../home/vatly/bank_vl12.js"),
+                    loadScriptOnce("../../home/sinhhoc/bank_sh12.js")
                 ]);
 
                 if (!lsRes.ok || !thRes.ok) throw new Error("Không thể tải tệp đề Lịch sử hoặc Tin học.");
@@ -1661,6 +1674,9 @@
                 (window.VL12_MCQ || []).forEach((q) => items.push(normalizeItemRecord("vatly_ontap", "TN", q)));
                 (window.VL12_TF || []).forEach((q) => items.push(normalizeItemRecord("vatly_ontap", "DS", q)));
                 (window.VL12_SA || []).forEach((q) => items.push(normalizeItemRecord("vatly_ontap", "TLN", q)));
+                (window.SH12_MCQ || []).forEach((q) => items.push(normalizeItemRecord("sinhhoc_hk1", "TN", q)));
+                (window.SH12_TF || []).forEach((q) => items.push(normalizeItemRecord("sinhhoc_hk1", "DS", q)));
+                (window.SH12_SA || []).forEach((q) => items.push(normalizeItemRecord("sinhhoc_hk1", "TLN", q)));
 
                 baseQuestions = items;
                 overrideMap = new Map();
@@ -1760,9 +1776,15 @@
 
             let answerHtml = "";
             if (item.section === "TN") {
-                answerHtml = `<div class="q-options mcq">${(item.options || []).map((opt, i) =>
-                    `<div class="q-opt${i === item.answer ? " correct" : ""}"><strong>${letters[i] || i + 1}.</strong> ${escapeHTML(opt)}</div>`
-                ).join("")}</div>`;
+                answerHtml = `<div class="q-options mcq">${(item.options || []).map((opt, i) => {
+                    const rawOpt = String(item.optionsRaw?.[i] || "");
+                    const imgMatch = rawOpt.match(/<img[^>]+src=["']([^"']+)["']/i);
+                    const safeOptImg = imgMatch && isSafeImageSrc(imgMatch[1]) ? imgMatch[1].trim() : "";
+                    const bodyHtml = safeOptImg
+                        ? `<img class="q-img" style="max-height:110px;margin-top:4px;" src="${escapeHTML(safeOptImg)}" alt="Đáp án ${letters[i] || i + 1}" loading="lazy">`
+                        : escapeHTML(opt);
+                    return `<div class="q-opt${i === item.answer ? " correct" : ""}"><strong>${letters[i] || i + 1}.</strong> ${bodyHtml}</div>`;
+                }).join("")}</div>`;
             } else if (item.section === "DS") {
                 const subLabels = ["a)", "b)", "c)", "d)"];
                 answerHtml = `<div class="q-options">${(item.items || []).map((st, i) => {
@@ -1911,7 +1933,7 @@
 
         function syncEditSections() {
             const sub = edSubject.value;
-            const allowsTln = sub === "toan_ontap" || sub === "vatly_ontap";
+            const allowsTln = sub === "toan_ontap" || sub === "vatly_ontap" || sub === "sinhhoc_hk1";
             const tlnOpt = edSection.querySelector('option[value="TLN"]');
             if (tlnOpt) tlnOpt.disabled = !allowsTln;
             if (!allowsTln && edSection.value === "TLN") edSection.value = "TN";
@@ -2073,7 +2095,7 @@
             const subject = edSubject.value;
             const section = edSection.value;
             const questionId = edId.value.trim();
-            const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap";
+            const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap" || subject === "sinhhoc_hk1";
             const imageVal = edImageUrl.value.trim();
 
             if (imageVal && !isSafeImageSrc(imageVal)) {
@@ -2447,7 +2469,7 @@
 
                 const norm = normalizeStem(r.q);
                 const dup = existingBySub.find((e) => e.qNorm === norm || stemSimilarity(e.qNorm, norm) >= 0.86);
-                const usesSrc = sub === "toan_ontap" || sub === "vatly_ontap";
+                const usesSrc = sub === "toan_ontap" || sub === "vatly_ontap" || sub === "sinhhoc_hk1";
                 const data = {
                     id: qid,
                     q: String(r.q || "").trim(),

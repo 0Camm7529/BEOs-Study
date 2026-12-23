@@ -3,7 +3,7 @@
 
     function normalizeForSubject(subject, section, raw) {
         if (!raw || typeof raw !== "object") return null;
-        const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap";
+        const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap" || subject === "sinhhoc_hk1";
         const srcText = String(raw.source || raw.src || "").trim();
         const out = {
             id: String(raw.id || "").trim(),
@@ -102,7 +102,7 @@
     function patchActiveList(subject, section, list, overrideMap) {
         if (!Array.isArray(list) || !overrideMap || !overrideMap.size) return false;
         let changed = false;
-        const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap";
+        const usesSrc = subject === "toan_ontap" || subject === "vatly_ontap" || subject === "sinhhoc_hk1";
 
         list.forEach((item) => {
             if (!item || !item.id) return;
