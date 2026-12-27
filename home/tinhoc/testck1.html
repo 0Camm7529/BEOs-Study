@@ -819,7 +819,7 @@
             justify-content: center;
         }
     </style>
-    <script src="/public/bank-sync.js?v=4"></script>
+    <script src="/public/bank-sync.js?v=5"></script>
 </head>
 <body>
 
@@ -1557,6 +1557,10 @@
                 : false;
             if (loadState()) {
                 hydrateSavedExamMeta();
+                if (window.BEOS_ENSURE_FAIR_SEED) {
+                    window.BEOS_ENSURE_FAIR_SEED('tinhoc_mcq', currentMcq.map(x => x.origId ?? x.id));
+                    window.BEOS_ENSURE_FAIR_SEED('tinhoc_tf', currentTf.map(x => x.origId ?? x.id));
+                }
                 if (ovMap && window.BEOS_PATCH_CURRENT_EXAM) {
                     window.BEOS_PATCH_CURRENT_EXAM('tinhoc_hk1', { TN: currentMcq, DS: currentTf }, ovMap);
                 }

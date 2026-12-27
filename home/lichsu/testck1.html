@@ -812,7 +812,7 @@
         .q-img { display: block; max-width: 100%; height: auto; margin: 10px auto 4px; border-radius: 10px; border: 1px solid rgba(96, 165, 250, 0.28); background: #fff; }
 
     </style>
-    <script src="/public/bank-sync.js?v=3"></script>
+    <script src="/public/bank-sync.js?v=5"></script>
 </head>
 <body>
 
@@ -8929,6 +8929,10 @@
                 ? await window.BEOS_APPLY_QUESTION_OVERRIDES('lichsu_hk1', { TN: [BANK_MCQ], DS: [BANK_TF] })
                 : false;
             if (loadState()) {
+                if (window.BEOS_ENSURE_FAIR_SEED) {
+                    window.BEOS_ENSURE_FAIR_SEED('lichsu_mcq', currentMcq.map(x => x.origId ?? x.id));
+                    window.BEOS_ENSURE_FAIR_SEED('lichsu_tf', currentTf.map(x => x.origId ?? x.id));
+                }
                 if (ovMap && window.BEOS_PATCH_CURRENT_EXAM) {
                     window.BEOS_PATCH_CURRENT_EXAM('lichsu_hk1', { TN: currentMcq, DS: currentTf }, ovMap);
                 }

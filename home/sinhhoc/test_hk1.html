@@ -672,7 +672,7 @@
             object-fit: contain;
         }
     </style>
-    <script src="/public/bank-sync.js?v=3"></script>
+    <script src="/public/bank-sync.js?v=5"></script>
 </head>
 <body>
 
@@ -1339,6 +1339,11 @@
                 })
                 : false;
             if (loadState()) {
+                if (window.BEOS_ENSURE_FAIR_SEED) {
+                    window.BEOS_ENSURE_FAIR_SEED('sinhhoc_mcq', currentMcq.map(x => x.origId ?? x.id));
+                    window.BEOS_ENSURE_FAIR_SEED('sinhhoc_tf', currentTf.map(x => x.origId ?? x.id));
+                    window.BEOS_ENSURE_FAIR_SEED('sinhhoc_sa', currentSa.map(x => x.origId ?? x.id));
+                }
                 if (ovMap && window.BEOS_PATCH_CURRENT_EXAM) {
                     window.BEOS_PATCH_CURRENT_EXAM('sinhhoc_hk1', { TN: currentMcq, DS: currentTf, TLN: currentSa }, ovMap);
                 }

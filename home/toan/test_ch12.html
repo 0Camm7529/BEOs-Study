@@ -598,7 +598,7 @@
             }
         }
     </style>
-    <script src="/public/bank-sync.js?v=3"></script>
+    <script src="/public/bank-sync.js?v=5"></script>
 </head>
 <body>
 
@@ -1197,6 +1197,14 @@
                 })
                 : false;
             if (loadState()) {
+                if (window.BEOS_ENSURE_FAIR_SEED) {
+                    window.BEOS_ENSURE_FAIR_SEED('toan_mcq_ch1', currentMcq.filter(x => Number(x.ch) === 1).map(x => x.origId ?? x.id));
+                    window.BEOS_ENSURE_FAIR_SEED('toan_mcq_ch2', currentMcq.filter(x => Number(x.ch) === 2).map(x => x.origId ?? x.id));
+                    window.BEOS_ENSURE_FAIR_SEED('toan_tf_ch1', currentTf.filter(x => Number(x.ch) === 1).map(x => x.origId ?? x.id));
+                    window.BEOS_ENSURE_FAIR_SEED('toan_tf_ch2', currentTf.filter(x => Number(x.ch) === 2).map(x => x.origId ?? x.id));
+                    window.BEOS_ENSURE_FAIR_SEED('toan_sa_ch1', currentSa.filter(x => Number(x.ch) === 1).map(x => x.origId ?? x.id));
+                    window.BEOS_ENSURE_FAIR_SEED('toan_sa_ch2', currentSa.filter(x => Number(x.ch) === 2).map(x => x.origId ?? x.id));
+                }
                 if (ovMap && window.BEOS_PATCH_CURRENT_EXAM) {
                     window.BEOS_PATCH_CURRENT_EXAM('toan_ontap', { TN: currentMcq, DS: currentTf, TLN: currentSa }, ovMap);
                 }
