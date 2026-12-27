@@ -31,6 +31,7 @@
             if (srcText) out.source = srcText;
             if (raw.image === null) out.image = null;
             else if (safeImg(raw.image)) out.image = safeImg(raw.image);
+            if (raw.sol) out.sol = String(raw.sol);
         }
 
         if (section === "TN") {

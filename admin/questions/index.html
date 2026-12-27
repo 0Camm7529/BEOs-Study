@@ -1561,7 +1561,7 @@
                 ? formatToanSource(srcRaw)
                 : subject === "vatly_ontap"
                     ? formatVlSource(srcRaw)
-                    : String(srcRaw || (subject === "tinhoc_hk1" ? "Đề ÔT - Sở GD&ĐT Vĩnh Long 26-27" : "Đề Ôn - THPT Phạm Hùng 26-27"));
+                    : String(srcRaw || (subject === "tinhoc_hk1" ? "Đề Ôn - Sở GD&ĐT Vĩnh Long" : "Đề Ôn - THPT Phạm Hùng 26-27"));
 
             const extra = subject === "toan_ontap"
                 ? (raw.ch ? `Chương ${raw.ch}` : "")
@@ -1996,7 +1996,7 @@
                 edSection.value = sec;
                 edSection.disabled = false;
                 edId.disabled = false;
-                edSource.value = sub === "tinhoc_hk1" ? "Đề ÔT - Sở GD&ĐT Vĩnh Long 26-27" : "";
+                edSource.value = sub === "tinhoc_hk1" ? "Đề Ôn - Sở GD&ĐT Vĩnh Long" : "";
                 edExtra.value = sub === "toan_ontap" ? "1" : "";
                 edId.value = generateNextId(sub, sec, "");
                 edStem.value = "";
