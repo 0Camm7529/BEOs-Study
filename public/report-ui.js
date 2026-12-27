@@ -1097,7 +1097,13 @@ function launchPerfectScoreFireworks() {
         return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isLowEnd =
+        (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
+        (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4) ||
+        window.innerWidth < 640;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, isLowEnd ? 1.25 : 1.75);
+    const maxLiveParticles = isLowEnd ? 160 : 300;
     let width = window.innerWidth;
     let height = window.innerHeight;
     const resize = () => {
@@ -1110,68 +1116,109 @@ function launchPerfectScoreFireworks() {
     resize();
     window.addEventListener("resize", resize);
 
-    const colors = ["#fbbf24", "#fde68a", "#60a5fa", "#34d399", "#fb7185", "#a78bfa"];
+    const colors = [
+        "#fbbf24", "#fde68a", "#60a5fa", "#34d399",
+        "#fb7185", "#a78bfa", "#f97316", "#38bdf8"
+    ];
     const particles = [];
 
-    const spawnBurst = (cx, cy, count = 28) => {
+    const spawnBurst = (cx, cy, count, dualRing = false) => {
+        const room = maxLiveParticles - particles.length;
+        if (room <= 4) return;
+        const actual = Math.min(count, room);
         const baseColor = colors[Math.floor(Math.random() * colors.length)];
         const altColor = colors[Math.floor(Math.random() * colors.length)];
-        for (let i = 0; i < count; i++) {
-            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
-            const speed = 1.8 + Math.random() * 3.8;
+
+        for (let i = 0; i < actual; i++) {
+            const isInner = dualRing && i % 3 === 0;
+            const angle = (Math.PI * 2 * i) / actual + (Math.random() - 0.5) * 0.24;
+            const speed = isInner
+                ? 1.1 + Math.random() * 1.9
+                : 2.0 + Math.random() * 4.2;
             particles.push({
                 x: cx,
                 y: cy,
                 vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed - 0.6,
+                vy: Math.sin(angle) * speed - (isInner ? 0.25 : 0.7),
                 alpha: 1,
-                decay: 0.012 + Math.random() * 0.012,
-                size: 2.2 + Math.random() * 2.2,
+                decay: (isInner ? 0.015 : 0.011) + Math.random() * 0.011,
+                size: isInner ? 1.9 + Math.random() * 1.6 : 2.3 + Math.random() * 2.4,
                 color: i % 3 === 0 ? altColor : baseColor
             });
         }
     };
 
-    const schedule = [
-        { delay: 0, x: 0.28, y: 0.28, count: 30 },
-        { delay: 240, x: 0.72, y: 0.24, count: 30 },
-        { delay: 560, x: 0.5, y: 0.2, count: 36 },
-        { delay: 920, x: 0.36, y: 0.34, count: 24 },
-        { delay: 1180, x: 0.65, y: 0.32, count: 24 }
-    ];
+    const schedule = isLowEnd
+        ? [
+            { delay: 0,    x: 0.22, y: 0.28, count: 24, dual: false },
+            { delay: 220,  x: 0.78, y: 0.25, count: 24, dual: false },
+            { delay: 520,  x: 0.50, y: 0.20, count: 30, dual: true },
+            { delay: 920,  x: 0.30, y: 0.38, count: 22, dual: false },
+            { delay: 1180, x: 0.70, y: 0.35, count: 22, dual: false },
+            { delay: 1580, x: 0.18, y: 0.22, count: 24, dual: false },
+            { delay: 1840, x: 0.82, y: 0.22, count: 24, dual: false },
+            { delay: 2220, x: 0.50, y: 0.26, count: 32, dual: true }
+        ]
+        : [
+            { delay: 0,    x: 0.20, y: 0.28, count: 36, dual: true },
+            { delay: 190,  x: 0.80, y: 0.24, count: 36, dual: true },
+            { delay: 460,  x: 0.50, y: 0.19, count: 48, dual: true },
+            { delay: 780,  x: 0.34, y: 0.36, count: 32, dual: false },
+            { delay: 980,  x: 0.67, y: 0.33, count: 32, dual: false },
+            { delay: 1320, x: 0.14, y: 0.22, count: 34, dual: false },
+            { delay: 1520, x: 0.86, y: 0.22, count: 34, dual: false },
+            { delay: 1860, x: 0.38, y: 0.24, count: 38, dual: true },
+            { delay: 2060, x: 0.62, y: 0.24, count: 38, dual: true },
+            { delay: 2400, x: 0.50, y: 0.20, count: 52, dual: true }
+        ];
 
     const timers = schedule.map((b) =>
         setTimeout(() => {
-            spawnBurst(width * b.x, height * b.y, b.count);
+            if (!document.hidden) {
+                spawnBurst(width * b.x, height * b.y, b.count, b.dual);
+            }
         }, b.delay)
     );
 
     const startTime = performance.now();
-    const maxDuration = 3400;
+    const maxDuration = 4600;
+    let lastTime = startTime;
     let rafId = 0;
 
     const tick = (now) => {
+        const dt = Math.min(34, Math.max(8, now - lastTime)) / 16.67;
+        lastTime = now;
+
         ctx.clearRect(0, 0, width, height);
+
+        const drag = Math.pow(0.985, dt);
+        const gravity = 0.068 * dt;
 
         for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.065;
-            p.vx *= 0.985;
-            p.vy *= 0.985;
-            p.alpha -= p.decay;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += gravity;
+            p.vx *= drag;
+            p.vy *= drag;
+            p.alpha -= p.decay * dt;
 
             if (p.alpha <= 0) {
-                particles.splice(i, 1);
+                particles[i] = particles[particles.length - 1];
+                particles.pop();
                 continue;
             }
 
-            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.globalAlpha = p.alpha;
             ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fill();
+            if (isLowEnd) {
+                const s = p.size * 1.65;
+                ctx.fillRect(p.x - s * 0.5, p.y - s * 0.5, s, s);
+            } else {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
         }
         ctx.globalAlpha = 1;
 
