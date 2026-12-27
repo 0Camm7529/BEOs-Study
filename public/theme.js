@@ -32,6 +32,14 @@
         return normalizeTheme(root.getAttribute('data-theme') || readSavedTheme());
     }
 
+    function prefersReducedMotion() {
+        try {
+            return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        } catch {
+            return false;
+        }
+    }
+
     function syncButtons(theme) {
         const isLight = theme === 'light';
         const label = isLight ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng';
@@ -42,31 +50,49 @@
         });
     }
 
-    function applyTheme(theme, opts) {
-        const next = normalizeTheme(theme);
-        const animate = Boolean(opts && opts.animate);
-
-        if (animate) {
-            root.classList.add('theme-switching');
-            if (switchTimer) window.clearTimeout(switchTimer);
-            switchTimer = window.setTimeout(() => {
-                root.classList.remove('theme-switching');
-                switchTimer = null;
-            }, 260);
-        }
-
+    function commitThemeDOM(next, persist) {
         root.setAttribute('data-theme', next);
         syncButtons(next);
-
-        if (!opts || opts.persist !== false) {
+        if (persist) {
             saveTheme(next);
         }
-
         try {
             window.dispatchEvent(new CustomEvent('beos:theme-changed', { detail: { theme: next } }));
         } catch {
             // Ignore CustomEvent issues
         }
+    }
+
+    function applyTheme(theme, opts) {
+        const next = normalizeTheme(theme);
+        const animate = Boolean(opts && opts.animate);
+        const persist = !opts || opts.persist !== false;
+
+        if (!animate || prefersReducedMotion()) {
+            commitThemeDOM(next, persist);
+            return next;
+        }
+
+        // Preferred path: silky GPU-composited dissolve across gradients, borders, shadows & text
+        if (typeof document.startViewTransition === 'function') {
+            try {
+                document.startViewTransition(() => {
+                    commitThemeDOM(next, persist);
+                });
+                return next;
+            } catch {
+                // Fall through to CSS transition fallback
+            }
+        }
+
+        // Fallback path: smooth CSS property transitions
+        root.classList.add('theme-switching');
+        if (switchTimer) window.clearTimeout(switchTimer);
+        commitThemeDOM(next, persist);
+        switchTimer = window.setTimeout(() => {
+            root.classList.remove('theme-switching');
+            switchTimer = null;
+        }, 420);
         return next;
     }
 

@@ -33,78 +33,98 @@ html[data-theme="light"] {
     --border-hover: rgba(37, 99, 235, 0.42);
     --border-focus: rgba(37, 99, 235, 0.6);
 
-    /* Brand & semantic text */
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --accent: #2563eb;
-    --accent-soft: #1d4ed8;
+    /* Brand & semantic text (deeper cobalt blues for crisp light-mode readability) */
+    --primary: #1d4ed8;
+    --primary-dark: #1e40af;
+    --accent: #1d4ed8;
+    --accent-soft: #1e3a8a;
     --text-main: #0f172a;
     --text-muted: #475569;
     --text-dim: #64748b;
 
     /* Semantic feedback (high contrast on white) */
     --success: #047857;
-    --success-bg: rgba(16, 185, 129, 0.12);
-    --success-border: rgba(5, 150, 105, 0.32);
+    --success-bg: rgba(16, 185, 129, 0.14);
+    --success-border: rgba(5, 150, 105, 0.42);
     --emerald: #047857;
-    --emerald-bg: rgba(16, 185, 129, 0.12);
-    --emerald-border: rgba(5, 150, 105, 0.32);
+    --emerald-bg: rgba(16, 185, 129, 0.14);
+    --emerald-border: rgba(5, 150, 105, 0.42);
     --ok: #047857;
-    --ok-bg: rgba(16, 185, 129, 0.12);
-    --ok-border: rgba(5, 150, 105, 0.32);
+    --ok-bg: rgba(16, 185, 129, 0.14);
+    --ok-border: rgba(5, 150, 105, 0.42);
 
     --warning: #b45309;
-    --warning-bg: rgba(245, 158, 11, 0.14);
-    --warning-border: rgba(217, 119, 6, 0.36);
+    --warning-bg: rgba(245, 158, 11, 0.16);
+    --warning-border: rgba(217, 119, 6, 0.44);
     --warn: #b45309;
-    --warn-bg: rgba(245, 158, 11, 0.14);
-    --warn-border: rgba(217, 119, 6, 0.36);
+    --warn-bg: rgba(245, 158, 11, 0.16);
+    --warn-border: rgba(217, 119, 6, 0.44);
     --gold: #b45309;
     --gold-soft: #92400e;
-    --gold-bg: rgba(245, 158, 11, 0.14);
-    --gold-border: rgba(217, 119, 6, 0.36);
+    --gold-bg: rgba(245, 158, 11, 0.16);
+    --gold-border: rgba(217, 119, 6, 0.44);
 
     --danger: #b91c1c;
-    --danger-bg: rgba(239, 68, 68, 0.1);
-    --danger-border: rgba(220, 38, 38, 0.32);
+    --danger-bg: rgba(239, 68, 68, 0.12);
+    --danger-border: rgba(220, 38, 38, 0.4);
     --miss: #b91c1c;
-    --miss-bg: rgba(239, 68, 68, 0.1);
-    --miss-border: rgba(220, 38, 38, 0.32);
+    --miss-bg: rgba(239, 68, 68, 0.12);
+    --miss-border: rgba(220, 38, 38, 0.4);
 
     --extra: #c2410c;
-    --extra-bg: rgba(249, 115, 22, 0.12);
-    --extra-border: rgba(234, 88, 12, 0.34);
+    --extra-bg: rgba(249, 115, 22, 0.14);
+    --extra-border: rgba(234, 88, 12, 0.42);
 
-    /* Chapter / subject badges on exam pages */
-    --ch1-bg: rgba(37, 99, 235, 0.1);
-    --ch1-border: rgba(37, 99, 235, 0.28);
-    --ch1-text: #1d4ed8;
-    --ch2-bg: rgba(16, 185, 129, 0.1);
-    --ch2-border: rgba(5, 150, 105, 0.28);
-    --ch2-text: #047857;
+    /* Chapter / subject badges on exam pages (deeper royal blue & emerald) */
+    --ch1-bg: rgba(29, 78, 216, 0.14);
+    --ch1-border: rgba(29, 78, 216, 0.42);
+    --ch1-text: #1e3a8a;
+    --ch2-bg: rgba(5, 150, 105, 0.13);
+    --ch2-border: rgba(5, 150, 105, 0.4);
+    --ch2-text: #065f46;
 
     /* Shadows & toggle button */
     --surface-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -8px rgba(15, 23, 42, 0.08);
     --surface-shadow-lg: 0 20px 50px -12px rgba(15, 23, 42, 0.22);
     --toggle-bg: #ffffff;
-    --toggle-bg-hover: #eff6ff;
-    --toggle-border: rgba(15, 23, 42, 0.14);
-    --toggle-border-hover: rgba(37, 99, 235, 0.45);
-    --toggle-icon-color: #1d4ed8;
+    --toggle-bg-hover: #dbeafe;
+    --toggle-border: rgba(29, 78, 216, 0.24);
+    --toggle-border-hover: rgba(29, 78, 216, 0.55);
+    --toggle-icon-color: #1e40af;
     --toggle-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
-/* Smooth transition only while actively toggling theme (zero paint delay on load) */
+/* Native View Transitions API: silky GPU-composited dissolve between dark & light (including gradients) */
 @media (prefers-reduced-motion: no-preference) {
+    .theme-toggle-btn {
+        view-transition-name: beos-theme-toggle;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0.34s;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(beos-theme-toggle),
+    ::view-transition-new(beos-theme-toggle) {
+        animation-duration: 0.28s;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth CSS fallback for browsers without View Transitions API */
     html.theme-switching,
     html.theme-switching body,
-    html.theme-switching .topbar,
-    html.theme-switching .drawer,
-    html.theme-switching :is(.subject-card, .menu-card, .history-card, .status-card, .gift-card, .auth-card, .q-card, .question-card, .result-card, .card, .stat-card, .desktop-side-panel, .vip-modal, .settings-modal, .beos-report-modal, .menu-toggle-btn, .theme-toggle-btn, .coins-pill, .vip-btn-top) {
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
         transition:
-            background-color var(--theme-transition),
-            border-color var(--theme-transition),
-            color var(--theme-transition),
-            box-shadow var(--theme-transition) !important;
+            background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+            color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+            fill 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            stroke 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 }

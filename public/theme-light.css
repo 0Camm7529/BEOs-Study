@@ -248,7 +248,15 @@ html[data-theme="light"] .settings-role-chip.role-admin {
 }
 
 /* --- Main Headings, Tabs, Hero, Footer --- */
-html[data-theme="light"] :is(.hero h1, .section-title, .subject-title, .card-title, .practice-title, .desktop-side-title, .auth-title, .page-title) {
+html[data-theme="light"] .hero h1 {
+    color: #0f172a;
+    background: linear-gradient(135deg, #0f172a 25%, #1e40af 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] :is(.section-title, .subject-title, .card-title, .history-title, .info-value, .practice-title, .desktop-side-title, .auth-title, .page-title, .exam-title) {
     color: #0f172a;
 }
 
@@ -503,82 +511,133 @@ html[data-theme="light"] :is(
 }
 
 /* --- Exam Pages (Toán, Vật Lý, Sinh Học, Lịch Sử, Tin Học) --- */
-html[data-theme="light"] :is(.q-card, .question-card, .result-card) {
+html[data-theme="light"] :is(.q-card, .question-card, .exam-header) {
     background-color: #ffffff !important;
-    border-color: rgba(15, 23, 42, 0.12) !important;
+    border-color: rgba(29, 78, 216, 0.18) !important;
     box-shadow: var(--surface-shadow);
     color: #0f172a;
 }
 
-html[data-theme="light"] :is(.q-text, .q-title, .tf-text, .result-score, .solution-body, .explain-body) {
+html[data-theme="light"] .result-card {
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%) !important;
+    border-color: rgba(29, 78, 216, 0.36) !important;
+    box-shadow: var(--surface-shadow);
+    color: #0f172a;
+}
+
+html[data-theme="light"] :is(.q-text, .q-title, .tf-text, .solution-body, .explain-body, .exam-title) {
     color: #0f172a;
 }
 
 html[data-theme="light"] .q-source,
 html[data-theme="light"] .q-src {
     background: #f1f5f9 !important;
-    border-color: rgba(15, 23, 42, 0.14) !important;
+    border-color: rgba(15, 23, 42, 0.18) !important;
     color: #334155 !important;
 }
 
+/* Deep cobalt section banners (replaces dark navy gradient) */
 html[data-theme="light"] .section-banner {
-    background-color: #eff6ff;
-    border-color: rgba(37, 99, 235, 0.22);
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%) !important;
+    border-color: rgba(29, 78, 216, 0.34) !important;
+    border-left: 4px solid #1d4ed8 !important;
     color: #1e3a8a;
+}
+html[data-theme="light"] .section-banner h2 {
+    color: #1e3a8a !important;
+}
+html[data-theme="light"] .section-banner p {
+    color: #1e40af !important;
 }
 
 html[data-theme="light"] .opt-btn,
 html[data-theme="light"] .tf-choice,
 html[data-theme="light"] .tf-row {
     background-color: #f8fafc;
-    border-color: rgba(15, 23, 42, 0.12);
+    border-color: rgba(15, 23, 42, 0.16);
     color: #0f172a;
 }
 
 html[data-theme="light"] .opt-btn:hover:not(:disabled),
 html[data-theme="light"] .tf-choice:hover:not(:disabled) {
-    background-color: #eff6ff;
-    border-color: rgba(37, 99, 235, 0.42);
+    background-color: #dbeafe;
+    border-color: #1d4ed8;
+    color: #1e3a8a;
 }
 
 html[data-theme="light"] .opt-letter {
     background-color: #e2e8f0;
-    color: #1e293b;
+    color: #0f172a;
 }
 
 html[data-theme="light"] .opt-btn.selected,
 html[data-theme="light"] .tf-choice.selected {
     background-color: #dbeafe;
-    border-color: #2563eb;
+    border-color: #1d4ed8;
     color: #1e3a8a;
 }
 
-html[data-theme="light"] :is(.opt-btn.correct, .tf-row.correct, .tf-choice.correct) {
-    background-color: rgba(16, 185, 129, 0.12);
-    border-color: rgba(5, 150, 105, 0.48);
+html[data-theme="light"] .opt-btn.selected .opt-letter {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}
+
+html[data-theme="light"] .tf-choice.selected-true {
+    background-color: #047857;
+    border-color: #065f46;
+    color: #ffffff;
+}
+
+html[data-theme="light"] .tf-choice.selected-false {
+    background-color: #b91c1c;
+    border-color: #991b1b;
+    color: #ffffff;
+}
+
+html[data-theme="light"] :is(.opt-btn.correct, .opt-btn.correct-ans, .tf-row.correct, .tf-choice.correct) {
+    background-color: rgba(16, 185, 129, 0.14);
+    border-color: #059669;
     color: #065f46;
 }
 
-html[data-theme="light"] :is(.opt-btn.wrong, .tf-row.wrong, .tf-choice.wrong) {
-    background-color: rgba(239, 68, 68, 0.1);
-    border-color: rgba(220, 38, 38, 0.42);
+html[data-theme="light"] .opt-btn.correct-ans .opt-letter {
+    background-color: #047857;
+    color: #ffffff;
+}
+
+html[data-theme="light"] :is(.opt-btn.wrong, .opt-btn.wrong-ans, .tf-row.wrong, .tf-choice.wrong) {
+    background-color: rgba(239, 68, 68, 0.12);
+    border-color: #dc2626;
     color: #991b1b;
 }
 
+html[data-theme="light"] .btn-primary {
+    background-color: #1d4ed8;
+    border-color: #1e40af;
+    color: #ffffff;
+}
+html[data-theme="light"] .btn-primary:hover:not(:disabled) {
+    background-color: #1e40af;
+}
+
 html[data-theme="light"] :is(.code-box, .code-block, pre.code-block, .q-card pre, .q-card code) {
-    background-color: #f8fafc;
-    border-color: rgba(15, 23, 42, 0.14);
+    background-color: #f1f5f9;
+    border-color: rgba(29, 78, 216, 0.22);
     color: #0f172a;
 }
 
 html[data-theme="light"] :is(.solution-box, .explain-box, .explanation-box) {
-    background-color: #f0f9ff;
-    border-color: rgba(2, 132, 199, 0.25);
-    color: #0c4a6e;
+    background-color: #dbeafe;
+    border-color: rgba(29, 78, 216, 0.34);
+    color: #1e3a8a;
 }
 
 html[data-theme="light"] .progress-track {
-    background-color: #e2e8f0;
+    background-color: #cbd5e1;
+}
+
+html[data-theme="light"] .progress-fill {
+    background: linear-gradient(90deg, #1e3a8a, #1d4ed8);
 }
 
 html[data-theme="light"] .katex {
@@ -768,38 +827,47 @@ html[data-theme="light"] .beos-fab-title {
     color: #0f172a;
 }
 
-/* --- Audited Exam Page Details (Palette, Header Pills, Diagrams, Code) --- */
-html[data-theme="light"] :is(.progress-pill strong, .exam-meta-row strong, .palette-title, .q-num, .section-banner h2) {
+/* --- Audited Exam Page Details (Deep Cobalt Palette, Pills, Badges, Diagrams, Code) --- */
+html[data-theme="light"] :is(.progress-pill strong, .exam-meta-row strong, .palette-title, .palette-title i, .section-banner h2) {
     color: #1e3a8a;
 }
+html[data-theme="light"] :is(.q-num, .q-badge) {
+    background: #dbeafe !important;
+    border-color: rgba(29, 78, 216, 0.45) !important;
+    color: #1e3a8a !important;
+}
 html[data-theme="light"] .timer-pill {
-    background-color: rgba(245, 158, 11, 0.14);
-    border-color: rgba(217, 119, 6, 0.34);
+    background-color: #fef3c7;
+    border-color: rgba(217, 119, 6, 0.5);
     color: #92400e;
 }
-html[data-theme="light"] :is(.exam-title, .result-score) {
+html[data-theme="light"] .exam-title {
     color: #0f172a;
 }
-html[data-theme="light"] :is(.result-label, .q-badge) {
+html[data-theme="light"] .result-score {
+    color: #1e3a8a;
+}
+html[data-theme="light"] .result-label {
     color: #1d4ed8;
 }
 html[data-theme="light"] :is(.breakdown-pill, .diagram-wrap, .p-btn, .legend-dot) {
     background-color: #f8fafc;
-    border-color: rgba(15, 23, 42, 0.14);
-    color: #0f172a;
-}
-html[data-theme="light"] .p-btn.answered {
-    background-color: #dbeafe;
-    border-color: rgba(37, 99, 235, 0.48);
-    color: #1d4ed8;
-}
-html[data-theme="light"] .q-code {
-    background-color: #f1f5f9;
     border-color: rgba(15, 23, 42, 0.16);
     color: #0f172a;
 }
+html[data-theme="light"] .p-btn.answered {
+    background-color: #bfdbfe;
+    border-color: #1d4ed8;
+    color: #1e3a8a;
+}
+html[data-theme="light"] .q-code {
+    background-color: #f1f5f9;
+    border-color: rgba(29, 78, 216, 0.24);
+    color: #0f172a;
+}
 html[data-theme="light"] .opt-btn:hover {
-    background-color: #eff6ff;
+    background-color: #dbeafe;
+    border-color: #1d4ed8;
 }
 
 /* --- Audited AV - KT Viết Light Contrast --- */
