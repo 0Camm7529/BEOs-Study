@@ -14,6 +14,7 @@ service cloud.firestore {
         && !('pendingExamTicketId' in request.resource.data)
         && !('pendingExamSubject' in request.resource.data)
         && !('vipUntil' in request.resource.data)
+        && !('svipUntil' in request.resource.data)
         && !('role' in request.resource.data);
       allow update: if request.auth != null
         && request.auth.uid == userId
@@ -25,6 +26,7 @@ service cloud.firestore {
           'pendingExamTicketId',
           'pendingExamSubject',
           'vipUntil',
+          'svipUntil',
           'role'
         ]);
       allow delete: if false;

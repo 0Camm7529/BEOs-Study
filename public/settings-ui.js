@@ -5,6 +5,7 @@
     const ROLE_META = {
         ADMIN: { label: 'Admin', cls: 'role-admin', icon: 'fa-solid fa-shield-halved' },
         TEACHER: { label: 'Admin', cls: 'role-admin', icon: 'fa-solid fa-shield-halved' },
+        SVIP: { label: 'SVIP', cls: 'role-svip', icon: 'fa-solid fa-gem' },
         VIP: { label: 'VIP', cls: 'role-vip', icon: 'fa-solid fa-crown' },
         STUDENT: { label: 'Học sinh', cls: 'role-student', icon: 'fa-solid fa-user-graduate' },
     };
@@ -15,6 +16,8 @@
         isAdmin: false,
         isVip: false,
         vipUntil: null,
+        isSvip: false,
+        svipUntil: null,
         accountRole: 'STUDENT',
         onSignOut: null,
         tab: 'info', // 'info' | 'delete'
@@ -247,6 +250,11 @@
                 background: rgba(245, 158, 11, 0.16);
                 color: #fde68a;
                 border: 1px solid rgba(251, 191, 36, 0.38);
+            }
+            .settings-role-chip.role-svip {
+                background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.28));
+                color: #fdba74;
+                border: 1px solid rgba(251, 146, 60, 0.62);
             }
             .settings-role-chip.role-student {
                 background: rgba(59, 130, 246, 0.14);
@@ -536,8 +544,13 @@
         nameEl.textContent = displayName;
         meta.appendChild(nameEl);
 
-        const roleKey = state.isAdmin ? 'ADMIN' : (state.isVip ? 'VIP' : (state.accountRole || 'STUDENT'));
+        const roleKey = state.isAdmin ? 'ADMIN' : (state.isSvip ? 'SVIP' : (state.isVip ? 'VIP' : (state.accountRole || 'STUDENT')));
         const roleInfo = ROLE_META[roleKey] || ROLE_META.STUDENT;
+        const roleChipWrap = document.createElement('div');
+        roleChipWrap.style.display = 'inline-flex';
+        roleChipWrap.style.flexWrap = 'wrap';
+        roleChipWrap.style.gap = '6px';
+
         const roleChip = document.createElement('span');
         roleChip.className = `settings-role-chip ${roleInfo.cls}`;
         const roleIcon = document.createElement('i');
@@ -546,7 +559,31 @@
         roleText.textContent = roleInfo.label;
         roleChip.appendChild(roleIcon);
         roleChip.appendChild(roleText);
-        meta.appendChild(roleChip);
+        roleChipWrap.appendChild(roleChip);
+
+        if (state.isVip && (state.isAdmin || state.isSvip)) {
+            const vipChip = document.createElement('span');
+            vipChip.className = 'settings-role-chip role-vip';
+            const vIcon = document.createElement('i');
+            vIcon.className = 'fa-solid fa-crown';
+            const vText = document.createElement('span');
+            vText.textContent = 'VIP';
+            vipChip.appendChild(vIcon);
+            vipChip.appendChild(vText);
+            roleChipWrap.appendChild(vipChip);
+        }
+        if (state.isSvip && state.isAdmin) {
+            const svipChip = document.createElement('span');
+            svipChip.className = 'settings-role-chip role-svip';
+            const sIcon = document.createElement('i');
+            sIcon.className = 'fa-solid fa-gem';
+            const sText = document.createElement('span');
+            sText.textContent = 'SVIP';
+            svipChip.appendChild(sIcon);
+            svipChip.appendChild(sText);
+            roleChipWrap.appendChild(svipChip);
+        }
+        meta.appendChild(roleChipWrap);
 
         card.appendChild(meta);
         dom.infoBody.appendChild(card);
@@ -561,6 +598,9 @@
 
         if (state.isVip && state.vipUntil) {
             list.appendChild(createInfoRow('Hạn VIP', formatDateVi(state.vipUntil), 'gold'));
+        }
+        if (state.isSvip && state.svipUntil) {
+            list.appendChild(createInfoRow('Hạn SVIP', formatDateVi(state.svipUntil), 'gold'));
         }
 
         if (user && user.metadata && user.metadata.creationTime) {
@@ -953,6 +993,8 @@
         if (!e.detail) return;
         if (typeof e.detail.isVip === 'boolean') state.isVip = e.detail.isVip;
         if (e.detail.vipUntil !== undefined) state.vipUntil = e.detail.vipUntil || null;
+        if (typeof e.detail.isSvip === 'boolean') state.isSvip = e.detail.isSvip;
+        if (e.detail.svipUntil !== undefined) state.svipUntil = e.detail.svipUntil || null;
         if (e.detail.accountRole) state.accountRole = e.detail.accountRole;
         if (dom.initialized && dom.backdrop && dom.backdrop.classList.contains('open')) {
             renderInfoPane();
@@ -975,6 +1017,8 @@
             if (typeof payload.isAdmin === 'boolean') state.isAdmin = payload.isAdmin;
             if (typeof payload.isVip === 'boolean') state.isVip = payload.isVip;
             if (payload.vipUntil !== undefined) state.vipUntil = payload.vipUntil || null;
+            if (typeof payload.isSvip === 'boolean') state.isSvip = payload.isSvip;
+            if (payload.svipUntil !== undefined) state.svipUntil = payload.svipUntil || null;
             if (payload.accountRole) state.accountRole = payload.accountRole;
             if (dom.initialized && dom.backdrop && dom.backdrop.classList.contains('open')) {
                 renderInfoPane();

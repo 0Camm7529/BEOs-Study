@@ -13,6 +13,8 @@
         isAdmin: false,
         isVip: false,
         vipUntil: null,
+        isSvip: false,
+        svipUntil: null,
         accountRole: null,
         getToken: null,
         onBalanceUpdate: null,
@@ -109,6 +111,12 @@
                 background-color: rgba(245, 158, 11, 0.18);
                 border: 1px solid rgba(251, 191, 36, 0.44);
                 color: #fde68a;
+            }
+            .user-role-chip.role-svip {
+                background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.28));
+                border: 1px solid rgba(251, 146, 60, 0.65);
+                color: #fdba74;
+                box-shadow: 0 0 10px rgba(249, 115, 22, 0.18);
             }
             .user-role-chip.role-teacher {
                 background-color: rgba(16, 185, 129, 0.16);
@@ -515,7 +523,8 @@
         }
 
         const isTeacher = state.isAdmin === true || state.accountRole === 'TEACHER';
-        const hasVip = state.isVip === true || state.accountRole === 'VIP';
+        const hasVip = state.isVip === true || (state.accountRole === 'VIP' && !state.isSvip);
+        const hasSvip = state.isSvip === true || state.accountRole === 'SVIP';
 
         roleEl.hidden = false;
         roleEl.className = 'user-role';
@@ -529,6 +538,10 @@
 
         if (hasVip) {
             roleEl.appendChild(createRoleChip('role-vip', 'fa-solid fa-crown', 'VIP'));
+        }
+
+        if (hasSvip) {
+            roleEl.appendChild(createRoleChip('role-svip', 'fa-solid fa-gem', 'SVIP'));
         }
     }
 
@@ -728,6 +741,8 @@
             state.coins = Number.isFinite(Number(data.coins)) ? Number(data.coins) : state.coins;
             state.isVip = data.isVip === true;
             state.vipUntil = data.vipUntil || null;
+            if (typeof data.isSvip === 'boolean') state.isSvip = data.isSvip;
+            if (data.svipUntil !== undefined) state.svipUntil = data.svipUntil || null;
             if (typeof data.isAdmin === 'boolean') state.isAdmin = data.isAdmin;
             if (data.accountRole) state.accountRole = data.accountRole;
             state.selectedPlanId = null;
@@ -740,7 +755,7 @@
 
             renderRoleBadge();
             window.dispatchEvent(new CustomEvent('beos:vip-changed', {
-                detail: { isVip: state.isVip, vipUntil: state.vipUntil, accountRole: state.accountRole }
+                detail: { isVip: state.isVip, vipUntil: state.vipUntil, isSvip: state.isSvip, svipUntil: state.svipUntil, isAdmin: state.isAdmin, accountRole: state.accountRole }
             }));
             if (typeof state.onBalanceUpdate === 'function') {
                 state.onBalanceUpdate(state.coins);
@@ -801,8 +816,10 @@
 
             state.isVip = false;
             state.vipUntil = null;
+            if (typeof data.isSvip === 'boolean') state.isSvip = data.isSvip;
+            if (data.svipUntil !== undefined) state.svipUntil = data.svipUntil || null;
             if (typeof data.isAdmin === 'boolean') state.isAdmin = data.isAdmin;
-            state.accountRole = data.accountRole || (state.isAdmin ? 'TEACHER' : 'STUDENT');
+            state.accountRole = data.accountRole || (state.isAdmin ? 'TEACHER' : state.isSvip ? 'SVIP' : 'STUDENT');
             state.confirmingCancel = false;
             if (Number.isFinite(Number(data.coins))) state.coins = Number(data.coins);
 
@@ -815,7 +832,7 @@
 
             renderRoleBadge();
             window.dispatchEvent(new CustomEvent('beos:vip-changed', {
-                detail: { isVip: false, vipUntil: null, accountRole: state.accountRole }
+                detail: { isVip: false, vipUntil: null, isSvip: state.isSvip, svipUntil: state.svipUntil, isAdmin: state.isAdmin, accountRole: state.accountRole }
             }));
             if (typeof state.onBalanceUpdate === 'function') {
                 state.onBalanceUpdate(state.coins);
@@ -1055,10 +1072,12 @@
             if (typeof payload.isAdmin === 'boolean') state.isAdmin = payload.isAdmin;
             if (typeof payload.isVip === 'boolean') state.isVip = payload.isVip;
             if (payload.vipUntil !== undefined) state.vipUntil = payload.vipUntil || null;
+            if (typeof payload.isSvip === 'boolean') state.isSvip = payload.isSvip;
+            if (payload.svipUntil !== undefined) state.svipUntil = payload.svipUntil || null;
             if (payload.accountRole) {
                 state.accountRole = payload.accountRole;
             } else {
-                state.accountRole = state.isAdmin ? 'TEACHER' : state.isVip ? 'VIP' : 'STUDENT';
+                state.accountRole = state.isAdmin ? 'TEACHER' : state.isSvip ? 'SVIP' : state.isVip ? 'VIP' : 'STUDENT';
             }
             if (typeof payload.getToken === 'function') state.getToken = payload.getToken;
             if (typeof payload.onBalanceUpdate === 'function') state.onBalanceUpdate = payload.onBalanceUpdate;
@@ -1072,11 +1091,20 @@
                     isAdmin: state.isAdmin,
                     isVip: state.isVip,
                     vipUntil: state.vipUntil,
+                    isSvip: state.isSvip,
+                    svipUntil: state.svipUntil,
                     accountRole: state.accountRole
                 });
             }
             window.dispatchEvent(new CustomEvent('beos:vip-changed', {
-                detail: { isVip: state.isVip, vipUntil: state.vipUntil, accountRole: state.accountRole }
+                detail: {
+                    isVip: state.isVip,
+                    vipUntil: state.vipUntil,
+                    isSvip: state.isSvip,
+                    svipUntil: state.svipUntil,
+                    isAdmin: state.isAdmin,
+                    accountRole: state.accountRole
+                }
             }));
         },
         setCoins(val) {
@@ -1093,6 +1121,8 @@
             state.isAdmin = false;
             state.isVip = false;
             state.vipUntil = null;
+            state.isSvip = false;
+            state.svipUntil = null;
             state.accountRole = null;
             state.getToken = null;
             state.selectedPlanId = null;
@@ -1108,11 +1138,13 @@
                     isAdmin: false,
                     isVip: false,
                     vipUntil: null,
+                    isSvip: false,
+                    svipUntil: null,
                     accountRole: null
                 });
             }
             window.dispatchEvent(new CustomEvent('beos:vip-changed', {
-                detail: { isVip: false, vipUntil: null, accountRole: null }
+                detail: { isVip: false, vipUntil: null, isSvip: false, svipUntil: null, isAdmin: false, accountRole: null }
             }));
         }
     };

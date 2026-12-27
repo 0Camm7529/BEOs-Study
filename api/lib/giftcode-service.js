@@ -4,6 +4,7 @@ import {
   StoreError,
   VIP_PLANS,
   resolveVipState,
+  resolveSvipState,
   resolveAccountRole,
 } from './firestore.js';
 import { defaultRateLimiter } from './rate-limit.js';
@@ -275,13 +276,15 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       });
       const isAdmin = getAdminUidSet(env).has(user.uid);
       const isVip = Boolean(result.isVip);
-      const accountRole = resolveAccountRole({ isAdmin, isVip });
+      const isSvip = Boolean(result.isSvip);
+      const accountRole = resolveAccountRole({ isAdmin, isVip, isSvip });
 
       return jsonResponse(request, 200, {
         ok: true,
         ...result,
         isAdmin,
         isVip,
+        isSvip,
         accountRole,
       });
     }
@@ -299,11 +302,14 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         nowMs,
       });
       const vipState = resolveVipState(init.vipUntil, nowMs);
+      const svipState = resolveSvipState(init.svipUntil, nowMs);
       return jsonResponse(request, 200, {
         ok: true,
         coins: init.coins,
         vipUntil: vipState.vipUntil,
         isVip: vipState.isVip,
+        svipUntil: svipState.svipUntil,
+        isSvip: svipState.isSvip,
         isNewUser: Boolean(init.isNewUser || init.created),
         starterBonusGranted: Boolean(init.starterBonusGranted),
         starterBonusReason: init.starterBonusReason || null,
@@ -340,7 +346,8 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       }
 
       const vipState = resolveVipState(init.vipUntil, nowMs);
-      const accountRole = resolveAccountRole({ isAdmin, isVip: vipState.isVip });
+      const svipState = resolveSvipState(init.svipUntil, nowMs);
+      const accountRole = resolveAccountRole({ isAdmin, isVip: vipState.isVip, isSvip: svipState.isSvip });
 
       return jsonResponse(request, 200, {
         ok: true,
@@ -348,6 +355,8 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         isAdmin,
         isVip: vipState.isVip,
         vipUntil: vipState.vipUntil,
+        isSvip: svipState.isSvip,
+        svipUntil: svipState.svipUntil,
         accountRole,
         coins,
         refundedCoins,
@@ -385,12 +394,14 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         nowMs,
       });
       const isAdmin = getAdminUidSet(env).has(user.uid);
-      const accountRole = resolveAccountRole({ isAdmin, isVip: true });
+      const isSvip = Boolean(result.isSvip);
+      const accountRole = resolveAccountRole({ isAdmin, isVip: true, isSvip });
 
       return jsonResponse(request, 200, {
         ok: true,
         ...result,
         isAdmin,
+        isSvip,
         accountRole,
       });
     }
@@ -412,12 +423,14 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         nowMs,
       });
       const isAdmin = getAdminUidSet(env).has(user.uid);
-      const accountRole = resolveAccountRole({ isAdmin, isVip: false });
+      const isSvip = Boolean(result.isSvip);
+      const accountRole = resolveAccountRole({ isAdmin, isVip: false, isSvip });
 
       return jsonResponse(request, 200, {
         ok: true,
         ...result,
         isAdmin,
+        isSvip,
         accountRole,
       });
     }
@@ -668,7 +681,9 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
           ? 'coins'
           : body.rewardType === 'vip'
             ? 'vip'
-            : null;
+            : body.rewardType === 'svip'
+              ? 'svip'
+              : null;
       if (!rewardType) {
         return jsonResponse(request, 400, {
           ok: false,
@@ -680,13 +695,13 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       let reward = 0;
       let vipDays = null;
 
-      if (rewardType === 'vip') {
+      if (rewardType === 'vip' || rewardType === 'svip') {
         const parsedDays = Number(body.vipDays);
         if (!Number.isInteger(parsedDays) || parsedDays < 1 || parsedDays > 365) {
           return jsonResponse(request, 400, {
             ok: false,
             code: 'INVALID_VIP_DAYS',
-            error: 'Số ngày VIP phải là số nguyên từ 1 đến 365.',
+            error: `Số ngày ${rewardType === 'svip' ? 'SVIP' : 'VIP'} phải là số nguyên từ 1 đến 365.`,
           });
         }
         vipDays = parsedDays;
@@ -790,11 +805,11 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         activeCodes: enriched.filter((c) => c.status === 'active').length,
         totalRedemptions: redemptions.length,
         totalCoinsDistributed: redemptions.reduce(
-          (sum, r) => sum + (r.rewardType === 'vip' ? 0 : (Number.isFinite(Number(r.reward)) ? Number(r.reward) : 0)),
+          (sum, r) => sum + (r.rewardType === 'vip' || r.rewardType === 'svip' ? 0 : (Number.isFinite(Number(r.reward)) ? Number(r.reward) : 0)),
           0
         ),
         totalVipDaysDistributed: redemptions.reduce(
-          (sum, r) => sum + (r.rewardType === 'vip' && Number.isFinite(Number(r.vipDays)) ? Number(r.vipDays) : 0),
+          (sum, r) => sum + ((r.rewardType === 'vip' || r.rewardType === 'svip') && Number.isFinite(Number(r.vipDays)) ? Number(r.vipDays) : 0),
           0
         ),
       };
@@ -832,16 +847,21 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       }
 
       const patch = { updatedAt: new Date(nowMs).toISOString() };
-      const existingRewardType = existing.rewardType === 'vip' ? 'vip' : 'coins';
+      const existingRewardType =
+        existing.rewardType === 'svip'
+          ? 'svip'
+          : existing.rewardType === 'vip'
+            ? 'vip'
+            : 'coins';
 
-      if (existingRewardType === 'vip') {
+      if (existingRewardType === 'vip' || existingRewardType === 'svip') {
         if (body.vipDays !== undefined) {
           const parsedDays = Number(body.vipDays);
           if (!Number.isInteger(parsedDays) || parsedDays < 1 || parsedDays > 365) {
             return jsonResponse(request, 400, {
               ok: false,
               code: 'INVALID_VIP_DAYS',
-              error: 'Số ngày VIP phải là số nguyên từ 1 đến 365.',
+              error: `Số ngày ${existingRewardType === 'svip' ? 'SVIP' : 'VIP'} phải là số nguyên từ 1 đến 365.`,
             });
           }
           patch.vipDays = parsedDays;
@@ -1060,8 +1080,9 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         const uid = String(u.id || u.uid || '');
         const isAdmin = adminUidSet.has(uid);
         const vipState = resolveVipState(u.vipUntil, nowMs);
+        const svipState = resolveSvipState(u.svipUntil, nowMs);
         const coins = Number.isFinite(Number(u.coins)) ? Math.max(0, Math.floor(Number(u.coins))) : 0;
-        const role = resolveAccountRole({ isAdmin, isVip: vipState.isVip });
+        const role = resolveAccountRole({ isAdmin, isVip: vipState.isVip, isSvip: svipState.isSvip });
         return {
           uid,
           email: typeof u.email === 'string' ? u.email : null,
@@ -1070,6 +1091,8 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
           isAdmin,
           isVip: vipState.isVip,
           vipUntil: vipState.vipUntil,
+          isSvip: svipState.isSvip,
+          svipUntil: svipState.svipUntil,
           role,
           createdAt: typeof u.createdAt === 'string' ? u.createdAt : null,
           updatedAt: typeof u.updatedAt === 'string' ? u.updatedAt : null,
@@ -1085,14 +1108,16 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       const stats = {
         total: normalized.length,
         vipActive: normalized.filter((u) => u.isVip).length,
+        svipActive: normalized.filter((u) => u.isSvip).length,
         adminCount: normalized.filter((u) => u.isAdmin).length,
         totalCoins: normalized.reduce((sum, u) => sum + u.coins, 0),
       };
 
       const filtered = normalized.filter((u) => {
         if (roleFilter === 'admin' && !u.isAdmin) return false;
+        if (roleFilter === 'svip' && !u.isSvip) return false;
         if (roleFilter === 'vip' && !u.isVip) return false;
-        if (roleFilter === 'student' && (u.isAdmin || u.isVip)) return false;
+        if (roleFilter === 'student' && (u.isAdmin || u.isVip || u.isSvip)) return false;
         if (search) {
           const hay = [u.uid, u.email, u.displayName, u.role]
             .map((v) => String(v || '').toLowerCase())
@@ -1172,6 +1197,36 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       }
 
       const result = await store.updateUserVipTransaction({ uid, action, days, nowMs });
+      return jsonResponse(request, 200, { ok: true, result });
+    }
+
+    // --- POST /api/giftcode/users/update-svip ---
+    if (pathname === '/api/giftcode/users/update-svip' && method === 'POST') {
+      const body = await readJsonBody(request);
+      const uid = body && typeof body.uid === 'string' ? body.uid.trim() : '';
+      if (!uid || !/^[a-zA-Z0-9_-]{1,128}$/.test(uid)) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_UID', error: 'UID người dùng không hợp lệ.' });
+      }
+
+      const action = body.action === 'grant' ? 'grant' : body.action === 'revoke' ? 'revoke' : '';
+      if (!action) {
+        return jsonResponse(request, 400, { ok: false, code: 'INVALID_ACTION', error: 'Thao tác SVIP không hợp lệ.' });
+      }
+
+      let days = 0;
+      if (action === 'grant') {
+        const parsedDays = Number(body.days);
+        if (!Number.isInteger(parsedDays) || parsedDays < 1 || parsedDays > 365) {
+          return jsonResponse(request, 400, {
+            ok: false,
+            code: 'INVALID_VIP_DAYS',
+            error: 'Số ngày SVIP cấp thêm phải là số nguyên từ 1 đến 365.',
+          });
+        }
+        days = parsedDays;
+      }
+
+      const result = await store.updateUserSvipTransaction({ uid, action, days, nowMs });
       return jsonResponse(request, 200, { ok: true, result });
     }
 

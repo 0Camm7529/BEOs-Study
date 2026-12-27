@@ -420,6 +420,12 @@
             color: var(--amber);
         }
 
+        .tag.role-svip {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.28));
+            border-color: rgba(251, 146, 60, 0.65);
+            color: #fdba74;
+        }
+
         .tag.role-student {
             background: rgba(37, 99, 235, 0.16);
             border-color: rgba(96, 165, 250, 0.32);
@@ -646,6 +652,7 @@
                     <option value="all">Tất cả vai trò</option>
                     <option value="student">Học sinh (STUDENT)</option>
                     <option value="vip">Đang có VIP</option>
+                    <option value="svip">Đang có SVIP</option>
                     <option value="admin">Quản trị viên (TEACHER)</option>
                 </select>
                 <input type="search" id="filter-search" placeholder="Tìm theo email, tên hiển thị hoặc Firebase UID...">
@@ -801,15 +808,17 @@
 
             listEl.innerHTML = users.map((u) => {
                 const safeUid = escapeHTML(u.uid);
-                const roleClass = u.isAdmin ? "role-teacher" : u.isVip ? "role-vip" : "role-student";
                 const vipText = u.isVip ? fmtDate(u.vipUntil) : "Chưa kích hoạt";
+                const svipText = u.isSvip ? fmtDate(u.svipUntil) : "Chưa kích hoạt";
                 return `
                     <article class="user-card" data-uid="${safeUid}">
                         <div class="user-top">
                             <div class="user-identity">
                                 <div class="user-email">${escapeHTML(u.email || u.displayName || "Người dùng ẩn danh")}</div>
                                 <div class="badge-row">
-                                    <span class="tag ${roleClass}">${escapeHTML(u.role || "STUDENT")}</span>
+                                    <span class="tag ${u.isAdmin ? "role-teacher" : "role-student"}">${u.isAdmin ? "TEACHER" : "STUDENT"}</span>
+                                    ${u.isVip ? `<span class="tag role-vip"><i class="fa-solid fa-crown"></i> VIP</span>` : ""}
+                                    ${u.isSvip ? `<span class="tag role-svip"><i class="fa-solid fa-gem"></i> SVIP</span>` : ""}
                                     ${u.displayName && u.email ? `<span class="tag">${escapeHTML(u.displayName)}</span>` : ""}
                                     <span class="tag tag-id">
                                         <span>${safeUid}</span>
@@ -828,6 +837,10 @@
                                     <span class="lbl">Hạn VIP</span>
                                     <span class="val ${u.isVip ? "amber" : ""}">${escapeHTML(vipText)}</span>
                                 </div>
+                                ${u.isSvip ? `<div class="balance-pill">
+                                    <span class="lbl">Hạn SVIP</span>
+                                    <span class="val" style="color:#fdba74;">${escapeHTML(svipText)}</span>
+                                </div>` : ""}
                             </div>
                         </div>
 
@@ -873,6 +886,20 @@
                                     <button type="button" class="btn btn-xs" data-quick-vip="7">7 ngày</button>
                                     <button type="button" class="btn btn-xs" data-quick-vip="15">15 ngày</button>
                                     <button type="button" class="btn btn-xs" data-quick-vip="30">30 ngày</button>
+                                </div>
+                            </div>
+
+                            <div class="control-group" style="grid-column: 1 / -1;">
+                                <div class="control-title"><i class="fa-solid fa-gem" style="color:#fdba74;"></i> Quản lý SVIP (rank ẩn)</div>
+                                <div class="control-row">
+                                    <input type="number" class="control-input js-svip-days" value="7" step="1" min="1" max="365" aria-label="Số ngày SVIP">
+                                    <button type="button" class="btn btn-xs" style="background:linear-gradient(135deg, rgba(245,158,11,0.28), rgba(234,88,12,0.34)); border-color:rgba(251,146,60,0.65); color:#fed7aa;" data-act="svip-grant">
+                                        <i class="fa-solid fa-gem"></i> Cấp / Gia hạn SVIP
+                                    </button>
+                                    ${u.isSvip ? `<button type="button" class="btn btn-danger btn-xs" data-act="svip-revoke"><i class="fa-solid fa-ban"></i> Thu hồi SVIP</button>` : ""}
+                                    <button type="button" class="btn btn-xs" data-quick-svip="7">7 ngày</button>
+                                    <button type="button" class="btn btn-xs" data-quick-svip="30">30 ngày</button>
+                                    <button type="button" class="btn btn-xs" data-quick-svip="365">365 ngày</button>
                                 </div>
                             </div>
                         </div>
@@ -962,6 +989,27 @@
                 return;
             }
 
+            const quickSvipBtn = e.target.closest("button[data-quick-svip]");
+            if (quickSvipBtn) {
+                const days = Number(quickSvipBtn.getAttribute("data-quick-svip"));
+                quickSvipBtn.disabled = true;
+                showBanner("");
+                try {
+                    const data = await callAdminPost("/api/giftcode/users/update-svip", {
+                        uid,
+                        action: "grant",
+                        days
+                    });
+                    showBanner(`Đã cấp thêm ${days} ngày SVIP (hạn mới: ${fmtDate(data.result.svipUntil)}).`, "success");
+                    await loadUsers();
+                } catch (err) {
+                    showBanner(err.message || "Lỗi cập nhật SVIP.", "error");
+                } finally {
+                    quickSvipBtn.disabled = false;
+                }
+                return;
+            }
+
             const actBtn = e.target.closest("button[data-act]");
             if (!actBtn) return;
             const act = actBtn.dataset.act;
@@ -1002,6 +1050,26 @@
                         action: "revoke"
                     });
                     showBanner("Đã thu hồi VIP của tài khoản.", "success");
+                    await loadUsers();
+                } else if (act === "svip-grant") {
+                    const days = Number(card.querySelector(".js-svip-days")?.value);
+                    if (!Number.isInteger(days) || days < 1 || days > 365) {
+                        showBanner("Số ngày SVIP phải từ 1 đến 365.", "error");
+                        return;
+                    }
+                    const data = await callAdminPost("/api/giftcode/users/update-svip", {
+                        uid,
+                        action: "grant",
+                        days
+                    });
+                    showBanner(`Đã cấp thêm ${days} ngày SVIP (hạn mới: ${fmtDate(data.result.svipUntil)}).`, "success");
+                    await loadUsers();
+                } else if (act === "svip-revoke") {
+                    await callAdminPost("/api/giftcode/users/update-svip", {
+                        uid,
+                        action: "revoke"
+                    });
+                    showBanner("Đã thu hồi SVIP của tài khoản.", "success");
                     await loadUsers();
                 }
             } catch (err) {

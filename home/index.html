@@ -728,6 +728,21 @@
             display: none !important;
         }
 
+        .subject-card.test-minimal-card {
+            min-height: auto;
+            flex-direction: row;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 20px;
+        }
+        .subject-card.test-minimal-card .icon-box {
+            flex-shrink: 0;
+        }
+        .subject-card.test-minimal-card .subject-title {
+            margin: 0;
+            font-size: 1.04rem;
+        }
+
         .icon-box {
             width: 48px;
             height: 48px;
@@ -1436,6 +1451,18 @@
                                 </a>
                             </div>
                         </div>
+                        <div class="submenu-semester hidden" id="drawer-semester-test" data-drawer-semester="test">
+                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
+                                <span>Test</span>
+                                <i class="fa-solid fa-chevron-down semester-chevron"></i>
+                            </button>
+                            <div class="submenu-semester-items">
+                                <a href="av/kt_viet.html" class="submenu-item subject-link">
+                                    <i class="fa-solid fa-feather-pointed"></i>
+                                    <span>AV - KT Viết</span>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1525,6 +1552,10 @@
                 <button type="button" class="semester-tab" role="tab" aria-selected="false" data-semester-tab="ontap">
                     <i class="fa-solid fa-pen-to-square"></i>
                     <span>Ôn Tập</span>
+                </button>
+                <button type="button" class="semester-tab hidden" id="tab-test" role="tab" aria-selected="false" data-semester-tab="test">
+                    <i class="fa-solid fa-flask"></i>
+                    <span>Test</span>
                 </button>
             </div>
         </header>
@@ -1704,6 +1735,18 @@
                 </div>
             </div>
         </section>
+
+        <!-- Tab Test (chỉ SVIP & Admin) -->
+        <section class="semester-panel hidden" id="semester-test" role="tabpanel">
+            <div class="subject-grid">
+                <a href="av/kt_viet.html" class="subject-card test-minimal-card subject-link" id="card-av-kt-viet">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <div class="subject-title">AV - KT Viết</div>
+                </a>
+            </div>
+        </section>
     </main>
 
     <!-- VIP Features Modal -->
@@ -1834,8 +1877,8 @@
         BEOs Study • Hệ thống ôn tập
     </footer>
 
-    <script src="/public/vip-ui.js"></script>
-    <script src="/public/settings-ui.js?v=2"></script>
+    <script src="/public/vip-ui.js?v=2"></script>
+    <script src="/public/settings-ui.js?v=3"></script>
     <script>
         // Menu drawer & submenu controls
         (function setupMenu() {
@@ -1993,15 +2036,33 @@
             if (window.BeosVipUI) window.BeosVipUI.setCoins(val);
         }
 
-        function updateExamFeeBadges(isVip) {
+        const tabTestBtn = document.getElementById("tab-test");
+        const panelTestEl = document.getElementById("semester-test");
+        const drawerSemesterTestEl = document.getElementById("drawer-semester-test");
+
+        function updateTestTabVisibility(canAccessTest) {
+            const allow = Boolean(canAccessTest);
+            if (tabTestBtn) tabTestBtn.classList.toggle("hidden", !allow);
+            if (panelTestEl) panelTestEl.classList.toggle("hidden", !allow);
+            if (drawerSemesterTestEl) drawerSemesterTestEl.classList.toggle("hidden", !allow);
+            if (!allow && tabTestBtn && tabTestBtn.classList.contains("active")) {
+                const hk1Tab = document.querySelector('[data-semester-tab="hk1"]');
+                if (hk1Tab) hk1Tab.click();
+            }
+        }
+
+        function updateExamFeeBadges(isVip, isSvip) {
+            const hasFreePass = Boolean(isVip || isSvip);
             document.querySelectorAll(".subject-card .coin-fee-badge").forEach((badge) => {
                 badge.textContent = "";
                 const icon = document.createElement("i");
                 const label = document.createElement("span");
-                if (isVip) {
-                    icon.className = "fa-solid fa-crown";
-                    label.textContent = "Miễn phí VIP";
-                    badge.title = "Đặc quyền VIP: vào làm bài không trừ coins";
+                if (hasFreePass) {
+                    icon.className = isSvip && !isVip ? "fa-solid fa-gem" : "fa-solid fa-crown";
+                    label.textContent = isSvip && !isVip ? "Miễn phí SVIP" : "Miễn phí VIP";
+                    badge.title = isSvip && !isVip
+                        ? "Đặc quyền SVIP: vào làm bài không trừ coins"
+                        : "Đặc quyền VIP: vào làm bài không trừ coins";
                 } else {
                     icon.className = "fa-solid fa-coins";
                     label.textContent = "5 coins";
@@ -2013,7 +2074,9 @@
         }
 
         window.addEventListener("beos:vip-changed", (e) => {
-            updateExamFeeBadges(Boolean(e.detail && e.detail.isVip));
+            const d = e.detail || {};
+            updateExamFeeBadges(Boolean(d.isVip), Boolean(d.isSvip));
+            updateTestTabVisibility(Boolean(d.isAdmin || d.isSvip));
         });
 
         async function loadUserCoins(uid) {
@@ -2187,12 +2250,15 @@
                     } else {
                         adminDrawerBox.classList.add("hidden");
                     }
+                    updateTestTabVisibility(data.isAdmin === true || data.isSvip === true);
                     if (window.BeosVipUI) {
                         window.BeosVipUI.applyAccountState({
                             coins: typeof data.coins === "number" ? data.coins : 0,
                             isAdmin: data.isAdmin === true,
                             isVip: data.isVip === true,
                             vipUntil: data.vipUntil || null,
+                            isSvip: data.isSvip === true,
+                            svipUntil: data.svipUntil || null,
                             accountRole: data.accountRole || null,
                             getToken: () => auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve(null),
                             onBalanceUpdate: updateCoinsUI
@@ -2205,6 +2271,7 @@
                 console.warn("Không kiểm tra được quyền admin:", err);
             }
             adminDrawerBox.classList.add("hidden");
+            updateTestTabVisibility(false);
         }
 
         setPersistence(auth, browserLocalPersistence).then(() => {

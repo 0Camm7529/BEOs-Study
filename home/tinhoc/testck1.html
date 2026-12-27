@@ -819,7 +819,7 @@
             justify-content: center;
         }
     </style>
-    <script src="/public/bank-sync.js?v=5"></script>
+    <script src="/public/bank-sync.js?v=6"></script>
 </head>
 <body>
 
@@ -1066,7 +1066,7 @@
 
         function generateExam() {
             const pickMcq = window.BEOS_PICK_FAIR
-                ? window.BEOS_PICK_FAIR('tinhoc_mcq', BANK_MCQ, NUM_MCQ, { cooldown: 3 })
+                ? window.BEOS_PICK_FAIR('tinhoc_mcq', BANK_MCQ, NUM_MCQ, { cooldown: 5 })
                 : shuffleArray(BANK_MCQ).slice(0, NUM_MCQ);
             currentMcq = pickMcq.map(item => {
                 const indexed = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
@@ -1083,7 +1083,7 @@
             });
 
             const pickTf = window.BEOS_PICK_FAIR
-                ? window.BEOS_PICK_FAIR('tinhoc_tf', BANK_TF, NUM_TF, { cooldown: 3 })
+                ? window.BEOS_PICK_FAIR('tinhoc_tf', BANK_TF, NUM_TF, { cooldown: 5 })
                 : shuffleArray(BANK_TF).slice(0, NUM_TF);
             currentTf = pickTf.map(item => ({
                 origId: item.id,
@@ -1570,7 +1570,7 @@
                 restoreUI();
                 startTimer();
             } else {
-                if (window.BEOS_WAIT_FAIR_SYNC) await window.BEOS_WAIT_FAIR_SYNC(2500);
+                if (window.BEOS_WAIT_FAIR_SYNC) await window.BEOS_WAIT_FAIR_SYNC(6000);
                 generateExam();
             }
         })();
@@ -1620,8 +1620,13 @@
                             const snap = await getDoc(ref);
                             return snap.exists() ? snap.data() : null;
                         },
-                        save: async (pools) => {
-                            await setDoc(ref, { pools, updatedAt: serverTimestamp() }, { merge: true });
+                        save: async (pools, opts) => {
+                            if (opts && Array.isArray(opts.dirtyKeys) && opts.dirtyKeys.length > 0 && opts.replace) {
+                                const fields = opts.dirtyKeys.map(k => 'pools.' + k).concat(['updatedAt']);
+                                await setDoc(ref, { pools, updatedAt: serverTimestamp() }, { mergeFields: fields });
+                            } else {
+                                await setDoc(ref, { pools, updatedAt: serverTimestamp() }, { merge: true });
+                            }
                         }
                     });
                 } else {

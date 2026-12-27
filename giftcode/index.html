@@ -932,8 +932,8 @@
         BEOs Study • Hệ thống ôn tập
     </footer>
 
-    <script src="/public/vip-ui.js"></script>
-    <script src="/public/settings-ui.js?v=2"></script>
+    <script src="/public/vip-ui.js?v=2"></script>
+    <script src="/public/settings-ui.js?v=3"></script>
     <script>
         (function setupMenu() {
             const openBtn = document.getElementById('menu-open-btn');
@@ -1106,6 +1106,8 @@
                             isAdmin: data.isAdmin === true,
                             isVip: data.isVip === true,
                             vipUntil: data.vipUntil || null,
+                            isSvip: data.isSvip === true,
+                            svipUntil: data.svipUntil || null,
                             accountRole: data.accountRole || null,
                             getToken: () => currentUser ? currentUser.getIdToken() : Promise.resolve(null),
                             onBalanceUpdate: updateCoinsUI
@@ -1305,13 +1307,26 @@
                         isAdmin: typeof data.isAdmin === "boolean" ? data.isAdmin : undefined,
                         isVip: typeof data.isVip === "boolean" ? data.isVip : undefined,
                         vipUntil: data.vipUntil !== undefined ? data.vipUntil : undefined,
+                        isSvip: typeof data.isSvip === "boolean" ? data.isSvip : undefined,
+                        svipUntil: data.svipUntil !== undefined ? data.svipUntil : undefined,
                         accountRole: data.accountRole || undefined,
                         getToken: () => currentUser ? currentUser.getIdToken() : Promise.resolve(null),
                         onBalanceUpdate: updateCoinsUI
                     });
                 }
                 codeInput.value = "";
-                if (data.rewardType === "vip") {
+                if (data.rewardType === "svip") {
+                    const days = Number(data.vipDays || 0);
+                    const expiryStr = formatVipExpiry(data.svipUntil);
+                    showResult(
+                        "success",
+                        "Kích hoạt SVIP thành công!",
+                        expiryStr
+                            ? `Tài khoản của bạn đã được cộng thêm ${days} ngày SVIP (hết hạn: ${expiryStr}).`
+                            : `Tài khoản của bạn đã được cộng thêm ${days} ngày SVIP.`,
+                        `+${days} ngày SVIP`
+                    );
+                } else if (data.rewardType === "vip") {
                     const days = Number(data.vipDays || 0);
                     const expiryStr = formatVipExpiry(data.vipUntil);
                     showResult(

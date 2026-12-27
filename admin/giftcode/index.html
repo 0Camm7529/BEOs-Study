@@ -641,6 +641,7 @@
                             <select id="c-reward-type" class="select">
                                 <option value="coins">Coins</option>
                                 <option value="vip">VIP (số ngày)</option>
+                                <option value="svip">SVIP (số ngày — rank ẩn)</option>
                             </select>
                         </div>
 
@@ -650,7 +651,7 @@
                         </div>
 
                         <div class="field hidden" id="c-vip-days-field">
-                            <label for="c-vip-days">Số ngày VIP (1–365)</label>
+                            <label for="c-vip-days" id="c-vip-days-label">Số ngày VIP (1–365)</label>
                             <input type="number" id="c-vip-days" class="input" min="1" max="365" value="3">
                         </div>
 
@@ -784,7 +785,7 @@
                     <input type="number" id="e-reward" class="input" min="1" max="1000000" required>
                 </div>
                 <div class="field hidden" id="e-vip-days-field">
-                    <label for="e-vip-days">Số ngày VIP (1–365)</label>
+                    <label for="e-vip-days" id="e-vip-days-label">Số ngày VIP (1–365)</label>
                     <input type="number" id="e-vip-days" class="input" min="1" max="365">
                 </div>
                 <div class="field" id="e-max-uses-field">
@@ -981,7 +982,18 @@
 
                 // Reward
                 const tdReward = document.createElement("td");
-                if (item.rewardType === "vip") {
+                if (item.rewardType === "svip") {
+                    const svipBadge = document.createElement("span");
+                    svipBadge.className = "badge";
+                    svipBadge.style.background = "linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.28))";
+                    svipBadge.style.border = "1px solid rgba(251, 146, 60, 0.65)";
+                    svipBadge.style.color = "#fdba74";
+                    const gem = document.createElement("i");
+                    gem.className = "fa-solid fa-gem";
+                    svipBadge.appendChild(gem);
+                    svipBadge.appendChild(document.createTextNode(` +${Number(item.vipDays || 0)} ngày SVIP`));
+                    tdReward.appendChild(svipBadge);
+                } else if (item.rewardType === "vip") {
                     const vipBadge = document.createElement("span");
                     vipBadge.className = "badge personal";
                     const crown = document.createElement("i");
@@ -1115,7 +1127,10 @@
 
                 const tdReward = document.createElement("td");
                 tdReward.style.fontWeight = "800";
-                if (row.rewardType === "vip") {
+                if (row.rewardType === "svip") {
+                    tdReward.style.color = "#fdba74";
+                    tdReward.textContent = `+${Number(row.vipDays || 0)} ngày SVIP`;
+                } else if (row.rewardType === "vip") {
                     tdReward.style.color = "var(--gold-soft)";
                     tdReward.textContent = `+${Number(row.vipDays || 0)} ngày VIP`;
                 } else {
@@ -1188,17 +1203,20 @@
 
         function openEditModal(item) {
             clearAlert(editAlert);
-            const isVipCode = item.rewardType === "vip";
+            const rt = item.rewardType === "svip" ? "svip" : item.rewardType === "vip" ? "vip" : "coins";
+            const isDayCode = rt === "vip" || rt === "svip";
             eCodeId.value = item.id;
             eType.value = item.type;
-            eRewardType.value = isVipCode ? "vip" : "coins";
+            eRewardType.value = rt;
             eCodeLabel.textContent = item.code || item.id;
             eReward.value = item.reward || 1;
             eVipDays.value = item.vipDays || 3;
-            eRewardField.classList.toggle("hidden", isVipCode);
-            eReward.required = !isVipCode;
-            eVipDaysField.classList.toggle("hidden", !isVipCode);
-            eVipDays.required = isVipCode;
+            const eVipLbl = document.getElementById("e-vip-days-label");
+            if (eVipLbl) eVipLbl.textContent = rt === "svip" ? "Số ngày SVIP (1–365)" : "Số ngày VIP (1–365)";
+            eRewardField.classList.toggle("hidden", isDayCode);
+            eReward.required = !isDayCode;
+            eVipDaysField.classList.toggle("hidden", !isDayCode);
+            eVipDays.required = isDayCode;
             eMaxUses.value = item.maxUses ?? "";
             eTargetUid.value = item.targetUid || "";
             eExpires.value = toLocalInputValue(item.expiresAt);
@@ -1232,7 +1250,7 @@
                     note: eNote.value.trim()
                 };
 
-                if (eRewardType.value === "vip") {
+                if (eRewardType.value === "vip" || eRewardType.value === "svip") {
                     payload.vipDays = Number(eVipDays.value);
                 } else {
                     payload.reward = Number(eReward.value);
@@ -1270,11 +1288,13 @@
         });
 
         cRewardType.addEventListener("change", () => {
-            const isVip = cRewardType.value === "vip";
-            cRewardField.classList.toggle("hidden", isVip);
-            cReward.required = !isVip;
-            cVipDaysField.classList.toggle("hidden", !isVip);
-            cVipDays.required = isVip;
+            const isDays = cRewardType.value === "vip" || cRewardType.value === "svip";
+            const cVipLbl = document.getElementById("c-vip-days-label");
+            if (cVipLbl) cVipLbl.textContent = cRewardType.value === "svip" ? "Số ngày SVIP (1–365)" : "Số ngày VIP (1–365)";
+            cRewardField.classList.toggle("hidden", isDays);
+            cReward.required = !isDays;
+            cVipDaysField.classList.toggle("hidden", !isDays);
+            cVipDays.required = isDays;
         });
 
         document.getElementById("gen-code-btn").addEventListener("click", () => {
@@ -1294,7 +1314,7 @@
             createBtn.disabled = true;
 
             try {
-                const rewardType = cRewardType.value === "vip" ? "vip" : "coins";
+                const rewardType = cRewardType.value === "svip" ? "svip" : cRewardType.value === "vip" ? "vip" : "coins";
                 const payload = {
                     code: cCode.value.trim().toUpperCase(),
                     type: cType.value,
@@ -1304,7 +1324,7 @@
                     note: cNote.value.trim()
                 };
 
-                if (rewardType === "vip") {
+                if (rewardType === "vip" || rewardType === "svip") {
                     payload.vipDays = Number(cVipDays.value);
                 } else {
                     payload.reward = Number(cReward.value);

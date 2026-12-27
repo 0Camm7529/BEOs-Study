@@ -28,8 +28,23 @@ export function resolveVipState(rawVipUntil, nowMs = Date.now()) {
   };
 }
 
-export function resolveAccountRole({ isAdmin = false, isVip = false } = {}) {
+export function resolveSvipState(rawSvipUntil, nowMs = Date.now()) {
+  if (typeof rawSvipUntil !== 'string' || !rawSvipUntil.trim()) {
+    return { svipUntil: null, isSvip: false };
+  }
+  const expMs = Date.parse(rawSvipUntil);
+  if (!Number.isFinite(expMs)) {
+    return { svipUntil: null, isSvip: false };
+  }
+  return {
+    svipUntil: new Date(expMs).toISOString(),
+    isSvip: expMs > nowMs,
+  };
+}
+
+export function resolveAccountRole({ isAdmin = false, isVip = false, isSvip = false } = {}) {
   if (isAdmin) return 'TEACHER';
+  if (isSvip) return 'SVIP';
   if (isVip) return 'VIP';
   return 'STUDENT';
 }
@@ -319,6 +334,7 @@ export class FirestoreRestStore {
           return {
             coins: Number.isFinite(Number(data.coins)) ? Number(data.coins) : 0,
             vipUntil: typeof data.vipUntil === 'string' ? data.vipUntil : null,
+            svipUntil: typeof data.svipUntil === 'string' ? data.svipUntil : null,
             created: false,
             isNewUser: false,
             starterBonusGranted: false,
@@ -416,6 +432,7 @@ export class FirestoreRestStore {
           return {
             coins: grantCoins,
             vipUntil: null,
+            svipUntil: null,
             created: true,
             isNewUser: true,
             starterBonusGranted,
@@ -616,12 +633,124 @@ export class FirestoreRestStore {
           throw new StoreError('Giftcode đã hết lượt sử dụng.', 'CODE_EXHAUSTED', 400);
         }
 
-        const rewardType = giftcode.rewardType === 'vip' ? 'vip' : 'coins';
+        const rewardType =
+          giftcode.rewardType === 'svip'
+            ? 'svip'
+            : giftcode.rewardType === 'vip'
+              ? 'vip'
+              : 'coins';
         const userDoc = foundMap.get(userName);
         const userData = userDoc ? fromFirestoreFields(userDoc.fields) : {};
         const currentCoins = Number.isFinite(Number(userData.coins)) ? Number(userData.coins) : 0;
         const existingVip = resolveVipState(userData.vipUntil, nowMs);
+        const existingSvip = resolveSvipState(userData.svipUntil, nowMs);
         const nowIso = new Date(nowMs).toISOString();
+
+        if (rewardType === 'svip') {
+          const svipDays = Math.floor(Number(giftcode.vipDays) || 0);
+          if (svipDays < 1 || svipDays > 365) {
+            await this.rollback(transaction);
+            throw new StoreError('Giftcode SVIP không hợp lệ.', 'INVALID_VIP_DAYS', 400);
+          }
+
+          const baseMs = existingSvip.isSvip ? Date.parse(existingSvip.svipUntil) : nowMs;
+          const newSvipUntil = new Date(baseMs + svipDays * DAY_MS).toISOString();
+
+          const userWrite = userDoc
+            ? {
+                update: {
+                  name: userName,
+                  fields: toFirestoreFields({ svipUntil: newSvipUntil, updatedAt: nowIso }),
+                },
+                updateMask: { fieldPaths: ['svipUntil', 'updatedAt'] },
+                currentDocument: { updateTime: userDoc.updateTime },
+              }
+            : {
+                update: {
+                  name: userName,
+                  fields: toFirestoreFields({
+                    coins: 0,
+                    svipUntil: newSvipUntil,
+                    starterCoins: 0,
+                    starterCoinsGranted: false,
+                    email: userEmail || null,
+                    createdAt: nowIso,
+                    updatedAt: nowIso,
+                  }),
+                },
+                currentDocument: { exists: false },
+              };
+
+          const commitRes = await this.request(':commit', {
+            method: 'POST',
+            body: JSON.stringify({
+              transaction,
+              writes: [
+                {
+                  update: {
+                    name: giftcodeName,
+                    fields: toFirestoreFields({
+                      usedCount: usedCount + 1,
+                      updatedAt: nowIso,
+                    }),
+                  },
+                  updateMask: { fieldPaths: ['usedCount', 'updatedAt'] },
+                  currentDocument: { updateTime: giftcodeDoc.updateTime },
+                },
+                {
+                  update: {
+                    name: redemptionName,
+                    fields: toFirestoreFields({
+                      codeId,
+                      code: giftcode.code || normalizedCode,
+                      type: giftcode.type,
+                      rewardType: 'svip',
+                      vipDays: svipDays,
+                      reward: 0,
+                      previousSvipUntil: existingSvip.svipUntil,
+                      newSvipUntil,
+                      uid,
+                      userEmail: userEmail || null,
+                      redeemedAt: nowIso,
+                    }),
+                  },
+                  currentDocument: { exists: false },
+                },
+                userWrite,
+              ],
+            }),
+          });
+
+          if (commitRes.ok) {
+            return {
+              rewardType: 'svip',
+              vipDays: svipDays,
+              reward: 0,
+              coins: currentCoins,
+              previousCoins: currentCoins,
+              vipUntil: existingVip.vipUntil,
+              isVip: existingVip.isVip,
+              svipUntil: newSvipUntil,
+              isSvip: true,
+              code: giftcode.code || normalizedCode,
+              type: giftcode.type,
+              redeemedAt: nowIso,
+            };
+          }
+
+          if (commitRes.status === 409 || commitRes.status === 412) {
+            if (attempt < maxAttempts) {
+              continue;
+            }
+            throw new StoreError(
+              'Giao dịch đang bận hoặc mã vừa được đổi, vui lòng thử lại.',
+              'CONCURRENT_CONFLICT',
+              409
+            );
+          }
+
+          throw new StoreError('Không thể hoàn tất giao dịch đổi mã SVIP.', 'FIRESTORE_ERROR', 502);
+        }
 
         if (rewardType === 'vip') {
           const vipDays = Math.floor(Number(giftcode.vipDays) || 0);
@@ -707,6 +836,8 @@ export class FirestoreRestStore {
               previousCoins: currentCoins,
               vipUntil: newVipUntil,
               isVip: true,
+              svipUntil: existingSvip.svipUntil,
+              isSvip: existingSvip.isSvip,
               code: giftcode.code || normalizedCode,
               type: giftcode.type,
               redeemedAt: nowIso,
@@ -806,6 +937,8 @@ export class FirestoreRestStore {
             previousCoins: currentCoins,
             vipUntil: existingVip.vipUntil,
             isVip: existingVip.isVip,
+            svipUntil: existingSvip.svipUntil,
+            isSvip: existingSvip.isSvip,
             code: giftcode.code || normalizedCode,
             type: giftcode.type,
             redeemedAt: nowIso,
@@ -873,9 +1006,11 @@ export class FirestoreRestStore {
         const currentCoins = Number.isFinite(Number(userData.coins)) ? Number(userData.coins) : 0;
         const nowIso = new Date(nowMs).toISOString();
         const existingVip = resolveVipState(userData.vipUntil, nowMs);
+        const existingSvip = resolveSvipState(userData.svipUntil, nowMs);
+        const hasFreePass = existingVip.isVip || existingSvip.isSvip;
 
-        // Active VIP users enter exams without coin deduction
-        if (existingVip.isVip) {
+        // Active VIP / SVIP users enter exams without coin deduction
+        if (hasFreePass) {
           await this.rollback(transaction);
           return {
             fee: 0,
@@ -883,7 +1018,8 @@ export class FirestoreRestStore {
             previousCoins: currentCoins,
             ticketId: null,
             status: 'vip_free',
-            isVip: true,
+            isVip: existingVip.isVip,
+            isSvip: existingSvip.isSvip,
             reused: false,
             updatedAt: nowIso,
           };
@@ -1086,6 +1222,8 @@ export class FirestoreRestStore {
         const currentCoins = Number.isFinite(Number(userData.coins)) ? Number(userData.coins) : 0;
         const nowIso = new Date(nowMs).toISOString();
         const existingVip = resolveVipState(userData.vipUntil, nowMs);
+        const existingSvip = resolveSvipState(userData.svipUntil, nowMs);
+        const hasFreePass = existingVip.isVip || existingSvip.isSvip;
 
         const resolvedTicketId =
           (typeof ticketId === 'string' && ticketId.trim()) ||
@@ -1123,11 +1261,11 @@ export class FirestoreRestStore {
                             status: 'started',
                             startedAt: nowIso,
                             updatedAt: nowIso,
-                            ...(existingVip.isVip ? { fee: 0 } : {}),
+                            ...(hasFreePass ? { fee: 0 } : {}),
                           }),
                         },
                         updateMask: {
-                          fieldPaths: existingVip.isVip
+                          fieldPaths: hasFreePass
                             ? ['subject', 'status', 'startedAt', 'updatedAt', 'fee']
                             : ['subject', 'status', 'startedAt', 'updatedAt'],
                         },
@@ -1156,8 +1294,9 @@ export class FirestoreRestStore {
                     subject,
                     coins: currentCoins,
                     fee: 0,
-                    status: existingVip.isVip ? 'vip_free' : 'started',
+                    status: hasFreePass ? 'vip_free' : 'started',
                     isVip: existingVip.isVip,
+                    isSvip: existingSvip.isSvip,
                     startedAt: nowIso,
                   };
                 }
@@ -1171,8 +1310,8 @@ export class FirestoreRestStore {
           }
         }
 
-        // Active VIP users start exams directly without charging coins
-        if (existingVip.isVip) {
+        // Active VIP / SVIP users start exams directly without charging coins
+        if (hasFreePass) {
           await this.rollback(transaction);
           return {
             ticketId: null,
@@ -1180,7 +1319,8 @@ export class FirestoreRestStore {
             coins: currentCoins,
             fee: 0,
             status: 'vip_free',
-            isVip: true,
+            isVip: existingVip.isVip,
+            isSvip: existingSvip.isSvip,
             startedAt: nowIso,
           };
         }
@@ -1467,6 +1607,7 @@ export class FirestoreRestStore {
         }
 
         const existingVip = resolveVipState(userData.vipUntil, nowMs);
+        const existingSvip = resolveSvipState(userData.svipUntil, nowMs);
         const baseMs = existingVip.isVip ? Date.parse(existingVip.vipUntil) : nowMs;
         const newVipUntil = new Date(baseMs + plan.days * DAY_MS).toISOString();
         const newCoins = currentCoins - plan.cost;
@@ -1524,6 +1665,8 @@ export class FirestoreRestStore {
             previousCoins: currentCoins,
             vipUntil: newVipUntil,
             isVip: true,
+            svipUntil: existingSvip.svipUntil,
+            isSvip: existingSvip.isSvip,
             exchangedAt: nowIso,
           };
         }
@@ -1575,6 +1718,7 @@ export class FirestoreRestStore {
         const userData = userDoc ? fromFirestoreFields(userDoc.fields) : {};
         const currentCoins = Number.isFinite(Number(userData.coins)) ? Number(userData.coins) : 0;
         const existingVip = resolveVipState(userData.vipUntil, nowMs);
+        const existingSvip = resolveSvipState(userData.svipUntil, nowMs);
 
         if (!userDoc || !existingVip.isVip) {
           await this.rollback(transaction);
@@ -1630,6 +1774,8 @@ export class FirestoreRestStore {
             previousVipUntil: existingVip.vipUntil,
             vipUntil: null,
             isVip: false,
+            svipUntil: existingSvip.svipUntil,
+            isSvip: existingSvip.isSvip,
             refundedCoins: 0,
             cancelledAt: nowIso,
           };
@@ -1944,6 +2090,96 @@ export class FirestoreRestStore {
     }
 
     throw new StoreError('Không thể hoàn tất cập nhật VIP.', 'CONCURRENT_CONFLICT', 409);
+  }
+
+  async updateUserSvipTransaction({ uid, action, days = 0, nowMs = Date.now() }) {
+    const maxAttempts = 3;
+    const userName = this.docName('users', uid);
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const beginRes = await this.request(':beginTransaction', {
+        method: 'POST',
+        body: JSON.stringify({ options: { readWrite: {} } }),
+      });
+      if (!beginRes.ok) {
+        throw new StoreError('Không thể bắt đầu giao dịch cập nhật SVIP.', 'FIRESTORE_ERROR', 502);
+      }
+      const { transaction } = await beginRes.json();
+
+      try {
+        const batchRes = await this.request(':batchGet', {
+          method: 'POST',
+          body: JSON.stringify({ documents: [userName], transaction }),
+        });
+        if (!batchRes.ok) {
+          throw new StoreError('Không thể đọc thông tin người dùng.', 'FIRESTORE_ERROR', 502);
+        }
+        const batchItems = await batchRes.json();
+        const userDoc = batchItems.find((item) => item.found && item.found.name === userName)?.found;
+        if (!userDoc) {
+          await this.rollback(transaction);
+          throw new StoreError('Không tìm thấy tài khoản người dùng.', 'USER_NOT_FOUND', 404);
+        }
+
+        const userData = fromFirestoreFields(userDoc.fields);
+        const existingSvip = resolveSvipState(userData.svipUntil, nowMs);
+        let newSvipUntil = null;
+        let isSvip = false;
+
+        if (action === 'grant') {
+          const baseMs = existingSvip.isSvip ? Date.parse(existingSvip.svipUntil) : nowMs;
+          newSvipUntil = new Date(baseMs + days * DAY_MS).toISOString();
+          isSvip = true;
+        } else if (action === 'revoke') {
+          newSvipUntil = null;
+          isSvip = false;
+        }
+
+        const nowIso = new Date(nowMs).toISOString();
+        const commitRes = await this.request(':commit', {
+          method: 'POST',
+          body: JSON.stringify({
+            transaction,
+            writes: [
+              {
+                update: {
+                  name: userName,
+                  fields: toFirestoreFields({
+                    svipUntil: newSvipUntil,
+                    updatedAt: nowIso,
+                  }),
+                },
+                updateMask: { fieldPaths: ['svipUntil', 'updatedAt'] },
+                currentDocument: { updateTime: userDoc.updateTime },
+              },
+            ],
+          }),
+        });
+
+        if (commitRes.ok) {
+          return {
+            uid,
+            previousSvipUntil: existingSvip.svipUntil,
+            svipUntil: newSvipUntil,
+            isSvip,
+            updatedAt: nowIso,
+          };
+        }
+
+        if (commitRes.status === 409 || commitRes.status === 412) {
+          if (attempt < maxAttempts) continue;
+          throw new StoreError('Giao dịch đang bận, vui lòng thử lại.', 'CONCURRENT_CONFLICT', 409);
+        }
+
+        throw new StoreError('Không thể cập nhật trạng thái SVIP.', 'FIRESTORE_ERROR', 502);
+      } catch (err) {
+        if (err instanceof StoreError) throw err;
+        await this.rollback(transaction).catch(() => {});
+        throw new StoreError('Lỗi hệ thống khi cập nhật SVIP.', 'FIRESTORE_ERROR', 502);
+      }
+    }
+
+    throw new StoreError('Không thể hoàn tất cập nhật SVIP.', 'CONCURRENT_CONFLICT', 409);
   }
 
   async listQuestionOverrides(subject = null) {

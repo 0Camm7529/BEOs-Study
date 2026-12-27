@@ -640,8 +640,8 @@
         </div>
     </div>
 
-    <script src="/public/vip-ui.js"></script>
-    <script src="/public/settings-ui.js?v=2"></script>
+    <script src="/public/vip-ui.js?v=2"></script>
+    <script src="/public/settings-ui.js?v=3"></script>
     <script>
         (function setupMenu() {
             const openBtn = document.getElementById('menu-open-btn');
@@ -851,6 +851,8 @@
                             isAdmin: data.isAdmin === true,
                             isVip: data.isVip === true,
                             vipUntil: data.vipUntil || null,
+                            isSvip: data.isSvip === true,
+                            svipUntil: data.svipUntil || null,
                             accountRole: data.accountRole || null,
                             getToken: () => auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve(null),
                             onBalanceUpdate: setCoinsDisplay
