@@ -1171,12 +1171,14 @@
             currentMcq.forEach(item => {
                 const orig = mcqMap.get(String(item.origId ?? item.id ?? ''));
                 if (!orig) return;
+                if (typeof orig.q === 'string' && orig.q) item.q = orig.q;
                 if (orig.source || orig.src) item.source = orig.source || orig.src;
                 if (!item.sol && orig.sol) item.sol = orig.sol;
             });
             currentTf.forEach(item => {
                 const orig = tfMap.get(String(item.origId ?? item.id ?? ''));
                 if (!orig) return;
+                if (typeof orig.q === 'string' && orig.q) item.q = orig.q;
                 if (orig.source || orig.src) item.source = orig.source || orig.src;
                 if (!item.sol && orig.sol) item.sol = orig.sol;
             });
