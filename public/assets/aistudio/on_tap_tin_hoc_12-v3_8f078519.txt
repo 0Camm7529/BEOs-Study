@@ -1,0 +1,2561 @@
+=================================================================
+ĐỀ ÔN TẬP TIN HỌC 12 (TỔNG HỢP: CHỦ ĐỀ 1, CHỦ ĐỀ 3, CHỦ ĐỀ 4 TỚI BÀI 13)
+Lưu ý: Đã lược bỏ Chủ đề 2 theo yêu cầu.
+Cấu trúc: 10 bài học x 30 câu/bài (25 TN + 5 ĐS) = 300 câu hỏi.
+Định dạng tag: #TN (Trắc nghiệm), #DS (Đúng/Sai), #DA (Đáp án), #HDG (Hướng dẫn giải).
+=================================================================
+
+#################################################################
+### CHỦ ĐỀ 1 - BÀI 1: LÀM QUEN VỚI TRÍ TUỆ NHÂN TẠO
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: Trí tuệ nhân tạo (AI) được hiểu là gì?
+A. Khả năng của máy tính thực hiện các công việc mang tính trí tuệ của con người
+B. Phần cứng máy tính có tốc độ xử lý nhanh hơn con người
+C. Hệ điều hành giúp quản lý bộ nhớ và thiết bị ngoại vi
+D. Mạng máy tính kết nối toàn cầu để chia sẻ dữ liệu
+#DA: A
+
+#TN
+Câu 2: Đặc trưng nào sau đây là khả năng tiếp thu kiến thức từ dữ liệu để tự cải thiện của AI?
+A. Khả năng lưu trữ
+B. Khả năng học
+C. Khả năng kết nối
+D. Khả năng hiển thị
+#DA: B
+
+#TN
+Câu 3: Đặc trưng nào KHÔNG phải là đặc trưng cơ bản của Trí tuệ nhân tạo?
+A. Khả năng học
+B. Khả năng suy luận
+C. Khả năng tự ý thức và có cảm xúc thật như người
+D. Khả năng nhận thức môi trường
+#DA: C
+
+#TN
+Câu 4: Hệ thống AI được thiết kế để giải quyết một nhiệm vụ cụ thể trong phạm vi hẹp gọi là gì?
+A. AI tổng quát (AGI)
+B. AI hẹp (ANI)
+C. Siêu AI (ASI)
+D. AI sinh học
+#DA: B
+
+#TN
+Câu 5: Mục tiêu dài hạn của AI tổng quát (AGI) là gì?
+A. Chuyên sâu tối ưu cho một tác vụ đơn lẻ như chơi cờ vua hoặc dịch thuật
+B. Có thể tự học và thực hiện đa dạng các công việc trí tuệ như con người
+C. Tự động hóa các phép tính số học theo quy tắc lập trình cứng
+D. Lưu trữ và truy xuất cơ sở dữ liệu lớn với tốc độ cao
+#DA: B
+
+#TN
+Câu 6: Trợ lý ảo nào sau đây là một ví dụ điển hình về ứng dụng AI hẹp?
+A. Microsoft Paint
+B. Google Assistant
+C. Notepad
+D. WinRAR
+#DA: B
+
+#TN
+Câu 7: Khả năng AI sử dụng các quy tắc logic và tri thức sẵn có để đưa ra kết luận gọi là gì?
+A. Khả năng suy luận
+B. Khả năng nén dữ liệu
+C. Khả năng mã hóa
+D. Khả năng sao lưu
+#DA: A
+
+#TN
+Câu 8: Thành tựu nào gắn liền với việc máy tính đánh bại nhà vô địch cờ vua thế giới Garry Kasparov năm 1997?
+A. AlphaGo
+B. Deep Blue
+C. ChatGPT
+D. MYCIN
+#DA: B
+
+#TN
+Câu 9: Hệ thống AI AlphaGo của Google DeepMind nổi tiếng với thành tựu trong lĩnh vực nào?
+A. Chơi cờ vây
+B. Chẩn đoán bệnh
+C. Dịch văn bản
+D. Lái máy bay
+#DA: A
+
+#TN
+Câu 10: Thuật ngữ Tiếng Anh của Trí tuệ nhân tạo là gì?
+A. Augmented Reality
+B. Artificial Intelligence
+C. Automated Information
+D. Analog Interface
+#DA: B
+
+#TN
+Câu 11: Khả năng AI thu nhận và hiểu thông tin từ xung quanh qua camera, micro, cảm biến gọi là gì?
+A. Khả năng giải quyết vấn đề
+B. Khả năng nhận thức
+C. Khả năng suy luận logic
+D. Khả năng lưu trữ dữ liệu
+#DA: B
+
+#TN
+Câu 12: Học máy (Machine Learning) là một nhánh của lĩnh vực nào?
+A. Mạng máy tính
+B. Trí tuệ nhân tạo
+C. An toàn thông tin
+D. Đồ họa máy tính
+#DA: B
+
+#TN
+Câu 13: Điểm khác biệt cốt lõi giữa chương trình máy tính truyền thống và hệ thống AI có khả năng học là gì?
+A. AI không cần chạy trên máy tính
+B. Chương trình truyền thống làm theo quy tắc lập trình cứng; AI tự học quy luật từ dữ liệu
+C. AI chỉ hoạt động khi không có Internet
+D. Chương trình truyền thống luôn thông minh hơn AI
+#DA: B
+#HDG: Phần mềm truyền thống dựa trên quy tắc cố định (if-else) do lập trình viên viết, còn AI có thể rút ra quy luật từ dữ liệu huấn luyện.
+
+#TN
+Câu 14: Vì sao các công cụ như Google Translate hay nhận diện khuôn mặt hiện nay được xếp vào AI hẹp (ANI)?
+A. Vì chúng chỉ chạy trên các thiết bị có cấu hình phần cứng thấp
+B. Vì chúng chỉ thực hiện tốt một hoặc một vài nhiệm vụ chuyên biệt
+C. Vì chúng không thể học hỏi hay cập nhật từ dữ liệu mới
+D. Vì chúng hoàn toàn không sử dụng mạng nơ-ron hay thuật toán học máy
+#DA: B
+#HDG: AI hẹp (Narrow AI) chỉ tối ưu cho từng tác vụ cụ thể, không có trí thông minh linh hoạt mọi lĩnh vực như con người.
+
+#TN
+Câu 15: Một ứng dụng chỉ đường tự động đề xuất tuyến đường tránh kẹt xe dựa trên dữ liệu giao thông thời gian thực thể hiện đặc trưng nào của AI?
+A. Khả năng nhận thức và giải quyết vấn đề
+B. Chỉ khả năng lưu trữ văn bản
+C. Khả năng tạo bản sao hệ điều hành
+D. Khả năng định dạng bảng tính
+#DA: A
+#HDG: Hệ thống cảm nhận trạng thái giao thông (nhận thức) và tìm đường đi tối ưu (giải quyết vấn đề/suy luận).
+
+#TN
+Câu 16: Hệ thống lọc thư rác (Spam filter) tự động cập nhật cách nhận diện email lừa đảo khi người dùng đánh dấu thư rác thể hiện rõ đặc trưng nào?
+A. Khả năng học
+B. Khả năng nhận thức môi trường vật lý
+C. Khả năng lưu trữ tệp tin lớn
+D. Khả năng mã hóa dữ liệu đầu cuối
+#DA: A
+#HDG: Hệ thống cải thiện độ chính xác theo thời gian dựa trên dữ liệu phản hồi mới.
+
+#TN
+Câu 17: Khi AI nhận dạng được giọng nói tiếng Việt và chuyển thành văn bản, công nghệ này liên quan trực tiếp đến khả năng nào?
+A. Hiểu ngôn ngữ tự nhiên
+B. Thị giác máy tính
+C. Hệ chuyên gia suy diễn luật
+D. Sắp xếp cơ sở dữ liệu
+#DA: A
+
+#TN
+Câu 18: Phát biểu nào sau đây là ĐÚNG về AI tổng quát (AGI)?
+A. Đã phổ biến trên mọi điện thoại thông minh từ năm 2010
+B. Hiện nay chủ yếu vẫn là mục tiêu nghiên cứu trong tương lai
+C. Chỉ có thể làm được các phép cộng trừ đơn giản
+D. Giống hệt với các chương trình diệt virus thông thường
+#DA: B
+#HDG: Hiện tại con người chủ yếu mới đạt được AI hẹp (ANI), còn AGI vẫn đang trong quá trình nghiên cứu.
+
+#TN
+Câu 19: Dữ liệu đầu vào càng phong phú, chính xác và đa dạng thì hệ thống học máy (Machine Learning) sẽ như thế nào?
+A. Không còn cần giai đoạn kiểm thử và đánh giá mô hình
+B. Có cơ hội học tốt hơn và dự đoán chính xác hơn
+C. Tự động chuyển đổi thành hệ thống AI tổng quát (AGI)
+D. Giảm hoàn toàn nhu cầu tính toán và bộ nhớ khi huấn luyện
+#DA: B
+
+#TN
+Câu 20: Việc một camera an ninh phát hiện có người lạ xâm nhập khu vực cấm vào ban đêm là sự kết hợp của AI trong lĩnh vực nào?
+A. Thị giác máy tính
+B. Quản trị cơ sở dữ liệu
+C. Thiết kế web tĩnh
+D. Soạn thảo văn bản
+#DA: A
+
+#TN
+Câu 21: Một ngân hàng triển khai hệ thống AI tự động từ chối hồ sơ vay vốn dựa trên dữ liệu lịch sử bị thiên lệch về một nhóm đối tượng. Vấn đề nào cần được khắc phục đầu tiên?
+A. Tăng tốc độ CPU của máy chủ xử lý hồ sơ vay vốn
+B. Làm sạch, đa dạng hóa dữ liệu huấn luyện và kiểm định tính công bằng của mô hình
+C. Thay đổi giao diện nhập liệu sang dạng biểu mẫu đơn giản hơn
+D. Chuyển sang chạy hệ thống trên thiết bị di động thay vì máy chủ
+#DA: B
+#HDG: Thiên lệch dữ liệu (data bias) là nguyên nhân trực tiếp dẫn đến quyết định thiếu công bằng của AI.
+
+#TN
+Câu 22: Khi sử dụng hệ thống AI tạo văn bản để làm bài tập, cách ứng xử nào phù hợp nhất?
+A. Chép nguyên văn không kiểm chứng
+B. Dùng làm công cụ gợi ý, sau đó kiểm chứng thông tin và tự biên tập lại theo hiểu biết của mình
+C. Tin tuyệt đối mọi con số AI đưa ra
+D. Không bao giờ đọc lại kết quả trước khi nộp
+#DA: B
+#HDG: AI có thể tạo thông tin sai lệch (ảo giác), do đó cần kiểm chứng và tư duy phản biện.
+
+#TN
+Câu 23: Một công ty muốn tự động hóa việc phân loại 100.000 bình luận khách hàng thành Tích cực, Trung tính, Tiêu cực. Nên chọn hướng tiếp cận AI nào?
+A. Xử lý ngôn ngữ tự nhiên (NLP)
+B. Thị giác máy tính (Computer Vision)
+C. Hệ chuyên gia chẩn đoán kỹ thuật
+D. Tự động hóa điều khiển robot công nghiệp
+#DA: A
+
+#TN
+Câu 24: Nếu một mô hình AI nhận diện ảnh chỉ được huấn luyện bằng ảnh chó màu trắng, điều gì dễ xảy ra khi đưa vào ảnh chó màu đen?
+A. Mô hình chắc chắn nhận diện đúng 100% nhờ suy luận logic
+B. Mô hình dễ nhận diện sai do dữ liệu huấn luyện thiếu đa dạng
+C. Mô hình tự động tạo thêm dữ liệu chó màu đen mà không cần gán nhãn
+D. Mô hình chuyển sang phân loại dựa trên kích thước tệp ảnh
+#DA: B
+#HDG: Dữ liệu huấn luyện không đại diện đủ trường hợp thực tế làm giảm khả năng tổng quát hóa.
+
+#TN
+Câu 25: Tại sao xe tự lái cần kết hợp đồng thời camera, radar/LiDAR và thuật toán AI?
+A. Để giảm dung lượng bộ nhớ cần thiết của máy tính trung tâm
+B. Để nhận thức chính xác môi trường xung quanh và đưa ra quyết định điều khiển an toàn
+C. Để tránh phải sử dụng bất kỳ thuật toán học máy nào
+D. Để xe có thể vận hành mà không cần kết nối cảm biến vật lý
+#DA: B
+
+#DS
+Câu 1: Xét các nhận định về Trí tuệ nhân tạo (AI):
+a) AI là khả năng của máy tính thực hiện các công việc mang tính trí tuệ của con người như học, suy luận, nhận thức.
+b) Mọi hệ thống AI hiện nay đều có cảm xúc thật và ý thức cá nhân giống hệt con người.
+c) Các ứng dụng như nhận diện khuôn mặt, trợ lý ảo hiện nay thuộc nhóm AI hẹp (ANI).
+d) Học máy là phương pháp giúp hệ thống cải thiện hiệu suất nhờ học từ dữ liệu.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: Hệ thống AI hiện nay là AI hẹp, chưa có ý thức hay cảm xúc thực sự như con người.
+
+#DS
+Câu 2: Xét các đặc trưng cơ bản của AI:
+a) Khả năng học giúp AI rút ra quy luật từ dữ liệu mà không cần lập trình cứng mọi tình huống.
+b) Khả năng suy luận giúp AI áp dụng logic để đưa ra kết luận từ thông tin đã biết.
+c) Khả năng nhận thức chỉ áp dụng cho văn bản, không áp dụng được cho hình ảnh hay âm thanh.
+d) Khả năng hiểu ngôn ngữ giúp máy tính giao tiếp gần gũi hơn với con người.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Nhận thức bao gồm xử lý hình ảnh (thị giác máy tính), âm thanh, cảm biến môi trường và ngôn ngữ.
+
+#DS
+Câu 3: Về phân loại AI theo phạm vi hoạt động:
+a) AI hẹp (ANI) chỉ giải quyết hiệu quả một hoặc một số tác vụ cụ thể.
+b) AI tổng quát (AGI) có khả năng hiểu và học bất kỳ nhiệm vụ trí tuệ nào như con người.
+c) AlphaGo là một ví dụ của AI tổng quát (AGI) vì chơi giỏi cờ vây.
+d) Hầu hết AI đang dùng trong đời sống hiện tại đều là AI hẹp.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: AlphaGo chỉ chuyên sâu về cờ vây (và trò chơi bàn cờ tương tự), thuộc AI hẹp.
+
+#DS
+Câu 4: Một trường học muốn ứng dụng AI để hỗ trợ học tập:
+a) AI có thể cá nhân hóa bài tập gợi ý theo năng lực từng học sinh.
+b) AI có thể hoàn toàn thay thế vai trò giáo dục nhân cách và cảm xúc của giáo viên.
+c) Cần bảo mật dữ liệu cá nhân của học sinh khi đưa vào hệ thống AI.
+d) Kết quả gợi ý từ AI luôn tuyệt đối chính xác nên không cần kiểm tra lại.
+#DA: a-Đ, b-S, c-Đ, d-S
+#HDG: AI chỉ là công cụ hỗ trợ; giáo viên vẫn đóng vai trò then chốt trong định hướng và giáo dục nhân cách. Dữ liệu và kết quả AI vẫn có thể sai lệch.
+
+#DS
+Câu 5: Xét các ví dụ ứng dụng có dùng AI hay không:
+a) Hệ thống gợi ý video phù hợp với sở thích trên YouTube có ứng dụng AI.
+b) Máy tính bỏ túi thực hiện phép cộng 2 + 2 = 4 là một hệ thống AI tổng quát.
+c) Ứng dụng tự động nhận diện biển số xe trong bãi đỗ thông minh có ứng dụng AI.
+d) Tính năng tự động sửa lỗi chính tả thông minh theo ngữ cảnh có ứng dụng AI.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: Máy tính bỏ túi chỉ thực hiện phép tính theo quy tắc cố định đã lập trình sẵn, không phải AI.
+
+#################################################################
+### CHỦ ĐỀ 1 - BÀI 2: TRÍ TUỆ NHÂN TẠO TRONG KHOA HỌC VÀ ĐỜI SỐNG
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: Hệ chuyên gia MYCIN được phát triển để ứng dụng AI trong lĩnh vực nào?
+A. Nông nghiệp
+B. Y học (hỗ trợ chẩn đoán bệnh nhiễm trùng)
+C. Tài chính ngân hàng
+D. Vận tải hàng không
+#DA: B
+
+#TN
+Câu 2: Ứng dụng nào sau đây thể hiện vai trò của AI trong lĩnh vực y tế?
+A. Phân tích ảnh chụp X-quang, MRI để phát hiện bất thường
+B. Dự báo nhu cầu giao dịch và phát hiện gian lận thẻ tín dụng
+C. Nhận diện sâu bệnh trên lá cây qua ảnh chụp đồng ruộng
+D. Tối ưu hóa lộ trình giao hàng trong chuỗi cung ứng
+#DA: A
+
+#TN
+Câu 3: Trong giao thông, AI thường được ứng dụng vào việc nào sau đây?
+A. Xe tự lái và điều phối đèn tín hiệu thông minh
+B. Chẩn đoán bệnh nhiễm trùng qua xét nghiệm máu
+C. Dự đoán cấu trúc không gian của phân tử protein
+D. Gợi ý sản phẩm trên sàn thương mại điện tử
+#DA: A
+
+#TN
+Câu 4: Công nghệ Deepfake sử dụng AI để làm gì?
+A. Mã hóa bảo vệ tệp tin đa phương tiện trên máy chủ
+B. Tạo hoặc ghép hình ảnh, giọng nói giả mạo giống như thật
+C. Nén video dung lượng lớn mà không làm giảm chất lượng
+D. Quét và phát hiện mã độc trong tệp tin tải về
+#DA: B
+
+#TN
+Câu 5: Trong nông nghiệp thông minh, AI có thể hỗ trợ việc nào?
+A. Nhận diện sâu bệnh trên lá cây qua ảnh chụp và tối ưu tưới tiêu
+B. Tối ưu hóa danh mục đầu tư trên thị trường chứng khoán
+C. Phát hiện gian lận trong giao dịch ngân hàng trực tuyến
+D. Cá nhân hóa lộ trình học tập ngoại ngữ cho học sinh
+#DA: A
+
+#TN
+Câu 6: Một trong những nguy cơ về xã hội khi AI phát triển mạnh là gì?
+A. Một số công việc lặp lại có nguy cơ bị tự động hóa và thay thế
+B. Các hệ điều hành máy tính không còn tương thích với ứng dụng web
+C. Tốc độ truyền dữ liệu trên mạng toàn cầu giảm mạnh
+D. Phần cứng máy tính trở nên không cần thiết trong nghiên cứu
+#DA: A
+
+#TN
+Câu 7: Trong tài chính - ngân hàng, AI giúp phát hiện điều gì rất hiệu quả?
+A. Các giao dịch bất thường có dấu hiệu gian lận
+B. Cấu trúc phân tử của các hợp chất hóa học mới
+C. Dấu hiệu sâu bệnh trên diện tích canh tác nông nghiệp
+D. Chuyển động địa chấn dưới đáy đại dương
+#DA: A
+
+#TN
+Câu 8: AI được ứng dụng trong giáo dục qua công cụ nào sau đây?
+A. Hệ thống học tập cá nhân hóa và trợ lý học tập ảo
+B. Hệ thống điều phối đèn giao thông theo thời gian thực
+C. Hệ thống phân tích ảnh chụp cộng hưởng từ (MRI)
+D. Robot hàn lắp linh kiện tự động trong nhà máy
+#DA: A
+
+#TN
+Câu 9: Vấn đề quyền riêng tư liên quan đến AI phát sinh chủ yếu do đâu?
+A. AI cần thu thập và xử lý lượng lớn dữ liệu cá nhân của người dùng
+B. Thuật toán AI không thể chạy được trên máy tính có kết nối Internet
+C. Dữ liệu huấn luyện AI luôn được lưu công khai mặc định bởi hệ điều hành
+D. AI bắt buộc phải xóa sạch dữ liệu gốc sau mỗi lần đưa ra dự đoán
+#DA: A
+
+#TN
+Câu 10: Trong sản xuất công nghiệp, robot tích hợp AI có ưu điểm gì?
+A. Làm việc chính xác, liên tục trong môi trường nguy hiểm hoặc lặp lại
+B. Tự động sửa chữa mọi hỏng hóc cơ khí mà không cần kỹ sư giám sát
+C. Thay thế hoàn toàn vai trò thiết kế sáng tạo và quản trị chiến lược
+D. Vận hành độc lập mà không cần bất kỳ dữ liệu cảm biến nào
+#DA: A
+
+#TN
+Câu 11: Trong nghiên cứu khoa học, hệ thống AlphaFold nổi tiếng với thành tựu nào?
+A. Dự đoán cấu trúc 3D của protein
+B. Đánh bại kỳ thủ cờ vây hàng đầu thế giới
+C. Hỗ trợ chẩn đoán bệnh nhiễm trùng qua hệ chuyên gia
+D. Tự động dịch ngôn ngữ tự nhiên theo ngữ cảnh
+#DA: A
+
+#TN
+Câu 12: Trợ lý ảo chăm sóc khách hàng hoạt động 24/7 trên website thường được gọi là gì?
+A. Firewall
+B. Chatbot
+C. Compiler
+D. Browser
+#DA: B
+
+#TN
+Câu 13: Tại sao việc phát triển AI có trách nhiệm (Responsible AI) lại quan trọng?
+A. Để đảm bảo AI minh bạch, công bằng, an toàn và tôn trọng quyền con người
+B. Để cấm hoàn toàn việc nghiên cứu công nghệ mới
+C. Để làm cho máy tính chạy chậm lại
+D. Để thay thế toàn bộ luật pháp quốc gia
+#DA: A
+#HDG: AI tác động sâu rộng đến đời sống, nên cần nguyên tắc đạo đức và pháp lý để hạn chế rủi ro.
+
+#TN
+Câu 14: Trong thương mại điện tử, hệ thống gợi ý sản phẩm dựa trên AI mang lại lợi ích gì?
+A. Giúp khách hàng tìm nhanh sản phẩm phù hợp và tăng trải nghiệm mua sắm
+B. Xóa lịch sử tìm kiếm của người dùng
+C. Tự động tăng giá mọi mặt hàng
+D. Chặn người dùng xem đánh giá
+#DA: A
+
+#TN
+Câu 15: Vì sao công nghệ Deepfake có thể gây nguy hiểm về an ninh và đạo đức?
+A. Dễ bị lợi dụng để lừa đảo tài chính, tung tin giả và bôi nhọ danh dự người khác
+B. Làm tăng dung lượng bộ nhớ RAM cần thiết của trình duyệt web
+C. Làm gián đoạn kết nối cáp quang biển giữa các quốc gia
+D. Khiến các giao thức mã hóa HTTPS ngừng hoạt động hoàn toàn
+#DA: A
+
+#TN
+Câu 16: Nguy cơ 'hộp đen' (black box) trong một số mô hình AI hiện đại có nghĩa là gì?
+A. Mã nguồn của mô hình luôn được mã hóa hoàn toàn bằng thuật toán đối xứng
+B. Khó giải thích rõ lý do cụ thể vì sao AI lại đưa ra quyết định hoặc dự đoán đó
+C. Hệ thống không thể tiếp nhận dữ liệu đầu vào dạng hình ảnh hoặc âm thanh
+D. Mô hình tự động khóa tài khoản quản trị viên khi gặp dữ liệu mới
+#DA: B
+#HDG: Các mạng nơ-ron sâu rất phức tạp nên việc truy vết nguyên nhân từng quyết định đôi khi khó khăn.
+
+#TN
+Câu 17: AI hỗ trợ công tác bảo vệ môi trường và dự báo thời tiết bằng cách nào?
+A. Phân tích dữ liệu vệ tinh và cảm biến để dự báo bão, cháy rừng, biến đổi khí hậu
+B. Điều khiển trực tiếp hướng di chuyển của các cơn bão ngoài biển
+C. Thay thế hoàn toàn các trạm quan trắc khí tượng và cảm biến vật lý
+D. Loại bỏ nhu cầu giảm phát thải khí nhà kính trong sản xuất
+#DA: A
+
+#TN
+Câu 18: Trong nhà thông minh (Smart Home), AI giúp tiết kiệm năng lượng bằng cách nào?
+A. Tự động học thói quen sinh hoạt để điều chỉnh đèn, điều hòa phù hợp
+B. Cố định thời gian bật/tắt thiết bị theo một lịch trình cứng không đổi
+C. Tắt toàn bộ cảm biến môi trường để giảm lưu lượng dữ liệu truyền tải
+D. Chỉ cho phép điều khiển thiết bị thông qua công tắc cơ học truyền thống
+#DA: A
+
+#TN
+Câu 19: Việc một hệ thống AI tuyển dụng loại bỏ hồ sơ ứng viên nữ do dữ liệu cũ thiên vị nam giới là ví dụ của vấn đề nào?
+A. Thiên lệch thuật toán (Algorithmic bias)
+B. Tấn công từ chối dịch vụ (DDoS)
+C. Lỗ hổng bảo mật hộp đen (Black box)
+D. Giả mạo danh tính bằng Deepfake
+#DA: A
+
+#TN
+Câu 20: Đối với học sinh, để thích nghi tốt với kỷ nguyên AI, điều nào quan trọng nhất?
+A. Rèn luyện tư duy phản biện, sáng tạo, đạo đức số và kỹ năng sử dụng AI hiệu quả
+B. Phụ thuộc hoàn toàn vào câu trả lời của AI để tiết kiệm thời gian kiểm chứng
+C. Tập trung học thuộc các quy tắc cú pháp thay vì hiểu bản chất vấn đề
+D. Hạn chế tối đa việc ứng dụng công nghệ số trong học tập và nghiên cứu
+#DA: A
+
+#TN
+Câu 21: Một kẻ xấu gọi video giả mạo khuôn mặt và giọng nói của người thân để yêu cầu chuyển tiền gấp. Em nên xử lý thế nào?
+A. Chuyển tiền ngay vì thấy đúng mặt người thân
+B. Cúp máy và xác minh lại qua kênh khác (gọi số điện thoại thường hoặc gặp trực tiếp)
+C. Gửi thêm mã OTP cho họ
+D. Đăng mật khẩu ngân hàng lên mạng nhờ kiểm tra
+#DA: B
+#HDG: Đây là thủ đoạn lừa đảo bằng Deepfake phổ biến; luôn cần xác minh độc lập trước khi chuyển tiền.
+
+#TN
+Câu 22: Bệnh viện sử dụng AI để gợi ý chẩn đoán ung thư sớm. Quy trình làm việc an toàn nhất là gì?
+A. Giao hoàn toàn việc kê đơn cho AI mà không cần bác sĩ
+B. AI phân tích hỗ trợ sàng lọc, bác sĩ chuyên khoa kiểm chứng và đưa ra kết luận cuối cùng
+C. Xóa bỏ hồ sơ bệnh án gốc sau khi AI đọc
+D. Chỉ dùng kết quả AI cho bệnh nhân trả phí cao
+#DA: B
+#HDG: Trong lĩnh vực rủi ro cao như y tế, con người (bác sĩ) phải luôn là người kiểm soát và chịu trách nhiệm cuối cùng.
+
+#TN
+Câu 23: Khi chia sẻ thông tin cá nhân với các chatbot AI công cộng, nguyên tắc nào cần tuân thủ?
+A. Gửi đầy đủ số CCCD, mật khẩu và thông tin tài khoản để AI hiểu rõ mình
+B. Không cung cấp thông tin nhạy cảm, bí mật cá nhân hoặc dữ liệu mật của tổ chức
+C. Chia sẻ toàn bộ ảnh riêng tư chưa từng công khai
+D. Dùng chung một mật khẩu cho mọi ứng dụng AI
+#DA: B
+
+#TN
+Câu 24: Một doanh nghiệp sản xuất muốn giảm lỗi sản phẩm trên dây chuyền đóng gói bằng AI. Giải pháp phù hợp là gì?
+A. Lắp đặt hệ thống camera tích hợp AI thị giác máy tính để tự động phát hiện và loại bỏ sản phẩm lỗi
+B. Sử dụng chatbot ngôn ngữ để tự động trả lời email phản hồi của khách hàng
+C. Áp dụng hệ thống gợi ý sản phẩm dựa trên lịch sử tìm kiếm trực tuyến
+D. Mã hóa toàn bộ dữ liệu sản xuất bằng giao thức bảo mật SSL/TLS
+#DA: A
+
+#TN
+Câu 25: Nếu một công cụ AI tạo ra một đoạn văn chứa số liệu thống kê không rõ nguồn gốc, người dùng nên làm gì?
+A. Trích dẫn ngay vào báo cáo khoa học
+B. Tìm kiếm và đối chiếu số liệu đó với các nguồn chính thống, đáng tin cậy
+C. Tự thêm tên một tổ chức nổi tiếng vào sau con số đó
+D. Không cần quan tâm vì AI không bao giờ sai
+#DA: B
+
+#DS
+Câu 1: Xét các ứng dụng của AI trong khoa học và đời sống:
+a) Trong y học, AI có thể hỗ trợ phát hiện sớm dấu hiệu bệnh qua hình ảnh y khoa.
+b) Trong giao thông, AI giúp tối ưu hóa luồng di chuyển và phát triển xe tự hành.
+c) AI không thể áp dụng vào lĩnh vực nông nghiệp vì nông nghiệp chỉ cần lao động thủ công.
+d) Hệ thống gợi ý nội dung trên mạng xã hội và thương mại điện tử đều sử dụng AI.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Nông nghiệp thông minh ứng dụng AI rất rộng rãi (phát hiện sâu bệnh, dự báo mùa vụ, tưới tiêu tự động).
+
+#DS
+Câu 2: Về những thách thức và rủi ro khi phát triển AI:
+a) Nguy cơ mất quyền riêng tư gia tăng nếu dữ liệu cá nhân không được bảo vệ tốt.
+b) Công nghệ Deepfake có thể bị lạm dụng để lừa đảo và lan truyền thông tin sai lệch.
+c) Dữ liệu huấn luyện thiên lệch hoàn toàn không ảnh hưởng đến tính công bằng của AI.
+d) Một số công việc có tính lặp lại cao có thể bị thay thế bởi tự động hóa và AI.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Dữ liệu thiên lệch sẽ khiến AI đưa ra các quyết định thiếu công bằng.
+
+#DS
+Câu 3: Trong một ca lừa đảo trực tuyến sử dụng công nghệ AI:
+a) Kẻ gian có thể dùng AI để giả mạo giọng nói của người quen trong vài giây.
+b) Khi nhận cuộc gọi video có dấu hiệu giật, biểu cảm cứng và yêu cầu chuyển tiền gấp, cần cảnh giác.
+c) Chỉ cần thấy đúng khuôn mặt người thân trên video thì chắc chắn 100% không phải lừa đảo.
+d) Nên xác minh qua cuộc gọi điện thoại thông thường hoặc hỏi thông tin riêng tư chỉ hai người biết.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Deepfake có thể giả mạo khuôn mặt và giọng nói theo thời gian thực nên không thể tin 100% chỉ qua hình ảnh video.
+
+#DS
+Câu 4: Về AI có trách nhiệm và đạo đức số:
+a) AI cần được thiết kế minh bạch, an toàn và phục vụ lợi ích con người.
+b) Người sử dụng AI có trách nhiệm kiểm chứng thông tin do AI tạo ra.
+c) Nếu AI gây thiệt hại, không cần bất kỳ cá nhân hay tổ chức nào chịu trách nhiệm.
+d) Bảo vệ bản quyền tác giả cũng là một vấn đề đạo đức khi dùng AI tạo sinh.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Luôn cần khung pháp lý và trách nhiệm rõ ràng của nhà phát triển, đơn vị vận hành và người sử dụng.
+
+#DS
+Câu 5: Các lĩnh vực có sự đóng góp nổi bật của AI hiện nay:
+a) Dự đoán cấu trúc protein (AlphaFold) thuộc lĩnh vực sinh học và y dược.
+b) Nhận diện giao dịch thẻ tín dụng bất thường thuộc lĩnh vực tài chính - ngân hàng.
+c) Hệ thống học tập thích ứng thuộc lĩnh vực giáo dục.
+d) Chatbot hỗ trợ khách hàng chỉ hoạt động được vào giờ hành chính.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Chatbot AI có thể hoạt động liên tục 24/7.
+
+#################################################################
+### CHỦ ĐỀ 3 - BÀI 6: GIAO TIẾP VÀ ỨNG XỬ TRONG KHÔNG GIAN MẠNG
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: Không gian mạng được hiểu là gì?
+A. Môi trường giao tiếp ảo được tạo ra bởi hệ thống mạng máy tính và Internet
+B. Tập hợp toàn bộ phần cứng vật lý của máy tính cá nhân và thiết bị ngoại vi
+C. Hệ điều hành quản lý tệp tin và bộ nhớ cục bộ trên một máy tính
+D. Mạng lưới truyền hình phát sóng tương tự (analog) một chiều
+#DA: A
+
+#TN
+Câu 2: Hành động nào sau đây thể hiện tính nhân văn trong không gian mạng?
+A. Sử dụng ngôn từ lịch sự, tôn trọng và đồng cảm với người khác
+B. Chế giễu ngoại hình của người khác trên bình luận
+C. Chia sẻ tin đồn chưa kiểm chứng để câu lượt thích
+D. Cố tình đăng thông tin cá nhân của bạn học khi chưa được phép
+#DA: A
+
+#TN
+Câu 3: Bắt nạt qua mạng (Cyberbullying) là hành vi nào sau đây?
+A. Liên tục gửi tin nhắn xúc phạm, đe dọa hoặc cô lập ai đó trên mạng
+B. Gửi lời chúc mừng sinh nhật bạn bè
+C. Chia sẻ tài liệu học tập miễn phí
+D. Tham gia nhóm ôn thi trực tuyến
+#DA: A
+
+#TN
+Câu 4: Khi thấy một bài viết có nội dung xấu, vi phạm pháp luật hoặc xúc phạm người khác trên mạng xã hội, em nên làm gì?
+A. Báo cáo (Report) với quản trị viên hoặc nền tảng
+B. Chia sẻ rộng rãi cho nhiều người cùng xem
+C. Vào bình luận chửi mắng lại tác giả
+D. Tải về rồi đăng lại lên trang cá nhân
+#DA: A
+
+#TN
+Câu 5: Ưu điểm nổi bật của giao tiếp trong không gian mạng là gì?
+A. Không bị giới hạn bởi khoảng cách địa lý và thời gian
+B. Luôn truyền tải đầy đủ cử chỉ, ánh mắt và ngữ điệu như gặp trực tiếp
+C. Tự động loại bỏ mọi nguy cơ hiểu lầm và tin giả trong quá trình trao đổi
+D. Đảm bảo quyền riêng tư tuyệt đối mà không cần cài đặt bảo mật
+#DA: A
+
+#TN
+Câu 6: Nhược điểm thường gặp của giao tiếp trực tuyến là gì?
+A. Thiếu các tín hiệu phi ngôn ngữ nên dễ gây hiểu lầm
+B. Không thể trao đổi thông tin giữa các múi giờ khác nhau
+C. Bắt buộc mọi người tham gia phải có mặt trực tuyến cùng một lúc
+D. Không hỗ trợ gửi kèm tệp hình ảnh hay tài liệu đa phương tiện
+#DA: A
+
+#TN
+Câu 7: Thuật ngữ 'Netiquette' dùng để chỉ điều gì?
+A. Quy tắc ứng xử lịch sự trên Internet
+B. Một loại virus máy tính
+C. Giao thức truyền tải tệp tin
+D. Tên một trình duyệt web
+#DA: A
+
+#TN
+Câu 8: Việc sao chép nguyên văn bài viết hoặc hình ảnh của người khác rồi đăng lại như của mình là vi phạm điều gì?
+A. Bản quyền / Quyền sở hữu trí tuệ
+B. Quy tắc đặt tên tệp
+C. Giới hạn dung lượng ổ cứng
+D. Tiêu chuẩn màn hình
+#DA: A
+
+#TN
+Câu 9: Hành vi nào sau đây là tôn trọng quyền riêng tư của người khác trên mạng?
+A. Hỏi ý kiến bạn trước khi đăng ảnh có mặt bạn lên mạng xã hội
+B. Tự ý đăng số điện thoại và địa chỉ nhà của bạn lên nhóm công khai
+C. Chụp lén tin nhắn riêng tư của người khác để phát tán
+D. Đăng nhập lén vào tài khoản của người khác
+#DA: A
+
+#TN
+Câu 10: Dấu hiệu nào giúp nhận biết một thông tin trên mạng có thể là tin giả (Fake news)?
+A. Tiêu đề giật gân, thiếu nguồn tin rõ ràng, lời lẽ kích động
+B. Đăng trên cổng thông tin chính thức của cơ quan nhà nước
+C. Có dẫn nguồn cụ thể từ báo chí chính thống
+D. Đã được nhiều chuyên gia kiểm chứng
+#DA: A
+
+#TN
+Câu 11: Khi soạn tin nhắn hoặc email, việc viết TOÀN BỘ BẰNG CHỮ IN HOA thường được hiểu là gì?
+A. Đang la hét, quát mắng hoặc thể hiện thái độ gay gắt
+B. Đang thì thầm nhẹ nhàng
+C. Lỗi mạng Internet
+D. Biểu hiện của sự kính trọng tuyệt đối
+#DA: A
+
+#TN
+Câu 12: Khi tham gia bình luận trên mạng xã hội, nguyên tắc quan trọng nhất cần nhớ là gì?
+A. Suy nghĩ kỹ trước khi đăng vì dấu vết số khó xóa bỏ hoàn toàn
+B. Muốn nói gì cũng được vì không ai biết mình là ai
+C. Chỉ cần ẩn danh là không phải chịu trách nhiệm pháp lý
+D. Luôn tranh cãi đến cùng để giành phần thắng
+#DA: A
+
+#TN
+Câu 13: Vì sao giao tiếp trên không gian mạng dễ khiến một số người trở nên thiếu kiềm chế hơn ngoài đời?
+A. Do cảm giác ẩn danh và không phải đối mặt trực tiếp với cảm xúc của người nghe
+B. Do mọi nền tảng mạng xã hội đều cấm sử dụng ngôn từ lịch sự
+C. Do giao tiếp trực tuyến không chịu bất kỳ quy định pháp luật nào
+D. Do tốc độ truyền dữ liệu mạng khiến tin nhắn luôn bị sai lệch nội dung
+#DA: A
+#HDG: Hiệu ứng ẩn danh và thiếu phản hồi trực tiếp làm giảm sự kiểm soát cảm xúc và đồng cảm.
+
+#TN
+Câu 14: Khi muốn sử dụng một bức ảnh tìm được trên Internet cho bài thuyết trình, hành động nào là phù hợp?
+A. Kiểm tra giấy phép sử dụng và ghi rõ nguồn/tác giả
+B. Cắt bỏ logo bản quyền của tác giả
+C. Nhận bức ảnh đó là do mình tự chụp
+D. Dùng mọi ảnh tìm được mà không cần quan tâm bản quyền
+#DA: A
+
+#TN
+Câu 15: Phát biểu nào sau đây đúng về Luật An ninh mạng khi ứng xử trực tuyến?
+A. Mọi hành vi vu khống, xúc phạm nhân phẩm, tung tin giả trên mạng đều có thể bị xử lý theo pháp luật
+B. Pháp luật chỉ áp dụng cho báo giấy, không áp dụng cho mạng xã hội
+C. Chỉ người nổi tiếng mới chịu trách nhiệm khi đăng tin sai sự thật
+D. Dùng tài khoản phụ thì được phép vi phạm pháp luật
+#DA: A
+
+#TN
+Câu 16: Vì sao cần thận trọng khi chia sẻ thông tin cá nhân (lịch trình, địa chỉ, thẻ học sinh) ở chế độ công khai?
+A. Kẻ xấu có thể lợi dụng để lừa đảo, mạo danh hoặc gây nguy hiểm ngoài đời thực
+B. Khiến bài viết không thể hiển thị trên trình duyệt web ở chế độ công khai
+C. Làm giảm tốc độ kết nối của mạng nội bộ trong gia đình
+D. Tự động vô hiệu hóa tính năng xác thực hai yếu tố của tài khoản
+#DA: A
+
+#TN
+Câu 17: Em hiểu thế nào về 'dấu vết số' (Digital footprint)?
+A. Toàn bộ thông tin, bình luận, bài đăng, lịch sử hoạt động của em để lại trên Internet
+B. Dữ liệu sinh trắc học dùng để mở khóa thiết bị di động cục bộ
+C. Mã số định danh phần cứng duy nhất của card mạng máy tính
+D. Thông tin cấu hình hệ điều hành lưu tạm trong bộ nhớ RAM
+#DA: A
+
+#TN
+Câu 18: Khi bạn mình vô tình nói lời thiếu tế nhị trong nhóm chat lớp, cách xử lý văn minh nhất là gì?
+A. Nhắn tin riêng góp ý nhẹ nhàng, tôn trọng để bạn rút kinh nghiệm
+B. Chụp màn hình đăng lên trang cá nhân để mọi người cùng chỉ trích
+C. Rủ cả lớp cô lập bạn đó
+D. Chửi mắng lại ngay trong nhóm chat
+#DA: A
+
+#TN
+Câu 19: Nếu thấy một người bạn đang buồn và đăng trạng thái tiêu cực trên mạng xã hội, cách ứng xử nhân văn là gì?
+A. Nhắn tin hỏi thăm riêng tư, lắng nghe và động viên bạn hoặc báo người tin cậy nếu cần
+B. Thả biểu tượng cười cợt vào bài đăng
+C. Bình luận chê bai bạn yếu đuối
+D. Chụp màn hình gửi cho các nhóm khác bàn tán
+#DA: A
+
+#TN
+Câu 20: Tính năng nào trên mạng xã hội giúp em kiểm soát ai có thể xem bài đăng cá nhân của mình?
+A. Cài đặt quyền riêng tư (Privacy settings)
+B. Lịch sử duyệt web (Browsing history)
+C. Bộ nhớ đệm trình duyệt (Browser cache)
+D. Tự động phát đa phương tiện (Autoplay)
+#DA: A
+
+#TN
+Câu 21: Một tin nhắn lan truyền thông báo 'nghỉ học khẩn cấp do thiên tai' nhưng không có văn bản hay link từ nhà trường/chính quyền. Em nên làm gì?
+A. Đăng ngay lên mạng để báo cho mọi người
+B. Kiểm chứng thông tin từ giáo viên chủ nhiệm hoặc cổng thông tin chính thức của nhà trường
+C. Gửi tin nhắn hàng loạt cho toàn trường
+D. Tự ý nghỉ học không hỏi ai
+#DA: B
+#HDG: Không chia sẻ thông tin chưa được kiểm chứng; luôn đối chiếu nguồn chính thống.
+
+#TN
+Câu 22: Em phát hiện ai đó tạo tài khoản giả mạo tên và ảnh của em để đi vay tiền bạn bè. Bước xử lý nào là hợp lý nhất?
+A. Giữ im lặng không nói với ai
+B. Thông báo ngay cho bạn bè/người thân biết để cảnh giác, báo cáo tài khoản giả và nhờ người lớn/cơ quan chức năng hỗ trợ
+C. Tạo một tài khoản giả khác để trả đũa
+D. Gửi mật khẩu tài khoản thật cho kẻ đó
+#DA: B
+
+#TN
+Câu 23: Khi tranh luận về một chủ đề học tập trong diễn đàn trực tuyến mà có ý kiến trái chiều với mình, em nên làm gì?
+A. Dùng lý lẽ khách quan, dẫn chứng rõ ràng và tôn trọng quan điểm khác biệt
+B. Tấn công cá nhân người có ý kiến khác mình
+C. Rời khỏi nhóm ngay sau khi chửi một câu
+D. Dùng nhiều tài khoản phụ để bình luận ủng hộ bản thân
+#DA: A
+
+#TN
+Câu 24: Trong buổi học trực tuyến, hành động nào thể hiện tác phong văn minh?
+A. Tắt micro khi không phát biểu, giữ trật tự và lắng nghe người đang nói
+B. Liên tục vẽ bậy lên màn hình chia sẻ của giáo viên
+C. Bật nhạc lớn trong lúc giáo viên giảng bài
+D. Gửi liên tục tin nhắn rác vào khung chat
+#DA: A
+
+#TN
+Câu 25: Khi nhận được đường link lạ kèm lời hứa 'nhấn vào để nhận quà miễn phí', em nên xử lý ra sao?
+A. Nhấn vào ngay và nhập mật khẩu để nhận quà
+B. Không nhấn vào link lạ, xóa tin nhắn hoặc báo cáo lừa đảo
+C. Gửi cho bạn bè để cùng thử
+D. Đăng nhập thử bằng tài khoản của người thân
+#DA: B
+
+#DS
+Câu 1: Xét các nhận định về giao tiếp trong không gian mạng:
+a) Giao tiếp trực tuyến giúp xóa bỏ rào cản khoảng cách địa lý và kết nối nhanh chóng.
+b) Giao tiếp trực tuyến luôn đầy đủ các yếu tố phi ngôn ngữ như ánh mắt, cử chỉ như gặp mặt trực tiếp.
+c) Do tính chất lan truyền nhanh, một thông tin đăng sai sự thật trên mạng có thể gây hậu quả lớn.
+d) Mọi người có thể dùng ngôn từ thiếu văn hóa miễn là sử dụng tài khoản ẩn danh.
+#DA: a-Đ, b-S, c-Đ, d-S
+#HDG: Không gian mạng thiếu tín hiệu phi ngôn ngữ và vẫn chịu sự điều chỉnh của đạo đức, pháp luật kể cả khi ẩn danh.
+
+#DS
+Câu 2: Khi bị bắt nạt hoặc quấy rối trên mạng xã hội:
+a) Nên giữ lại bằng chứng (ảnh chụp màn hình tin nhắn, đường link vi phạm).
+b) Có thể chặn (block) tài khoản quấy rối và báo cáo (report) cho nền tảng.
+c) Nên chia sẻ sự việc với cha mẹ, thầy cô hoặc người lớn đáng tin cậy để được hỗ trợ.
+d) Cách tốt nhất là đăng tải lời chửi rủa và kêu gọi bạn bè tấn công lại người đó.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Trả đũa chỉ làm mâu thuẫn leo thang và có thể khiến chính bản thân vi phạm quy tắc ứng xử hoặc pháp luật.
+
+#DS
+Câu 3: Về ứng xử có văn hóa và tôn trọng pháp luật số:
+a) Trích dẫn nguồn khi sử dụng hình ảnh, bài viết của người khác là tôn trọng bản quyền.
+b) Đăng tải ảnh riêng tư của người khác khi chưa xin phép có thể xâm phạm quyền riêng tư.
+c) Kiểm chứng nguồn tin trước khi chia sẻ giúp ngăn chặn tin giả.
+d) Viết bình luận hoàn toàn bằng CHỮ IN HOA thường thể hiện sự nhẹ nhàng, lịch sự.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Chữ in hoa toàn bộ trên mạng thường bị hiểu là đang la hét hoặc tức giận.
+
+#DS
+Câu 4: Trong các tình huống học tập trực tuyến sau:
+a) Ghi đúng họ tên theo quy định lớp giúp giáo viên dễ quản lý và điểm danh.
+b) Tôn trọng lượt phát biểu và tắt micro khi người khác đang nói là phép lịch sự tối thiểu.
+c) Có thể thoải mái phát tán đường link lớp học lên nhóm công khai để người lạ vào chơi.
+d) Nên đặt câu hỏi rõ ràng, ngắn gọn và lịch sự khi nhờ thầy cô giải đáp.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Phát tán link lớp học công khai dễ gây mất an toàn và làm gián đoạn buổi học.
+
+#DS
+Câu 5: Về dấu vết số (Digital footprint):
+a) Bình luận, ảnh, video em đăng tải đều góp phần tạo nên dấu vết số của em.
+b) Dấu vết số có thể ảnh hưởng đến uy tín cá nhân trong tương lai.
+c) Chỉ cần bấm xóa bài viết là chắc chắn không ai còn lưu được ảnh chụp màn hình bài đó.
+d) Suy nghĩ kỹ trước khi đăng giúp xây dựng hình ảnh cá nhân tích cực trên mạng.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Nội dung đã từng công khai có thể đã bị người khác lưu lại hoặc lập chỉ mục trước khi bị xóa.
+
+#################################################################
+### CHỦ ĐỀ 4 - BÀI 7: HTML VÀ CẤU TRÚC TRANG WEB
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: HTML là viết tắt của cụm từ tiếng Anh nào?
+A. HyperText Markup Language
+B. HighText Machine Language
+C. HyperLink Management Logic
+D. Home Tool Markup Language
+#DA: A
+
+#TN
+Câu 2: Phần mở rộng chuẩn của một tệp tin HTML là gì?
+A. .docx
+B. .html hoặc .htm
+C. .xlsx
+D. .mp3
+#DA: B
+
+#TN
+Câu 3: Dòng khai báo đầu tiên trong một tệp HTML5 chuẩn là gì?
+A. <!DOCTYPE html>
+B. <html5>
+C. <head>
+D. <start>
+#DA: A
+
+#TN
+Câu 4: Trong cấu trúc tệp HTML, phần tử nào bao bọc toàn bộ nội dung tài liệu HTML?
+A. <body>
+B. <head>
+C. <html>
+D. <title>
+#DA: C
+
+#TN
+Câu 5: Cặp thẻ nào chứa thông tin khai báo chung về trang web (tiêu đề tab, bảng mã ký tự, liên kết CSS)?
+A. <body>...</body>
+B. <head>...</head>
+C. <footer>...</footer>
+D. <p>...</p>
+#DA: B
+
+#TN
+Câu 6: Cặp thẻ nào chứa toàn bộ nội dung chính sẽ hiển thị trực tiếp trong vùng làm việc của trình duyệt?
+A. <head>...</head>
+B. <title>...</title>
+C. <body>...</body>
+D. <meta>...</meta>
+#DA: C
+
+#TN
+Câu 7: Thẻ nào dùng để đặt tiêu đề trang web hiển thị trên thanh tiêu đề/thẻ (tab) của trình duyệt?
+A. <h1>
+B. <title>
+C. <header>
+D. <caption>
+#DA: B
+
+#TN
+Câu 8: Khai báo bảng mã ký tự UTF-8 để hiển thị đúng tiếng Việt được đặt trong thẻ nào?
+A. <meta charset="UTF-8">
+B. <title charset="UTF-8">
+C. <body lang="UTF-8">
+D. <html utf8>
+#DA: A
+
+#TN
+Câu 9: Trong HTML, thẻ nào sau đây là thẻ trống (không có thẻ đóng)?
+A. <p>
+B. <div>
+C. <br>
+D. <h1>
+#DA: C
+
+#TN
+Câu 10: Thẻ HTML dùng để tạo chú thích (ghi chú) không hiển thị trên trình duyệt là gì?
+A. // chú thích
+B. <!-- chú thích -->
+C. /* chú thích */
+D. # chú thích
+#DA: B
+
+#TN
+Câu 11: HTML có phân biệt chữ hoa và chữ thường đối với tên thẻ không?
+A. Không phân biệt, nhưng khuyến nghị viết chữ thường
+B. Bắt buộc viết toàn bộ chữ in hoa
+C. Chỉ viết hoa chữ cái đầu
+D. Tùy thuộc vào hệ điều hành Windows hay Mac
+#DA: A
+
+#TN
+Câu 12: Để xem mã nguồn HTML của một trang web trên trình duyệt phổ biến, người ta thường dùng công cụ nào?
+A. Xem nguồn trang (View Page Source) hoặc phím tắt Ctrl+U / F12
+B. Trình quản lý tác vụ hệ thống (Task Manager)
+C. Trình quản lý tệp tin (File Explorer)
+D. Tiện ích cấu hình tường lửa (Firewall Settings)
+#DA: A
+
+#TN
+Câu 13: Thẻ HTML được viết đúng cú pháp cặp thẻ mở - đóng là gì?
+A. <p>Nội dung<p>
+B. <p>Nội dung</p>
+C. <p>Nội dung<\p>
+D. (p)Nội dung(/p)
+#DA: B
+#HDG: Thẻ đóng bắt buộc phải có dấu gạch chéo xuôi (/) trước tên thẻ.
+
+#TN
+Câu 14: Thuộc tính (attribute) của phần tử HTML luôn được đặt ở đâu?
+A. Bên trong thẻ đóng
+B. Bên trong thẻ mở
+C. Bên ngoài thẻ HTML
+D. Cuối tệp văn bản
+#DA: B
+#HDG: Ví dụ: <html lang="vi"> hoặc <img src="anh.jpg">.
+
+#TN
+Câu 15: Phát biểu nào sau đây đúng về vai trò của HTML?
+A. HTML là ngôn ngữ lập trình hướng đối tượng
+B. HTML là ngôn ngữ đánh dấu dùng để tạo cấu trúc và nội dung cho trang web
+C. HTML là hệ quản trị cơ sở dữ liệu
+D. HTML dùng để thiết kế hệ điều hành
+#DA: B
+#HDG: HTML mô tả cấu trúc ngữ nghĩa của trang web (tiêu đề, đoạn văn, bảng, liên kết...), không phải ngôn ngữ lập trình tính toán.
+
+#TN
+Câu 16: Đoạn mã nào sau đây lồng thẻ đúng chuẩn?
+A. <p><strong>Chào bạn</p></strong>
+B. <p><strong>Chào bạn</strong></p>
+C. <strong><p>Chào bạn</strong></p>
+D. <p><strong>Chào bạn<p></strong>
+#DA: B
+#HDG: Các thẻ lồng nhau phải đóng theo thứ tự ngược lại (thẻ mở sau đóng trước).
+
+#TN
+Câu 17: Mục đích của thuộc tính lang="vi" trong thẻ <html lang="vi"> là gì?
+A. Khai báo ngôn ngữ chính của trang web là tiếng Việt
+B. Tự động dịch toàn bộ trang web sang tiếng Anh
+C. Đặt màu nền cho trang web
+D. Chèn nhạc nền tiếng Việt
+#DA: A
+
+#TN
+Câu 18: Trong các phần mềm sau, phần mềm nào dùng để soạn thảo mã HTML thuận tiện?
+A. Visual Studio Code, Sublime Text, Notepad++
+B. Adobe Photoshop, Illustrator, Lightroom
+C. Microsoft Excel, Google Sheets, Access
+D. Wireshark, Cisco Packet Tracer
+#DA: A
+
+#TN
+Câu 19: Vì sao nên đặt tên tệp HTML trang chủ là index.html?
+A. Vì máy chủ web thường mặc định tìm và mở tệp index.html đầu tiên trong thư mục
+B. Vì trình duyệt web chỉ phân tích được mã HTML5 khi tệp có tên là index.html
+C. Vì các tệp có tên khác không hỗ trợ khai báo bảng mã ký tự UTF-8
+D. Vì chỉ tệp index.html mới có thể liên kết tới tệp CSS ngoài
+#DA: A
+
+#TN
+Câu 20: Nếu quên khai báo <meta charset="UTF-8">, điều gì có thể xảy ra với trang web tiếng Việt?
+A. Các ký tự tiếng Việt có dấu có thể bị lỗi hiển thị (lỗi phông/ký tự lạ)
+B. Toàn bộ các siêu liên kết <a> trên trang web sẽ bị vô hiệu hóa
+C. Trình duyệt không thể tải các tệp định kiểu CSS gắn ngoài
+D. Cấu trúc các thẻ tiêu đề <h1>–<h6> sẽ bị đảo ngược thứ tự cỡ chữ
+#DA: A
+
+#TN
+Câu 21: Cho đoạn mã: <!DOCTYPE html><html><head><title>Tin 12</title></head><body>Xin chào</body></html>. Chữ "Tin 12" xuất hiện ở đâu?
+A. Trên thanh tiêu đề / tab của trình duyệt
+B. Ở giữa vùng nội dung chính của trang web
+C. Ở cuối trang web
+D. Không xuất hiện ở bất kỳ đâu
+#DA: A
+#HDG: <title> chỉ hiển thị trên tab trình duyệt, còn nội dung trang nằm trong <body>.
+
+#TN
+Câu 22: Bạn Minh viết mã HTML xong và lưu dưới dạng bai1.html.txt. Khi mở bằng trình duyệt, chuyện gì xảy ra?
+A. Trình duyệt hiển thị nguyên văn cả các thẻ HTML như một tệp văn bản thường
+B. Trình duyệt tự động đổi đuôi tệp thành .html
+C. Trình duyệt thực thi bình thường như trang web
+D. Tệp bị xóa tự động
+#DA: A
+#HDG: Do phần mở rộng là .txt nên trình duyệt coi đây là tệp văn bản thuần, không phân tích cú pháp HTML.
+
+#TN
+Câu 23: Trong HTML, để tạo một đường kẻ ngang phân tách hai phần nội dung, ta dùng thẻ trống nào?
+A. <br>
+B. <hr>
+C. <line>
+D. <tr>
+#DA: B
+#HDG: <hr> (horizontal rule) tạo đường kẻ ngang; <br> tạo ngắt dòng.
+
+#TN
+Câu 24: Quan sát đoạn mã: <p>Dòng 1
+Dòng 2</p> (trong mã nguồn gõ phím Enter giữa Dòng 1 và Dòng 2, không có <br>). Trình duyệt hiển thị thế nào?
+A. Dòng 1 Dòng 2 trên cùng một dòng
+B. Dòng 1 và Dòng 2 nằm trên 2 đoạn riêng biệt
+C. Bị báo lỗi cú pháp
+D. Mất chữ Dòng 2
+#DA: A
+#HDG: HTML bỏ qua các dấu xuống dòng/khoảng trắng thừa trong mã nguồn; muốn xuống dòng phải dùng <br> hoặc tách thẻ <p>.
+
+#TN
+Câu 25: Muốn vô hiệu hóa tạm thời một đoạn mã HTML để kiểm thử mà không muốn xóa đi, ta nên làm gì?
+A. Bao quanh đoạn đó bằng cặp <!-- và -->
+B. Đặt trong thẻ <title>
+C. Viết hoa toàn bộ thẻ đó
+D. Xóa thẻ <body>
+#DA: A
+
+#DS
+Câu 1: Xét cấu trúc cơ bản của một trang web HTML5:
+a) Dòng <!DOCTYPE html> giúp trình duyệt nhận biết tài liệu theo chuẩn HTML5.
+b) Phần tử <html> chứa hai phần tử con chính là <head> và <body>.
+c) Mọi nội dung nằm trong thẻ <title> đều được in đậm lớn ở đầu phần <body>.
+d) Các thẻ chú thích <!-- ... --> không được trình duyệt hiển thị ra màn hình người xem.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: <title> hiển thị trên thanh tiêu đề/tab trình duyệt, không nằm trong vùng hiển thị nội dung <body>.
+
+#DS
+Câu 2: Về phần tử và thuộc tính HTML:
+a) Hầu hết phần tử HTML gồm thẻ mở, nội dung và thẻ đóng.
+b) Một số phần tử là thẻ trống (như <br>, <hr>, <img>) không cần thẻ đóng.
+c) Thuộc tính của phần tử HTML thường được viết trong thẻ đóng.
+d) Giá trị thuộc tính thường được đặt trong cặp dấu nháy kép "...".
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Thuộc tính luôn phải đặt trong thẻ mở (hoặc thẻ trống).
+
+#DS
+Câu 3: Cho đoạn mã: <head><meta charset="UTF-8"><title>Trang chủ</title></head><body><h1>Xin chào</h1><p>Học HTML</p></body>
+a) Đoạn mã khai báo đúng bảng mã hỗ trợ tiếng Việt có dấu.
+b) Chữ "Trang chủ" hiển thị trên tab trình duyệt.
+c) Chữ "Xin chào" hiển thị trong vùng nội dung chính với cỡ chữ tiêu đề lớn.
+d) Đoạn mã bị lỗi vì thẻ <p> không được phép nằm bên trong thẻ <body>.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Các thẻ hiển thị nội dung như <h1>, <p> bắt buộc phải nằm trong <body>.
+
+#DS
+Câu 4: Về soạn thảo và lưu tệp HTML:
+a) Tệp HTML có thể soạn thảo bằng các trình soạn thảo văn bản thuần như Notepad hoặc VS Code.
+b) Tệp HTML nên được lưu với phần mở rộng .html hoặc .htm.
+c) Bắt buộc phải có kết nối Internet mới mở xem được tệp HTML lưu trên máy tính cá nhân.
+d) Có thể dùng trình duyệt web (Chrome, Edge, Firefox) để mở và xem kết quả tệp HTML.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Tệp HTML tĩnh lưu cục bộ hoàn toàn có thể mở trực tiếp trên trình duyệt mà không cần Internet.
+
+#DS
+Câu 5: Về cách viết mã HTML chuẩn:
+a) Nên thụt lề các thẻ con để mã nguồn dễ đọc và dễ sửa lỗi.
+b) Khi lồng các thẻ, thẻ mở trước thì phải đóng trước.
+c) Tên thẻ HTML nên viết thống nhất bằng chữ thường.
+d) Thẻ <html> là thẻ gốc của trang web.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: Thẻ mở sau phải đóng trước (theo thứ tự lồng nhau đúng cấu trúc cây).
+
+#################################################################
+### CHỦ ĐỀ 4 - BÀI 8: ĐỊNH DẠNG VĂN BẢN
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: HTML có bao nhiêu cấp độ thẻ tiêu đề (heading)?
+A. 3 cấp (h1 - h3)
+B. 5 cấp (h1 - h5)
+C. 6 cấp (h1 - h6)
+D. 10 cấp (h1 - h10)
+#DA: C
+
+#TN
+Câu 2: Thẻ tiêu đề nào thường có cỡ chữ mặc định lớn nhất và mức độ quan trọng cao nhất?
+A. <h1>
+B. <h3>
+C. <h6>
+D. <p>
+#DA: A
+
+#TN
+Câu 3: Thẻ HTML nào dùng để tạo một đoạn văn bản?
+A. <div>
+B. <p>
+C. <span>
+D. <br>
+#DA: B
+
+#TN
+Câu 4: Thẻ nào dùng để in đậm văn bản đồng thời nhấn mạnh về mặt ngữ nghĩa quan trọng?
+A. <i>
+B. <strong>
+C. <u>
+D. <em>
+#DA: B
+
+#TN
+Câu 5: Thẻ nào dùng để in nghiêng văn bản đồng thời nhấn mạnh ngữ nghĩa?
+A. <em>
+B. <b>
+C. <mark>
+D. <small>
+#DA: A
+
+#TN
+Câu 6: Thẻ HTML nào dùng để tạo chỉ số dưới (như số 2 trong H₂O)?
+A. <sup>
+B. <sub>
+C. <small>
+D. <u>
+#DA: B
+
+#TN
+Câu 7: Thẻ HTML nào dùng để tạo chỉ số trên (như số 2 trong x²)?
+A. <sub>
+B. <sup>
+C. <b>
+D. <del>
+#DA: B
+
+#TN
+Câu 8: Thẻ nào dùng để tô sáng nền (highlight) một đoạn văn bản ngắn?
+A. <mark>
+B. <hr>
+C. <br>
+D. <em>
+#DA: A
+
+#TN
+Câu 9: Thẻ HTML nào dùng để ngắt dòng ngay trong một đoạn văn mà không tạo đoạn mới?
+A. <p>
+B. <br>
+C. <hr>
+D. <div>
+#DA: B
+
+#TN
+Câu 10: Thẻ <b> và <i> mặc định hiển thị lần lượt là gì?
+A. In nghiêng và in đậm
+B. In đậm và in nghiêng
+C. Gạch chân và gạch ngang
+D. Chỉ số trên và chỉ số dưới
+#DA: B
+
+#TN
+Câu 11: Thẻ nào dùng để gạch chân dưới văn bản?
+A. <u>
+B. <del>
+C. <sub>
+D. <i>
+#DA: A
+
+#TN
+Câu 12: Thẻ nào dùng để biểu diễn văn bản đã bị xóa (thường hiển thị đường gạch ngang giữa chữ)?
+A. <del>
+B. <u>
+C. <mark>
+D. <sup>
+#DA: A
+
+#TN
+Câu 13: Thẻ <div> và thẻ <span> khác nhau cơ bản ở điểm nào?
+A. <div> là phần tử khối (bắt đầu dòng mới); <span> là phần tử nội tuyến (nằm cùng dòng)
+B. <div> chỉ chứa ảnh; <span> chỉ chứa số
+C. <span> luôn in đậm; <div> luôn in nghiêng
+D. Hai thẻ hoàn toàn giống hệt nhau về cách hiển thị mặc định
+#DA: A
+#HDG: <div> (block-level) chiếm cả chiều ngang dòng; <span> (inline) chỉ chiếm đúng phần nội dung nó bọc.
+
+#TN
+Câu 14: Cặp thẻ nào được dùng khi muốn hiển thị nguyên vẹn cả dấu cách và dấu xuống dòng đã gõ trong mã nguồn (thường dùng cho thơ hoặc mã code)?
+A. <pre>
+B. <p>
+C. <h1>
+D. <b>
+#DA: A
+#HDG: <pre> (preformatted text) giữ nguyên định dạng khoảng trắng và ngắt dòng.
+
+#TN
+Câu 15: Điểm khác biệt về ngữ nghĩa giữa <strong> và <b> là gì?
+A. Cả hai thường hiển thị in đậm, nhưng <strong> nhấn mạnh tầm quan trọng về mặt ngữ nghĩa
+B. <strong> in nghiêng còn <b> in đậm
+C. <b> chỉ dùng trong thẻ <head>
+D. <strong> không thể dùng với tiếng Việt
+#DA: A
+
+#TN
+Câu 16: Nên sử dụng các thẻ tiêu đề <h1> đến <h6> theo nguyên tắc nào để tốt cho cấu trúc trang web?
+A. Theo đúng thứ bậc nội dung (h1 lớn nhất -> h2 -> h3...), không dùng chỉ để chỉnh chữ to nhỏ tùy tiện
+B. Dùng <h6> cho tiêu đề chính và <h1> cho chú thích chân trang
+C. Đặt toàn bộ bài viết trong thẻ <h1>
+D. Chỉ được dùng duy nhất thẻ <h3>
+#DA: A
+
+#TN
+Câu 17: Trong HTML, mặc định trình duyệt xử lý nhiều dấu cách (space) liên tiếp giữa hai từ trong thẻ <p> như thế nào?
+A. Giữ nguyên toàn bộ 10 dấu cách
+B. Gộp lại hiển thị thành duy nhất 1 dấu cách
+C. Tự động xóa cả 2 từ đó
+D. Biến dấu cách thành dấu gạch dưới
+#DA: B
+
+#TN
+Câu 18: Để viết ký hiệu nhỏ gọn hơn bình thường (như ghi chú bản quyền chân trang), ta dùng thẻ nào?
+A. <small>
+B. <h1>
+C. <strong>
+D. <mark>
+#DA: A
+
+#TN
+Câu 19: Thuộc tính style="color: red;" gắn vào thẻ <p style="color: red;">Văn bản</p> có tác dụng gì?
+A. Đổi màu chữ của đoạn văn thành màu đỏ
+B. Đổi màu nền toàn trang thành màu đỏ
+C. Xóa đoạn văn
+D. Đổi cỡ chữ thành đỏ
+#DA: A
+
+#TN
+Câu 20: Trong CSS nội tuyến qua thuộc tính style, để căn giữa văn bản trong thẻ <h1 style="...">, ta viết gì?
+A. text-align: center;
+B. font-size: center;
+C. color: center;
+D. align-text: middle;
+#DA: A
+
+#TN
+Câu 21: Đoạn mã HTML nào hiển thị đúng phương trình toán học: a² + b² = c²?
+A. a<sub>2</sub> + b<sub>2</sub> = c<sub>2</sub>
+B. a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>
+C. a<small>2</small> + b<small>2</small> = c<small>2</small>
+D. a<up>2</up> + b<up>2</up> = c<up>2</up>
+#DA: B
+#HDG: Chỉ số trên (lũy thừa) dùng thẻ <sup>.
+
+#TN
+Câu 22: Đoạn mã HTML nào hiển thị đúng công thức hóa học của axit sunfuric: H₂SO₄?
+A. H<sub>2</sub>SO<sub>4</sub>
+B. H<sup>2</sup>SO<sup>4</sup>
+C. H<down>2</down>SO<down>4</down>
+D. H<em>2</em>SO<em>4</em>
+#DA: A
+#HDG: Chỉ số dưới trong công thức hóa học dùng thẻ <sub>.
+
+#TN
+Câu 23: Một cửa hàng muốn hiển thị giá cũ bị gạch ngang và giá mới in đậm: Giá cũ 500.000đ -> 399.000đ. Cách viết đúng là gì?
+A. <del>500.000đ</del> <strong>399.000đ</strong>
+B. <u>500.000đ</u> <em>399.000đ</em>
+C. <sub>500.000đ</sub> <sup>399.000đ</sup>
+D. <mark>500.000đ</mark> <small>399.000đ</small>
+#DA: A
+
+#TN
+Câu 24: Để đổi màu chữ thành xanh dương và cỡ chữ 20px trực tiếp trên một thẻ <p>, cú pháp đúng là gì?
+A. <p style="color: blue; font-size: 20px;">Nội dung</p>
+B. <p color="blue" size="20px">Nội dung</p>
+C. <p style="text-color: blue, size: 20px">Nội dung</p>
+D. <p font="blue; 20px">Nội dung</p>
+#DA: A
+#HDG: Trong thuộc tính style, các khai báo CSS phân cách nhau bằng dấu chấm phẩy (;).
+
+#TN
+Câu 25: Cần làm nổi bật duy nhất 1 từ "quan trọng" nằm giữa một câu văn bằng màu đỏ mà không làm xuống dòng. Ta nên bọc từ đó bằng thẻ nào?
+A. <span style="color: red;">quan trọng</span>
+B. <div style="color: red;">quan trọng</div>
+C. <h1 style="color: red;">quan trọng</h1>
+D. <p style="color: red;">quan trọng</p>
+#DA: A
+#HDG: <span> là thẻ nội tuyến (inline), không làm ngắt dòng văn bản.
+
+#DS
+Câu 1: Xét các thẻ tiêu đề và đoạn văn trong HTML:
+a) HTML cung cấp 6 cấp thẻ tiêu đề từ <h1> đến <h6>.
+b) Thẻ <h6> mặc định có cỡ chữ lớn hơn thẻ <h1>.
+c) Thẻ <p> mặc định tạo ra khoảng cách lề nhỏ trước và sau đoạn văn.
+d) Thẻ <br> và thẻ <hr> đều là các thẻ trống không có thẻ đóng.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: Thứ tự cỡ chữ mặc định giảm dần từ <h1> (lớn nhất) đến <h6> (nhỏ nhất).
+
+#DS
+Câu 2: Cho đoạn mã: <p>Công thức nước: H<sub>2</sub>O, diện tích: x<sup>2</sup>.</p>
+a) Chữ số 2 sau chữ H được hiển thị ở vị trí chỉ số dưới.
+b) Chữ số 2 sau chữ x được hiển thị ở vị trí chỉ số trên.
+c) Cả hai thẻ <sub> và <sup> đều là thẻ trống.
+d) Nội dung này hiển thị trên cùng một đoạn văn.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: <sub> và <sup> là thẻ cặp (có thẻ đóng </sub>, </sup>).
+
+#DS
+Câu 3: So sánh thẻ khối (block) và thẻ nội tuyến (inline):
+a) <div>, <p>, <h1> là các phần tử khối, mặc định bắt đầu ở một dòng mới.
+b) <span>, <strong>, <em> là các phần tử nội tuyến, nằm trên cùng dòng với văn bản xung quanh.
+c) Khi dùng <div> bao quanh một từ giữa câu, từ đó sẽ tự động tách xuống dòng riêng.
+d) <span> mặc định luôn in đậm toàn bộ chữ bên trong.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: <span> không tự tạo kiểu định dạng mặc định nào ngoài việc nhóm nội tuyến.
+
+#DS
+Câu 4: Về thuộc tính định dạng văn bản qua style (inline CSS):
+a) Thuộc tính style có thể dùng trực tiếp trên thẻ <p>, <h1>, <span>.
+b) Thuộc tính color dùng để đổi màu chữ.
+c) Thuộc tính background-color dùng để đổi màu nền.
+d) Nhiều thuộc tính CSS bên trong style="..." được phân cách nhau bằng dấu phẩy (,).
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Các khai báo CSS được phân cách nhau bằng dấu chấm phẩy (;).
+
+#DS
+Câu 5: Về các thẻ định dạng văn bản phổ biến:
+a) <strong> và <b> đều thường hiển thị chữ đậm.
+b) <em> và <i> đều thường hiển thị chữ nghiêng.
+c) <mark> dùng để đánh dấu tô sáng nền văn bản.
+d) <del> dùng để gạch chân dưới văn bản.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: <del> gạch ngang giữa chữ (bị xóa); gạch chân dưới là <u>.
+
+#################################################################
+### CHỦ ĐỀ 4 - BÀI 9: TẠO DANH SÁCH, BẢNG
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: Cặp thẻ nào dùng để tạo danh sách không có thứ tự (dấu chấm tròn/vuông)?
+A. <ol>...</ol>
+B. <ul>...</ul>
+C. <dl>...</dl>
+D. <table>...</table>
+#DA: B
+
+#TN
+Câu 2: Cặp thẻ nào dùng để tạo danh sách có thứ tự (1, 2, 3... hoặc a, b, c...)?
+A. <ul>...</ul>
+B. <ol>...</ol>
+C. <li>...</li>
+D. <td>...</td>
+#DA: B
+
+#TN
+Câu 3: Mỗi mục trong danh sách <ul> hoặc <ol> được đặt trong cặp thẻ nào?
+A. <tr>
+B. <li>
+C. <th>
+D. <dt>
+#DA: B
+
+#TN
+Câu 4: Cặp thẻ nào dùng để tạo danh sách mô tả (gồm thuật ngữ và định nghĩa)?
+A. <dl>...</dl>
+B. <ul>...</ul>
+C. <ol>...</ol>
+D. <list>...</list>
+#DA: A
+
+#TN
+Câu 5: Trong danh sách mô tả <dl>, cặp thẻ nào chứa thuật ngữ cần định nghĩa và cặp thẻ nào chứa nội dung mô tả?
+A. <dt> và <dd>
+B. <th> và <td>
+C. <li> và <p>
+D. <ol> và <ul>
+#DA: A
+
+#TN
+Câu 6: Cặp thẻ nào dùng để tạo một bảng trong HTML?
+A. <table>...</table>
+B. <tab>...</tab>
+C. <grid>...</grid>
+D. <tr>...</tr>
+#DA: A
+
+#TN
+Câu 7: Trong cấu trúc bảng HTML, cặp thẻ nào dùng để khai báo một hàng?
+A. <td>
+B. <tr>
+C. <th>
+D. <caption>
+#DA: B
+
+#TN
+Câu 8: Trong HTML, cặp thẻ <td> dùng để làm gì?
+A. Tạo ô dữ liệu trong một hàng của bảng
+B. Tạo tiêu đề toàn bộ trang web
+C. Tạo danh sách không có thứ tự
+D. Chèn đường kẻ ngang
+#DA: A
+
+#TN
+Câu 9: Thẻ ô tiêu đề <th> trong bảng mặc định được trình duyệt hiển thị như thế nào?
+A. Chữ in đậm và căn giữa ô
+B. Chữ in nghiêng và căn phải
+C. Chữ gạch chân và căn trái
+D. Chữ nhỏ và ẩn đi
+#DA: A
+
+#TN
+Câu 10: Thẻ nào dùng để đặt tiêu đề cho một bảng HTML?
+A. <title>
+B. <caption>
+C. <head>
+D. <label>
+#DA: B
+
+#TN
+Câu 11: Thuộc tính nào trên thẻ <td> hoặc <th> dùng để gộp nhiều ô theo chiều NGANG (cùng một hàng)?
+A. rowspan
+B. colspan
+C. merge
+D. spanrow
+#DA: B
+
+#TN
+Câu 12: Thuộc tính nào trên thẻ <td> hoặc <th> dùng để gộp nhiều ô theo chiều DỌC (trên nhiều hàng)?
+A. colspan
+B. rowspan
+C. valign
+D. border
+#DA: B
+
+#TN
+Câu 13: Trong thẻ <ol type="A" start="3">, mục đầu tiên của danh sách sẽ được đánh ký hiệu là gì?
+A. 3
+B. C
+C. A
+D. c
+#DA: B
+#HDG: type="A" đánh chữ cái in hoa (A, B, C...); start="3" bắt đầu từ ký hiệu thứ 3 là C.
+
+#TN
+Câu 14: Thuộc tính type nào của thẻ <ol> dùng để đánh số La Mã in hoa (I, II, III...)?
+A. type="i"
+B. type="I"
+C. type="A"
+D. type="1"
+#DA: B
+
+#TN
+Câu 15: Trong thẻ <ul>, thuộc tính CSS list-style-type có thể nhận giá trị nào để tạo dấu đầu dòng hình vuông?
+A. square
+B. circle
+C. disc
+D. none
+#DA: A
+
+#TN
+Câu 16: Một bảng có 3 hàng, mỗi hàng đều có 4 ô không gộp. Tổng số cặp thẻ <tr> và <td> (nếu không dùng <th>) lần lượt là:
+A. 3 thẻ <tr> và 12 thẻ <td>
+B. 4 thẻ <tr> và 12 thẻ <td>
+C. 3 thẻ <tr> và 4 thẻ <td>
+D. 12 thẻ <tr> và 3 thẻ <td>
+#DA: A
+#HDG: Mỗi hàng là 1 thẻ <tr>, 3 hàng có 4 ô mỗi hàng -> 3 × 4 = 12 thẻ <td>.
+
+#TN
+Câu 17: Để tạo đường viền cho bảng, tiêu đề và các ô bằng CSS, ta thường chọn các bộ chọn nào?
+A. table, th, td { border: 1px solid black; }
+B. tr { list-style: solid; }
+C. table { font-border: 1px; }
+D. caption { border-collapse: collapse; }
+#DA: A
+
+#TN
+Câu 18: Thuộc tính CSS border-collapse: collapse; áp dụng cho thẻ <table> có tác dụng gì?
+A. Gộp các đường viền kép giữa các ô liền kề thành một đường viền đơn gọn gàng
+B. Xóa toàn bộ dữ liệu trong bảng
+C. Đổi màu nền bảng thành màu đen
+D. Căn giữa tiêu đề trang web
+#DA: A
+
+#TN
+Câu 19: Có thể lồng một danh sách <ul> vào bên trong một mục <li> của danh sách <ol> không?
+A. Có, hoàn toàn hợp lệ trong HTML
+B. Không, gây lỗi trình duyệt
+C. Chỉ được lồng tối đa 1 mục
+D. Bắt buộc phải chuyển sang bảng <table>
+#DA: A
+
+#TN
+Câu 20: Mục đích của thuộc tính reversed trong thẻ <ol reversed> là gì?
+A. Đảo ngược thứ tự đánh số của danh sách (ví dụ 3, 2, 1)
+B. Ẩn toàn bộ nội dung danh sách
+C. Chuyển thành danh sách không thứ tự
+D. Gạch ngang tất cả các mục
+#DA: A
+
+#TN
+Câu 21: Cho hàng 1 của bảng: <tr><th>STT</th><th colspan="2">Thông tin liên hệ</th></tr>. Hàng 2 cần bao nhiêu ô <td> để khớp đủ cột?
+A. 2 ô
+B. 3 ô
+C. 4 ô
+D. 1 ô
+#DA: B
+#HDG: Hàng 1 có 1 ô (1 cột) + 1 ô colspan="2" (2 cột) = tổng cộng 3 cột.
+
+#TN
+Câu 22: Cho bảng gồm 2 hàng. Hàng 1: <tr><td rowspan="2">A</td><td>B</td></tr>. Hàng 2 cần khai báo thêm mấy ô <td> để không bị thừa cột?
+A. 1 ô
+B. 2 ô
+C. 3 ô
+D. 0 ô
+#DA: A
+#HDG: Cột 1 ở hàng 2 đã bị ô A của hàng 1 chiếm (rowspan="2"), nên hàng 2 chỉ cần thêm 1 ô <td> ở cột 2.
+
+#TN
+Câu 23: Đoạn mã nào tạo đúng danh sách bắt đầu bằng số 5: 5. Toán, 6. Tin?
+A. <ol start="5"><li>Toán</li><li>Tin</li></ol>
+B. <ul start="5"><li>Toán</li><li>Tin</li></ul>
+C. <ol begin="5"><li>Toán</li><li>Tin</li></ol>
+D. <ol type="5"><li>Toán</li><li>Tin</li></ol>
+#DA: A
+
+#TN
+Câu 24: Cần thiết kế Thời khóa biểu có ô "Buổi sáng" kéo dài xuyên qua 5 tiết học (5 hàng liên tiếp). Ta dùng thuộc tính nào trên ô "Buổi sáng"?
+A. colspan="5"
+B. rowspan="5"
+C. width="5"
+D. start="5"
+#DA: B
+#HDG: Gộp 5 hàng theo chiều dọc dùng rowspan="5".
+
+#TN
+Câu 25: Cần tạo một ô tiêu đề bảng "DANH SÁCH LỚP 12A" trải ngang qua tất cả 4 cột của bảng. Cách viết đúng là gì?
+A. <tr><th colspan="4">DANH SÁCH LỚP 12A</th></tr>
+B. <tr><th rowspan="4">DANH SÁCH LỚP 12A</th></tr>
+C. <tr><td span="4">DANH SÁCH LỚP 12A</td></tr>
+D. <th cols="4">DANH SÁCH LỚP 12A</th>
+#DA: A
+
+#DS
+Câu 1: Xét các thẻ tạo danh sách trong HTML:
+a) <ul> tạo danh sách không có thứ tự, mặc định dùng dấu chấm tròn.
+b) <ol> tạo danh sách có thứ tự, mặc định đánh số 1, 2, 3...
+c) Các mục bên trong <ul> và <ol> đều dùng thẻ <li>.
+d) Thuộc tính start trên thẻ <ol> chỉ chấp nhận giá trị là chữ cái (A, B, C).
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Thuộc tính start luôn nhận giá trị số nguyên (kể cả khi type là A, a, I, i).
+
+#DS
+Câu 2: Cho đoạn mã bảng:
+<table border="1">
+  <caption>Kết quả thi</caption>
+  <tr><th>Họ tên</th><th colspan="2">Điểm</th></tr>
+  <tr><td>Minh</td><td>8</td><td>9</td></tr>
+</table>
+a) <caption> hiển thị tiêu đề "Kết quả thi" cho bảng.
+b) Hàng tiêu đề bị lệch cột vì chỉ có 2 thẻ <th> trong khi hàng dưới có 3 thẻ <td>.
+c) Hàng 1 có tổng độ rộng tương đương 3 cột nhờ colspan="2".
+d) Chữ "Họ tên" và "Điểm" mặc định in đậm và căn giữa ô.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: 1 ô thường + 1 ô colspan="2" = 3 cột, khớp hoàn toàn với hàng dưới.
+
+#DS
+Câu 3: Xét việc gộp ô bằng rowspan="3" ở cột 1 của hàng 1 trong bảng có 3 cột:
+a) Ô đó sẽ trải dọc qua hàng 1, hàng 2 và hàng 3.
+b) Hàng 1 vẫn khai báo thêm 2 ô còn lại.
+c) Hàng 2 chỉ cần khai báo 2 ô (cho cột 2 và cột 3).
+d) Hàng 3 vẫn phải khai báo đủ 3 ô.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Hàng 3 cũng đã bị ô cột 1 chiếm chỗ nên chỉ cần khai báo 2 ô.
+
+#DS
+Câu 4: Về danh sách mô tả và danh sách lồng nhau:
+a) <dl> bao bọc danh sách mô tả, trong đó có các cặp <dt> (thuật ngữ) và <dd> (mô tả).
+b) Không thể tạo danh sách con bên trong một thẻ <li>.
+c) Thẻ <ol type="i"> đánh số thứ tự bằng chữ số La Mã thường (i, ii, iii...).
+d) Có thể dùng thuộc tính CSS list-style-type: none; để bỏ dấu đầu dòng của <ul>.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: Hoàn toàn có thể lồng <ul> hoặc <ol> vào bên trong <li>.
+
+#DS
+Câu 5: Về các thẻ cấu trúc bảng:
+a) <table> là thẻ bao bọc toàn bộ bảng.
+b) <tr> dùng để tạo cột mới.
+c) <td> dùng để tạo ô dữ liệu.
+d) <th> dùng để tạo ô tiêu đề.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: <tr> (table row) dùng để tạo hàng mới, không phải cột.
+
+#################################################################
+### CHỦ ĐỀ 4 - BÀI 10: TẠO LIÊN KẾT
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: Thẻ HTML nào được sử dụng để tạo siêu liên kết (hyperlink)?
+A. <link>
+B. <a>
+C. <href>
+D. <url>
+#DA: B
+
+#TN
+Câu 2: Thuộc tính bắt buộc trên thẻ <a> để chỉ định địa chỉ đích của liên kết là gì?
+A. src
+B. href
+C. alt
+D. target
+#DA: B
+
+#TN
+Câu 3: Để liên kết mở ra trong một thẻ (tab) hoặc cửa sổ trình duyệt mới, ta dùng thuộc tính nào?
+A. target="_self"
+B. target="_blank"
+C. open="new"
+D. window="tab"
+#DA: B
+
+#TN
+Câu 4: Giá trị mặc định của thuộc tính target trên thẻ <a> (mở ngay trên tab hiện tại) là gì?
+A. _blank
+B. _self
+C. _new
+D. _here
+#DA: B
+
+#TN
+Câu 5: Để tạo liên kết mở ứng dụng gửi email, giá trị href bắt đầu bằng tiền tố nào?
+A. email:
+B. mailto:
+C. smtp:
+D. send:
+#DA: B
+
+#TN
+Câu 6: Để tạo liên kết nhảy đến một phần tử có id="lienhe" trên CÙNG trang web, ta viết href như thế nào?
+A. href="lienhe"
+B. href="#lienhe"
+C. href="/lienhe"
+D. href=".lienhe"
+#DA: B
+
+#TN
+Câu 7: Trong đường dẫn tương đối, ký hiệu hai dấu chấm ".." có nghĩa là gì?
+A. Thư mục hiện tại
+B. Lùi lên một cấp thư mục cha
+C. Thư mục gốc ổ đĩa
+D. Tên tệp HTML
+#DA: B
+
+#TN
+Câu 8: Liên kết trỏ tới một trang web ở máy chủ khác bắt đầu bằng https://... gọi là gì?
+A. Liên kết ngoài (dùng đường dẫn tuyệt đối)
+B. Liên kết nội bộ
+C. Liên kết email
+D. Liên kết rỗng
+#DA: A
+
+#TN
+Câu 9: Có thể dùng hình ảnh (thẻ <img>) làm nội dung bấm được bên trong thẻ <a> không?
+A. Có
+B. Không
+C. Chỉ dùng được với ảnh PNG
+D. Chỉ dùng được ở phần <head>
+#DA: A
+
+#TN
+Câu 10: Mặc định trên hầu hết trình duyệt, văn bản bên trong thẻ <a> chưa truy cập có kiểu hiển thị gì?
+A. Màu xanh dương và có gạch chân
+B. Màu đen và in đậm
+C. Màu đỏ và in nghiêng
+D. Màu xám và gạch ngang
+#DA: A
+
+#TN
+Câu 11: Để tạo liên kết gọi điện thoại trên thiết bị di động, giá trị href bắt đầu bằng tiền tố nào?
+A. call:
+B. tel:
+C. phone:
+D. sms:
+#DA: B
+
+#TN
+Câu 12: Thuộc tính nào trên thẻ <a> thường dùng để hiển thị chú thích nhỏ (tooltip) khi rê chuột qua liên kết?
+A. alt
+B. title
+C. name
+D. id
+#DA: B
+
+#TN
+Câu 13: Trong HTML, sự khác biệt giữa đường dẫn tuyệt đối và đường dẫn tương đối là gì?
+A. Tuyệt đối chứa đầy đủ giao thức và tên miền; tương đối tính từ vị trí tệp hiện tại
+B. Tuyệt đối chỉ dùng cho ảnh; tương đối chỉ dùng cho văn bản
+C. Đường dẫn tương đối không hoạt động trên Internet
+D. Đường dẫn tuyệt đối ngắn hơn mọi đường dẫn tương đối
+#DA: A
+
+#TN
+Câu 14: Vì sao khi xây dựng một website gồm nhiều trang liên kết với nhau, người ta thường ưu tiên dùng đường dẫn tương đối?
+A. Dễ di chuyển cả thư mục website sang máy tính hoặc tên miền khác mà không bị hỏng liên kết
+B. Vì đường dẫn tương đối có thể liên kết trực tiếp tới các máy chủ bên ngoài mà không cần https://
+C. Vì trình duyệt web chỉ hỗ trợ mở tệp cục bộ bằng đường dẫn tương đối
+D. Vì đường dẫn tương đối tự động ngăn chặn các lỗi thiếu thẻ đóng </a>
+#DA: A
+
+#TN
+Câu 15: Cấu trúc thư mục: index.html nằm ở thư mục gốc; gioithieu.html nằm trong thư mục con pages/. Từ index.html trỏ tới gioithieu.html viết thế nào?
+A. href="pages/gioithieu.html"
+B. href="../pages/gioithieu.html"
+C. href="/gioithieu.html"
+D. href="gioithieu.html"
+#DA: A
+
+#TN
+Câu 16: Trong cấu trúc trên, nếu đang ở tệp pages/gioithieu.html và muốn quay lại index.html ở thư mục gốc, ta viết thế nào?
+A. href="index.html"
+B. href="../index.html"
+C. href="pages/index.html"
+D. href="../../index.html"
+#DA: B
+#HDG: Vì gioithieu.html nằm trong thư mục con pages/, cần dùng ../ để lùi lên thư mục cha.
+
+#TN
+Câu 17: Để người dùng bấm vào liên kết ở trang 1 và nhảy thẳng tới mục có id="chuong2" nằm trong trang tintuc.html, ta viết href thế nào?
+A. href="tintuc.html#chuong2"
+B. href="#tintuc.html/chuong2"
+C. href="tintuc.html?id=chuong2"
+D. href="#chuong2"
+#DA: A
+
+#TN
+Câu 18: Để loại bỏ đường gạch chân mặc định dưới các siêu liên kết bằng CSS, ta dùng khai báo nào?
+A. text-decoration: none;
+B. underline: false;
+C. border: none;
+D. font-style: normal;
+#DA: A
+
+#TN
+Câu 19: Đoạn mã nào sau đây tạo liên kết ngoài đúng chuẩn?
+A. <a href="www.google.com">Google</a>
+B. <a href="https://www.google.com">Google</a>
+C. <a src="https://www.google.com">Google</a>
+D. <link href="https://www.google.com">Google</link>
+#DA: B
+#HDG: Đường dẫn tuyệt đối ra ngoài cần đầy đủ giao thức (http:// hoặc https://).
+
+#TN
+Câu 20: Khi nhấp vào <a href="tai_lieu.pdf" download>Tải PDF</a>, thuộc tính download có tác dụng gì?
+A. Gợi ý trình duyệt tải tệp về máy thay vì chỉ mở xem trực tiếp
+B. Mở tệp trong một cửa sổ trình duyệt mới giống target="_blank"
+C. Nén tệp tin trước khi gửi qua giao thức HTTP
+D. Khóa không cho người dùng sao chép nội dung bên trong tệp PDF
+#DA: A
+
+#TN
+Câu 21: Cho đoạn mã: <a href="https://example.com"><img src="logo.png" alt="Logo"></a>. Khi người dùng bấm vào hình ảnh logo thì chuyện gì xảy ra?
+A. Trình duyệt điều hướng tới https://example.com
+B. Không có gì xảy ra vì <a> không chứa được <img>
+C. Hình ảnh bị phóng to toàn màn hình
+D. Tải tệp logo.png về máy
+#DA: A
+
+#TN
+Câu 22: Trong dự án web: thư mục gốc có css/ và pages/. Từ tệp pages/lienhe.html muốn liên kết tới tệp bai1.html nằm trong pages/bai/, ta viết gì?
+A. href="bai/bai1.html"
+B. href="../bai/bai1.html"
+C. href="pages/bai/bai1.html"
+D. href="../../bai1.html"
+#DA: A
+#HDG: Cả lienhe.html và thư mục bai/ đều nằm chung trong pages/ nên đi thẳng vào bai/bai1.html.
+
+#TN
+Câu 23: Từ tệp pages/bai/bai1.html muốn quay về trang chủ index.html ở thư mục gốc (lên 2 cấp), đường dẫn đúng là gì?
+A. href="../index.html"
+B. href="../../index.html"
+C. href="index.html"
+D. href="bai/../../index.html"
+#DA: B
+#HDG: Mỗi ../ lùi lên 1 cấp thư mục; từ pages/bai/ lên gốc cần 2 lần ../.
+
+#TN
+Câu 24: Để tạo nút "Về đầu trang" nằm cuối trang web trỏ về phần tử <header id="top"> ở đầu trang, cách viết đúng là gì?
+A. <a href="#top">Về đầu trang</a>
+B. <a href="top">Về đầu trang</a>
+C. <a target="_top">Về đầu trang</a>
+D. <a id="top">Về đầu trang</a>
+#DA: A
+
+#TN
+Câu 25: Nếu người dùng viết <a href="https://example.com" target="_blank">Xem thêm</a> nhưng muốn bảo mật tốt hơn khi mở tab mới, thuộc tính nào thường đi kèm?
+A. rel="noopener noreferrer"
+B. alt="noopener"
+C. type="safe"
+D. class="blank"
+#DA: A
+#HDG: rel="noopener noreferrer" giúp ngăn trang đích truy cập ngược lại đối tượng window.opener của trang gốc.
+
+#DS
+Câu 1: Xét các thuộc tính của thẻ <a> trong HTML:
+a) href là thuộc tính chỉ định địa chỉ đích của liên kết.
+b) target="_blank" mở liên kết trong một tab hoặc cửa sổ mới.
+c) target="_self" là giá trị mặc định, mở liên kết tại tab hiện tại.
+d) Thẻ <a> là thẻ trống không cần thẻ đóng </a>.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Thẻ <a> bắt buộc có thẻ đóng </a> bao quanh văn bản hoặc hình ảnh làm liên kết.
+
+#DS
+Câu 2: Cho cấu trúc thư mục: gốc chứa index.html và thư mục con docs/. Trong docs/ có guide.html.
+a) Từ index.html trỏ sang guide.html dùng href="docs/guide.html".
+b) Từ guide.html trỏ ngược về index.html dùng href="../index.html".
+c) Nếu từ guide.html viết href="index.html" thì trình duyệt vẫn tìm đúng tệp ở thư mục gốc.
+d) Dùng đường dẫn tương đối giúp dễ di chuyển cả thư mục website sang máy khác.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Từ guide.html viết href="index.html" sẽ tìm tệp index.html bên trong thư mục docs/ (không tồn tại).
+
+#DS
+Câu 3: Về liên kết nội bộ trong cùng một trang và liên kết đặc biệt:
+a) Để liên kết đến mục có id="thongtin" trên cùng trang, ta dùng href="#thongtin".
+b) Liên kết gửi email có dạng href="mailto:example@gmail.com".
+c) Không thể dùng hình ảnh làm liên kết bằng thẻ <a>.
+d) Có thể dùng liên kết href="tintuc.html#moi" để mở trang tintuc.html và cuộn tới phần tử id="moi".
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Đặt thẻ <img> bên trong <a>...</a> hoàn toàn tạo được hình ảnh có thể nhấp.
+
+#DS
+Câu 4: Về hiển thị và định dạng liên kết:
+a) Liên kết chưa truy cập mặc định có màu xanh dương và gạch chân.
+b) Dùng CSS text-decoration: none; để bỏ đường gạch chân dưới liên kết.
+c) Thuộc tính src thay thế hoàn toàn cho href trong thẻ <a>.
+d) Đường dẫn tuyệt đối đến trang web bên ngoài nên bao gồm tiền tố https:// hoặc http://.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Thẻ <a> dùng href, không dùng src.
+
+#DS
+Câu 5: Xét đoạn mã: <a href="https://vnexpress.net" target="_blank" title="Mở báo">Tin tức</a>
+a) Văn bản hiển thị bấm được là "Tin tức".
+b) Khi nhấp vào, trang đích mở trên một tab mới.
+c) Khi rê chuột qua, trình duyệt hiển thị gợi ý "Mở báo".
+d) Nếu bỏ hoàn toàn thuộc tính href thì liên kết vẫn chuyển trang bình thường.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Thiếu href thì <a> chỉ là văn bản thường, không còn là siêu liên kết.
+
+#################################################################
+### CHỦ ĐỀ 4 - BÀI 11: CHÈN TỆP TIN ĐA PHƯƠNG TIỆN VÀ KHUNG NỘI TUYẾN VÀO TRANG WEB
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: Thẻ HTML nào dùng để chèn hình ảnh vào trang web?
+A. <image>
+B. <img>
+C. <pic>
+D. <media>
+#DA: B
+
+#TN
+Câu 2: Hai thuộc tính quan trọng nhất thường luôn đi kèm với thẻ <img> là gì?
+A. href và target
+B. src và alt
+C. id và class
+D. action và method
+#DA: B
+
+#TN
+Câu 3: Thuộc tính alt trong thẻ <img> có tác dụng gì?
+A. Hiển thị văn bản thay thế khi ảnh không tải được và hỗ trợ người khiếm thị
+B. Tự động nén dung lượng ảnh
+C. Tạo đường viền màu đỏ cho ảnh
+D. Chuyển ảnh sang video
+#DA: A
+
+#TN
+Câu 4: Thẻ HTML nào dùng để chèn tệp âm thanh vào trang web?
+A. <sound>
+B. <music>
+C. <audio>
+D. <mp3>
+#DA: C
+
+#TN
+Câu 5: Thẻ HTML nào dùng để chèn tệp video vào trang web?
+A. <movie>
+B. <video>
+C. <film>
+D. <clip>
+#DA: B
+
+#TN
+Câu 6: Thuộc tính nào bắt buộc phải có trên <audio> hoặc <video> để hiển thị các nút Play, Pause, thanh âm lượng?
+A. autoplay
+B. controls
+C. loop
+D. muted
+#DA: B
+
+#TN
+Câu 7: Thuộc tính loop trên thẻ <video> hoặc <audio> có tác dụng gì?
+A. Tự động phát lặp lại từ đầu khi kết thúc
+B. Tắt tiếng video
+C. Xóa video sau khi xem xong
+D. Tải video về máy
+#DA: A
+
+#TN
+Câu 8: Thẻ HTML nào dùng để tạo một khung nội tuyến nhằm nhúng trang web khác, bản đồ Google Maps hoặc video YouTube?
+A. <frame>
+B. <iframe>
+C. <embedpage>
+D. <box>
+#DA: B
+
+#TN
+Câu 9: Định dạng ảnh nào sau đây phổ biến trên web và hỗ trợ nền trong suốt (transparent)?
+A. JPG
+B. PNG
+C. BMP
+D. TXT
+#DA: B
+
+#TN
+Câu 10: Định dạng tệp video nào được hầu hết các trình duyệt web hiện nay hỗ trợ tốt nhất?
+A. MP4
+B. DOCX
+C. WAV
+D. GIF
+#DA: A
+
+#TN
+Câu 11: Thuộc tính muted trên thẻ <video> có tác dụng gì?
+A. Tắt tiếng mặc định khi bắt đầu phát
+B. Phóng to toàn màn hình
+C. Phát ngược video
+D. Giảm độ sáng video
+#DA: A
+
+#TN
+Câu 12: Trong các thẻ sau, thẻ nào là thẻ trống (không có thẻ đóng)?
+A. <video>
+B. <audio>
+C. <img>
+D. <iframe>
+#DA: C
+
+#TN
+Câu 13: Thẻ <source> bên trong cặp thẻ <video> hoặc <audio> dùng để làm gì?
+A. Khai báo nhiều định dạng nguồn khác nhau để trình duyệt chọn định dạng nó hỗ trợ
+B. Thêm phụ đề tiếng Việt
+C. Tăng độ phân giải màn hình
+D. Ghi chú tác giả
+#DA: A
+
+#TN
+Câu 14: Khi thiết lập kích thước cho thẻ <img>, điều gì xảy ra nếu ta chỉ đặt thuộc tính width="300" mà không đặt height?
+A. Trình duyệt tự động tính chiều cao height theo đúng tỉ lệ gốc để ảnh không bị méo
+B. Ảnh bị ẩn hoàn toàn
+C. Chiều cao mặc định thành 0px
+D. Báo lỗi cú pháp HTML
+#DA: A
+
+#TN
+Câu 15: Vì sao trên nhiều trình duyệt hiện đại, thuộc tính autoplay của <video> thường chỉ hoạt động nếu đi kèm thuộc tính muted?
+A. Để tránh làm phiền người dùng bởi âm thanh phát ra bất ngờ khi vừa mở trang web
+B. Vì định dạng video MP4 không tương thích với thuộc tính autoplay
+C. Vì trình duyệt chỉ hỗ trợ phát âm thanh khi có thẻ <audio> tách riêng
+D. Vì muted bắt buộc phải có khi sử dụng thuộc tính controls
+#DA: A
+
+#TN
+Câu 16: Thuộc tính poster="anhbia.jpg" trên thẻ <video> dùng để làm gì?
+A. Hiển thị một hình ảnh bìa đại diện trước khi người dùng nhấn nút phát video
+B. Làm hình nền toàn trang web
+C. Chèn logo góc màn hình suốt video
+D. In video ra giấy
+#DA: A
+
+#TN
+Câu 17: Đoạn văn bản đặt trực tiếp giữa <video src="a.mp4" controls> và </video> sẽ hiển thị khi nào?
+A. Khi trình duyệt của người dùng không hỗ trợ thẻ <video>
+B. Luôn hiển thị đè lên giữa video
+C. Khi video phát xong
+D. Khi người dùng tắt âm lượng
+#DA: A
+
+#TN
+Câu 18: Thuộc tính width và height trên thẻ <iframe> dùng để làm gì?
+A. Xác định chiều rộng và chiều cao của khung nội tuyến nhúng trên trang
+B. Xác định kích thước cả màn hình máy tính
+C. Giới hạn tốc độ tải mạng
+D. Đặt cỡ chữ cho trang web được nhúng
+#DA: A
+
+#TN
+Câu 19: Định dạng ảnh SVG có ưu điểm gì nổi bật so với ảnh JPG hay PNG?
+A. Là ảnh vector, phóng to không bị vỡ nét
+B. Chứa được âm thanh
+C. Chạy được như video
+D. Luôn có kích thước file rất lớn
+#DA: A
+
+#TN
+Câu 20: Nếu ảnh nằm trong thư mục con images/ với tên banner.jpg, còn tệp HTML ở thư mục gốc, cú pháp chèn ảnh đúng là gì?
+A. <img src="images/banner.jpg" alt="Banner">
+B. <img href="images/banner.jpg" alt="Banner">
+C. <img src="../images/banner.jpg" alt="Banner">
+D. <image src="images/banner.jpg">
+#DA: A
+
+#TN
+Câu 21: Một học sinh chèn video <video src="baihat.mp4" width="500"></video> nhưng khi mở web chỉ thấy một khung hình tĩnh, không có nút bấm Play để xem. Nguyên nhân là gì?
+A. Quên thêm thuộc tính controls
+B. Quên thêm thuộc tính alt
+C. Quên đóng thẻ </img>
+D. Tệp HTML thiếu thẻ <table>
+#DA: A
+#HDG: Không có controls thì trình duyệt ẩn toàn bộ thanh điều khiển phát video.
+
+#TN
+Câu 22: Bạn Lan muốn nhúng một video YouTube vào trang giới thiệu lớp học. Cách làm chuẩn nhất trong HTML là dùng thẻ nào?
+A. <iframe> với đường dẫn embed do YouTube cung cấp
+B. <img> với đường dẫn trang chủ YouTube
+C. <audio> với đường dẫn video
+D. <p> dán đường link thường
+#DA: A
+
+#TN
+Câu 23: Bạn Nam chèn ảnh nhưng bị sai tên tệp (pic.jpg thay vì pic.png). Khi mở trang web, người xem sẽ thấy gì?
+A. Biểu tượng ảnh lỗi kèm dòng văn bản ghi trong thuộc tính alt
+B. Trình duyệt tự động sửa tên tệp cho đúng
+C. Toàn bộ trang web biến mất
+D. Trang web chuyển thành tệp âm thanh
+#DA: A
+
+#TN
+Câu 24: Để tạo một đoạn nhạc nền tự động phát, tắt tiếng ban đầu, lặp vô hạn và có thanh điều khiển, cú pháp đúng là gì?
+A. <audio src="nhac.mp3" autoplay muted loop controls></audio>
+B. <audio href="nhac.mp3" play repeat></audio>
+C. <sound src="nhac.mp3" controls="yes">
+D. <audio src="nhac.mp3" alt="nhạc">
+#DA: A
+
+#TN
+Câu 25: Vì sao một số trang web lớn (như Google.com hay Facebook.com) không hiển thị được bên trong <iframe> trên trang cá nhân của em?
+A. Do chính sách bảo mật của các trang đó chặn việc bị nhúng vào iframe (chống tấn công Clickjacking)
+B. Do thẻ <iframe> chỉ hỗ trợ nhúng các tệp HTML lưu cục bộ cùng thư mục
+C. Do kích thước mặc định của <iframe> không đủ lớn để tải trang web ngoài
+D. Do giao thức HTTPS không cho phép hiển thị nội dung đa phương tiện lồng nhau
+#DA: A
+
+#DS
+Câu 1: Xét các thuộc tính của thẻ <img>:
+a) <img> là thẻ trống, không cần thẻ đóng </img>.
+b) Thuộc tính src chỉ định đường dẫn tới tệp hình ảnh.
+c) Thuộc tính alt hiển thị văn bản thay thế khi ảnh không tải được.
+d) Nếu đặt width="200" và không đặt height, ảnh sẽ bị kéo giãn mất tỉ lệ.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Chỉ đặt 1 chiều (width hoặc height) sẽ giữ nguyên tỉ lệ khung hình gốc của ảnh.
+
+#DS
+Câu 2: Cho đoạn mã: <video src="intro.mp4" width="480" controls poster="cover.jpg" loop muted></video>
+a) Người dùng thấy các nút phát, tạm dừng và chỉnh âm lượng.
+b) Trước khi phát, trình duyệt hiển thị ảnh cover.jpg làm ảnh đại diện.
+c) Khi phát hết video, video tự động phát lại từ đầu và mặc định đang tắt tiếng.
+d) Thẻ <video> bắt buộc phải có thuộc tính alt thì mới chạy được.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: <video> không dùng thuộc tính alt.
+
+#DS
+Câu 3: Về thẻ <audio> và <source>:
+a) Có thể đặt nhiều thẻ <source> bên trong <audio> để cung cấp các định dạng như MP3, OGG.
+b) Nếu không có thuộc tính controls, thanh điều khiển âm thanh mặc định sẽ không hiện ra.
+c) Thẻ <audio> là thẻ trống không cần thẻ đóng.
+d) Văn bản dự phòng bên trong <audio>...</audio> hiện ra nếu trình duyệt không hỗ trợ phát âm thanh.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: <audio> là thẻ cặp có thẻ đóng </audio>.
+
+#DS
+Câu 4: Về khung nội tuyến <iframe>:
+a) <iframe> dùng để nhúng một trang web khác, bản đồ hoặc video YouTube vào trang hiện tại.
+b) Kích thước khung được điều chỉnh bằng width và height (hoặc CSS).
+c) Mọi trang web trên Internet đều cho phép người khác nhúng vào iframe không giới hạn.
+d) Đường dẫn nguồn được khai báo qua thuộc tính src.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Nhiều trang chặn nhúng iframe bằng header bảo mật (X-Frame-Options/CSP).
+
+#DS
+Câu 5: Về các định dạng đa phương tiện phổ biến trên web:
+a) PNG hỗ trợ nền trong suốt.
+b) JPG thường phù hợp cho ảnh chụp nhiều màu sắc để tối ưu dung lượng.
+c) SVG là định dạng ảnh vector.
+d) TXT là định dạng tệp video tiêu chuẩn của HTML5.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: TXT là tệp văn bản thuần, không phải video.
+
+#################################################################
+### CHỦ ĐỀ 4 - BÀI 12: TẠO BIỂU MẪU
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: Cặp thẻ HTML nào dùng để tạo một biểu mẫu thu thập thông tin người dùng?
+A. <input>...</input>
+B. <form>...</form>
+C. <table>...</table>
+D. <field>...</field>
+#DA: B
+
+#TN
+Câu 2: Thuộc tính nào trên thẻ <form> xác định địa chỉ máy chủ/tệp sẽ nhận và xử lý dữ liệu khi gửi biểu mẫu?
+A. method
+B. action
+C. name
+D. type
+#DA: B
+
+#TN
+Câu 3: Thuộc tính nào trên thẻ <form> xác định phương thức gửi dữ liệu (như GET hoặc POST)?
+A. action
+B. method
+C. target
+D. enctype
+#DA: B
+
+#TN
+Câu 4: Trong biểu mẫu, để tạo ô nhập văn bản một dòng thông thường, ta dùng thẻ gì?
+A. <input type="text">
+B. <textarea>
+C. <input type="radio">
+D. <select>
+#DA: A
+
+#TN
+Câu 5: Để tạo ô nhập mật khẩu (ẩn ký tự thành dấu chấm hoặc dấu sao), ta dùng thuộc tính nào?
+A. type="hidden"
+B. type="password"
+C. type="text"
+D. type="secret"
+#DA: B
+
+#TN
+Câu 6: Để người dùng chỉ được chọn DUY NHẤT một phương án trong một nhóm lựa chọn, ta dùng loại nút nào?
+A. type="checkbox"
+B. type="radio"
+C. type="text"
+D. type="submit"
+#DA: B
+
+#TN
+Câu 7: Để người dùng có thể chọn NHIỀU phương án cùng lúc (ví dụ: Sở thích), ta dùng loại nút nào?
+A. type="radio"
+B. type="checkbox"
+C. type="password"
+D. type="reset"
+#DA: B
+
+#TN
+Câu 8: Thẻ HTML nào dùng để tạo ô nhập văn bản nhiều dòng (như Ghi chú, Địa chỉ, Góp ý dài)?
+A. <input type="text">
+B. <textarea>
+C. <select>
+D. <label>
+#DA: B
+
+#TN
+Câu 9: Thẻ nào dùng để tạo danh sách thả xuống (dropdown list) cho người dùng chọn?
+A. <list>
+B. <select> kết hợp với các thẻ <option>
+C. <ul> kết hợp với <li>
+D. <input type="drop">
+#DA: B
+
+#TN
+Câu 10: Nút bấm dùng để gửi dữ liệu biểu mẫu lên máy chủ có thuộc tính type là gì?
+A. type="reset"
+B. type="submit"
+C. type="button"
+D. type="send"
+#DA: B
+
+#TN
+Câu 11: Nút bấm dùng để xóa toàn bộ dữ liệu đang nhập và đưa biểu mẫu về trạng thái ban đầu là gì?
+A. type="submit"
+B. type="reset"
+C. type="clear"
+D. type="delete"
+#DA: B
+
+#TN
+Câu 12: Thẻ nào dùng để gắn nhãn mô tả cho một điều khiển nhập liệu (giúp tăng khả năng truy cập)?
+A. <label>
+B. <caption>
+C. <title>
+D. <legend>
+#DA: A
+
+#TN
+Câu 13: Để liên kết thẻ <label> với ô <input id="email">, ta sử dụng thuộc tính nào trên thẻ <label>?
+A. for="email"
+B. name="email"
+C. id="email"
+D. target="email"
+#DA: A
+#HDG: Thuộc tính for của <label> phải trùng với thuộc tính id của <input>.
+
+#TN
+Câu 14: Để một nhóm nút radio (ví dụ: Nam, Nữ, Khác) hoạt động đúng kiểu chỉ chọn được 1 trong 3, điều kiện bắt buộc là gì?
+A. Tất cả các thẻ <input type="radio"> trong nhóm phải có cùng giá trị thuộc tính name
+B. Tất cả phải có cùng giá trị id
+C. Tất cả phải có cùng giá trị value
+D. Đặt chung trong thẻ <ul>
+#DA: A
+
+#TN
+Câu 15: Trong HTML5, thuộc tính placeholder trên thẻ <input> có tác dụng gì?
+A. Hiển thị dòng chữ gợi ý mờ bên trong ô nhập khi ô còn trống
+B. Bắt buộc người dùng phải nhập số
+C. Khóa không cho người dùng sửa nội dung
+D. Ẩn ô nhập khỏi trang web
+#DA: A
+
+#TN
+Câu 16: Thuộc tính required trên thẻ <input> có tác dụng gì?
+A. Bắt buộc người dùng không được bỏ trống ô đó trước khi gửi biểu mẫu
+B. Tự động điền dữ liệu mẫu
+C. Đổi màu viền thành xanh lá
+D. Chuyển chữ thường thành chữ hoa
+#DA: A
+
+#TN
+Câu 17: Sự khác nhau cơ bản giữa phương thức gửi dữ liệu GET và POST trong <form> là gì?
+A. GET gắn dữ liệu công khai trên thanh URL; POST gửi ngầm trong phần thân yêu cầu (phù hợp với mật khẩu, dữ liệu lớn)
+B. GET chỉ dùng cho ảnh; POST chỉ dùng cho văn bản
+C. POST hiển thị mật khẩu rõ trên URL
+D. GET bảo mật hơn POST đối với dữ liệu nhạy cảm
+#DA: A
+
+#TN
+Câu 18: Thẻ <fieldset> kết hợp với thẻ <legend> trong biểu mẫu dùng để làm gì?
+A. Nhóm các trường nhập liệu liên quan vào một khung có tiêu đề nhóm
+B. Tạo danh sách chọn nhiều mục
+C. Gửi email tự động
+D. Tạo bảng thống kê
+#DA: A
+
+#TN
+Câu 19: Để một ô checkbox hoặc radio được tích chọn sẵn ngay khi vừa tải trang web, ta thêm thuộc tính nào?
+A. selected
+B. checked
+C. active
+D. default
+#DA: B
+#HDG: checked dùng cho radio/checkbox; selected dùng cho <option> trong <select>.
+
+#TN
+Câu 20: Để một tùy chọn <option> trong danh sách thả xuống <select> được chọn sẵn mặc định, ta thêm thuộc tính nào?
+A. checked
+B. selected
+C. active
+D. required
+#DA: B
+
+#TN
+Câu 21: Cho biểu mẫu đăng nhập gồm Tên đăng nhập và Mật khẩu. Cặp thuộc tính và thẻ nào đảm bảo bảo mật tốt nhất khi gửi?
+A. <form method="POST"> và ô mật khẩu dùng <input type="password">
+B. <form method="GET"> và ô mật khẩu dùng <input type="text">
+C. <form method="GET"> và ô mật khẩu dùng <input type="password">
+D. <form method="POST"> và ô mật khẩu dùng <input type="text">
+#DA: A
+#HDG: POST không lộ thông tin lên URL, còn type="password" ẩn ký tự khi người dùng gõ.
+
+#TN
+Câu 22: Một học sinh tạo nhóm nút chọn lớp (12A1, 12A2) bằng type="radio" nhưng người dùng vẫn tích chọn được cả hai nút cùng lúc. Lỗi là do đâu?
+A. Đặt khác nhau thuộc tính name giữa hai thẻ <input>
+B. Thiếu thẻ <table>
+C. Đặt trùng thuộc tính value
+D. Quên thêm placeholder
+#DA: A
+
+#TN
+Câu 23: Cần tạo một ô nhập tuổi chỉ cho phép người dùng nhập số nguyên trong khoảng từ 15 đến 20. Cú pháp HTML5 nào phù hợp?
+A. <input type="number" min="15" max="20">
+B. <input type="text" min="15" max="20">
+C. <input type="age" from="15" to="20">
+D. <number range="15-20">
+#DA: A
+
+#TN
+Câu 24: Khi tạo khung nhận xét dài gồm 4 dòng và 40 cột, cách viết đúng là gì?
+A. <textarea rows="4" cols="40"></textarea>
+B. <input type="textarea" rows="4" cols="40">
+C. <textarea width="4" height="40">
+D. <text rows="4" cols="40"></text>
+#DA: A
+
+#TN
+Câu 25: Trong biểu mẫu HTML, vì sao hầu hết các ô <input> nên có thuộc tính name (ví dụ name="hoten")?
+A. Để máy chủ phân biệt và nhận diện đúng tên trường dữ liệu khi biểu mẫu được gửi đi
+B. Để đổi màu nền ô nhập
+C. Để phóng to cỡ chữ
+D. Để trình duyệt tự động kiểm tra chính tả
+#DA: A
+
+#DS
+Câu 1: Xét các phần tử nhập liệu phổ biến trong <form>:
+a) <input type="text"> dùng để nhập văn bản một dòng.
+b) <input type="password"> giúp ẩn ký tự khi người dùng gõ mật khẩu.
+c) <textarea> dùng để nhập văn bản nhiều dòng.
+d) <input type="checkbox"> chỉ cho phép người dùng chọn duy nhất 1 mục trong nhóm.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: checkbox cho phép chọn nhiều mục; chỉ chọn 1 mục là radio.
+
+#DS
+Câu 2: Cho đoạn mã: <label for="user">Tài khoản:</label> <input type="text" id="user" name="username" required>
+a) Khi người dùng bấm vào chữ "Tài khoản:", con trỏ tự động nhảy vào ô nhập liệu.
+b) Nếu để trống ô này và nhấn Gửi (Submit), trình duyệt sẽ cảnh báo yêu cầu nhập.
+c) Khi gửi biểu mẫu, dữ liệu được gửi kèm tên trường là "username".
+d) Thẻ <input> bắt buộc phải có thẻ đóng </input>.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: <input> là thẻ trống, không có thẻ đóng.
+
+#DS
+Câu 3: Về thuộc tính action và method của thẻ <form>:
+a) action xác định địa chỉ tiếp nhận và xử lý dữ liệu biểu mẫu.
+b) method="GET" hiển thị dữ liệu biểu mẫu trực tiếp trên thanh URL.
+c) method="POST" phù hợp hơn để gửi mật khẩu và dữ liệu nhạy cảm.
+d) Nút type="reset" dùng để gửi dữ liệu lên máy chủ.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: type="reset" xóa/đặt lại dữ liệu trên biểu mẫu; gửi lên máy chủ là type="submit".
+
+#DS
+Câu 4: Về danh sách chọn thả xuống và nút lựa chọn:
+a) Danh sách thả xuống được tạo bởi thẻ <select> và các thẻ con <option>.
+b) Để một <option> được chọn sẵn, ta thêm thuộc tính checked.
+c) Các nút type="radio" cùng nhóm cần có chung thuộc tính name.
+d) Để một checkbox được chọn sẵn khi tải trang, ta thêm thuộc tính checked.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: Thẻ <option> dùng thuộc tính selected để chọn sẵn, không phải checked.
+
+#DS
+Câu 5: Về tổ chức và thuộc tính hỗ trợ biểu mẫu:
+a) placeholder hiển thị chữ gợi ý mờ bên trong ô nhập.
+b) <fieldset> và <legend> giúp nhóm các ô nhập liệu liên quan có tiêu đề khung.
+c) type="date" giúp chọn ngày tháng trên các trình duyệt hiện đại.
+d) HTML5 hoàn toàn không có kiểu nhập liệu nào cho email hay số.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: HTML5 hỗ trợ sẵn type="email", type="number", type="date", v.v.
+
+#################################################################
+### CHỦ ĐỀ 4 - BÀI 13: KHÁI NIỆM, VAI TRÒ CỦA CSS
+### Số lượng: 25 câu TN + 5 câu ĐS = 30 câu
+#################################################################
+
+#TN
+Câu 1: CSS là viết tắt của cụm từ tiếng Anh nào?
+A. Creative Style Sheets
+B. Cascading Style Sheets
+C. Computer Style System
+D. Colorful Script Sheets
+#DA: B
+
+#TN
+Câu 2: Vai trò chính của CSS trong thiết kế trang web là gì?
+A. Tách biệt phần trình bày (màu sắc, phông chữ, bố cục) khỏi nội dung cấu trúc HTML
+B. Lưu trữ dữ liệu người dùng trên máy chủ
+C. Thay thế hoàn toàn HTML
+D. Xử lý tính toán cơ sở dữ liệu
+#DA: A
+
+#TN
+Câu 3: Một quy tắc (rule) CSS chuẩn gồm hai thành phần chính là gì?
+A. Bộ chọn (selector) và khối khai báo (declaration block)
+B. Thẻ mở và thẻ đóng
+C. Tên miền và giao thức
+D. Hàng và cột
+#DA: A
+
+#TN
+Câu 4: Trong khai báo CSS: color: blue; thành phần "color" gọi là gì?
+A. Thuộc tính (property)
+B. Giá trị (value)
+C. Bộ chọn (selector)
+D. Thẻ HTML
+#DA: A
+
+#TN
+Câu 5: Khối khai báo CSS được đặt trong cặp dấu ngoặc nào?
+A. ( )
+B. { }
+C. [ ]
+D. < >
+#DA: B
+
+#TN
+Câu 6: Trong CSS, mỗi khai báo thuộc tính: giá trị kết thúc bằng dấu gì?
+A. Dấu phẩy (,)
+B. Dấu chấm phẩy (;)
+C. Dấu chấm (.)
+D. Dấu hỏi (?)
+#DA: B
+
+#TN
+Câu 7: Có bao nhiêu cách chính để áp dụng CSS vào tài liệu HTML?
+A. 2 cách
+B. 3 cách (Inline, Internal, External)
+C. 5 cách
+D. 1 cách duy nhất
+#DA: B
+
+#TN
+Câu 8: CSS nội tuyến (Inline CSS) được khai báo thông qua thuộc tính nào trên thẻ HTML?
+A. class
+B. style
+C. id
+D. css
+#DA: B
+
+#TN
+Câu 9: CSS nội bộ (Internal CSS) được viết bên trong cặp thẻ nào của phần <head>?
+A. <script>...</script>
+B. <style>...</style>
+C. <css>...</css>
+D. <link>...</link>
+#DA: B
+
+#TN
+Câu 10: Thẻ nào dùng để liên kết tệp CSS ngoài (External CSS) vào trang HTML?
+A. <link rel="stylesheet" href="style.css">
+B. <style src="style.css"></style>
+C. <a href="style.css">
+D. <script src="style.css"></script>
+#DA: A
+
+#TN
+Câu 11: Phần mở rộng chuẩn của tệp CSS ngoài là gì?
+A. .html
+B. .css
+C. .js
+D. .txt
+#DA: B
+
+#TN
+Câu 12: Cú pháp viết chú thích (comment) trong tệp CSS là gì?
+A. <!-- chú thích -->
+B. /* chú thích */
+C. // chú thích
+D. # chú thích
+#DA: B
+
+#TN
+Câu 13: Khi xây dựng một website gồm 20 trang web cần đồng bộ màu sắc và phông chữ, cách dùng CSS nào được khuyến khích nhất?
+A. CSS ngoài (External CSS)
+B. CSS nội tuyến (Inline CSS)
+C. CSS nội bộ (Internal CSS)
+D. Không dùng CSS
+#DA: A
+#HDG: Chỉ cần sửa 1 tệp .css duy nhất là toàn bộ 20 trang tự động cập nhật đồng bộ, dễ bảo trì.
+
+#TN
+Câu 14: Thẻ <link rel="stylesheet" href="style.css"> nên được đặt ở đâu trong tài liệu HTML?
+A. Bên trong phần <head>
+B. Bên trong thẻ <footer>
+C. Bên ngoài sau thẻ </html>
+D. Bên trong thẻ <title>
+#DA: A
+
+#TN
+Câu 15: Trong các bộ chọn sau, quy tắc CSS nào áp dụng đồng thời màu xanh cho cả hai thẻ <h1> và <p>?
+A. h1, p { color: blue; }
+B. h1 p { color: blue; }
+C. h1; p { color: blue; }
+D. h1 + p { color: blue; }
+#DA: A
+#HDG: Dấu phẩy (,) dùng để nhóm nhiều bộ chọn nhận chung một khối khai báo.
+
+#TN
+Câu 16: Khi cả 3 cách (Inline, Internal, External) đều cùng định dạng thuộc tính color cho một thẻ <p>, cách nào có độ ưu tiên cao nhất (khi không dùng !important)?
+A. Inline CSS
+B. Internal CSS
+C. External CSS
+D. Đều bị hủy bỏ
+#DA: A
+#HDG: Thứ tự ưu tiên từ cao xuống thấp: Inline CSS > Internal/External (tùy cái khai báo sau).
+
+#TN
+Câu 17: Nếu trong Internal CSS có hai quy tắc giống hệt bộ chọn cùng đặt color cho thẻ p: p { color: red; } ở trên và p { color: green; } ở dưới. Màu chữ cuối cùng của thẻ p là gì?
+A. Xanh lá (green)
+B. Đỏ (red)
+C. Đen (black)
+D. Trắng (white)
+#DA: A
+#HDG: Quy tắc xếp tầng (cascading): cùng độ ưu tiên thì quy tắc khai báo sau sẽ ghi đè quy tắc trước.
+
+#TN
+Câu 18: Lợi ích của việc tách CSS thành tệp riêng biệt đối với tốc độ tải trang là gì?
+A. Trình duyệt có thể lưu đệm (cache) tệp CSS dùng chung cho nhiều trang, giảm lượng dữ liệu phải tải lại
+B. Tự động chuyển đổi mọi tệp hình ảnh trên trang sang định dạng vector SVG
+C. Giúp trang web luôn chạy được cả khi người dùng tắt hoàn toàn kết nối mạng lần đầu
+D. Tự động sửa mọi lỗi đóng sai thứ tự thẻ lồng nhau trong tài liệu HTML
+#DA: A
+
+#TN
+Câu 19: Thuộc tính CSS nào dùng để đổi màu nền của một phần tử?
+A. color
+B. background-color
+C. font-color
+D. fill-color
+#DA: B
+
+#TN
+Câu 20: Thuộc tính CSS nào dùng để thiết lập kiểu phông chữ (như Arial, Times New Roman)?
+A. font-size
+B. font-family
+C. text-style
+D. font-weight
+#DA: B
+
+#TN
+Câu 21: Cú pháp nào sau đây là một quy tắc CSS HOÀN TOÀN ĐÚNG?
+A. p { color: red; font-size: 16px; }
+B. p ( color = red; font-size = 16px; )
+C. p { color: red, font-size: 16px }
+D. { p: color red; font-size 16px; }
+#DA: A
+#HDG: Dùng ngoặc nhọn { }, dấu hai chấm (:) giữa thuộc tính và giá trị, dấu chấm phẩy (;) kết thúc mỗi khai báo.
+
+#TN
+Câu 22: Một trang web có External CSS đặt p { color: blue; }. Nhưng ngay trên một thẻ <p style="color: red;"> có Inline CSS. Màu chữ của riêng thẻ <p> đó là gì?
+A. Đỏ (red)
+B. Xanh dương (blue)
+C. Tím (tự trộn màu)
+D. Đen (black)
+#DA: A
+#HDG: Inline CSS ưu tiên cao hơn External CSS.
+
+#TN
+Câu 23: Bạn Hùng viết tệp style.css và đặt trong thư mục con css/. Trong tệp index.html ở thư mục gốc, cú pháp liên kết đúng là gì?
+A. <link rel="stylesheet" href="css/style.css">
+B. <link rel="stylesheet" src="css/style.css">
+C. <style href="css/style.css"></style>
+D. <link href="../css/style.css">
+#DA: A
+
+#TN
+Câu 24: Đoạn mã CSS nào đặt chữ in đậm, căn giữa và màu xanh đậm cho tiêu đề <h1>?
+A. h1 { font-weight: bold; text-align: center; color: darkblue; }
+B. h1 { text-weight: bold; align: center; font-color: darkblue; }
+C. h1 { bold: true; center: true; color: darkblue; }
+D. h1 [ font-weight: bold; text-align: center; color: darkblue; ]
+#DA: A
+
+#TN
+Câu 25: Cho mã CSS: body { background-color: #f0f0f0; color: #333333; }. Tác dụng của đoạn mã này là gì?
+A. Đặt màu nền toàn trang là xám nhạt và màu chữ mặc định là xám đậm
+B. Xóa toàn bộ nội dung trong thẻ <body>
+C. Đặt cỡ chữ thành 333333px
+D. Chỉ áp dụng cho tiêu đề <h1>
+#DA: A
+#HDG: Mã màu hex #f0f0f0 là xám sáng, #333333 là xám đậm.
+
+#DS
+Câu 1: Xét vai trò và cấu trúc của CSS:
+a) CSS giúp tách biệt phần định dạng giao diện khỏi nội dung HTML.
+b) Một quy tắc CSS gồm bộ chọn (selector) và khối khai báo nằm trong cặp ngoặc nhọn { }.
+c) Giữa thuộc tính và giá trị CSS ngăn cách nhau bằng dấu bằng (=).
+d) Chú thích trong CSS viết giữa /* và */.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Giữa thuộc tính và giá trị CSS ngăn cách bằng dấu hai chấm (:).
+
+#DS
+Câu 2: So sánh 3 cách áp dụng CSS vào HTML:
+a) Inline CSS viết trực tiếp trong thuộc tính style của thẻ HTML.
+b) Internal CSS viết bên trong cặp thẻ <style> ở phần <head>.
+c) External CSS viết ở tệp .css riêng và liên kết bằng thẻ <link> đặt trong <body>.
+d) External CSS là lựa chọn tối ưu cho website nhiều trang cần đồng bộ giao diện.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Thẻ <link rel="stylesheet" href="..."> theo chuẩn phải đặt trong phần <head>, không phải <body>.
+
+#DS
+Câu 3: Xét thứ tự ưu tiên (tính xếp tầng) trong CSS:
+a) Inline CSS có độ ưu tiên cao hơn Internal CSS và External CSS.
+b) Nếu hai quy tắc cùng bộ chọn và cùng độ ưu tiên, quy tắc viết sau sẽ ghi đè quy tắc viết trước.
+c) External CSS luôn ghi đè được Inline CSS trong mọi trường hợp thông thường.
+d) Thẻ con thường kế thừa một số thuộc tính văn bản (như color, font-family) từ thẻ cha.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Inline CSS có độ ưu tiên cao hơn External CSS.
+
+#DS
+Câu 4: Về các thuộc tính CSS định dạng cơ bản:
+a) color dùng để thiết lập màu chữ.
+b) background-color dùng để thiết lập màu nền.
+c) font-size dùng để thiết lập cỡ chữ.
+d) text-align: center; dùng để in đậm chữ.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: text-align: center; dùng để căn giữa văn bản; in đậm là font-weight: bold;.
+
+#DS
+Câu 5: Cho đoạn mã: h1, h2, h3 { color: navy; font-family: Arial, sans-serif; }
+a) Cả ba thẻ tiêu đề h1, h2, h3 đều được áp dụng chung một khối định dạng.
+b) Dấu phẩy (,) giữa h1, h2, h3 dùng để nhóm nhiều bộ chọn.
+c) Màu chữ của các tiêu đề đó sẽ là màu xanh hải quân (navy).
+d) Đoạn mã bị lỗi cú pháp vì không được khai báo nhiều hơn 1 thuộc tính trong cặp ngoặc nhọn.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Một khối khai báo { } chứa được rất nhiều cặp thuộc tính: giá trị;.

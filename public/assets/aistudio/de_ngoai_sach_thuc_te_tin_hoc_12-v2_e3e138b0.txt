@@ -1,0 +1,446 @@
+=================================================================
+BỘ ĐỀ ÔN TẬP THỰC TẾ & NGOÀI SÁCH GIÁO KHOA - TIN HỌC 12
+Chủ đề: Lịch sử/thực tiễn AI, An toàn mạng & Bản quyền số, Thực tế Web (HTML/CSS)
+Cấu trúc: 36 câu Trắc nghiệm (#TN) + 12 câu Đúng/Sai (#DS) = 48 câu.
+Định dạng tag: #TN, #DS, #DA, #HDG (không gắn nhãn mức độ).
+=================================================================
+
+#################################################################
+### PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (#TN)
+#################################################################
+
+#TN
+Câu 1: Thuật ngữ 'Trí tuệ nhân tạo' (Artificial Intelligence - AI) lần đầu tiên được ai đề xuất chính thức tại Hội thảo Dartmouth năm 1956?
+A. Alan Turing
+B. John McCarthy
+C. Tim Berners-Lee
+D. Bill Gates
+#DA: B
+#HDG: John McCarthy được xem là 'cha đẻ' của thuật ngữ Artificial Intelligence khi đặt tên cho lĩnh vực này tại Hội thảo Dartmouth năm 1956.
+
+#TN
+Câu 2: Nhà khoa học nào đã đề xuất 'Phép thử Turing' (Turing Test) vào năm 1950 để đánh giá khả năng thể hiện hành vi thông minh của máy móc tương đương con người?
+A. John McCarthy
+B. Alan Turing
+C. Ada Lovelace
+D. John von Neumann
+#DA: B
+#HDG: Alan Turing công bố bài báo 'Computing Machinery and Intelligence' năm 1950, đề xuất trò chơi bắt chước (Imitation Game) — sau này gọi là Phép thử Turing.
+
+#TN
+Câu 3: Chatbot sơ khai đầu tiên trong lịch sử mô phỏng một nhà trị liệu tâm lý được tạo ra vào năm 1966 có tên là gì?
+A. Siri
+B. ELIZA
+C. Cortana
+D. Watson
+#DA: B
+#HDG: ELIZA do Joseph Weizenbaum (MIT) phát triển năm 1966, hoạt động bằng cách nhận diện từ khóa và lặp lại câu hỏi.
+
+#TN
+Câu 4: Công nghệ CAPTCHA (nhập ký tự méo hoặc chọn ảnh đèn giao thông trên web) thực chất được viết tắt từ ý tưởng dựa trên bài kiểm tra nào?
+A. Phép thử Turing
+B. Quy tắc Moore
+C. Định lý Shannon
+D. Giao thức TCP/IP
+#DA: A
+#HDG: CAPTCHA là viết tắt của 'Completely Automated Public Turing test to tell Computers and Humans Apart' — phép thử Turing tự động.
+
+#TN
+Câu 5: Kiến trúc mạng nơ-ron 'Transformer' — nền tảng của các mô hình ngôn ngữ lớn (LLM) như ChatGPT hay Gemini — lần đầu được giới thiệu trong bài báo khoa học nổi tiếng năm 2017 có tên là gì?
+A. Deep Residual Learning
+B. Attention Is All You Need
+C. Computing Machinery and Intelligence
+D. ImageNet Classification
+#DA: B
+#HDG: Bài báo 'Attention Is All You Need' (2017) của nhóm nghiên cứu Google đã khai sinh kiến trúc Transformer.
+
+#TN
+Câu 6: Công cụ trí tuệ nhân tạo tạo sinh ChatGPT được công ty OpenAI chính thức phát hành rộng rãi tới công chúng vào thời điểm nào?
+A. Tháng 11 năm 2020
+B. Tháng 11 năm 2022
+C. Tháng 3 năm 2024
+D. Tháng 5 năm 2019
+#DA: B
+#HDG: OpenAI ra mắt ChatGPT phiên bản dùng thử công khai vào ngày 30/11/2022, tạo nên làn sóng phổ cập AI tạo sinh toàn cầu.
+
+#TN
+Câu 7: Trong thực tế sử dụng AI tạo sinh, kỹ thuật 'Prompt Engineering' dùng để chỉ công việc gì?
+A. Thiết kế phần cứng chip GPU chuyên dụng để huấn luyện AI
+B. Nghệ thuật soạn thảo và tối ưu câu lệnh (đầu vào) để AI tạo ra kết quả chính xác, đúng mong muốn nhất
+C. Viết mã HTML để nhúng chatbot vào website
+D. Xóa dữ liệu cá nhân khỏi bộ nhớ máy chủ AI
+#DA: B
+#HDG: Prompt Engineering (kỹ thuật thiết kế câu lệnh) giúp khai thác hiệu quả hơn các mô hình ngôn ngữ và tạo ảnh.
+
+#TN
+Câu 8: Trong an toàn bảo mật AI, hình thức tấn công 'Prompt Injection' xảy ra khi nào?
+A. Khi kẻ xấu dùng câu lệnh ngụy trang để đánh lừa AI bỏ qua quy tắc an toàn hoặc tiết lộ thông tin nội bộ
+B. Khi người dùng nhập sai chính tả trong câu hỏi
+C. Khi máy chủ AI bị mất điện đột ngột
+D. Khi AI tạo ra hình ảnh có độ phân giải thấp
+#DA: A
+#HDG: Prompt Injection chèn chỉ dẫn độc hại vào đầu vào (trực tiếp hoặc gián tiếp qua tài liệu/trang web) nhằm chiếm quyền điều khiển hành vi của mô hình.
+
+#TN
+Câu 9: Hệ thống AI nào của IBM đã đánh bại đại kiện tướng cờ vua Garry Kasparov vào năm 1997?
+A. AlphaGo
+B. Deep Blue
+C. AlphaFold
+D. Gemini
+#DA: B
+#HDG: Deep Blue (IBM) giành chiến thắng lịch sử trước nhà vô địch cờ vua thế giới Garry Kasparov vào tháng 5/1997.
+
+#TN
+Câu 10: Trước khi chiến thắng nhà vô địch thế giới Lee Sedol (năm 2016), AlphaGo của Google DeepMind đã đánh bại kỳ thủ nào đầu tiên trong một ván cờ vây chuyên nghiệp không chấp quân?
+A. Fan Hui (Phàn Huy)
+B. Ke Jie (Kha Khiết)
+C. Garry Kasparov
+D. Bobby Fischer
+#DA: A
+#HDG: Tháng 10/2015, AlphaGo thắng kỳ thủ chuyên nghiệp Fan Hui (nhà vô địch châu Âu) với tỉ số 5-0.
+
+#TN
+Câu 11: Tại Việt Nam, Luật An ninh mạng hiện hành được Quốc hội thông qua năm 2018 bắt đầu có hiệu lực từ ngày nào?
+A. 01/01/2019
+B. 01/07/2020
+C. 01/01/2018
+D. 01/09/2021
+#DA: A
+#HDG: Luật An ninh mạng (số 24/2018/QH14) được thông qua ngày 12/06/2018 và có hiệu lực từ ngày 01/01/2019.
+
+#TN
+Câu 12: Trong văn hóa và an toàn mạng, hành vi 'Doxxing' là gì?
+A. Tự ý thu thập và công khai thông tin cá nhân nhạy cảm (địa chỉ nhà, số điện thoại, CCCD...) của người khác lên mạng nhằm đe dọa hoặc quấy rối
+B. Gửi hàng loạt email quảng cáo không mong muốn
+C. Tạo tài khoản giả để chơi game trực tuyến
+D. Sao lưu dữ liệu máy tính lên đám mây
+#DA: A
+#HDG: Doxxing (lộ lọt/truy tìm thông tin cá nhân) là hành vi xâm phạm quyền riêng tư nghiêm trọng trên không gian mạng.
+
+#TN
+Câu 13: Hành vi tạo hồ sơ giả mạo danh tính trên mạng xã hội hoặc ứng dụng hẹn hò để lừa tình cảm, tiền bạc của người khác được gọi là gì?
+A. Catfishing
+B. Spamming
+C. SEO
+D. Streaming
+#DA: A
+#HDG: Catfishing là chiêu trò dùng ảnh, tên và lý lịch giả để thiết lập mối quan hệ ảo với mục đích xấu.
+
+#TN
+Câu 14: Trong các loại giấy phép mở Creative Commons (CC) phổ biến trên Internet, ký hiệu 'CC BY' có nghĩa là gì?
+A. Cấm hoàn toàn mọi người sao chép hoặc sử dụng lại tác phẩm
+B. Cho phép sử dụng, chia sẻ, chỉnh sửa với điều kiện phải ghi công (nêu tên) tác giả gốc
+C. Chỉ cho phép xem trực tuyến, không được tải xuống máy
+D. Bắt buộc người dùng phải trả phí bản quyền trực tiếp cho nền tảng
+#DA: B
+#HDG: BY (Attribution) yêu cầu ghi nhận tác giả gốc khi tái sử dụng tác phẩm.
+
+#TN
+Câu 15: Trong giấy phép Creative Commons, ký hiệu 'NC' (NonCommercial) quy định điều gì?
+A. Không được phép sử dụng tác phẩm cho mục đích thương mại
+B. Không được phép chỉnh sửa tác phẩm gốc
+C. Phải chia sẻ lại cùng loại giấy phép
+D. Chỉ dùng được trong phạm vi một quốc gia
+#DA: A
+#HDG: NC (NonCommercial) giới hạn tác phẩm cho mục đích phi thương mại (ví dụ học tập, nghiên cứu cá nhân).
+
+#TN
+Câu 16: Khi nhận một đường link lạ giả mạo giao diện ngân hàng hoặc mạng xã hội để lừa người dùng tự nhập mật khẩu và mã OTP, hình thức tấn công này gọi là gì?
+A. Phishing (Tấn công giả mạo)
+B. DDoS (Từ chối dịch vụ)
+C. Brute Force (Dò mật khẩu)
+D. Deface (Thay đổi giao diện web)
+#DA: A
+#HDG: Phishing là thủ đoạn lừa đảo phổ biến nhất nhằm đánh cắp thông tin đăng nhập, thẻ ngân hàng.
+
+#TN
+Câu 17: Trong thực tế bảo vệ tài khoản trực tuyến, phương thức xác thực nào giúp giảm thiểu rủi ro bị đánh cắp mật khẩu hiệu quả hơn cả mã OTP qua SMS?
+A. Dùng mật khẩu ngắn cho dễ nhớ
+B. Passkey (khóa truy cập sinh trắc học) hoặc ứng dụng tạo mã xác thực (Authenticator App)
+C. Lưu mật khẩu trong tệp ghi chú công khai trên mạng
+D. Dùng chung một mật khẩu cho tất cả các trang web
+#DA: B
+#HDG: Passkey (FIDO2/WebAuthn) và app OTP chống tấn công giả mạo tên miền (phishing) và đánh cắp SIM tốt hơn SMS.
+
+#TN
+Câu 18: Dấu hiệu nhận biết phổ biến của một cuộc gọi/tin nhắn lừa đảo 'tuyển cộng tác viên việc nhẹ lương cao' trên mạng xã hội là gì?
+A. Tuyển dụng qua cổng thông tin chính thức có hợp đồng rõ ràng
+B. Hứa hẹn thu nhập cao bất thường, yêu cầu nạp tiền làm nhiệm vụ trước để nhận hoa hồng
+C. Yêu cầu ứng viên phỏng vấn trực tiếp tại trụ sở công ty đã xác minh
+D. Không yêu cầu bất kỳ khoản đặt cọc hay phí duy trì nào
+#DA: B
+#HDG: Mô-típ 'nạp tiền làm nhiệm vụ — hoàn tiền lần đầu nhỏ rồi chiếm đoạt số tiền lớn' là kịch bản lừa đảo trực tuyến rất phổ biến.
+
+#TN
+Câu 19: Ai là người phát minh ra World Wide Web (WWW) và tạo ra ngôn ngữ HTML đầu tiên tại phòng thí nghiệm CERN (Thụy Sĩ)?
+A. Brendan Eich
+B. Tim Berners-Lee
+C. Linus Torvalds
+D. Sergey Brin
+#DA: B
+#HDG: Tim Berners-Lee đề xuất WWW năm 1989 và xuất bản trang web đầu tiên cùng chuẩn HTML sơ khai năm 1991.
+
+#TN
+Câu 20: Ai là người đầu tiên đề xuất ý tưởng ngôn ngữ định kiểu CSS (Cascading Style Sheets) vào năm 1994 khi đang làm việc cùng Tim Berners-Lee tại CERN?
+A. Håkon Wium Lie
+B. Guido van Rossum
+C. James Gosling
+D. Mark Zuckerberg
+#DA: A
+#HDG: Håkon Wium Lie đề xuất CSS tháng 10/1994, sau đó cùng Bert Bos phát triển đặc tả CSS1 của W3C.
+
+#TN
+Câu 21: Tổ chức quốc tế nào đóng vai trò chính trong việc xây dựng và ban hành các tiêu chuẩn mở cho World Wide Web (như chuẩn CSS, WCAG)?
+A. W3C (World Wide Web Consortium)
+B. ICANN
+C. IEEE
+D. ISO
+#DA: A
+#HDG: W3C do Tim Berners-Lee sáng lập năm 1994, phụ trách các tiêu chuẩn kỹ thuật cốt lõi của web.
+
+#TN
+Câu 22: Biểu tượng nhỏ xuất hiện ngay bên cạnh tiêu đề trang trên thẻ (tab) của trình duyệt gọi là gì và thường được khai báo bằng thẻ HTML nào?
+A. Favicon — khai báo bằng thẻ <link rel="icon" href="...">
+B. Thumbnail — khai báo bằng thẻ <img icon="...">
+C. Watermark — khai báo bằng thẻ <meta icon="...">
+D. Avatar — khai báo bằng thẻ <head icon="...">
+#DA: A
+#HDG: Favicon (favorite icon) giúp nhận diện nhanh thương hiệu website trên tab trình duyệt và dấu trang (bookmark).
+
+#TN
+Câu 23: Khi chia sẻ một đường link website lên Facebook, Zalo hoặc Discord, hình ảnh xem trước và đoạn mô tả ngắn tự động hiện ra thường nhờ bộ thẻ meta nào trong phần <head>?
+A. Open Graph tags (ví dụ og:title, og:image, og:description)
+B. Thẻ <caption> và <figcaption>
+C. Thẻ <fieldset> và <legend>
+D. Thẻ <header> và <footer>
+#DA: A
+#HDG: Giao thức Open Graph (do Facebook khởi xướng) giúp các nền tảng mạng xã hội trích xuất đúng tiêu đề, ảnh và mô tả khi chia sẻ link.
+
+#TN
+Câu 24: Trong thiết kế web thực tế hiện nay, vì sao thẻ <meta name="viewport" content="width=device-width, initial-scale=1.0"> gần như bắt buộc phải có trong <head>?
+A. Để website tự động dịch sang tiếng Anh
+B. Để trang web hiển thị đúng tỉ lệ khung nhìn trên màn hình điện thoại di động (hỗ trợ Responsive Design)
+C. Để ngăn người dùng bấm chuột phải xem mã nguồn
+D. Để nén dung lượng hình ảnh trên trang chủ
+#DA: B
+#HDG: Thiếu viewport meta tag khiến trình duyệt di động thu nhỏ toàn bộ trang như giao diện máy tính bàn, chữ rất bé khó đọc.
+
+#TN
+Câu 25: Giữa hai định dạng ảnh hiện đại thường dùng để tối ưu tốc độ tải web thay thế cho PNG/JPG là WebP và JPG truyền thống, ưu điểm nổi bật của WebP là gì?
+A. Giữ chất lượng ảnh tương đương nhưng dung lượng tệp thường nhỏ hơn đáng kể và hỗ trợ cả nền trong suốt
+B. Không cần trình duyệt hỗ trợ vẫn mở được trong phần mềm Notepad
+C. Là định dạng ảnh vector vô hạn độ phân giải giống SVG
+D. Chỉ dùng được trên máy tính chạy hệ điều hành macOS
+#DA: A
+#HDG: WebP (do Google phát triển) hỗ trợ nén có mất dữ liệu, không mất dữ liệu, nền trong suốt (alpha) và ảnh động với dung lượng nhẹ.
+
+#TN
+Câu 26: Trong thực tế lập trình web, công cụ nào có sẵn trong Chrome/Edge (mở nhanh bằng F12 hoặc Ctrl+Shift+I) giúp kiểm tra trực tiếp mã HTML, chỉnh thử CSS và xem kích thước màn hình điện thoại?
+A. Developer Tools (DevTools / Kiểm tra phần tử)
+B. Task Manager
+C. Control Panel
+D. Registry Editor
+#DA: A
+#HDG: DevTools là công cụ không thể thiếu của lập trình viên web để debug HTML/CSS/JS và giả lập giao diện di động.
+
+#TN
+Câu 27: Để sử dụng các phông chữ miễn phí từ Google Fonts (như Roboto, Be Vietnam Pro) cho trang web HTML mà không cần tải file phông về máy, người ta thường làm cách nào?
+A. Gắn thẻ <link rel="stylesheet" href="https://fonts.googleapis.com/..."> vào trong <head> rồi gọi tên phông trong font-family
+B. Chèn đường dẫn phông chữ vào thẻ <img src="...">
+C. Đặt tên phông chữ trong thẻ <title>
+D. Gắn trực tiếp vào thẻ <script> với thuộc tính alt
+#DA: A
+#HDG: Google Fonts cung cấp liên kết CSS ngoài để trình duyệt tải phông chữ web (webfont) trực tuyến.
+
+#TN
+Câu 28: Khi đưa một website lên mạng Internet thật, tên miền (domain name) như 'example.com' có vai trò gì?
+A. Địa chỉ dễ nhớ thay cho dãy địa chỉ IP số của máy chủ lưu trữ website
+B. Ngôn ngữ lập trình thay thế cho HTML và CSS
+C. Phần mềm diệt virus tích hợp sẵn trên trình duyệt
+D. Dung lượng ổ cứng tối đa của trang web
+#DA: A
+#HDG: Hệ thống DNS ánh xạ tên miền thân thiện với người dùng sang địa chỉ IP thực của máy chủ web.
+
+#TN
+Câu 29: Trong HTML/CSS thực tế, trang web có thể được xuất bản miễn phí lên Internet qua GitHub Pages bằng cách lưu tệp HTML/CSS trong kho mã nguồn và đặt tên trang chủ là gì?
+A. home.css
+B. index.html
+C. style.html
+D. main.txt
+#DA: B
+#HDG: Các nền tảng hosting tĩnh như GitHub Pages, Netlify, Cloudflare Pages đều mặc định tìm index.html làm trang chủ.
+
+#TN
+Câu 30: Trang tài liệu tra cứu chuẩn mực, miễn phí và được đông đảo lập trình viên web trên thế giới tin dùng nhất để xem cú pháp HTML, CSS, JavaScript là gì?
+A. MDN Web Docs (Mozilla Developer Network)
+B. Control Panel Docs
+C. Microsoft Paint Help
+D. WinRAR Manual
+#DA: A
+#HDG: MDN Web Docs được cộng đồng kỹ sư web xem là nguồn tài liệu chuẩn xác và cập nhật nhất cho các công nghệ web mở.
+
+#TN
+Câu 31: Luật An ninh mạng của Việt Nam được Quốc hội thông qua năm 2018 mang số hiệu văn bản là gì?
+A. 24/2018/QH14
+B. 86/2015/QH13
+C. 67/2006/QH11
+D. 15/2020/NĐ-CP
+#DA: A
+#HDG: Luật An ninh mạng là Luật số 24/2018/QH14 (thông qua 12/06/2018, có hiệu lực từ 01/01/2019). Luật 86/2015/QH13 là Luật An toàn thông tin mạng.
+
+#TN
+Câu 32: Theo Luật An ninh mạng 2018 (Điều 8), hành vi nào sau đây nằm trong nhóm các hành vi bị NGHIÊM CẤM?
+A. Đăng tải thông tin sai sự thật gây hoang mang trong nhân dân, gây thiệt hại cho hoạt động kinh tế - xã hội
+B. Chia sẻ tài liệu học tập công khai có ghi rõ nguồn trích dẫn
+C. Báo cáo tài khoản giả mạo cho quản trị viên nền tảng
+D. Phản ánh kiến nghị chính đáng thông qua cổng thông tin điện tử của cơ quan nhà nước
+#DA: A
+#HDG: Điều 8 Luật An ninh mạng 2018 nghiêm cấm đưa thông tin sai sự thật gây hoang mang trong nhân dân, gây thiệt hại kinh tế - xã hội hoặc gây khó khăn cho hoạt động của cơ quan nhà nước.
+
+#TN
+Câu 33: Theo Luật An ninh mạng Việt Nam, cơ quan chuyên trách bảo vệ an ninh mạng thuộc Bộ nào sau đây?
+A. Bộ Công an (và Bộ Quốc phòng đối với hệ thống quân sự)
+B. Bộ Tài chính
+C. Bộ Giao thông Vận tải
+D. Bộ Nông nghiệp và Phát triển Nông thôn
+#DA: A
+#HDG: Theo Luật An ninh mạng, lực lượng chuyên trách bảo vệ an ninh mạng được bố trí tại Bộ Công an (Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao) và Bộ Quốc phòng.
+
+#TN
+Câu 34: Trong quy định về bảo vệ trẻ em trên không gian mạng (Luật An ninh mạng 2018), các doanh nghiệp cung cấp dịch vụ mạng xã hội và chủ quản hệ thống thông tin có trách nhiệm nào?
+A. Kiểm soát nội dung, ngăn chặn, xóa bỏ thông tin có nội dung xâm hại trẻ em và phối hợp với cơ quan chức năng khi được yêu cầu
+B. Cho phép trẻ em công khai toàn bộ thông tin cá nhân để dễ kết bạn
+C. Không cần kiểm duyệt nội dung miễn là người đăng không dùng tên thật
+D. Tự động lưu trữ và bán dữ liệu hoạt động của trẻ em cho bên quảng cáo
+#DA: A
+#HDG: Điều 29 Luật An ninh mạng quy định rõ trách nhiệm của chủ quản hệ thống và doanh nghiệp cung cấp dịch vụ trong việc bảo vệ trẻ em trên không gian mạng.
+
+#TN
+Câu 35: Khi phát hiện hành vi lừa đảo, giả mạo cơ quan nhà nước hoặc phát tán thông tin xâm phạm quyền lợi hợp pháp trên không gian mạng tại Việt Nam, công dân có thể trình báo trực tiếp tới cơ quan nào?
+A. Cơ quan Công an (như Phòng An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao - PA05) hoặc cổng cảnh báo an toàn thông tin chính thức
+B. Nhóm bình luận công khai trên mạng xã hội nhờ người lạ xử lý hộ
+C. Bỏ qua và chuyển tiền thử để xác minh đường dây lừa đảo
+D. Đăng tải công khai CCCD của người nghi vấn lên trang cá nhân
+#DA: A
+#HDG: Người dân cần giữ lại bằng chứng điện tử và trình báo tới cơ quan Công an có thẩm quyền, không tự ý 'truy tìm/bóc phốt' tránh vi phạm quyền riêng tư.
+
+#TN
+Câu 36: Tại Việt Nam, văn bản pháp lý quan trọng nào được Chính phủ ban hành năm 2023 quy định chuyên sâu về bảo vệ dữ liệu cá nhân (như yêu cầu sự đồng ý của chủ thể dữ liệu, phân loại dữ liệu cơ bản và nhạy cảm)?
+A. Nghị định 13/2023/NĐ-CP
+B. Thông tư 01/2015/TT-BGDĐT
+C. Luật Giao thông đường bộ 2008
+D. Luật Báo chí 2016
+#DA: A
+#HDG: Nghị định 13/2023/NĐ-CP (hiệu lực từ 01/07/2023) đặt nền móng pháp lý cụ thể về bảo vệ dữ liệu cá nhân và quyền của chủ thể dữ liệu tại Việt Nam.
+
+#################################################################
+### PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (#DS)
+#################################################################
+
+#DS
+Câu 1: Xét các cột mốc lịch sử thực tế của Trí tuệ nhân tạo (AI):
+a) Thuật ngữ 'Artificial Intelligence' do John McCarthy đề xuất tại Hội thảo Dartmouth năm 1956.
+b) Alan Turing là người đề xuất Phép thử Turing năm 1950 trước cả khi thuật ngữ AI ra đời.
+c) Hệ thống Deep Blue của IBM là chương trình đầu tiên đánh bại kỳ thủ cờ vây số 1 thế giới năm 1997.
+d) ChatGPT do OpenAI ra mắt công khai lần đầu vào cuối năm 2022.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Ý c sai vì Deep Blue đánh bại nhà vô địch cờ vua Garry Kasparov năm 1997; cờ vây là AlphaGo của Google DeepMind (2015–2016).
+
+#DS
+Câu 2: Xét các khái niệm thực tế liên quan đến AI tạo sinh (Generative AI) hiện nay:
+a) Kỹ thuật thiết kế và tối ưu câu lệnh đầu vào cho AI gọi là Prompt Engineering.
+b) Hiện tượng AI tự bịa ra thông tin nghe rất hợp lý nhưng không có thật gọi là 'ảo giác' (hallucination).
+c) Tấn công Prompt Injection là việc cố tình cài câu lệnh ngụy trang để đánh lừa AI vượt qua giới hạn an toàn.
+d) Mọi chatbot AI miễn phí hiện nay đều luôn kiểm chứng trực tiếp tính xác thực của mọi câu trả lời với cơ quan nhà nước trước khi hiển thị.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì AI tạo sinh hoạt động dựa trên dự đoán xác suất ngôn ngữ, không tự động xác minh với cơ quan nhà nước.
+
+#DS
+Câu 3: Về các rủi ro an ninh mạng thực tế mà học sinh thường gặp trên mạng xã hội:
+a) Phishing là hình thức giả mạo trang web, tin nhắn hoặc thương hiệu uy tín để lừa người dùng cung cấp mật khẩu, mã OTP.
+b) Doxxing là hành vi tự ý phát tán thông tin riêng tư (số điện thoại, địa chỉ, ảnh CCCD) của người khác lên mạng để quấy rối.
+c) Sử dụng xác thực hai yếu tố (2FA) qua ứng dụng Authenticator hoặc Passkey an toàn hơn việc chỉ dùng mỗi mật khẩu.
+d) Nếu một đường link bắt đầu bằng https:// thì chắc chắn 100% đó không bao giờ là trang web lừa đảo.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì hiện nay kẻ lừa đảo cũng dễ dàng cài chứng chỉ SSL (HTTPS) miễn phí cho trang web giả mạo; HTTPS chỉ mã hóa đường truyền, không bảo chứng độ uy tín của chủ trang.
+
+#DS
+Câu 4: Xét các giấy phép bản quyền mở Creative Commons (CC) khi tìm tài nguyên làm web học tập:
+a) Tác phẩm gắn nhãn CC BY cho phép bạn sử dụng lại nhưng phải ghi tên tác giả gốc.
+b) Tác phẩm gắn nhãn NC (NonCommercial) không được phép dùng cho mục đích thương mại.
+c) Mọi hình ảnh hiển thị miễn phí trên Google Tìm kiếm đều mặc định không có bản quyền và có thể tự do dùng cho dự án kinh doanh.
+d) Việc ghi rõ nguồn trích dẫn khi sử dụng hình ảnh, bài viết là biểu hiện của đạo đức số và tôn trọng sở hữu trí tuệ.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Ý c sai vì đa số ảnh trên Google vẫn thuộc bản quyền của tác giả/đơn vị xuất bản gốc.
+
+#DS
+Câu 5: Xét lịch sử hình thành và tiêu chuẩn hóa của công nghệ Web (HTML, CSS):
+a) Tim Berners-Lee là người phát minh ra World Wide Web và ngôn ngữ HTML đầu tiên tại CERN.
+b) Håkon Wium Lie là người đề xuất ý tưởng CSS vào năm 1994.
+c) W3C (World Wide Web Consortium) là tổ chức quốc tế phát triển các tiêu chuẩn web mở.
+d) HTML và CSS được thiết kế ban đầu chỉ để hoạt động độc quyền trên hệ điều hành Windows.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì Web ngay từ đầu được thiết kế theo triết lý mở, đa nền tảng.
+
+#DS
+Câu 6: Khi xuất bản một trang web thực tế và chia sẻ lên mạng xã hội:
+a) Thẻ <link rel="icon" href="favicon.ico"> dùng để hiển thị biểu tượng nhỏ trên tab trình duyệt.
+b) Các thẻ Open Graph (og:title, og:image) giúp kiểm soát tiêu đề và ảnh xem trước khi dán link lên Facebook hoặc Zalo.
+c) Thẻ <meta name="viewport" ...> giúp trang web hiển thị đúng tỉ lệ trên thiết bị di động.
+d) Không thể xem thử giao diện điện thoại nếu không mua thêm một chiếc điện thoại thật vì trình duyệt máy tính không có tính năng giả lập.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì Developer Tools (F12) trong Chrome/Edge đều có sẵn chế độ Device Toolbar giả lập nhiều kích thước màn hình.
+
+#DS
+Câu 7: Về các định dạng ảnh thực tế thường dùng khi thiết kế website:
+a) WebP thường giúp giảm dung lượng tệp ảnh đáng kể so với PNG/JPG trong khi vẫn giữ chất lượng tốt.
+b) SVG là định dạng ảnh vector thích hợp cho logo, biểu tượng (icon) vì phóng to không bị vỡ nét.
+c) PNG hỗ trợ nền trong suốt (transparent) tốt hơn JPG.
+d) Định dạng BMP luôn có dung lượng nhẹ nhất nên được khuyến nghị dùng cho mọi website hiện đại.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì BMP là định dạng ảnh bitmap hầu như không nén, dung lượng rất lớn.
+
+#DS
+Câu 8: Xét việc sử dụng tài nguyên bên ngoài (như Google Fonts, video YouTube) trong trang HTML:
+a) Để dùng font từ Google Fonts, thường chèn thẻ <link rel="stylesheet" ...> vào trong <head>.
+b) Nhúng video YouTube thường dùng thẻ <iframe> với đường dẫn dạng embed.
+c) Khi dùng tài nguyên từ Internet, nếu máy tính mất kết nối mạng thì các phông chữ web chưa lưu cache có thể quay về phông mặc định.
+d) Chèn liên kết Google Fonts vào <body> sẽ làm trình duyệt từ chối hiển thị toàn bộ chữ trên trang web.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì đặt <link> trong <head> là chuẩn tốt nhất, nhưng nếu lỡ đặt trong <body> trình duyệt hiện đại vẫn cố tải chứ không xóa toàn bộ chữ.
+
+#DS
+Câu 9: Xét việc quản lý mã nguồn và đưa website tĩnh miễn phí lên Internet:
+a) GitHub Pages, Netlify và Cloudflare Pages là các dịch vụ phổ biến cho phép triển khai website tĩnh (HTML/CSS/JS).
+b) Tệp trang chủ ở thư mục gốc thường được đặt tên là index.html để máy chủ tự động nhận diện.
+c) Hệ thống DNS giúp chuyển đổi tên miền dễ nhớ (như example.com) sang địa chỉ IP của máy chủ.
+d) Một khi đã xuất bản trang web lên GitHub Pages, bạn bắt buộc phải giữ máy tính cá nhân bật 24/24 thì người khác mới truy cập được.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì trang web được lưu trữ trên máy chủ đám mây của nhà cung cấp, không phụ thuộc máy tính cá nhân của bạn.
+
+#DS
+Câu 10: Về thực tiễn tuân thủ pháp luật và ứng xử có trách nhiệm trên không gian mạng tại Việt Nam:
+a) Luật An ninh mạng 2018 có hiệu lực từ ngày 01/01/2019.
+b) Chia sẻ tin giả chưa kiểm chứng gây hoang mang dư luận có thể bị xử phạt vi phạm hành chính.
+c) Các hành vi mua bán, phát tán trái phép dữ liệu cá nhân của người khác là vi phạm pháp luật.
+d) Chỉ cần thêm dòng chữ 'chỉ mang tính chất giải trí' là người đăng được miễn mọi trách nhiệm pháp lý dù nội dung vu khống người khác.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì dòng chú thích miễn trừ tự viết không có giá trị xóa bỏ trách nhiệm pháp lý đối với hành vi vu khống, xúc phạm danh dự.
+
+#DS
+Câu 11: Xét các quy định về hành vi bị nghiêm cấm trong Luật An ninh mạng 2018 (số 24/2018/QH14):
+a) Nghiêm cấm sử dụng không gian mạng để thực hiện hành vi chiếm đoạt tài sản, lừa đảo hoặc đánh bạc trực tuyến.
+b) Nghiêm cấm đăng tải thông tin bịa đặt, vu khống, xúc phạm nghiêm trọng danh dự, uy tín của cá nhân hoặc tổ chức.
+c) Nghiêm cấm phát tán chương trình tin học gây hại, tấn công mạng hoặc xâm nhập trái phép vào hệ thống thông tin của người khác.
+d) Chỉ bị coi là vi phạm Luật An ninh mạng nếu người thực hiện hành vi sống tại Việt Nam và dùng máy tính bàn (không áp dụng cho điện thoại).
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì Luật An ninh mạng áp dụng trên mọi thiết bị kết nối không gian mạng và với mọi cơ quan, tổ chức, cá nhân có liên quan đến hoạt động trên không gian mạng tại Việt Nam.
+
+#DS
+Câu 12: Xét các quy định thực tế về bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP tại Việt Nam:
+a) Dữ liệu cá nhân được phân thành hai nhóm chính là dữ liệu cá nhân cơ bản và dữ liệu cá nhân nhạy cảm.
+b) Việc thu thập, xử lý dữ liệu cá nhân nhìn chung phải có sự đồng ý rõ ràng của chủ thể dữ liệu (trừ các trường hợp luật định).
+c) Chủ thể dữ liệu có quyền yêu cầu được biết, chỉnh sửa hoặc xóa dữ liệu cá nhân của mình theo quy định.
+d) Khi một cửa hàng thu thập số điện thoại khách hàng để tích điểm, họ được phép tự do bán danh sách đó cho bên thứ ba mà không cần hỏi ý kiến khách.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì mua bán, chia sẻ trái phép dữ liệu cá nhân khi chưa có sự đồng ý của chủ thể dữ liệu là hành vi bị cấm.
