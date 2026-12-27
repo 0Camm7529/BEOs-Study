@@ -5,7 +5,6 @@
 :root,
 html[data-theme="dark"] {
     color-scheme: dark;
-    --theme-transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Shared toggle accents */
     --toggle-bg: var(--bg-surface, #0b1426);
@@ -92,51 +91,4 @@ html[data-theme="light"] {
     --toggle-border-hover: rgba(29, 78, 216, 0.55);
     --toggle-icon-color: #1e40af;
     --toggle-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-}
-
-/* Native View Transitions API: GPU-composited circular reveal (zero gray flash, zero gradient snap) */
-@media (prefers-reduced-motion: no-preference) {
-    ::view-transition-group(root) {
-        animation: none;
-    }
-
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation: none;
-        mix-blend-mode: normal;
-        display: block;
-    }
-
-    ::view-transition-old(root) {
-        z-index: 1;
-    }
-
-    ::view-transition-new(root) {
-        z-index: 2;
-        will-change: clip-path;
-    }
-
-    /* Lightweight targeted fallback for browsers without View Transitions API (no wildcard repaint storm) */
-    html.theme-switching,
-    html.theme-switching body,
-    html.theme-switching .topbar,
-    html.theme-switching .drawer,
-    html.theme-switching .drawer-header,
-    html.theme-switching .drawer-box,
-    html.theme-switching :is(
-        .subject-card, .placeholder-card, .menu-card, .history-card, .status-card,
-        .gift-card, .auth-card, .desktop-side-panel, .card, .stat-card, .panel,
-        .gate-card, .q-card, .question-card, .exam-header, .result-card,
-        .section-banner, .opt-btn, .tf-choice, .tf-row, .p-btn,
-        .vip-modal, .settings-modal, .beos-report-modal,
-        .coins-pill, .vip-btn-top, .menu-toggle-btn, .theme-toggle-btn,
-        .semester-tabs, .semester-tab, .btn, .btn-primary,
-        input, select, textarea
-    ) {
-        transition:
-            background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-            color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-            box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
 }

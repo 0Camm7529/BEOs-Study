@@ -1,4 +1,4 @@
-/* BEOs Study — Theme Toggle Button Component (External CSS)
+/* BEOs Study — Theme Toggle Button Component (External CSS, instant swap)
  * Placed strictly between VIP button (#vip-open-top) and vertical menu button (#menu-open-btn).
  */
 
@@ -18,14 +18,7 @@
     font-size: 0.96rem;
     line-height: 1;
     cursor: pointer;
-    overflow: hidden;
     box-shadow: var(--toggle-shadow, none);
-    transition:
-        background-color 0.16s ease,
-        border-color 0.16s ease,
-        color 0.16s ease,
-        transform 0.12s ease,
-        box-shadow 0.16s ease;
 }
 
 .theme-toggle-btn:hover {
@@ -34,7 +27,7 @@
 }
 
 .theme-toggle-btn:active {
-    transform: scale(0.94);
+    transform: scale(0.95);
 }
 
 .theme-toggle-btn:focus-visible {
@@ -42,43 +35,25 @@
     outline-offset: 2px;
 }
 
-/* Layered sun/moon icon swap (zero layout shift) */
-.theme-toggle-btn .theme-icon {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    transition:
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.22s ease;
-}
-
-/* Dark mode (default): show Sun icon (click to switch to Light) */
+/* Instant sun/moon display toggle (no transition overhead) */
 .theme-toggle-btn .theme-icon-sun {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
+    display: inline-flex;
     color: #fbbf24;
 }
 
 .theme-toggle-btn .theme-icon-moon {
-    opacity: 0;
-    transform: rotate(65deg) scale(0.45);
-    color: #1d4ed8;
+    display: none;
+    color: #1e40af;
 }
 
-/* Light mode: show Moon icon (click to switch to Dark) */
 html[data-theme="light"] .theme-toggle-btn .theme-icon-sun {
-    opacity: 0;
-    transform: rotate(-65deg) scale(0.45);
+    display: none;
 }
 
 html[data-theme="light"] .theme-toggle-btn .theme-icon-moon {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
+    display: inline-flex;
 }
 
-/* Compact mobile screens (< 400px) */
 @media (max-width: 400px) {
     .theme-toggle-btn {
         width: 34px;
@@ -91,18 +66,10 @@ html[data-theme="light"] .theme-toggle-btn .theme-icon-moon {
     }
 }
 
-/* Desktop sizing matching .menu-toggle-btn */
 @media (min-width: 1024px) {
     .theme-toggle-btn {
         width: 42px;
         height: 42px;
         font-size: 1.04rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .theme-toggle-btn,
-    .theme-toggle-btn .theme-icon {
-        transition: none !important;
     }
 }
