@@ -1,0 +1,489 @@
+=================================================================
+BỘ ĐỀ ÔN TẬP NÂNG CAO (ĐỘ KHÓ CAO) - TIN HỌC 12
+Phạm vi: Chủ đề 1 (Bài 1, 2), Chủ đề 3 (Bài 6), Chủ đề 4 (Bài 7 đến Bài 13)
+Lưu ý: Đã lược bỏ toàn bộ Chủ đề 2 theo yêu cầu.
+Cấu trúc: 40 câu Trắc nghiệm (#TN) + 10 câu Đúng/Sai (#DS) = 50 câu.
+Định dạng tag: #TN, #DS, #DA, #HDG (đã kiểm chứng khớp đáp án và hướng dẫn giải).
+=================================================================
+
+#################################################################
+### PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (#TN)
+#################################################################
+
+#TN
+Câu 1: Một hệ thống nhận diện chữ viết tay được huấn luyện bằng 100.000 mẫu chữ của người lớn. Khi đem áp dụng vào nhận diện chữ viết của học sinh tiểu học, độ chính xác sụt giảm mạnh dù không có lỗi lập trình. Nhận định nào giải thích chính xác nhất bản chất hiện tượng này?
+A. Hệ thống bị lỗi tràn bộ nhớ khi chuyển đổi từ chữ in hoa sang chữ thường
+B. Mô hình thiếu khả năng tổng quát hóa do phân phối dữ liệu kiểm thử lệch khỏi phân phối dữ liệu huấn luyện
+C. Thuật toán học máy đã tự chuyển đổi sang hệ thống AI tổng quát (AGI) nên thay đổi quy tắc
+D. Dữ liệu chữ viết của học sinh tiểu học không thể biểu diễn bằng số nhị phân
+#DA: B
+#HDG: Hiện tượng lệch phân phối (distribution shift) xảy ra khi dữ liệu thực tế khác đặc trưng với dữ liệu huấn luyện, làm giảm khả năng tổng quát hóa của mô hình AI hẹp.
+
+#TN
+Câu 2: Khi so sánh hệ chuyên gia cổ điển (như MYCIN) với hệ thống học máy hiện đại (Machine Learning), nhận định nào sau đây thể hiện đúng nhất sự khác biệt về cơ chế suy luận và cập nhật tri thức?
+A. Hệ chuyên gia tự rút ra quy luật từ dữ liệu phi cấu trúc; học máy chỉ chạy theo luật if-then do con người viết tay
+B. Hệ chuyên gia suy luận dựa trên cơ sở tri thức và tập luật tường minh; học máy tối ưu tham số từ dữ liệu để tự hình thành quy luật dự đoán
+C. Hệ chuyên gia thuộc nhóm AI tổng quát (AGI); học máy thuộc nhóm AI hẹp (ANI)
+D. Cả hai đều không thể giải quyết bài toán phân loại trong y học
+#DA: B
+#HDG: Hệ chuyên gia dựa vào luật suy diễn (knowledge base + inference engine) do chuyên gia xây dựng, còn học máy học mẫu thống kê trực tiếp từ dữ liệu.
+
+#TN
+Câu 3: Một nhóm nghiên cứu tuyên bố trợ lý ảo của họ là AI tổng quát (AGI) vì nó có thể trả lời thơ, giải toán phổ thông, viết mã Python và dịch 50 ngôn ngữ. Phản biện nào sau đây là xác đáng nhất theo quan điểm khoa học máy tính?
+A. Nó không phải AGI vì không thể chạy trên điện thoại thông minh
+B. Đa nhiệm ngôn ngữ vẫn dựa trên dự đoán xác suất từ dữ liệu huấn luyện, chưa chứng minh được khả năng tự nhận thức, hiểu ngữ cảnh vật lý và tự chuyển giao tri thức toàn diện như con người
+C. Mọi hệ thống biết dịch ngôn ngữ đều tự động bị xếp vào phần mềm truyền thống, không phải AI
+D. Chỉ hệ thống nào có cơ thể robot bằng kim loại mới được gọi là AI tổng quát
+#DA: B
+#HDG: Khả năng xử lý đa tác vụ ngôn ngữ vẫn là AI tạo sinh hẹp/nâng cao; AGI đòi hỏi năng lực nhận thức, suy luận trừu tượng và thích nghi linh hoạt tương đương con người ở mọi lĩnh vực.
+
+#TN
+Câu 4: Đặc trưng nào sau đây nếu đứng ĐỘC LẬP sẽ KHÔNG đủ để kết luận một hệ thống phần mềm là Trí tuệ nhân tạo?
+A. Tự điều chỉnh trọng số mô hình dựa trên sai số phản hồi từ dữ liệu mới
+B. Chạy tự động theo một lịch trình cố định đã được lập trình viên cài sẵn trước đó
+C. Nhận thức đối tượng trong ảnh bất kỳ bằng thị giác máy tính trong điều kiện ánh sáng thay đổi
+D. Suy luận ngữ cảnh đa bước từ một tập tri thức không đầy đủ
+#DA: B
+#HDG: Tự động hóa theo quy tắc/lịch trình cố định (automation) không có khả năng học, suy luận hay thích nghi nên không phải AI.
+
+#TN
+Câu 5: Trong y tế, một mô hình AI học sâu (Deep Learning) đạt độ chính xác 98% khi chẩn đoán bệnh qua ảnh X-quang, nhưng lại hoạt động như một 'hộp đen' (black box). Rủi ro lớn nhất khi triển khai trực tiếp mô hình này mà không có công cụ giải thích (XAI) là gì?
+A. Ảnh X-quang sẽ tự động bị giảm độ phân giải sau mỗi lần quét
+B. Bác sĩ không thể kiểm chứng AI đang dựa vào tổn thương bệnh lý thật hay một dấu vết nhiễu ngẫu nhiên trên ảnh để đưa ra kết luận
+C. Hệ thống không thể lưu trữ hồ sơ bệnh nhân dưới dạng số
+D. Mô hình chỉ hoạt động được khi bệnh viện ngắt kết nối Internet
+#DA: B
+#HDG: Vấn đề 'hộp đen' khiến con người khó phát hiện lỗi học mẹo (shortcut learning) hoặc thiên lệch tiềm ẩn, gây rủi ro nghiêm trọng trong quyết định y khoa.
+
+#TN
+Câu 6: Một hệ thống AI sàng lọc CV tuyển dụng được huấn luyện từ dữ liệu nhân sự 10 năm qua của công ty. Dù lập trình viên đã XÓA cột 'Giới tính' khỏi dữ liệu đầu vào, mô hình vẫn tiếp tục ưu tiên ứng viên nam. Nguyên nhân cốt lõi là gì?
+A. Máy tính tự động đọc trộm mật khẩu email của ứng viên
+B. Mô hình học được các biến đại diện (proxy variables) có tương quan gián tiếp với giới tính như tên trường, câu lạc bộ hoặc khoảng nghỉ thai sản
+C. Việc xóa cột dữ liệu làm đảo ngược thứ tự ưu tiên từ cao xuống thấp
+D. Thuật toán học máy không thể xử lý dữ liệu dạng văn bản
+#DA: B
+#HDG: Chỉ xóa thuộc tính nhạy cảm trực tiếp không loại bỏ được thiên lệch nếu các đặc trưng khác vẫn ẩn chứa tương quan với thuộc tính đó.
+
+#TN
+Câu 7: Trong an ninh mạng, vì sao sự kết hợp giữa AI tạo sinh giọng nói và kỹ thuật tấn công phi kỹ thuật (Social Engineering) lại làm tăng mạnh tỷ lệ lừa đảo thành công?
+A. Vì AI có thể trực tiếp phá hỏng cáp quang của nạn nhân từ xa
+B. Vì nó vượt qua rào cản nghi ngờ tâm lý bằng cách giả mạo chính xác danh tính quen thuộc và tạo kịch bản khẩn cấp theo thời gian thực
+C. Vì mọi ứng dụng ngân hàng đều tự động mở khóa khi nghe thấy giọng nói lạ
+D. Vì AI làm vô hiệu hóa hoàn toàn các hệ thống mật khẩu chữ và số
+#DA: B
+#HDG: Deepfake âm thanh/hình ảnh tấn công trực tiếp vào yếu tố lòng tin của con người, khiến biện pháp xác thực cảm tính trở nên kém an toàn.
+
+#TN
+Câu 8: Trong nông nghiệp chính xác, để tối ưu đồng thời năng suất và giảm tác động môi trường, hệ thống AI nên kết hợp dữ liệu nào theo chu trình khép kín?
+A. Chỉ dùng dữ liệu thời tiết của năm trước để tưới cố định mỗi ngày
+B. Dữ liệu cảm biến độ ẩm đất, ảnh vệ tinh/drone đa phổ và dự báo khí tượng thời gian thực để điều khiển tưới, bón phân đúng vị trí
+C. Chỉ lưu ảnh chụp thu hoạch để đăng lên mạng xã hội
+D. Tăng gấp đôi lượng phân bón cho mọi thửa ruộng để AI có nhiều dữ liệu hơn
+#DA: B
+#HDG: Nông nghiệp chính xác kết hợp IoT (cảm biến, drone) và AI để phân bổ tài nguyên cục bộ theo nhu cầu thực tế của từng vùng cây trồng.
+
+#TN
+Câu 9: Một học sinh tạo trang cá nhân ẩn danh, cắt ghép ảnh của bạn cùng lớp kèm lời lẽ bịa đặt để gây hiểu lầm. Dù không dùng tên thật và đã xóa bài sau 2 giờ, nhận định nào sau đây là ĐÚNG về mặt pháp lý và dấu vết số?
+A. Hoàn toàn vô can vì bài đăng đã bị xóa trước 24 giờ và không để lại tên thật
+B. Vẫn có thể bị truy vết qua dữ liệu kỹ thuật và phải chịu trách nhiệm pháp lý nếu hành vi xúc phạm danh dự, nhân phẩm gây thiệt hại; nội dung vẫn có thể bị lưu lại trước khi xóa
+C. Chỉ bị xử lý nếu trang cá nhân có trên 100.000 người theo dõi
+D. Chỉ người nào bình luận mới vi phạm, còn người đăng gốc không chịu trách nhiệm
+#DA: B
+#HDG: Tính ẩn danh trên mạng chỉ là tương đối; nhà cung cấp dịch vụ và cơ quan chức năng có thể truy vết theo quy định pháp luật. Ngoài ra, dấu vết số có thể bị chụp màn hình/lưu cache.
+
+#TN
+Câu 10: Hiện tượng 'buồng vang thông tin' (echo chamber) trên mạng xã hội có thể dẫn đến hệ quả tiêu cực nào trong giao tiếp và ứng xử cộng đồng?
+A. Giúp mọi người luôn tiếp cận được đầy đủ mọi góc nhìn trái chiều một cách khách quan
+B. Khiến người dùng chỉ liên tục tiếp nhận thông tin củng cố định kiến sẵn có, dễ trở nên cực đoan và thiếu khoan dung khi tranh luận
+C. Làm giảm tốc độ tải trang web trên thiết bị di động
+D. Xóa bỏ hoàn toàn nguy cơ lan truyền tin giả
+#DA: B
+#HDG: Thuật toán gợi ý nội dung tương đồng dễ tạo ra buồng vang, làm giảm khả năng tư duy phản biện và khoan dung trước quan điểm khác biệt.
+
+#TN
+Câu 11: Khi muốn trích dẫn một biểu đồ thống kê từ một bài báo mạng có bản quyền để đưa vào báo cáo học tập công khai trên website lớp, cách xử lý nào thể hiện đầy đủ cả đạo đức số và tuân thủ pháp luật?
+A. Chụp màn hình, xóa logo báo gốc rồi đổi màu nền biểu đồ cho khác đi
+B. Kiểm tra điều khoản sử dụng (hoặc xin phép nếu cần), giữ nguyên tính chính xác số liệu và ghi rõ tên tác giả, nguồn gốc kèm đường dẫn
+C. Chỉ cần ghi dòng chữ 'Nguồn: sưu tầm trên Internet' là đủ cho mọi loại giấy phép
+D. Không cần ghi nguồn vì đây là mục đích học tập cá nhân
+#DA: B
+#HDG: 'Nguồn: sưu tầm' không đáp ứng yêu cầu trích dẫn bản quyền; việc đăng công khai đòi hỏi tôn trọng giấy phép và ghi rõ nguồn gốc tác phẩm.
+
+#TN
+Câu 12: Trong một nhóm thảo luận trực tuyến, một thành viên cố tình dùng ngôn từ châm chọc để kích động các thành viên khác cãi nhau (hành vi trolling). Chiến lược ứng xử hiệu quả nhất để bảo vệ văn hóa nhóm là gì?
+A. Cả nhóm tập trung chửi mắng lại để người đó tự xấu hổ rời nhóm
+B. Giữ thái độ trung lập, không đáp trả khiêu khích ('don't feed the troll'), nhắc nhở nội quy hoặc dùng quyền quản trị cảnh cáo/chặn và báo cáo nếu vi phạm
+C. Chia sẻ cuộc cãi vã lên các diễn đàn lớn hơn để tìm sự ủng hộ
+D. Giải tán ngay nhóm học tập mà không có biện pháp xử lý
+#DA: B
+#HDG: Việc đôi co chính là mục tiêu của kẻ khiêu khích; xử lý điềm tĩnh theo quy tắc cộng đồng giúp dập tắt xung đột nhanh nhất.
+
+#TN
+Câu 13: Xét đoạn mã HTML sau: <!DOCTYPE html><html><head><title>A</title><meta charset="UTF-8"></head><body><!-- <p>B</p> --><p>C<!-- D --></p></body></html>. Nội dung hiển thị trong vùng làm việc của trình duyệt là gì?
+A. A B C D
+B. C
+C. B C
+D. C D
+#DA: B
+#HDG: Chữ A nằm trong <title> (chỉ hiện trên tab trình duyệt); <p>B</p> và D đều nằm trong thẻ chú thích <!-- ... --> nên không hiển thị.
+
+#TN
+Câu 14: Nếu một lập trình viên quên khai báo <!DOCTYPE html> ở dòng đầu tiên của tệp HTML5, trình duyệt web có thể gặp vấn đề gì?
+A. Trình duyệt từ chối mở tệp và báo lỗi màn hình trắng
+B. Trình duyệt có thể chuyển sang chế độ tương thích cũ (Quirks Mode), gây sai lệch cách tính bố cục và kích thước phần tử CSS
+C. Toàn bộ thẻ tiếng Việt bị biến thành chữ in hoa
+D. Mọi thẻ <a> đều ngừng hoạt động
+#DA: B
+#HDG: <!DOCTYPE html> đảm bảo trình duyệt hoạt động ở Standards Mode theo chuẩn HTML5 thay vì Quirks Mode lỗi thời.
+
+#TN
+Câu 15: Quan sát đoạn mã sau: <div><p>Dòng 1</div></p>. Khi trình duyệt phân tích cú pháp, lỗi cấu trúc ở đây thuộc loại nào?
+A. Thiếu thuộc tính alt bắt buộc trên thẻ div
+B. Lỗi đóng sai thứ tự thẻ lồng nhau (phải đóng </p> trước rồi mới đóng </div>)
+C. Thẻ <p> không được phép chứa chữ số
+D. Thẻ <div> là thẻ trống không có thẻ đóng
+#DA: B
+#HDG: Nguyên tắc lồng thẻ HTML là LIFO (mở sau đóng trước): <div><p>Dòng 1</p></div>.
+
+#TN
+Câu 16: Vì sao trong HTML5 người ta lại khuyến nghị sử dụng các thẻ ngữ nghĩa như <header>, <nav>, <main>, <article>, <footer> thay vì bọc mọi thứ bằng thẻ <div>?
+A. Vì thẻ <div> không thể áp dụng được thuộc tính CSS
+B. Giúp cấu trúc tài liệu rõ ràng hơn, tối ưu khả năng truy cập cho trình đọc màn hình và hỗ trợ công cụ tìm kiếm (SEO) hiểu nội dung
+C. Vì các thẻ ngữ nghĩa tự động tải hình ảnh nhanh gấp đôi
+D. Vì thẻ <div> chỉ dùng được một lần duy nhất trong mỗi trang web
+#DA: B
+#HDG: HTML ngữ nghĩa (Semantic HTML) không thay đổi chức năng hiển thị cơ bản nhưng mang ý nghĩa rõ ràng cho máy tìm kiếm, trình đọc màn hình và lập trình viên.
+
+#TN
+Câu 17: Cho đoạn mã HTML: <p>Hôm nay    trời<br>đẹp.</p> và <pre>Hôm nay    trời
+đẹp.</pre>. Điểm khác biệt chính khi trình duyệt hiển thị hai phần tử này là gì?
+A. <p> giữ nguyên 4 dấu cách giữa 'nay' và 'trời'; <pre> gộp thành 1 dấu cách
+B. <p> gộp 4 dấu cách thành 1 và xuống dòng nhờ <br>; <pre> giữ nguyên cả 4 dấu cách lẫn ký tự xuống dòng thật trong mã nguồn
+C. Cả hai hiển thị hoàn toàn giống hệt nhau trên mọi trình duyệt
+D. <pre> tự động in đậm toàn bộ chữ bên trong
+#DA: B
+#HDG: Thẻ <pre> (preformatted) bảo toàn nguyên trạng khoảng trắng liên tiếp và ký tự ngắt dòng; còn <p> gom khoảng trắng thừa.
+
+#TN
+Câu 18: Xét đoạn mã: <p>X = <span>a</span><div>b</div>c</p>. Điều gì xảy ra với cách bố trí mặc định của trình duyệt khi gặp thẻ <div> nằm bên trong thẻ <p>?
+A. Toàn bộ X = a b c hiển thị liên tiếp trên cùng một dòng
+B. Trình duyệt tự động đóng thẻ <p> trước thẻ <div> (vì <p> không được chứa phần tử khối), khiến chữ b bị tách sang dòng riêng
+C. Chữ a biến mất khỏi trang web
+D. Chữ b tự động chuyển thành chỉ số trên
+#DA: B
+#HDG: Thẻ <p> chỉ được chứa phrasing content (nội tuyến). Khi đặt <div> (block) vào trong <p>, trình duyệt tự đóng </p> ngay trước <div>, làm vỡ cấu trúc mong muốn.
+
+#TN
+Câu 19: Công thức hóa học nào sau đây được biểu diễn ĐÚNG và ĐẦY ĐỦ nhất trong HTML để hiển thị: Fe₂(SO₄)₃?
+A. Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>
+B. Fe<sup>2</sup>(SO<sup>4</sup>)<sup>3</sup>
+C. Fe<sub>2(SO4)3</sub>
+D. Fe<small>2</small>(SO<small>4</small>)<small>3</small>
+#DA: A
+#HDG: Các chữ số 2, 4, 3 đều là chỉ số dưới độc lập nên phải bọc từng số bằng cặp <sub>...</sub>.
+
+#TN
+Câu 20: Trong một tài liệu kỹ thuật, nếu muốn hiển thị câu: 'Giá gốc 200đ giảm còn 150đ (đã cập nhật)' sao cho người đọc màn hình hiểu rõ '200đ' là dữ liệu bị gạch bỏ thay thế và '150đ' có nhấn mạnh ngữ nghĩa quan trọng, cặp thẻ chuẩn nhất là gì?
+A. <span style="text-decoration: line-through">200đ</span> và <span style="font-weight: bold">150đ</span>
+B. <del>200đ</del> và <strong>150đ</strong>
+C. <u>200đ</u> và <em>150đ</em>
+D. <s>200đ</s> và <small>150đ</small>
+#DA: B
+#HDG: <del> biểu diễn ngữ nghĩa nội dung bị xóa/thay thế, còn <strong> biểu diễn tầm quan trọng ngữ nghĩa (tốt hơn CSS thuần hay thẻ chỉ tạo hình thức).
+
+#TN
+Câu 21: Cho bảng HTML có 3 hàng. Hàng 1: <tr><td rowspan="2">A</td><td colspan="2">B</td></tr>. Hàng 2: <tr><td>C</td><td>D</td></tr>. Để bảng không bị lệch cột, hàng 3 cần khai báo bao nhiêu ô <td> (không gộp)?
+A. 1 ô
+B. 2 ô
+C. 3 ô
+D. 4 ô
+#DA: C
+#HDG: Tổng số cột của bảng là 1 (cột A) + 2 (colspan của B) = 3 cột. Ở hàng 2, ô A đã chiếm cột 1 nên C, D chiếm cột 2 và 3. Sang hàng 3 không còn ô nào bị chiếm từ trên xuống nên cần đủ 3 ô.
+
+#TN
+Câu 22: Cho đoạn mã danh sách: <ol type="a" start="26" reversed><li>X</li><li>Y</li></ol>. Mục X và Y được đánh nhãn thứ tự lần lượt là gì?
+A. z và y
+B. a và b
+C. 26 và 25
+D. y và z
+#DA: A
+#HDG: type="a" dùng chữ cái thường (a=1,..., z=26). start="26" bắt đầu ở z; thuộc tính reversed làm thứ tự đếm ngược lại: z, y.
+
+#TN
+Câu 23: Một bảng gồm 3 hàng, 3 cột. Ô ở Hàng 1 Cột 1 có rowspan="2" colspan="2". Hỏi Hàng 1 và Hàng 2 lần lượt cần khai báo thêm bao nhiêu thẻ <td> (không gộp) để vừa khít lưới 3×3?
+A. Hàng 1 thêm 1 thẻ; Hàng 2 thêm 1 thẻ
+B. Hàng 1 thêm 2 thẻ; Hàng 2 thêm 2 thẻ
+C. Hàng 1 thêm 1 thẻ; Hàng 2 thêm 2 thẻ
+D. Hàng 1 thêm 2 thẻ; Hàng 2 thêm 1 thẻ
+#DA: A
+#HDG: Ô (1,1) chiếm vùng 2×2 gồm (1,1), (1,2), (2,1), (2,2). Vậy Hàng 1 chỉ còn trống cột 3 (1 thẻ), Hàng 2 cũng chỉ còn trống cột 3 (1 thẻ).
+
+#TN
+Câu 24: Trong CSS cho bảng, điểm khác biệt giữa thuộc tính border-collapse: collapse; và border-collapse: separate; là gì?
+A. collapse xóa toàn bộ màu nền bảng; separate đổi màu nền từng ô
+B. collapse gộp viền các ô liền kề thành một đường viền chung duy nhất; separate tách riêng viền từng ô và cho phép dùng border-spacing
+C. separate không cho phép dùng thuộc tính border
+D. collapse chỉ có tác dụng với thẻ <caption>
+#DA: B
+#HDG: Mặc định bảng dùng separate (có khe hở giữa viền các ô). Khi đặt border-collapse: collapse;, các viền cạnh nhau hợp nhất thành đường đơn sắc nét.
+
+#TN
+Câu 25: Cấu trúc thư mục dự án web như sau: root/ có index.html, thư mục assets/ chứa images/logo.png, thư mục pages/ chứa sub/about.html. Từ tệp about.html, đường dẫn tương đối ĐÚNG để mở trang index.html là gì?
+A. ../index.html
+B. ../../index.html
+C. ../../../index.html
+D. assets/index.html
+#DA: B
+#HDG: about.html nằm ở root/pages/sub/. Lùi 1 lần (../) lên pages/, lùi lần 2 (../../) lên root/ nơi chứa index.html.
+
+#TN
+Câu 26: Với cùng cấu trúc thư mục ở câu trên (root/assets/images/logo.png và root/pages/sub/about.html), từ about.html muốn trỏ tới ảnh logo.png thì đường dẫn tương đối đúng là gì?
+A. ../assets/images/logo.png
+B. ../../assets/images/logo.png
+C. assets/images/logo.png
+D. ../../images/logo.png
+#DA: B
+#HDG: Từ root/pages/sub/ dùng ../../ để lên thư mục root/, sau đó đi vào assets/images/logo.png.
+
+#TN
+Câu 27: Khi sử dụng <a href="https://example.com" target="_blank">Trang ngoài</a> mà không kèm rel="noopener noreferrer", rủi ro bảo mật cổ điển từng được cảnh báo trên các trình duyệt cũ là gì?
+A. Tệp CSS của trang gốc sẽ tự động bị xóa
+B. Trang đích có thể truy cập ngược lại đối tượng window.opener của tab gốc để chuyển hướng tab gốc sang trang lừa đảo (Reverse Tabnabbing)
+C. Trình duyệt sẽ hiển thị mật khẩu người dùng lên thanh địa chỉ
+D. Liên kết không thể mở được hình ảnh
+#DA: B
+#HDG: Reverse Tabnabbing là kỹ thuật lợi dụng window.opener khi mở tab mới bằng target="_blank" (dù trình duyệt hiện đại đã mặc định coi như noopener, vẫn nên ghi rõ).
+
+#TN
+Câu 28: Điều gì xảy ra nếu trong cùng một trang HTML tồn tại hai phần tử khác nhau đều có cùng giá trị id="phan1", rồi người dùng nhấp vào <a href="#phan1">Đi tới phần 1</a>?
+A. Trình duyệt chia đôi màn hình để hiện cả hai phần tử
+B. Hành vi chuẩn là trình duyệt cuộn tới phần tử ĐẦU TIÊN có id="phan1" trong cây DOM; tuy nhiên mã HTML này không hợp lệ vì id phải là duy nhất
+C. Trình duyệt báo lỗi không tải được trang web
+D. Liên kết tự động mở sang tab mới
+#DA: B
+#HDG: Thuộc tính id phải duy nhất trên toàn tài liệu. Nếu trùng lặp, liên kết neo (#id) thường nhảy đến phần tử khớp đầu tiên.
+
+#TN
+Câu 29: Cho đoạn mã: <video controls width="640"><source src="clip.webm" type="video/webm"><source src="clip.mp4" type="video/mp4">Trình duyệt không hỗ trợ video.</video>. Cách trình duyệt xử lý hai thẻ <source> là gì?
+A. Phát song song cả hai tệp video cùng một lúc
+B. Đọc từ trên xuống dưới và chọn phát tệp ĐẦU TIÊN có định dạng/codec mà nó hỗ trợ; nếu không hỗ trợ định dạng nào thì hiển thị văn bản dự phòng
+C. Luôn bỏ qua tệp đầu tiên và chỉ tải tệp cuối cùng
+D. Tự động gộp dung lượng của hai tệp video lại thành một
+#DA: B
+#HDG: Cơ chế fallback của <source> cho phép trình duyệt duyệt tuần tự và chọn nguồn tương thích đầu tiên.
+
+#TN
+Câu 30: Vì sao thuộc tính alt="" (chuỗi rỗng) vẫn khác hoàn toàn với việc BỎ HẲN thuộc tính alt trên thẻ <img> khi xét về khả năng truy cập (Accessibility)?
+A. Không có bất kỳ sự khác biệt nào
+B. alt="" báo cho trình đọc màn hình biết đây là ảnh trang trí để bỏ qua; còn thiếu hẳn alt có thể khiến trình đọc đọc to nguyên tên tệp ảnh dài gây khó chịu
+C. alt="" làm trình duyệt không hiển thị hình ảnh ra màn hình
+D. Bỏ hẳn alt giúp ảnh tự động tăng độ phân giải
+#DA: B
+#HDG: Quy chuẩn WCAG khuyến nghị dùng alt="" cho ảnh trang trí thuần túy và mô tả ngắn gọn cho ảnh mang thông tin.
+
+#TN
+Câu 31: Khi chèn một ảnh có kích thước gốc là 1600×800 px bằng mã <img src="a.jpg" alt="A" width="400" height="400">, kết quả hiển thị trên trình duyệt (không kèm CSS object-fit) sẽ như thế nào?
+A. Ảnh giữ nguyên tỉ lệ 2:1 với kích thước 400×200 px
+B. Ảnh bị ép méo theo chiều ngang (hoặc kéo giãn dọc) để lấp kín đúng khung 400×400 px
+C. Ảnh bị cắt bỏ tự động 2 bên trái/phải để vừa khung vuông
+D. Trình duyệt tự động đổi height thành 200 px
+#DA: B
+#HDG: Khai báo cứng cả width và height khác tỉ lệ gốc mà không dùng CSS object-fit sẽ làm hình ảnh bị biến dạng tỉ lệ.
+
+#TN
+Câu 32: Nếu một trang web của trường học cố gắng nhúng trang đăng nhập ngân hàng vào trong thẻ <iframe src="https://...">, vì sao khung đó thường bị trình duyệt chặn hiển thị?
+A. Vì thẻ <iframe> không hỗ trợ giao thức HTTPS
+B. Vì máy chủ ngân hàng gửi tiêu đề bảo mật (như X-Frame-Options hoặc Content-Security-Policy frame-ancestors) nhằm chống tấn công Clickjacking
+C. Vì trang ngân hàng có dung lượng chữ quá ít
+D. Vì <iframe> chỉ nhúng được các tệp .mp4
+#DA: B
+#HDG: Chặn nhúng iframe bảo vệ người dùng khỏi tấn công Clickjacking (đánh lừa nhấp chuột vào giao diện giả mạo).
+
+#TN
+Câu 33: Cho biểu mẫu: <form action="/xuly" method="GET"><input type="text" id="ten" placeholder="Họ tên"><button type="submit">Gửi</button></form>. Khi người dùng gõ 'An' vào ô rồi nhấn Gửi, URL gửi đi có chứa dữ liệu 'An' không? Vì sao?
+A. Có, URL sẽ thành /xuly?ten=An
+B. Không, vì thẻ <input> thiếu thuộc tính name nên trình duyệt không đóng gói giá trị của ô này vào dữ liệu biểu mẫu
+C. Không, vì phương thức GET không bao giờ gửi dữ liệu kiểu text
+D. Có, nhưng nó bị mã hóa dưới dạng #An
+#DA: B
+#HDG: Trình duyệt chỉ gửi cặp name=value của các phần tử điều khiển có khai báo thuộc tính name (không phải id).
+
+#TN
+Câu 34: Xét thẻ <input type="checkbox" name="sothich" value="doc" disabled> và <input type="text" name="ma" value="HS12" readonly>. Khi người dùng nhấn Submit biểu mẫu, điểm khác biệt quan trọng nhất giữa disabled và readonly là gì?
+A. Cả hai đều ngăn sửa và đều KHÔNG gửi dữ liệu khi Submit
+B. readonly ngăn người dùng sửa nhưng VẪN gửi dữ liệu lên máy chủ; disabled vừa vô hiệu hóa vừa KHÔNG gửi dữ liệu khi Submit
+C. disabled vẫn gửi dữ liệu còn readonly không gửi dữ liệu
+D. Không có khác biệt nào khi gửi dữ liệu
+#DA: B
+#HDG: Thuộc tính disabled loại bỏ trường đó khỏi quá trình submit form; readonly chỉ khóa chỉnh sửa nhưng vẫn giữ giá trị để gửi đi.
+
+#TN
+Câu 35: Để đảm bảo người dùng nhập đúng mã lớp gồm đúng 4 ký tự: bắt đầu bằng '12A' và theo sau là 1 chữ số từ 1 đến 9 ngay ở phía trình duyệt bằng HTML5 thuần, ta nên bổ sung thuộc tính nào vào thẻ <input type="text">?
+A. range="12A1-12A9"
+B. pattern="12A[1-9]"
+C. min="12A1" max="12A9"
+D. format="12A#"
+#DA: B
+#HDG: Thuộc tính pattern sử dụng biểu thức chính quy (regex) để kiểm tra định dạng chuỗi văn bản trực tiếp trước khi gửi biểu mẫu.
+
+#TN
+Câu 36: Trong một biểu mẫu <form>, nếu đặt một thẻ <button>Tạo mã</button> (KHÔNG ghi thuộc tính type) bên trong form, chuyện gì xảy ra khi người dùng nhấp vào nút đó?
+A. Không có hành động gì xảy ra
+B. Nó mặc định hoạt động như type="submit" và kích hoạt gửi biểu mẫu
+C. Nó mặc định hoạt động như type="reset" và xóa sạch dữ liệu
+D. Trình duyệt báo lỗi cú pháp vì thiếu type
+#DA: B
+#HDG: Mặc định thuộc tính type của thẻ <button> bên trong <form> là submit. Muốn làm nút thường không gửi form phải ghi rõ type="button".
+
+#TN
+Câu 37: Cho đoạn mã HTML: <head><link rel="stylesheet" href="a.css"><style>p { color: green; }</style></head><body><p style="color: blue;">Xin chào</p></body>. Giả sử tệp a.css có quy tắc p { color: red; !important }. (Viết đúng cú pháp là p { color: red !important; }). Màu chữ hiển thị cuối cùng là gì?
+A. Xanh dương (blue) vì Inline CSS luôn thắng mọi thứ
+B. Đỏ (red) vì quy tắc có cờ !important ghi đè cả Inline CSS không có !important
+C. Xanh lá (green) vì thẻ <style> viết sau thẻ <link>
+D. Đen (black) do xung đột bị hủy bỏ
+#DA: B
+#HDG: Trong CSS Cascade, !important có mức ưu tiên cao hơn cả Inline CSS thông thường (chỉ bị ghi đè bởi một !important khác có độ đặc hiệu cao hơn hoặc khai báo sau).
+
+#TN
+Câu 38: So sánh thứ tự tải và ghi đè khi KHÔNG dùng !important: trong <head>, thẻ <style>p { color: purple; }</style> được đặt TRƯỚC thẻ <link rel="stylesheet" href="style.css"> (trong style.css có p { color: orange; }). Màu chữ của thẻ <p> sẽ là gì?
+A. Tím (purple) vì Internal CSS luôn ưu tiên hơn External CSS trong mọi vị trí
+B. Cam (orange) vì cả hai có cùng độ đặc hiệu (bộ chọn p) nên quy tắc nằm sau trong thứ tự mã nguồn sẽ ghi đè quy tắc trước
+C. Không hiển thị màu vì hai cách xung đột
+D. Màu pha trộn giữa tím và cam
+#DA: B
+#HDG: Internal CSS không hề có độ ưu tiên mặc định cao hơn External CSS! Cả hai cùng nguồn (author stylesheet), cùng độ đặc hiệu nên cái nào khai báo sau sẽ thắng.
+
+#TN
+Câu 39: Khi liên kết tệp CSS ngoài từ một trang web nằm trong thư mục con pages/gioithieu.html đến tệp style.css nằm ở thư mục root/css/style.css, dòng khai báo nào đặt trong <head> là ĐÚNG?
+A. <link rel="stylesheet" href="css/style.css">
+B. <link rel="stylesheet" href="../css/style.css">
+C. <style src="../css/style.css"></style>
+D. <link rel="css" src="../css/style.css">
+#DA: B
+#HDG: Thuộc tính đường dẫn của thẻ <link> là href, và từ pages/ phải dùng ../ để lùi lên root/ trước khi vào css/style.css.
+
+#TN
+Câu 40: Quy tắc CSS: p { font-size: 16px; } áp dụng cho <body> chứa <div> chứa <p>. Nếu đặt body { color: navy; border: 2px solid red; }, phần tử <p> con sẽ kế thừa (inherit) thuộc tính nào?
+A. Kế thừa cả color lẫn border
+B. Kế thừa thuộc tính color (màu chữ), nhưng KHÔNG kế thừa thuộc tính border (đường viền)
+C. Kế thừa thuộc tính border, nhưng KHÔNG kế thừa color
+D. Không kế thừa bất kỳ thuộc tính nào
+#DA: B
+#HDG: Các thuộc tính liên quan đến văn bản (color, font-family, font-size, line-height) thường được kế thừa; còn các thuộc tính hộp/bố cục (border, margin, padding, background) thì không kế thừa.
+
+#################################################################
+### PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (#DS)
+#################################################################
+
+#DS
+Câu 1: Một công ty thương mại điện tử triển khai AI dự đoán khách hàng rời bỏ dịch vụ dựa trên dữ liệu lịch sử mua sắm 3 năm qua. Xét các nhận định sau:
+a) Khả năng dự đoán của mô hình có thể suy giảm theo thời gian nếu hành vi tiêu dùng của khách hàng thay đổi (data drift) mà không huấn luyện lại.
+b) Việc mô hình dự đoán đúng 95% trên tập dữ liệu huấn luyện đảm bảo chắc chắn nó cũng đạt đúng 95% trên khách hàng hoàn toàn mới.
+c) Nếu dữ liệu huấn luyện chỉ lấy từ khách hàng ở thành phố lớn, mô hình có nguy cơ sai số cao hơn khi áp dụng cho khách hàng ở vùng nông thôn.
+d) Một hệ thống AI có độ chính xác cao sẽ tự động hình thành ý thức và cảm xúc giống con người để tự hiểu khách hàng.
+#DA: a-Đ, b-S, c-Đ, d-S
+#HDG: Ý b sai vì có thể xảy ra quá khớp (overfitting) — học thuộc dữ liệu huấn luyện nhưng kém trên dữ liệu mới. Ý d sai vì hệ thống AI hẹp không có ý thức hay cảm xúc thật.
+
+#DS
+Câu 2: Xét các vấn đề đạo đức, an toàn và pháp lý khi ứng dụng AI tạo sinh (Generative AI) trong giáo dục và truyền thông:
+a) AI tạo sinh có thể tạo ra 'ảo giác' (hallucination) — tức là bịa ra trích dẫn hoặc số liệu rất thuyết phục nhưng không có thật.
+b) Đóng dấu thủy vân ẩn (watermark) cho nội dung do AI tạo ra giúp tăng tính minh bạch và hỗ trợ phát hiện tin giả.
+c) Người dùng có thể nhập toàn bộ dữ liệu mật của cơ quan vào chatbot công cộng miễn phí vì các chatbot này tuyệt đối không bao giờ lưu trữ dữ liệu.
+d) Khi AI gây hậu quả nghiêm trọng trong lĩnh vực nhạy cảm như y tế hay giao thông, trách nhiệm pháp lý phải được xem xét đối với các bên liên quan (nhà phát triển, đơn vị vận hành, người sử dụng) theo khung pháp lý.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Ý c sai vì nhiều dịch vụ AI công cộng có thể ghi nhận, lưu trữ hoặc sử dụng dữ liệu đầu vào để cải thiện mô hình theo điều khoản dịch vụ.
+
+#DS
+Câu 3: Một vụ tranh cãi bùng nổ trên mạng xã hội liên quan đến một đoạn video cắt ghép ngắn 10 giây của một học sinh. Xét các nhận định sau về văn hóa ứng xử số:
+a) Việc chia sẻ lại video kèm câu 'chưa biết đúng sai nhưng thấy ghê quá' vẫn góp phần khuếch đại tin giả và gây tổn hại danh dự nạn nhân.
+b) Thuật toán đề xuất của nền tảng có thể khiến đoạn video gây tranh cãi được phân phối mạnh hơn chỉ vì có nhiều bình luận cãi nhau.
+c) Nếu tài khoản đăng video là tài khoản ảo (clone), cơ quan chức năng hoàn toàn bất lực trong việc xác minh nguồn phát tán.
+d) Bảo quản bằng chứng điện tử (URL, ảnh chụp màn hình có thời gian) và báo cáo nền tảng là bước xử lý phù hợp hơn việc kích động tấn công ngược lại.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Ý c sai vì nhà cung cấp nền tảng và cơ quan chức năng có thể phối hợp truy vết thông tin kỹ thuật theo quy định pháp luật.
+
+#DS
+Câu 4: Xét đoạn mã HTML5 sau:
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Ôn thi</title>
+</head>
+<body>
+  <!-- <h1>Tiêu đề ẩn</h1> -->
+  <p>Nội dung <strong>chính</strong></p>
+</body>
+</html>
+a) Dòng <!-- <h1>Tiêu đề ẩn</h1> --> không hiển thị lên màn hình nhưng vẫn xuất hiện khi người xem mở tính năng Xem nguồn trang (View Page Source).
+b) Việc bỏ thẻ <title> sẽ khiến trình duyệt không thể hiển thị nội dung trong thẻ <body>.
+c) Phần tử <html> chứa thuộc tính lang="vi" nằm ở thẻ mở nhằm khai báo ngôn ngữ chính cho tài liệu.
+d) Thẻ <strong> là phần tử con trực tiếp của thẻ <p> và nằm trong cấu trúc cây DOM bên trong <body>.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: Ý b sai vì thiếu <title> chỉ làm tab trình duyệt hiển thị tên tệp hoặc URL thay thế, không làm mất nội dung <body>.
+
+#DS
+Câu 5: Xét các nhận định nâng cao về định dạng văn bản và bố cục mặc định trong HTML:
+a) Khi dùng liên tiếp hai thẻ <br><br> bên trong một thẻ <p>, trình duyệt tạo ra hai lần ngắt dòng liên tiếp.
+b) Thẻ <div> và thẻ <span> đều không mang ý nghĩa ngữ nghĩa đặc thù nào về loại nội dung mà chúng bao bọc.
+c) Nên dùng thẻ <h1> cho mọi đoạn văn bản cần cỡ chữ lớn để thay thế cho việc chỉnh font-size bằng CSS.
+d) Để hiển thị đoạn mã Python giữ nguyên thụt lề và dấu xuống dòng, dùng cặp thẻ <pre> kết hợp <code> sẽ phù hợp hơn thẻ <p>.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Ý c sai vì thẻ tiêu đề (<h1>–<h6>) dùng để phân cấp cấu trúc ngữ nghĩa; muốn chỉnh kích thước chữ phải dùng CSS.
+
+#DS
+Câu 6: Cho cấu trúc bảng HTML sau:
+<table>
+  <tr><th rowspan="2">Môn</th><th colspan="2">Điểm</th></tr>
+  <tr><th>HK1</th><th>HK2</th></tr>
+  <tr><td>Tin</td><td>9</td><td>10</td></tr>
+</table>
+a) Bảng trên có tổng cộng 3 hàng và 3 cột.
+b) Hàng thứ hai chỉ khai báo 2 thẻ <th> nên bị lỗi thiếu cột so với hàng thứ ba có 3 thẻ <td>.
+c) Nếu xóa thuộc tính rowspan="2" ở ô "Môn" nhưng giữ nguyên các thẻ còn lại, cột đầu tiên của hàng thứ hai sẽ bị đẩy lệch sang ô "HK1".
+d) Để gộp đường viền kép giữa các ô liền kề thành viền đơn, ta dùng CSS table { border-collapse: collapse; }.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: Ý b sai vì ô 'Môn' có rowspan="2" đã chiếm cột 1 của hàng 2, nên hàng 2 chỉ cần khai báo thêm 2 ô là đủ 3 cột.
+
+#DS
+Câu 7: Một website có cấu trúc: root/index.html, root/pages/news.html, root/pages/detail/bai1.html, root/assets/img/anh.png. Xét các liên kết sau:
+a) Từ bai1.html muốn mở trang news.html cần dùng href="../news.html".
+b) Từ bai1.html muốn chèn ảnh anh.png cần dùng src="../../assets/img/anh.png".
+c) Từ index.html muốn nhảy tới phần tử có id="ketluan" trong trang bai1.html cần dùng href="pages/detail/bai1.html#ketluan".
+d) Nếu ta đổi tên thư mục gốc root/ thành web_lop12/ trên máy tính, tất cả các đường dẫn tương đối ở trên đều sẽ bị hỏng.
+#DA: a-Đ, b-Đ, c-Đ, d-S
+#HDG: Ý d sai vì đường dẫn tương đối tính từ vị trí các tệp với nhau bên trong dự án; đổi tên thư mục cha ngoài cùng không làm hỏng liên kết nội bộ.
+
+#DS
+Câu 8: Xét các nhận định kỹ thuật khi nhúng nội dung đa phương tiện và khung nội tuyến trong HTML5:
+a) Sử dụng nhiều thẻ <source> bên trong <video> giúp tăng khả năng tương thích trên nhiều trình duyệt khác nhau.
+b) Để video tự động phát ngay khi tải trang trên hầu hết trình duyệt hiện đại, thường cần thêm đồng thời hai thuộc tính autoplay và muted.
+c) Nếu tệp hình ảnh trong thuộc tính src bị lỗi đường dẫn, trình duyệt sẽ lấy nội dung của thuộc tính title để thay thế cho alt.
+d) Thuộc tính loading="lazy" trên <img> giúp trì hoãn việc tải ảnh nằm ngoài khung nhìn cho đến khi người dùng cuộn gần tới.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Ý c sai vì nội dung thay thế khi ảnh lỗi là thuộc tính alt, không phải title (title chỉ hiện tooltip khi rê chuột).
+
+#DS
+Câu 9: Cho đoạn mã biểu mẫu sau:
+<form action="/dangky" method="POST">
+  <label for="em">Email:</label>
+  <input type="email" id="em" required>
+  <input type="checkbox" name="dongy" value="1" checked>
+  <input type="text" name="lop" value="12A1" readonly>
+  <button>Gửi</button>
+</form>
+a) Khi người dùng bấm Gửi, giá trị của ô Email sẽ không được gửi kèm tên trường lên máy chủ vì thẻ input email thiếu thuộc tính name.
+b) Thẻ <input type="text" name="lop" value="12A1" readonly> không cho người dùng sửa chữ nhưng vẫn gửi cặp lop=12A1 khi biểu mẫu được Submit.
+c) Thẻ <button>Gửi</button> không ghi thuộc tính type nên sẽ hoạt động như một nút thường và không gửi biểu mẫu.
+d) Ô checkbox đã có thuộc tính checked nên mặc định được tích chọn khi mới tải trang web.
+#DA: a-Đ, b-Đ, c-S, d-Đ
+#HDG: Ý c sai vì mặc định thẻ <button> bên trong <form> có type="submit", nên nó vẫn kích hoạt gửi biểu mẫu.
+
+#DS
+Câu 10: Cho một tệp HTML liên kết tới style.css trong <head>, tiếp theo là thẻ <style> trong <head>, và một thẻ <p id="note" style="color: black;">Nội dung</p> trong <body>. Xét các nhận định sau:
+a) Nếu style.css chứa quy tắc p { color: red !important; }, chữ trong thẻ <p> trên sẽ hiển thị màu đỏ dù có Inline CSS màu đen.
+b) Nếu không có !important và style.css đặt #note { color: green; }, màu xanh lá vẫn thắng Inline CSS màu đen.
+c) Nếu cả style.css và thẻ <style> đều chỉ dùng bộ chọn p { color: ...; } (không có !important, không có Inline CSS), quy tắc nằm trong thẻ <style> sẽ thắng vì nó được viết sau.
+d) Thẻ <link rel="stylesheet" href="style.css"> sử dụng thuộc tính href để trỏ tới tệp CSS, tương tự như thuộc tính đường dẫn của thẻ <a>.
+#DA: a-Đ, b-S, c-Đ, d-Đ
+#HDG: Ý b sai vì trong thứ tự ưu tiên thông thường (không có !important), Inline CSS luôn có độ ưu tiên cao hơn bộ chọn ID (#note) trong file CSS ngoài.
