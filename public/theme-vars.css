@@ -94,37 +94,49 @@ html[data-theme="light"] {
     --toggle-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
-/* Native View Transitions API: silky GPU-composited dissolve between dark & light (including gradients) */
+/* Native View Transitions API: GPU-composited circular reveal (zero gray flash, zero gradient snap) */
 @media (prefers-reduced-motion: no-preference) {
-    .theme-toggle-btn {
-        view-transition-name: beos-theme-toggle;
+    ::view-transition-group(root) {
+        animation: none;
     }
 
     ::view-transition-old(root),
     ::view-transition-new(root) {
-        animation-duration: 0.34s;
-        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        animation: none;
         mix-blend-mode: normal;
+        display: block;
     }
 
-    ::view-transition-old(beos-theme-toggle),
-    ::view-transition-new(beos-theme-toggle) {
-        animation-duration: 0.28s;
-        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    ::view-transition-old(root) {
+        z-index: 1;
     }
 
-    /* Smooth CSS fallback for browsers without View Transitions API */
+    ::view-transition-new(root) {
+        z-index: 2;
+        will-change: clip-path;
+    }
+
+    /* Lightweight targeted fallback for browsers without View Transitions API (no wildcard repaint storm) */
     html.theme-switching,
     html.theme-switching body,
-    html.theme-switching *,
-    html.theme-switching *::before,
-    html.theme-switching *::after {
+    html.theme-switching .topbar,
+    html.theme-switching .drawer,
+    html.theme-switching .drawer-header,
+    html.theme-switching .drawer-box,
+    html.theme-switching :is(
+        .subject-card, .placeholder-card, .menu-card, .history-card, .status-card,
+        .gift-card, .auth-card, .desktop-side-panel, .card, .stat-card, .panel,
+        .gate-card, .q-card, .question-card, .exam-header, .result-card,
+        .section-banner, .opt-btn, .tf-choice, .tf-row, .p-btn,
+        .vip-modal, .settings-modal, .beos-report-modal,
+        .coins-pill, .vip-btn-top, .menu-toggle-btn, .theme-toggle-btn,
+        .semester-tabs, .semester-tab, .btn, .btn-primary,
+        input, select, textarea
+    ) {
         transition:
-            background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-            color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-            box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-            fill 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-            stroke 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 }

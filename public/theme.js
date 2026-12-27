@@ -5,6 +5,7 @@
     const STORAGE_KEY = 'beos_theme';
     const root = document.documentElement;
     let switchTimer = null;
+    let activeTransition = null;
 
     function normalizeTheme(value) {
         return value === 'light' ? 'light' : 'dark';
@@ -63,6 +64,32 @@
         }
     }
 
+    function getOriginPoint(originEl, event) {
+        const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 768;
+        if (originEl && typeof originEl.getBoundingClientRect === 'function') {
+            const rect = originEl.getBoundingClientRect();
+            if (rect.width > 0 || rect.height > 0) {
+                return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, vw, vh };
+            }
+        }
+        if (event && Number.isFinite(event.clientX) && Number.isFinite(event.clientY) && (event.clientX > 0 || event.clientY > 0)) {
+            return { x: event.clientX, y: event.clientY, vw, vh };
+        }
+        return { x: vw - 60, y: 32, vw, vh };
+    }
+
+    function runFallbackTransition(next, persist) {
+        root.classList.add('theme-switching');
+        if (switchTimer) window.clearTimeout(switchTimer);
+        // Trigger transition cleanly on the next frame to prevent instant snap
+        commitThemeDOM(next, persist);
+        switchTimer = window.setTimeout(() => {
+            root.classList.remove('theme-switching');
+            switchTimer = null;
+        }, 380);
+    }
+
     function applyTheme(theme, opts) {
         const next = normalizeTheme(theme);
         const animate = Boolean(opts && opts.animate);
@@ -73,38 +100,74 @@
             return next;
         }
 
-        // Preferred path: silky GPU-composited dissolve across gradients, borders, shadows & text
-        if (typeof document.startViewTransition === 'function') {
+        // Preferred path: 60/120fps GPU-composited circular clip-path reveal from the toggle button
+        if (typeof document.startViewTransition === 'function' && typeof root.animate === 'function') {
             try {
-                document.startViewTransition(() => {
+                if (activeTransition && typeof activeTransition.skipTransition === 'function') {
+                    activeTransition.skipTransition();
+                }
+                const { x, y, vw, vh } = getOriginPoint(opts.originEl, opts.event);
+                const endRadius = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y));
+
+                const transition = document.startViewTransition(() => {
                     commitThemeDOM(next, persist);
                 });
+                activeTransition = transition;
+
+                if (transition && transition.ready && typeof transition.ready.then === 'function') {
+                    transition.ready.then(() => {
+                        try {
+                            root.animate(
+                                {
+                                    clipPath: [
+                                        `circle(0px at ${x}px ${y}px)`,
+                                        `circle(${Math.ceil(endRadius)}px at ${x}px ${y}px)`
+                                    ]
+                                },
+                                {
+                                    duration: 460,
+                                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                    pseudoElement: '::view-transition-new(root)'
+                                }
+                            );
+                        } catch {
+                            // Pseudo-element animation unsupported; view transition still completes cleanly
+                        }
+                    }).catch(() => {});
+                }
+
+                if (transition && transition.finished && typeof transition.finished.finally === 'function') {
+                    transition.finished.finally(() => {
+                        if (activeTransition === transition) activeTransition = null;
+                    });
+                } else {
+                    activeTransition = null;
+                }
                 return next;
             } catch {
-                // Fall through to CSS transition fallback
+                activeTransition = null;
             }
         }
 
-        // Fallback path: smooth CSS property transitions
-        root.classList.add('theme-switching');
-        if (switchTimer) window.clearTimeout(switchTimer);
-        commitThemeDOM(next, persist);
-        switchTimer = window.setTimeout(() => {
-            root.classList.remove('theme-switching');
-            switchTimer = null;
-        }, 420);
+        // Fallback path: lightweight targeted CSS transitions
+        runFallbackTransition(next, persist);
         return next;
     }
 
-    function toggleTheme() {
-        return applyTheme(getTheme() === 'light' ? 'dark' : 'light', { animate: true, persist: true });
+    function toggleTheme(event, originEl) {
+        return applyTheme(getTheme() === 'light' ? 'dark' : 'light', {
+            animate: true,
+            persist: true,
+            event,
+            originEl: originEl || (event && event.currentTarget) || null,
+        });
     }
 
     function bindButtons() {
         document.querySelectorAll('.theme-toggle-btn, [data-theme-toggle]').forEach((btn) => {
             if (btn.dataset.beosThemeBound === '1') return;
             btn.dataset.beosThemeBound = '1';
-            btn.addEventListener('click', toggleTheme);
+            btn.addEventListener('click', (e) => toggleTheme(e, btn));
         });
         syncButtons(getTheme());
     }
