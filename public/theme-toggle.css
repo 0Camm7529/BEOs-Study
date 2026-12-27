@@ -1,0 +1,108 @@
+/* BEOs Study — Theme Toggle Button Component (External CSS)
+ * Placed strictly between VIP button (#vip-open-top) and vertical menu button (#menu-open-btn).
+ */
+
+.theme-toggle-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background-color: var(--toggle-bg, var(--bg-surface, #0b1426));
+    border: 1px solid var(--toggle-border, var(--border, rgba(59, 130, 246, 0.16)));
+    color: var(--toggle-icon-color, #fde68a);
+    font-size: 0.96rem;
+    line-height: 1;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: var(--toggle-shadow, none);
+    transition:
+        background-color 0.16s ease,
+        border-color 0.16s ease,
+        color 0.16s ease,
+        transform 0.12s ease,
+        box-shadow 0.16s ease;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--toggle-bg-hover, var(--bg-surface-hover, #101e38));
+    border-color: var(--toggle-border-hover, rgba(251, 191, 36, 0.55));
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.94);
+}
+
+.theme-toggle-btn:focus-visible {
+    outline: 2px solid var(--accent, #60a5fa);
+    outline-offset: 2px;
+}
+
+/* Layered sun/moon icon swap (zero layout shift) */
+.theme-toggle-btn .theme-icon {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+}
+
+/* Dark mode (default): show Sun icon (click to switch to Light) */
+.theme-toggle-btn .theme-icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    color: #fbbf24;
+}
+
+.theme-toggle-btn .theme-icon-moon {
+    opacity: 0;
+    transform: rotate(65deg) scale(0.45);
+    color: #1d4ed8;
+}
+
+/* Light mode: show Moon icon (click to switch to Dark) */
+html[data-theme="light"] .theme-toggle-btn .theme-icon-sun {
+    opacity: 0;
+    transform: rotate(-65deg) scale(0.45);
+}
+
+html[data-theme="light"] .theme-toggle-btn .theme-icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* Compact mobile screens (< 400px) */
+@media (max-width: 400px) {
+    .theme-toggle-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.88rem;
+        border-radius: 9px;
+    }
+    .topbar-actions {
+        gap: 6px;
+    }
+}
+
+/* Desktop sizing matching .menu-toggle-btn */
+@media (min-width: 1024px) {
+    .theme-toggle-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 1.04rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle-btn,
+    .theme-toggle-btn .theme-icon {
+        transition: none !important;
+    }
+}

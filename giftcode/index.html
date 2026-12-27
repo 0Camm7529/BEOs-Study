@@ -9,6 +9,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/public/desktop.css?v=4">
+    <script src="/public/theme.js?v=1"></script>
+    <link rel="stylesheet" href="/public/theme-vars.css?v=1">
+    <link rel="stylesheet" href="/public/theme-toggle.css?v=1">
     <style>
         :root {
             --bg-black: #05080f;
@@ -639,6 +642,7 @@
             .gift-card { padding: 36px 32px 30px; }
         }
     </style>
+    <link rel="stylesheet" href="/public/theme-light.css?v=1">
 </head>
 <body data-page="giftcode">
     <header class="topbar">
@@ -655,6 +659,10 @@
                 <button type="button" class="vip-btn-top" id="vip-open-top" aria-haspopup="dialog" aria-controls="vip-modal-backdrop">
                     <i class="fa-solid fa-crown"></i>
                     <span>VIP</span>
+                </button>
+                <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" data-theme-toggle aria-label="Chuyển sang giao diện sáng" aria-pressed="false" title="Chuyển sang giao diện sáng">
+                    <i class="fa-solid fa-sun theme-icon theme-icon-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon theme-icon theme-icon-moon" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="menu-toggle-btn" id="menu-open-btn" aria-label="Mở menu" aria-controls="side-drawer" aria-expanded="false">
                     <i class="fa-solid fa-bars"></i>
