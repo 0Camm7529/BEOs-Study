@@ -3,11 +3,11 @@
 
     const EMAIL_DOMAIN = '@beosstudio.app';
     const ROLE_META = {
-        ADMIN: { label: 'Admin', cls: 'role-admin', icon: 'fa-solid fa-shield-halved' },
-        TEACHER: { label: 'Admin', cls: 'role-admin', icon: 'fa-solid fa-shield-halved' },
-        SVIP: { label: 'SVIP', cls: 'role-svip', icon: 'fa-solid fa-gem' },
-        VIP: { label: 'VIP', cls: 'role-vip', icon: 'fa-solid fa-crown' },
-        STUDENT: { label: 'Học sinh', cls: 'role-student', icon: 'fa-solid fa-user-graduate' },
+        ADMIN: { label: 'TEACHER', cls: 'role-admin', icon: 'fa-solid fa-shield-halved', img: '/assets/aistudio/tag.teacher_149bcedf.png' },
+        TEACHER: { label: 'TEACHER', cls: 'role-admin', icon: 'fa-solid fa-shield-halved', img: '/assets/aistudio/tag.teacher_149bcedf.png' },
+        SVIP: { label: 'SVIP', cls: 'role-svip', icon: 'fa-solid fa-gem', img: '/assets/aistudio/tag.svip_7037e45c.png' },
+        VIP: { label: 'VIP', cls: 'role-vip', icon: 'fa-solid fa-crown', img: '/assets/aistudio/tag.vip_e051deda.png' },
+        STUDENT: { label: 'STUDENT', cls: 'role-student', icon: 'fa-solid fa-user-graduate', img: '/assets/aistudio/tag.student_f130b833.png' },
     };
 
     const state = {
@@ -240,6 +240,25 @@
                 border-radius: 999px;
                 font-size: 0.72rem;
                 font-weight: 700;
+            }
+            .settings-role-chip.is-tag-img {
+                padding: 0;
+                border: none;
+                background: transparent;
+                box-shadow: none;
+                border-radius: 7px;
+                line-height: 0;
+                overflow: hidden;
+            }
+            .settings-role-chip.is-tag-img .role-tag-img {
+                height: 28px;
+                width: auto;
+                max-width: 100%;
+                display: block;
+                object-fit: contain;
+                mix-blend-mode: screen;
+                user-select: none;
+                pointer-events: none;
             }
             .settings-role-chip.role-admin {
                 background: rgba(16, 185, 129, 0.16);
@@ -551,37 +570,35 @@
         roleChipWrap.style.flexWrap = 'wrap';
         roleChipWrap.style.gap = '6px';
 
-        const roleChip = document.createElement('span');
-        roleChip.className = `settings-role-chip ${roleInfo.cls}`;
-        const roleIcon = document.createElement('i');
-        roleIcon.className = roleInfo.icon;
-        const roleText = document.createElement('span');
-        roleText.textContent = roleInfo.label;
-        roleChip.appendChild(roleIcon);
-        roleChip.appendChild(roleText);
-        roleChipWrap.appendChild(roleChip);
+        const makeTagChip = (metaInfo) => {
+            const chip = document.createElement('span');
+            if (metaInfo.img) {
+                chip.className = `settings-role-chip ${metaInfo.cls} is-tag-img`;
+                const img = document.createElement('img');
+                img.src = metaInfo.img;
+                img.alt = metaInfo.label;
+                img.className = 'role-tag-img';
+                img.draggable = false;
+                chip.appendChild(img);
+                return chip;
+            }
+            chip.className = `settings-role-chip ${metaInfo.cls}`;
+            const ic = document.createElement('i');
+            ic.className = metaInfo.icon;
+            const tx = document.createElement('span');
+            tx.textContent = metaInfo.label;
+            chip.appendChild(ic);
+            chip.appendChild(tx);
+            return chip;
+        };
+
+        roleChipWrap.appendChild(makeTagChip(roleInfo));
 
         if (state.isVip && (state.isAdmin || state.isSvip)) {
-            const vipChip = document.createElement('span');
-            vipChip.className = 'settings-role-chip role-vip';
-            const vIcon = document.createElement('i');
-            vIcon.className = 'fa-solid fa-crown';
-            const vText = document.createElement('span');
-            vText.textContent = 'VIP';
-            vipChip.appendChild(vIcon);
-            vipChip.appendChild(vText);
-            roleChipWrap.appendChild(vipChip);
+            roleChipWrap.appendChild(makeTagChip(ROLE_META.VIP));
         }
         if (state.isSvip && state.isAdmin) {
-            const svipChip = document.createElement('span');
-            svipChip.className = 'settings-role-chip role-svip';
-            const sIcon = document.createElement('i');
-            sIcon.className = 'fa-solid fa-gem';
-            const sText = document.createElement('span');
-            sText.textContent = 'SVIP';
-            svipChip.appendChild(sIcon);
-            svipChip.appendChild(sText);
-            roleChipWrap.appendChild(svipChip);
+            roleChipWrap.appendChild(makeTagChip(ROLE_META.SVIP));
         }
         meta.appendChild(roleChipWrap);
 

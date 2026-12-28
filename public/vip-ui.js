@@ -82,9 +82,9 @@
                 display: inline-flex;
                 flex-wrap: wrap;
                 align-items: center;
-                gap: 5px;
+                gap: 6px;
                 max-width: 100%;
-                margin: 2px 0 3px;
+                margin: 3px 0 4px;
             }
             .user-role[hidden] { display: none !important; }
             .user-role-chip {
@@ -102,6 +102,25 @@
                 white-space: nowrap;
             }
             .user-role-chip i { font-size: 0.6rem; }
+            .user-role-chip.is-tag-img {
+                padding: 0;
+                border: none;
+                background: transparent;
+                box-shadow: none;
+                border-radius: 7px;
+                line-height: 0;
+                overflow: hidden;
+            }
+            .user-role-chip.is-tag-img .role-tag-img {
+                height: 24px;
+                width: auto;
+                max-width: 100%;
+                display: block;
+                object-fit: contain;
+                mix-blend-mode: screen;
+                user-select: none;
+                pointer-events: none;
+            }
             .user-role-chip.role-student {
                 background-color: rgba(59, 130, 246, 0.14);
                 border: 1px solid rgba(96, 165, 250, 0.28);
@@ -499,8 +518,26 @@
         document.head.appendChild(style);
     }
 
+    const ROLE_TAG_IMAGES = {
+        'role-vip': '/assets/aistudio/tag.vip_e051deda.png',
+        'role-svip': '/assets/aistudio/tag.svip_7037e45c.png',
+        'role-teacher': '/assets/aistudio/tag.teacher_149bcedf.png',
+        'role-student': '/assets/aistudio/tag.student_f130b833.png',
+    };
+
     function createRoleChip(modifierClass, iconClass, text) {
         const chip = document.createElement('span');
+        const imgSrc = ROLE_TAG_IMAGES[modifierClass];
+        if (imgSrc) {
+            chip.className = `user-role-chip ${modifierClass} is-tag-img`;
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = text;
+            img.className = 'role-tag-img';
+            img.draggable = false;
+            chip.appendChild(img);
+            return chip;
+        }
         chip.className = `user-role-chip ${modifierClass}`;
         const icon = document.createElement('i');
         icon.className = iconClass;

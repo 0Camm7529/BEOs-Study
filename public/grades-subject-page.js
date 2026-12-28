@@ -7,7 +7,7 @@ import {
     onAuthStateChanged,
     signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=1";
+import { clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=2";
 import {
     SUBJECT_MAP,
     parseQuickScore,

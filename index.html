@@ -394,7 +394,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="/public/theme-light.css?v=2">
+    <link rel="stylesheet" href="/public/theme-light.css?v=3">
 </head>
 <body>
 
@@ -486,7 +486,7 @@
             getAdditionalUserInfo,
             signOut
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-        import { markSessionLogin, clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=1";
+        import { markSessionLogin, clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=2";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDJL_n10kSDc1qa0BQK1bArF40Toundrcg",
@@ -503,7 +503,7 @@
         const auth = getAuth(app);
         const googleProvider = new GoogleAuthProvider();
 
-        // Lưu thông tin đăng nhập trong 1 ngày (24 giờ)
+        // Lưu thông tin đăng nhập vĩnh viễn cho đến khi người dùng đăng xuất
         const persistenceReady = setPersistence(auth, browserLocalPersistence);
 
         const EMAIL_DOMAIN = "@beosstudio.app";

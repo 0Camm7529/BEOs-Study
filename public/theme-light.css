@@ -246,6 +246,13 @@ html[data-theme="light"] .settings-role-chip.role-admin {
     border-color: rgba(5, 150, 105, 0.36);
     color: #065f46;
 }
+html[data-theme="light"] :is(.user-role-chip, .settings-role-chip, .tag).is-tag-img {
+    background: #0b1426;
+    border: none;
+    border-radius: 7px;
+    padding: 2px 5px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+}
 
 /* --- Main Headings, Tabs, Hero, Footer --- */
 html[data-theme="light"] .hero h1 {

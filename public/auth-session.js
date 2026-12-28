@@ -1,5 +1,5 @@
 export const AUTH_SESSION_KEY = "beos_auth_session_v1";
-export const AUTH_SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 1 ngày (24 giờ)
+export const AUTH_SESSION_TTL_MS = Infinity; // Đăng nhập vĩnh viễn cho đến khi người dùng đăng xuất
 
 export function markSessionLogin(user) {
     try {
@@ -19,28 +19,16 @@ export function clearSessionLogin() {
 
 export function isSessionExpired(user) {
     if (!user || !user.uid) return false;
-    const now = Date.now();
     try {
         const raw = localStorage.getItem(AUTH_SESSION_KEY);
-        if (raw) {
+        if (!raw) {
+            markSessionLogin(user);
+        } else {
             const parsed = JSON.parse(raw);
-            if (parsed && parsed.uid === user.uid && Number.isFinite(parsed.loginAt)) {
-                return (now - parsed.loginAt) >= AUTH_SESSION_TTL_MS;
+            if (!parsed || parsed.uid !== user.uid) {
+                markSessionLogin(user);
             }
         }
-    } catch {}
-
-    // Fallback cho phiên đăng nhập có sẵn trước khi bật lưu 1 ngày
-    const lastSignInMs = Date.parse(user.metadata && user.metadata.lastSignInTime || "");
-    if (Number.isFinite(lastSignInMs) && (now - lastSignInMs) >= AUTH_SESSION_TTL_MS) {
-        return true;
-    }
-
-    try {
-        localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({
-            uid: user.uid,
-            loginAt: Number.isFinite(lastSignInMs) ? lastSignInMs : now
-        }));
     } catch {}
     return false;
 }

@@ -434,6 +434,26 @@
             color: #bfdbfe;
         }
 
+        .tag.is-tag-img {
+            padding: 0;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            border-radius: 7px;
+            line-height: 0;
+            overflow: hidden;
+        }
+
+        .tag.is-tag-img .role-tag-img {
+            height: 26px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            mix-blend-mode: screen;
+            user-select: none;
+            pointer-events: none;
+        }
+
         .tag.tag-id {
             padding-right: 4px;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -581,7 +601,7 @@
             font-size: 0.9rem;
         }
     </style>
-    <link rel="stylesheet" href="/public/theme-light.css?v=2">
+    <link rel="stylesheet" href="/public/theme-light.css?v=3">
 </head>
 <body>
     <header class="topbar">
@@ -674,7 +694,7 @@
             onAuthStateChanged,
             signOut
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-        import { clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=1";
+        import { clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=2";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDJL_n10kSDc1qa0BQK1bArF40Toundrcg",
@@ -819,9 +839,9 @@
                             <div class="user-identity">
                                 <div class="user-email">${escapeHTML(u.email || u.displayName || "Người dùng ẩn danh")}</div>
                                 <div class="badge-row">
-                                    <span class="tag ${u.isAdmin ? "role-teacher" : "role-student"}">${u.isAdmin ? "TEACHER" : "STUDENT"}</span>
-                                    ${u.isVip ? `<span class="tag role-vip"><i class="fa-solid fa-crown"></i> VIP</span>` : ""}
-                                    ${u.isSvip ? `<span class="tag role-svip"><i class="fa-solid fa-gem"></i> SVIP</span>` : ""}
+                                    <span class="tag ${u.isAdmin ? "role-teacher" : "role-student"} is-tag-img"><img src="${u.isAdmin ? "/assets/aistudio/tag.teacher_149bcedf.png" : "/assets/aistudio/tag.student_f130b833.png"}" alt="${u.isAdmin ? "TEACHER" : "STUDENT"}" class="role-tag-img" draggable="false"></span>
+                                    ${u.isVip ? `<span class="tag role-vip is-tag-img"><img src="/assets/aistudio/tag.vip_e051deda.png" alt="VIP" class="role-tag-img" draggable="false"></span>` : ""}
+                                    ${u.isSvip ? `<span class="tag role-svip is-tag-img"><img src="/assets/aistudio/tag.svip_7037e45c.png" alt="SVIP" class="role-tag-img" draggable="false"></span>` : ""}
                                     ${u.displayName && u.email ? `<span class="tag">${escapeHTML(u.displayName)}</span>` : ""}
                                     <span class="tag tag-id">
                                         <span>${safeUid}</span>
