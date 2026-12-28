@@ -439,17 +439,16 @@
             border: none;
             background: transparent;
             box-shadow: none;
-            border-radius: 7px;
+            border-radius: 0;
             line-height: 0;
-            overflow: hidden;
+            overflow: visible;
         }
 
         .tag.is-tag-img .role-tag-img {
-            height: 26px;
+            height: 28px;
             width: auto;
             display: block;
             object-fit: contain;
-            mix-blend-mode: screen;
             user-select: none;
             pointer-events: none;
         }
@@ -601,7 +600,7 @@
             font-size: 0.9rem;
         }
     </style>
-    <link rel="stylesheet" href="/public/theme-light.css?v=4">
+    <link rel="stylesheet" href="/public/theme-light.css?v=5">
 </head>
 <body>
     <header class="topbar">
@@ -839,9 +838,9 @@
                             <div class="user-identity">
                                 <div class="user-email">${escapeHTML(u.email || u.displayName || "Người dùng ẩn danh")}</div>
                                 <div class="badge-row">
-                                    <span class="tag ${u.isAdmin ? "role-teacher" : "role-student"} is-tag-img"><img src="${u.isAdmin ? "/assets/aistudio/tag.teacher_149bcedf.png" : "/assets/aistudio/tag.student_f130b833.png"}" alt="${u.isAdmin ? "TEACHER" : "STUDENT"}" class="role-tag-img" draggable="false"></span>
-                                    ${u.isVip ? `<span class="tag role-vip is-tag-img"><img src="/assets/aistudio/tag.vip_e051deda.png" alt="VIP" class="role-tag-img" draggable="false"></span>` : ""}
-                                    ${u.isSvip ? `<span class="tag role-svip is-tag-img"><img src="/assets/aistudio/tag.svip_7037e45c.png" alt="SVIP" class="role-tag-img" draggable="false"></span>` : ""}
+                                    <span class="tag ${u.isAdmin ? "role-teacher" : "role-student"} is-tag-img"><img src="${u.isAdmin ? "/assets/aistudio/teacher_tag_8b92dd04.png" : "/assets/aistudio/student_tag_40792853.png"}" alt="${u.isAdmin ? "TEACHER" : "STUDENT"}" class="role-tag-img" draggable="false"></span>
+                                    ${u.isVip ? `<span class="tag role-vip is-tag-img"><img src="/assets/aistudio/vip_tag_2c9cc4dd.png" alt="VIP" class="role-tag-img" draggable="false"></span>` : ""}
+                                    ${u.isSvip ? `<span class="tag role-svip is-tag-img"><img src="/assets/aistudio/svip_tag_f80f4e55.png" alt="SVIP" class="role-tag-img" draggable="false"></span>` : ""}
                                     ${u.displayName && u.email ? `<span class="tag">${escapeHTML(u.displayName)}</span>` : ""}
                                     <span class="tag tag-id">
                                         <span>${safeUid}</span>

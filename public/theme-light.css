@@ -254,25 +254,11 @@ html[data-theme="light"] .settings-role-chip.role-admin {
     color: #065f46;
 }
 html[data-theme="light"] :is(.user-role-chip, .settings-role-chip, .tag).is-tag-img {
-    border-radius: 9px;
-    padding: 2px 6px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
-}
-html[data-theme="light"] :is(.user-role-chip, .settings-role-chip, .tag).is-tag-img.role-student {
-    background: linear-gradient(135deg, #063b31, #04241e);
-    border: 1px solid rgba(16, 185, 129, 0.45);
-}
-html[data-theme="light"] :is(.user-role-chip, .settings-role-chip, .tag).is-tag-img:is(.role-teacher, .role-admin) {
-    background: linear-gradient(135deg, #0b2d61, #061c3d);
-    border: 1px solid rgba(59, 130, 246, 0.45);
-}
-html[data-theme="light"] :is(.user-role-chip, .settings-role-chip, .tag).is-tag-img.role-vip {
-    background: linear-gradient(135deg, #3b2608, #241705);
-    border: 1px solid rgba(245, 158, 11, 0.5);
-}
-html[data-theme="light"] :is(.user-role-chip, .settings-role-chip, .tag).is-tag-img.role-svip {
-    background: linear-gradient(135deg, #2e1252, #1c0a33);
-    border: 1px solid rgba(168, 85, 247, 0.5);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
 }
 
 /* --- Main Headings, Tabs, Hero, Footer --- */

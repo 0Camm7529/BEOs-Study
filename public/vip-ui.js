@@ -107,17 +107,16 @@
                 border: none;
                 background: transparent;
                 box-shadow: none;
-                border-radius: 7px;
+                border-radius: 0;
                 line-height: 0;
-                overflow: hidden;
+                overflow: visible;
             }
             .user-role-chip.is-tag-img .role-tag-img {
-                height: 24px;
+                height: 26px;
                 width: auto;
                 max-width: 100%;
                 display: block;
                 object-fit: contain;
-                mix-blend-mode: screen;
                 user-select: none;
                 pointer-events: none;
             }
@@ -519,10 +518,10 @@
     }
 
     const ROLE_TAG_IMAGES = {
-        'role-vip': '/assets/aistudio/tag.vip_e051deda.png',
-        'role-svip': '/assets/aistudio/tag.svip_7037e45c.png',
-        'role-teacher': '/assets/aistudio/tag.teacher_149bcedf.png',
-        'role-student': '/assets/aistudio/tag.student_f130b833.png',
+        'role-vip': '/assets/aistudio/vip_tag_2c9cc4dd.png',
+        'role-svip': '/assets/aistudio/svip_tag_f80f4e55.png',
+        'role-teacher': '/assets/aistudio/teacher_tag_8b92dd04.png',
+        'role-student': '/assets/aistudio/student_tag_40792853.png',
     };
 
     function createRoleChip(modifierClass, iconClass, text) {

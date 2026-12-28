@@ -3,11 +3,11 @@
 
     const EMAIL_DOMAIN = '@beosstudio.app';
     const ROLE_META = {
-        ADMIN: { label: 'TEACHER', cls: 'role-admin', icon: 'fa-solid fa-shield-halved', img: '/assets/aistudio/tag.teacher_149bcedf.png' },
-        TEACHER: { label: 'TEACHER', cls: 'role-admin', icon: 'fa-solid fa-shield-halved', img: '/assets/aistudio/tag.teacher_149bcedf.png' },
-        SVIP: { label: 'SVIP', cls: 'role-svip', icon: 'fa-solid fa-gem', img: '/assets/aistudio/tag.svip_7037e45c.png' },
-        VIP: { label: 'VIP', cls: 'role-vip', icon: 'fa-solid fa-crown', img: '/assets/aistudio/tag.vip_e051deda.png' },
-        STUDENT: { label: 'STUDENT', cls: 'role-student', icon: 'fa-solid fa-user-graduate', img: '/assets/aistudio/tag.student_f130b833.png' },
+        ADMIN: { label: 'TEACHER', cls: 'role-admin', icon: 'fa-solid fa-shield-halved', img: '/assets/aistudio/teacher_tag_8b92dd04.png' },
+        TEACHER: { label: 'TEACHER', cls: 'role-admin', icon: 'fa-solid fa-shield-halved', img: '/assets/aistudio/teacher_tag_8b92dd04.png' },
+        SVIP: { label: 'SVIP', cls: 'role-svip', icon: 'fa-solid fa-gem', img: '/assets/aistudio/svip_tag_f80f4e55.png' },
+        VIP: { label: 'VIP', cls: 'role-vip', icon: 'fa-solid fa-crown', img: '/assets/aistudio/vip_tag_2c9cc4dd.png' },
+        STUDENT: { label: 'STUDENT', cls: 'role-student', icon: 'fa-solid fa-user-graduate', img: '/assets/aistudio/student_tag_40792853.png' },
     };
 
     const state = {
@@ -246,17 +246,16 @@
                 border: none;
                 background: transparent;
                 box-shadow: none;
-                border-radius: 7px;
+                border-radius: 0;
                 line-height: 0;
-                overflow: hidden;
+                overflow: visible;
             }
             .settings-role-chip.is-tag-img .role-tag-img {
-                height: 28px;
+                height: 30px;
                 width: auto;
                 max-width: 100%;
                 display: block;
                 object-fit: contain;
-                mix-blend-mode: screen;
                 user-select: none;
                 pointer-events: none;
             }
