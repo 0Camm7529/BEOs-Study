@@ -1,0 +1,716 @@
+/* BEOs Study — Nhập Điểm External Stylesheet (Dark default + Light mode support) */
+
+.grades-container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 22px 16px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.grades-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.grades-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+}
+
+.grades-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.grades-hero h1 {
+    font-size: clamp(1.45rem, 4vw, 1.95rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main, #f1f5f9);
+}
+
+.grades-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.16));
+    background: var(--bg-surface, #0b1426);
+    color: var(--text-main, #f1f5f9);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.grades-back-btn:hover {
+    border-color: var(--border-hover, rgba(96, 165, 250, 0.45));
+    color: var(--accent-soft, #93c5fd);
+}
+
+.grades-sync-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted, #94a3b8);
+}
+
+.grades-sync-note.saving {
+    color: var(--accent, #60a5fa);
+}
+
+.grades-sync-note.saved {
+    color: #34d399;
+}
+
+.grades-sync-note.error {
+    color: #fbbf24;
+}
+
+/* Segmented Tabs (matching Home semester-tabs exactly) */
+.grades-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--bg-surface, #0b1426);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.16));
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.grades-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.grades-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted, #94a3b8);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.grades-tab:hover {
+    color: var(--text-main, #f1f5f9);
+}
+
+.grades-tab.active {
+    background: var(--primary, #2563eb);
+    color: #ffffff;
+}
+
+.grades-panel {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.grades-panel.active {
+    display: flex;
+}
+
+/* --- Overview Subject Cards (Name + current CN average only) --- */
+.grades-subject-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+@media (min-width: 600px) {
+    .grades-subject-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (min-width: 960px) {
+    .grades-subject-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+.grade-subject-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 18px;
+    border-radius: 15px;
+    background: var(--bg-surface, #0b1426);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.16));
+    text-decoration: none;
+    color: var(--text-main, #f1f5f9);
+}
+
+.grade-subject-card:hover {
+    background: var(--bg-surface-hover, #101e38);
+    border-color: var(--border-hover, rgba(96, 165, 250, 0.45));
+}
+
+.grade-subject-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.grade-subject-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(37, 99, 235, 0.14);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    color: var(--accent, #60a5fa);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.96rem;
+    flex-shrink: 0;
+}
+
+.grade-subject-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-main, #f1f5f9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.grade-subject-score {
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-soft, #93c5fd);
+    flex-shrink: 0;
+}
+
+.grade-subject-score.empty {
+    color: var(--text-dim, #64748b);
+}
+
+/* --- Summary / Hero Score Card (Subject page & Tổng hợp page) --- */
+.grades-summary-card {
+    padding: 20px 20px;
+    border-radius: 18px;
+    background: var(--bg-surface, #0b1426);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.2));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.grades-summary-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+}
+
+.grades-summary-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted, #94a3b8);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.grades-summary-score {
+    font-size: clamp(2.1rem, 6vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-soft, #93c5fd);
+}
+
+.grades-summary-score.empty {
+    color: var(--text-dim, #64748b);
+}
+
+.grades-summary-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted, #94a3b8);
+}
+
+.grades-mode-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 11px;
+    background: var(--bg-inner, #060c18);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.16));
+    width: fit-content;
+    max-width: 100%;
+}
+
+.grades-mode-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted, #94a3b8);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.grades-mode-btn:hover {
+    color: var(--text-main, #f1f5f9);
+}
+
+.grades-mode-btn.active {
+    background: var(--primary, #2563eb);
+    color: #ffffff;
+}
+
+.grades-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+@media (max-width: 480px) {
+    .grades-mini-grid.cols-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 640px) {
+    .grades-mini-grid.cols-6 {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.grades-mini-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--bg-inner, #060c18);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.14));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.grades-mini-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted, #94a3b8);
+}
+
+.grades-mini-val {
+    font-size: 1.08rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-main, #f1f5f9);
+}
+
+/* --- Score Input Rows (Subject HK1 / HK2) --- */
+.grades-input-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grade-input-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--bg-surface, #0b1426);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.16));
+}
+
+.grade-input-row:focus-within {
+    border-color: var(--border-hover, rgba(96, 165, 250, 0.55));
+}
+
+.grade-input-row.is-error {
+    border-color: #f87171;
+}
+
+.grade-input-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.grade-input-label {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-main, #f1f5f9);
+}
+
+.grade-input-hint {
+    font-size: 0.74rem;
+    color: var(--text-dim, #64748b);
+}
+
+.grade-input-hint.error {
+    color: #f87171;
+    font-weight: 600;
+}
+
+.grade-input-box {
+    width: 92px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.24));
+    background: var(--bg-inner, #060c18);
+    color: var(--text-main, #f1f5f9);
+    font-family: inherit;
+    font-size: 1.02rem;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    flex-shrink: 0;
+}
+
+.grade-input-box:focus {
+    border-color: var(--accent, #60a5fa);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.grade-input-box::placeholder {
+    color: var(--text-dim, #64748b);
+    font-weight: 500;
+}
+
+.grades-actions-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 2px;
+}
+
+.grades-clear-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    background: rgba(239, 68, 68, 0.1);
+    color: #fecaca;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.grades-clear-btn:hover {
+    background: rgba(239, 68, 68, 0.18);
+}
+
+/* --- Borderless Table (Cả năm view: strictly no divider lines) --- */
+.grades-borderless-card {
+    padding: 18px 18px;
+    border-radius: 18px;
+    background: var(--bg-surface, #0b1426);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.16));
+    overflow-x: auto;
+}
+
+.grades-borderless-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.grades-borderless-table th,
+.grades-borderless-table td {
+    border: none !important;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 0.92rem;
+    white-space: nowrap;
+}
+
+.grades-borderless-table th:first-child,
+.grades-borderless-table td:first-child {
+    text-align: left;
+    font-weight: 700;
+    color: var(--text-muted, #94a3b8);
+}
+
+.grades-borderless-table thead th {
+    background: transparent !important;
+    color: var(--accent-soft, #93c5fd);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-bottom: 14px;
+}
+
+.grades-borderless-table td {
+    color: var(--text-main, #f1f5f9);
+    font-weight: 700;
+}
+
+.grades-borderless-table td.empty {
+    color: var(--text-dim, #64748b);
+    font-weight: 600;
+}
+
+.grades-borderless-table tr.summary-row td {
+    color: var(--accent-soft, #93c5fd);
+    font-size: 1.02rem;
+    font-weight: 800;
+    padding-top: 14px;
+}
+
+/* --- Tổng hợp Lists (Subject 3-year totals & Combinations) --- */
+.grades-section-heading {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text-main, #f1f5f9);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.grades-section-heading i {
+    color: var(--accent, #60a5fa);
+}
+
+.grades-row-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.grades-row-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--bg-surface, #0b1426);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.16));
+}
+
+.grades-row-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main, #f1f5f9);
+}
+
+.grades-row-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted, #94a3b8);
+    margin-top: 2px;
+}
+
+.grades-row-score {
+    font-size: 1.16rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-soft, #93c5fd);
+    flex-shrink: 0;
+}
+
+.grades-row-score.empty {
+    color: var(--text-dim, #64748b);
+}
+
+.grades-combo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+@media (min-width: 640px) {
+    .grades-combo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 960px) {
+    .grades-combo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.grades-combo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px 16px;
+    border-radius: 14px;
+    background: var(--bg-surface, #0b1426);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.16));
+}
+
+.grades-combo-card.featured {
+    border-color: rgba(96, 165, 250, 0.42);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(11, 20, 38, 0.92));
+}
+
+.grades-combo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.grades-combo-code {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--accent-soft, #93c5fd);
+}
+
+.grades-combo-score {
+    font-size: 1.24rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-main, #f1f5f9);
+}
+
+.grades-combo-score.empty {
+    color: var(--text-dim, #64748b);
+}
+
+.grades-combo-parts {
+    font-size: 0.78rem;
+    color: var(--text-muted, #94a3b8);
+    line-height: 1.45;
+}
+
+.grades-loading {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted, #94a3b8);
+    font-weight: 600;
+}
+
+/* --- Light Mode Overrides --- */
+html[data-theme="light"] .grades-hero h1,
+html[data-theme="light"] .grade-subject-name,
+html[data-theme="light"] .grade-input-label,
+html[data-theme="light"] .grades-section-heading,
+html[data-theme="light"] .grades-row-name,
+html[data-theme="light"] .grades-combo-score,
+html[data-theme="light"] .grades-mini-val,
+html[data-theme="light"] .grades-borderless-table td {
+    color: #0f172a;
+}
+
+html[data-theme="light"] :is(
+    .grade-subject-card,
+    .grades-summary-card,
+    .grade-input-row,
+    .grades-borderless-card,
+    .grades-row-card,
+    .grades-combo-card,
+    .grades-back-btn
+) {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -10px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .grades-combo-card.featured {
+    background: linear-gradient(135deg, #dbeafe 0%, #ffffff 100%);
+    border-color: rgba(29, 78, 216, 0.42);
+}
+
+html[data-theme="light"] .grade-subject-card:hover {
+    background: #f8fafc;
+    border-color: #1d4ed8;
+}
+
+html[data-theme="light"] :is(
+    .grade-subject-score,
+    .grades-summary-score,
+    .grades-row-score,
+    .grades-combo-code,
+    .grades-borderless-table thead th,
+    .grades-borderless-table tr.summary-row td
+) {
+    color: #1e3a8a;
+}
+
+html[data-theme="light"] :is(.grade-subject-score.empty, .grades-summary-score.empty, .grades-row-score.empty, .grades-combo-score.empty, .grades-borderless-table td.empty) {
+    color: #64748b;
+}
+
+html[data-theme="light"] .grades-tabs,
+html[data-theme="light"] .grades-mode-switch {
+    background: #e2e8f0;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .grades-tab,
+html[data-theme="light"] .grades-mode-btn {
+    color: #334155;
+}
+
+html[data-theme="light"] .grades-tab.active,
+html[data-theme="light"] .grades-mode-btn.active {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+html[data-theme="light"] .grades-mini-item {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .grade-subject-icon {
+    background: #dbeafe;
+    border-color: rgba(29, 78, 216, 0.3);
+    color: #1d4ed8;
+}
+
+html[data-theme="light"] .grades-clear-btn {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(220, 38, 38, 0.34);
+    color: #b91c1c;
+}
+
+html[data-theme="light"] .grades-sync-note.saved {
+    color: #047857;
+}
+html[data-theme="light"] .grades-sync-note.error {
+    color: #b45309;
+}

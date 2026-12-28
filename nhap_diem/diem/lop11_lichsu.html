@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Sử - Lớp 11 | Nhập Điểm - BEOs Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/public/theme.js?v=4"></script>
+    <link rel="stylesheet" href="/public/theme-vars.css?v=4">
+    <link rel="stylesheet" href="/public/theme-toggle.css?v=4">
+    <link rel="stylesheet" href="/public/grades-shell.css?v=1">
+    <link rel="stylesheet" href="/public/grades.css?v=1">
+    <link rel="stylesheet" href="/public/theme-light.css?v=2">
+</head>
+<body data-page="grades-subject" data-grade="11" data-subject="lichsu">
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="/home/index.html" class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+                <span>BEOs Study</span>
+            </a>
+            <div class="topbar-actions">
+                <a href="/coins/index.html" class="coins-pill" title="Coins của bạn">
+                    <i class="fa-solid fa-coins"></i>
+                    <span id="topbar-coins">0</span>
+                </a>
+                <button type="button" class="vip-btn-top" id="vip-open-top" aria-haspopup="dialog" aria-controls="vip-modal-backdrop">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>VIP</span>
+                </button>
+                <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" data-theme-toggle aria-label="Chuyển sang giao diện sáng" aria-pressed="false" title="Chuyển sang giao diện sáng">
+                    <i class="fa-solid fa-sun theme-icon theme-icon-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon theme-icon theme-icon-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="menu-toggle-btn" id="menu-open-btn" aria-label="Mở menu" aria-controls="side-drawer" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="drawer" id="side-drawer" aria-label="Menu điều hướng" aria-hidden="true">
+        <div class="drawer-header">
+            <div class="drawer-user">
+                <div class="user-avatar" id="drawer-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="user-meta">
+                    <span class="user-name" id="nav-username">Đang tải...</span>
+                    <span class="user-role" id="drawer-role" hidden></span>
+                    <span class="user-coins"><i class="fa-solid fa-coins"></i> <span id="drawer-coins">0</span> coins</span>
+                </div>
+            </div>
+            <button type="button" class="drawer-close" id="menu-close-btn" aria-label="Đóng menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <nav class="drawer-body">
+            <div class="drawer-box">
+                <div class="drawer-box-label">Học tập</div>
+                <a href="/home/index.html" class="drawer-link">
+                    <span class="drawer-link-left"><i class="fa-solid fa-house"></i><span>Trang chủ</span></span>
+                </a>
+                <div class="drawer-group" id="subject-group">
+                    <button type="button" class="drawer-link" id="subject-toggle-btn" aria-expanded="false">
+                        <span class="drawer-link-left"><i class="fa-solid fa-book-open"></i><span>Môn học</span></span>
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </button>
+                    <div class="drawer-submenu">
+                        <div class="submenu-semester">
+                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
+                                <span>Học Kì 1</span><i class="fa-solid fa-chevron-down semester-chevron"></i>
+                            </button>
+                            <div class="submenu-semester-items">
+                                <a href="/home/tinhoc/cuoi_ky_1.html" class="submenu-item"><i class="fa-solid fa-code"></i><span>Tin học 12 – HK1</span></a>
+                                <a href="/home/lichsu/cuoi_ky_1.html" class="submenu-item"><i class="fa-solid fa-landmark"></i><span>Lịch sử 12 – HK1</span></a>
+                            </div>
+                        </div>
+                        <div class="submenu-semester">
+                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
+                                <span>Ôn Tập</span><i class="fa-solid fa-chevron-down semester-chevron"></i>
+                            </button>
+                            <div class="submenu-semester-items">
+                                <a href="/home/toan/on_tap_ch12.html" class="submenu-item"><i class="fa-solid fa-square-root-variable"></i><span>Toán - Ôn Tập HK 1</span></a>
+                                <a href="/home/vatly/on_tap_hk1.html" class="submenu-item"><i class="fa-solid fa-atom"></i><span>Vật Lý - Ôn Tập HK 1</span></a>
+                                <a href="/home/sinhhoc/on_tap_hk1.html" class="submenu-item"><i class="fa-solid fa-dna"></i><span>Sinh Học - HK 1</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="drawer-box">
+                <div class="drawer-box-label">Ứng dụng</div>
+                <a href="/nhap_diem/index.html" class="drawer-link active">
+                    <span class="drawer-link-left"><i class="fa-solid fa-table-list"></i><span>Nhập Điểm</span></span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="drawer-pinned-box">
+            <div class="drawer-box utility-box open" id="utility-drawer-box">
+                <button type="button" class="utility-box-toggle" id="utility-drawer-toggle" aria-expanded="true" aria-controls="utility-drawer-content">
+                    <span>Tiện ích &amp; Thưởng</span>
+                    <i class="fa-solid fa-chevron-down utility-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="utility-box-content" id="utility-drawer-content">
+                    <button type="button" class="drawer-link vip-link" id="vip-open-drawer">
+                        <span class="drawer-link-left"><i class="fa-solid fa-crown"></i><span>Tính năng VIP</span></span>
+                        <span class="badge-vip">VIP</span>
+                    </button>
+                    <a href="/coins/index.html" class="drawer-link coins-link">
+                        <span class="drawer-link-left"><i class="fa-solid fa-coins"></i><span>Kiếm coins</span></span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                    <a href="/giftcode/index.html" class="drawer-link code-link">
+                        <span class="drawer-link-left"><i class="fa-solid fa-ticket"></i><span>Nhập mã</span></span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                </div>
+            </div>
+            <button type="button" class="drawer-box settings-box admin-direct-link" id="settings-drawer-box" aria-haspopup="dialog" aria-controls="settings-modal-backdrop">
+                <span class="admin-direct-left">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    <span>Cài đặt</span>
+                </span>
+                <i class="fa-solid fa-chevron-right chevron" aria-hidden="true"></i>
+            </button>
+            <a href="/admin/index.html" class="drawer-box admin-box admin-direct-link hidden" id="admin-drawer-box">
+                <span class="admin-direct-left">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>Admin Panels</span>
+                </span>
+                <i class="fa-solid fa-chevron-right chevron" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="drawer-footer">
+            <button type="button" class="drawer-logout" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i><span>Đăng xuất</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="grades-container">
+        <header class="grades-hero">
+            <div class="grades-hero-top">
+                <div class="grades-hero-left">
+                    <a href="../index.html?tab=lop11" class="grades-back-btn">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Lớp 11</span>
+                    </a>
+                    <h1>Lịch Sử</h1>
+                </div>
+                <span class="grades-sync-note" id="grades-sync-note">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span>Đang tải...</span>
+                </span>
+            </div>
+
+            <div class="grades-tabs" role="tablist" aria-label="Chọn học kì">
+                <button type="button" class="grades-tab active" role="tab" aria-selected="true" data-tab="hk1">Học Kì 1</button>
+                <button type="button" class="grades-tab" role="tab" aria-selected="false" data-tab="hk2">Học Kì 2</button>
+                <button type="button" class="grades-tab" role="tab" aria-selected="false" data-tab="canam">Cả năm</button>
+            </div>
+        </header>
+
+        <div id="grades-loading" class="grades-loading">
+            <i class="fa-solid fa-spinner fa-spin"></i> Đang tải điểm môn Lịch Sử...
+        </div>
+
+        <div id="grades-content" class="hidden">
+            <section class="grades-panel active" role="tabpanel" data-panel="hk1">
+                <div class="grades-summary-card">
+                    <div class="grades-summary-label">Điểm HK 1 hiện tại</div>
+                    <div class="grades-summary-score empty" id="hk1-avg-score">—</div>
+                    <div class="grades-summary-sub">TX ×1 · GK ×2 · CK ×3 · Nhập nhanh (VD: 625 → 6,3)</div>
+                </div>
+                <div class="grades-input-list" id="hk1-input-list"></div>
+                <div class="grades-actions-row">
+                    <button type="button" class="grades-clear-btn" id="hk1-clear-btn">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Xoá điểm HK 1</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="grades-panel" role="tabpanel" data-panel="hk2">
+                <div class="grades-summary-card">
+                    <div class="grades-summary-label">Điểm HK 2 hiện tại</div>
+                    <div class="grades-summary-score empty" id="hk2-avg-score">—</div>
+                    <div class="grades-summary-sub">TX ×1 · GK ×2 · CK ×3 · Nhập nhanh (VD: 625 → 6,3)</div>
+                </div>
+                <div class="grades-input-list" id="hk2-input-list"></div>
+                <div class="grades-actions-row">
+                    <button type="button" class="grades-clear-btn" id="hk2-clear-btn">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Xoá điểm HK 2</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="grades-panel" role="tabpanel" data-panel="canam">
+                <div class="grades-summary-card">
+                    <div class="grades-summary-label">Điểm trung bình cả năm hiện tại</div>
+                    <div class="grades-summary-score empty" id="canam-avg-score">—</div>
+                    <div class="grades-summary-sub">(HK 1 × 1 + HK 2 × 2) / 3</div>
+                </div>
+                <div class="grades-borderless-card">
+                    <table class="grades-borderless-table" aria-label="Bảng điểm Học Kì 1 và Học Kì 2">
+                        <thead>
+                            <tr>
+                                <th>Cột điểm</th>
+                                <th>HK 1</th>
+                                <th>HK 2</th>
+                            </tr>
+                        </thead>
+                        <tbody id="canam-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="vip-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="vip-modal">
+            <div class="vip-modal-head">
+                <div class="vip-modal-title-wrap">
+                    <div class="vip-modal-icon"><i class="fa-solid fa-crown"></i></div>
+                    <div>
+                        <div class="vip-modal-title">Đặc quyền VIP</div>
+                        <div class="vip-modal-sub">Trải nghiệm ôn tập tốt hơn</div>
+                    </div>
+                </div>
+                <button type="button" class="drawer-close" id="vip-close-btn" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="vip-feature-list">
+                <div class="vip-feature-item"><i class="fa-solid fa-infinity"></i><div class="vip-feature-text"><strong>Làm bài vô hạn</strong><span>Không giới hạn số lượt làm bài ôn tập mỗi ngày.</span></div></div>
+                <div class="vip-feature-item"><i class="fa-solid fa-ban"></i><div class="vip-feature-text"><strong>Không quảng cáo</strong><span>Loại bỏ hoàn toàn quảng cáo khi sử dụng.</span></div></div>
+            </div>
+            <div class="vip-modal-actions">
+                <a href="/giftcode/index.html" class="vip-action-btn"><i class="fa-solid fa-ticket"></i> Nhập mã VIP</a>
+                <button type="button" class="vip-action-btn primary" data-vip-exchange-open><i class="fa-solid fa-repeat"></i> Đổi coins</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/public/vip-ui.js?v=2"></script>
+    <script src="/public/settings-ui.js?v=3"></script>
+    <script src="/public/grades-drawer.js?v=1"></script>
+    <script type="module" src="/public/grades-subject-page.js?v=1"></script>
+</body>
+</html>
