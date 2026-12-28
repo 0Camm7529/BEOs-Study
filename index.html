@@ -104,16 +104,26 @@
         }
 
         .brand-mark {
-            width: 34px;
-            height: 34px;
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
-            background-color: var(--primary);
+            background-color: #000000;
+            border: 1px solid rgba(96, 165, 250, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ffffff;
-            font-size: 0.9rem;
+            overflow: hidden;
+            padding: 0;
             flex-shrink: 0;
+        }
+
+        .brand-mark .brand-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 51% 48%;
+            transform: scale(1.26);
+            display: block;
         }
 
         .brand-name {
@@ -390,7 +400,7 @@
 
     <main class="auth-card">
         <div class="brand-row">
-            <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+            <span class="brand-mark"><img src="/assets/aistudio/beosstudy_logo_607fa6d2.png" alt="BEOs Study" class="brand-logo"></span>
             <span class="brand-name">BEOs Study</span>
         </div>
 

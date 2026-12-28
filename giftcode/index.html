@@ -112,15 +112,26 @@
         }
 
         .brand-mark {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             border-radius: 8px;
-            background-color: var(--primary);
+            background-color: #000000;
+            border: 1px solid rgba(96, 165, 250, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ffffff;
-            font-size: 0.78rem;
+            overflow: hidden;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .brand-mark .brand-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 51% 48%;
+            transform: scale(1.26);
+            display: block;
         }
 
         .topbar-actions {
@@ -638,7 +649,7 @@
         @media (min-width: 640px) {
             .topbar-inner { max-width: 960px; padding: 16px 24px; }
             .brand { font-size: 1.02rem; gap: 10px; }
-            .brand-mark { width: 32px; height: 32px; font-size: 0.88rem; }
+            .brand-mark { width: 36px; height: 36px; }
             .gift-card { padding: 36px 32px 30px; }
         }
     </style>
@@ -648,7 +659,7 @@
     <header class="topbar">
         <div class="topbar-inner">
             <a href="../home/index.html" class="brand">
-                <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+                <span class="brand-mark"><img src="/assets/aistudio/beosstudy_logo_607fa6d2.png" alt="BEOs Study" class="brand-logo"></span>
                 <span>BEOs Study</span>
             </a>
             <div class="topbar-actions">
