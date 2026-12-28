@@ -13,6 +13,8 @@ import {
     SUBJECTS,
     COMBINATIONS,
     formatScore,
+    getSubjectData,
+    calcSemesterAvg,
     calcSubjectYearAvg,
     calcGradeSemesterAvg,
     calcGradeYearAvg,
@@ -104,10 +106,17 @@ function renderGradeGrid(grade) {
     grid.textContent = "";
 
     SUBJECTS.forEach((subj) => {
-        const avg = calcSubjectYearAvg(book, grade, subj.slug);
+        const sub = getSubjectData(book, grade, subj.slug);
+        const hk1Avg = calcSemesterAvg(sub.hk1, subj.tx1);
+        const hk2Avg = calcSemesterAvg(sub.hk2, subj.tx2);
+        const yearAvg = calcSubjectYearAvg(book, grade, subj.slug);
+
         const a = document.createElement("a");
         a.href = `diem/lop${grade}_${subj.slug}.html`;
         a.className = "grade-subject-card";
+
+        const head = document.createElement("div");
+        head.className = "grade-subject-head";
 
         const left = document.createElement("div");
         left.className = "grade-subject-left";
@@ -122,12 +131,36 @@ function renderGradeGrid(grade) {
         name.className = "grade-subject-name";
         name.textContent = subj.name;
         left.append(iconBox, name);
+        head.appendChild(left);
 
-        const score = document.createElement("span");
-        score.className = avg === null ? "grade-subject-score empty" : "grade-subject-score";
-        score.textContent = formatScore(avg);
+        const stats = document.createElement("div");
+        stats.className = "grade-subject-stats";
 
-        a.append(left, score);
+        const items = [
+            { label: "HK 1", value: hk1Avg, isYear: false },
+            { label: "HK 2", value: hk2Avg, isYear: false },
+            { label: "TBCN", value: yearAvg, isYear: true }
+        ];
+
+        items.forEach((item) => {
+            const cell = document.createElement("div");
+            cell.className = item.isYear ? "grade-subject-stat is-year" : "grade-subject-stat";
+
+            const lbl = document.createElement("span");
+            lbl.className = "grade-subject-stat-label";
+            lbl.textContent = item.label;
+
+            const val = document.createElement("span");
+            val.className = item.value === null
+                ? "grade-subject-stat-val empty"
+                : "grade-subject-stat-val";
+            val.textContent = formatScore(item.value);
+
+            cell.append(lbl, val);
+            stats.appendChild(cell);
+        });
+
+        a.append(head, stats);
         grid.appendChild(a);
     });
 }

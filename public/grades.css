@@ -157,10 +157,9 @@
 
 .grade-subject-card {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 14px;
-    padding: 18px 18px;
+    padding: 16px 16px;
     border-radius: 15px;
     background: var(--bg-surface, #0b1426);
     border: 1px solid var(--border, rgba(59, 130, 246, 0.16));
@@ -171,6 +170,14 @@
 .grade-subject-card:hover {
     background: var(--bg-surface-hover, #101e38);
     border-color: var(--border-hover, rgba(96, 165, 250, 0.45));
+}
+
+.grade-subject-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
 }
 
 .grade-subject-left {
@@ -201,6 +208,55 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.grade-subject-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.grade-subject-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: var(--bg-inner, #060c18);
+    border: 1px solid var(--border, rgba(59, 130, 246, 0.12));
+    text-align: center;
+}
+
+.grade-subject-stat.is-year {
+    background: rgba(37, 99, 235, 0.14);
+    border-color: rgba(96, 165, 250, 0.3);
+}
+
+.grade-subject-stat-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted, #94a3b8);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.grade-subject-stat.is-year .grade-subject-stat-label {
+    color: var(--accent, #60a5fa);
+}
+
+.grade-subject-stat-val {
+    font-size: 1.02rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-main, #f1f5f9);
+}
+
+.grade-subject-stat.is-year .grade-subject-stat-val {
+    color: var(--accent-soft, #93c5fd);
+}
+
+.grade-subject-stat-val.empty {
+    color: var(--text-dim, #64748b);
 }
 
 .grade-subject-score {
@@ -677,6 +733,33 @@ html[data-theme="light"] .grades-tab.active,
 html[data-theme="light"] .grades-mode-btn.active {
     background: #1d4ed8;
     color: #ffffff;
+}
+
+html[data-theme="light"] .grade-subject-stat {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .grade-subject-stat.is-year {
+    background: #dbeafe;
+    border-color: rgba(29, 78, 216, 0.3);
+}
+
+html[data-theme="light"] .grade-subject-stat-label {
+    color: #475569;
+}
+
+html[data-theme="light"] .grade-subject-stat.is-year .grade-subject-stat-label,
+html[data-theme="light"] .grade-subject-stat.is-year .grade-subject-stat-val {
+    color: #1e3a8a;
+}
+
+html[data-theme="light"] .grade-subject-stat-val {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .grade-subject-stat-val.empty {
+    color: #64748b;
 }
 
 html[data-theme="light"] .grades-mini-item {
