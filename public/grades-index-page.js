@@ -20,7 +20,7 @@ import {
     calcSubjectThreeYearAvg,
     calcComboScore,
     createGradesStore
-} from "/public/grades-core.js?v=1";
+} from "/public/grades-core.js?v=2";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDJL_n10kSDc1qa0BQK1bArF40Toundrcg",

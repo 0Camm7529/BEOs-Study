@@ -25,17 +25,9 @@ export const SUBJECT_MAP = Object.freeze(
     Object.fromEntries(SUBJECTS.map((s) => [s.slug, s]))
 );
 
-// Combinations built strictly from the 9 tracked subjects (A00 featured first)
+// Combinations (only A00)
 export const COMBINATIONS = Object.freeze([
-    { code: "A00", subjects: ["toan", "vatli", "hoahoc"], label: "Toán, Lí, Hoá" },
-    { code: "A01", subjects: ["toan", "vatli", "tienganh"], label: "Toán, Lí, Anh" },
-    { code: "B00", subjects: ["toan", "hoahoc", "sinhhoc"], label: "Toán, Hoá, Sinh" },
-    { code: "A02", subjects: ["toan", "vatli", "sinhhoc"], label: "Toán, Lí, Sinh" },
-    { code: "D01", subjects: ["toan", "nguvan", "tienganh"], label: "Toán, Văn, Anh" },
-    { code: "D07", subjects: ["toan", "hoahoc", "tienganh"], label: "Toán, Hoá, Anh" },
-    { code: "C01", subjects: ["toan", "nguvan", "vatli"], label: "Toán, Văn, Lí" },
-    { code: "C03", subjects: ["toan", "nguvan", "lichsu"], label: "Toán, Văn, Sử" },
-    { code: "D14", subjects: ["nguvan", "lichsu", "tienganh"], label: "Văn, Sử, Anh" }
+    { code: "A00", subjects: ["toan", "vatli", "hoahoc"], label: "Toán, Lí, Hoá" }
 ]);
 
 const STORAGE_PREFIX = "beos_grades_v1_";
