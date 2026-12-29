@@ -1094,6 +1094,15 @@ html[data-theme="light"] .beos-fab-close:hover {
 html[data-theme="light"] .beos-fab-body .palette-label {
     color: #475569;
 }
+html[data-theme="light"] .beos-topbar-submit {
+    background-color: #1d4ed8;
+    border-color: #1e40af;
+    color: #ffffff;
+}
+html[data-theme="light"] .beos-topbar-submit:hover:not(:disabled) {
+    background-color: #1e40af;
+    border-color: #1e3a8a;
+}
 
 /* --- Audited Exam Page Details (Deep Cobalt Palette, Pills, Badges, Diagrams, Code) --- */
 html[data-theme="light"] :is(.progress-pill strong, .exam-meta-row strong, .palette-title, .palette-title i, .section-banner h2) {

@@ -1078,6 +1078,92 @@ function initExamFab() {
 
 initExamFab();
 
+/* ===== Topbar Quick Submit Button (after Timer) ===== */
+function initTopbarSubmit() {
+    const timerPill = document.querySelector(".topbar .timer-pill");
+    const origSubmit = document.getElementById("submit-btn");
+    if (!timerPill || !origSubmit || !timerPill.parentElement) return;
+    if (document.getElementById("beos-topbar-submit")) return;
+
+    if (!document.getElementById("beos-topbar-submit-styles")) {
+        const style = document.createElement("style");
+        style.id = "beos-topbar-submit-styles";
+        style.textContent = `
+            .beos-topbar-submit {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                padding: 7px 12px;
+                border-radius: 10px;
+                border: 1px solid rgba(96, 165, 250, 0.45);
+                background: #2563eb;
+                color: #ffffff;
+                font-family: inherit;
+                font-size: 0.8rem;
+                font-weight: 800;
+                line-height: 1.2;
+                white-space: nowrap;
+                cursor: pointer;
+                flex-shrink: 0;
+                transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+            }
+            .beos-topbar-submit:hover:not(:disabled) {
+                background: #1d4ed8;
+                border-color: rgba(147, 197, 253, 0.7);
+            }
+            .beos-topbar-submit:active:not(:disabled) {
+                transform: scale(0.96);
+            }
+            .beos-topbar-submit:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+            .beos-topbar-submit.is-hidden {
+                display: none;
+            }
+            @media (max-width: 520px) {
+                .beos-topbar-submit {
+                    padding: 6px 10px;
+                    font-size: 0.76rem;
+                    gap: 5px;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "beos-topbar-submit";
+    btn.className = "beos-topbar-submit";
+    btn.setAttribute("aria-label", "Nộp bài");
+    btn.innerHTML = `<i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Nộp bài</span>`;
+
+    const syncState = () => {
+        const isHidden = origSubmit.hidden || window.getComputedStyle(origSubmit).display === "none";
+        btn.classList.toggle("is-hidden", isHidden);
+        btn.disabled = Boolean(origSubmit.disabled);
+    };
+
+    btn.addEventListener("click", () => {
+        syncState();
+        if (btn.classList.contains("is-hidden") || btn.disabled) return;
+        origSubmit.click();
+    });
+
+    timerPill.parentElement.insertBefore(btn, timerPill.nextSibling);
+    syncState();
+
+    const observer = new MutationObserver(syncState);
+    observer.observe(origSubmit, {
+        attributes: true,
+        attributeFilter: ["style", "class", "hidden", "disabled"]
+    });
+}
+
+initTopbarSubmit();
+
 /* ===== Perfect 10-Point Fireworks Celebration ===== */
 function launchPerfectScoreFireworks() {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
