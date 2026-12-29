@@ -526,8 +526,36 @@ html[data-theme="light"] .vip-cancel-btn {
 
 html[data-theme="light"] .vip-cancel-confirm,
 html[data-theme="light"] .settings-danger-box {
-    background-color: rgba(239, 68, 68, 0.08);
-    border-color: rgba(220, 38, 38, 0.3);
+    background-color: #fef2f2;
+    border-color: rgba(220, 38, 38, 0.35);
+}
+html[data-theme="light"] .settings-danger-head {
+    color: #b91c1c;
+}
+html[data-theme="light"] .settings-danger-desc {
+    color: #334155;
+}
+html[data-theme="light"] .settings-danger-list {
+    color: #1e293b;
+}
+html[data-theme="light"] .settings-confirm-label {
+    color: #334155;
+}
+html[data-theme="light"] .settings-confirm-label strong {
+    color: #b91c1c;
+}
+html[data-theme="light"] .settings-delete-btn {
+    background-color: #dc2626;
+    border-color: #b91c1c;
+    color: #ffffff;
+}
+html[data-theme="light"] .settings-delete-btn:disabled {
+    opacity: 0.58;
+}
+html[data-theme="light"] .settings-reauth-btn {
+    background-color: #dbeafe;
+    border-color: rgba(29, 78, 216, 0.35);
+    color: #1e3a8a;
 }
 html[data-theme="light"] .vip-cancel-warning {
     color: #991b1b;
@@ -923,10 +951,59 @@ html[data-theme="light"] .vip-plan-name {
 html[data-theme="light"] .vip-plan-cost {
     color: #b45309;
 }
+html[data-theme="light"] .vip-exchange-feedback.success {
+    background-color: rgba(16, 185, 129, 0.14);
+    border-color: rgba(5, 150, 105, 0.42);
+    color: #047857;
+}
 html[data-theme="light"] .vip-exchange-feedback.error {
     background-color: rgba(239, 68, 68, 0.1);
     border-color: rgba(220, 38, 38, 0.32);
     color: #b91c1c;
+}
+
+/* --- Auth (Login / Register) Page --- */
+html[data-theme="light"] .auth-card .head h1,
+html[data-theme="light"] .auth-card .brand-name {
+    color: #0f172a;
+}
+html[data-theme="light"] .auth-card .head p,
+html[data-theme="light"] .auth-card .field label {
+    color: #475569;
+}
+html[data-theme="light"] .auth-card .tab-switch {
+    background-color: #e2e8f0;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+html[data-theme="light"] .auth-card .tab-btn {
+    color: #334155;
+}
+html[data-theme="light"] .auth-card .tab-btn.active {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}
+html[data-theme="light"] .auth-card .alert.success {
+    background-color: rgba(16, 185, 129, 0.14);
+    border-color: rgba(5, 150, 105, 0.42);
+    color: #047857;
+}
+html[data-theme="light"] .auth-card .alert.error {
+    background-color: rgba(239, 68, 68, 0.12);
+    border-color: rgba(220, 38, 38, 0.38);
+    color: #b91c1c;
+}
+html[data-theme="light"] .auth-card .btn-google {
+    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.16);
+    color: #0f172a;
+}
+html[data-theme="light"] .auth-card .btn-google:hover {
+    background-color: #f8fafc;
+    border-color: #1d4ed8;
+}
+html[data-theme="light"] .auth-card .toggle-password:hover {
+    background-color: #eff6ff;
+    color: #1d4ed8;
 }
 html[data-theme="light"] .settings-uid-text {
     color: #334155;
