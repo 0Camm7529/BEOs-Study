@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/public/desktop.css?v=4">
+    <link rel="stylesheet" href="/public/desktop.css?v=5">
     <script src="/public/theme.js?v=4"></script>
     <link rel="stylesheet" href="/public/theme-vars.css?v=4">
     <link rel="stylesheet" href="/public/theme-toggle.css?v=4">
@@ -653,7 +653,7 @@
             .gift-card { padding: 36px 32px 30px; }
         }
     </style>
-    <link rel="stylesheet" href="/public/theme-light.css?v=10">
+    <link rel="stylesheet" href="/public/theme-light.css?v=11">
 </head>
 <body data-page="giftcode">
     <header class="topbar">
@@ -702,59 +702,6 @@
                 <a href="../home/index.html" class="drawer-link">
                     <span class="drawer-link-left"><i class="fa-solid fa-house"></i><span>Trang chủ</span></span>
                 </a>
-                <div class="drawer-group" id="subject-group">
-                    <button type="button" class="drawer-link" id="subject-toggle-btn" aria-expanded="false">
-                        <span class="drawer-link-left"><i class="fa-solid fa-book-open"></i><span>Môn học</span></span>
-                        <i class="fa-solid fa-chevron-down chevron"></i>
-                    </button>
-                    <div class="drawer-submenu">
-                        <div class="submenu-semester">
-                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
-                                <span>Học Kì 1</span><i class="fa-solid fa-chevron-down semester-chevron"></i>
-                            </button>
-                            <div class="submenu-semester-items">
-                                <a href="../home/tinhoc/cuoi_ky_1.html" class="submenu-item subject-link" data-subject="tinhoc_hk1">
-                                    <i class="fa-solid fa-code"></i><span>Tin học 12 – HK1</span>
-                                </a>
-                                <a href="../home/lichsu/cuoi_ky_1.html" class="submenu-item subject-link" data-subject="lichsu_hk1">
-                                    <i class="fa-solid fa-landmark"></i><span>Lịch sử 12 – HK1</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="submenu-semester">
-                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
-                                <span>Học Kì 2</span><i class="fa-solid fa-chevron-down semester-chevron"></i>
-                            </button>
-                            <div class="submenu-semester-items">
-                                <span class="submenu-placeholder">Môn học HK2 đang cập nhật...</span>
-                            </div>
-                        </div>
-                        <div class="submenu-semester">
-                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
-                                <span>THPT</span><i class="fa-solid fa-chevron-down semester-chevron"></i>
-                            </button>
-                            <div class="submenu-semester-items">
-                                <span class="submenu-placeholder">Nội dung THPT đang cập nhật...</span>
-                            </div>
-                        </div>
-                        <div class="submenu-semester">
-                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
-                                <span>Ôn Tập</span><i class="fa-solid fa-chevron-down semester-chevron"></i>
-                            </button>
-                            <div class="submenu-semester-items">
-                                <a href="../home/toan/on_tap_ch12.html" class="submenu-item subject-link" data-subject="toan_ontap">
-                                    <i class="fa-solid fa-square-root-variable"></i><span>Toán - Ôn Tập HK 1</span>
-                                </a>
-                                <a href="../home/vatly/on_tap_hk1.html" class="submenu-item subject-link" data-subject="vatly_ontap">
-                                    <i class="fa-solid fa-atom"></i><span>Vật Lý - Ôn Tập HK 1</span>
-                                </a>
-                                <a href="../home/sinhhoc/on_tap_hk1.html" class="submenu-item subject-link" data-subject="sinhhoc_hk1">
-                                    <i class="fa-solid fa-dna"></i><span>Sinh Học - HK 1</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <div class="drawer-box" style="margin-top: 8px;">
@@ -982,10 +929,12 @@
             openBtn.addEventListener('click', () => setMenuOpen(true));
             closeBtn.addEventListener('click', () => setMenuOpen(false));
             backdrop.addEventListener('click', () => setMenuOpen(false));
-            subjectToggle.addEventListener('click', () => {
-                const isOpen = subjectGroup.classList.toggle('open');
-                subjectToggle.setAttribute('aria-expanded', String(isOpen));
-            });
+            if (subjectGroup && subjectToggle) {
+                subjectToggle.addEventListener('click', () => {
+                    const isOpen = subjectGroup.classList.toggle('open');
+                    subjectToggle.setAttribute('aria-expanded', String(isOpen));
+                });
+            }
             document.querySelectorAll('.submenu-semester-toggle').forEach((btn) => {
                 btn.addEventListener('click', () => {
                     const wrap = btn.closest('.submenu-semester');

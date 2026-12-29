@@ -123,53 +123,54 @@ body::before {
         gap: 6px 14px;
     }
 
-    /* HOME PAGE: Horizontal hero header + multi-column subject grid */
+    /* HOME PAGE: Clean vertical hero + full-width single-line tab strip */
     body[data-page="home"] .hero {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 16px 24px;
-        padding-bottom: 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding-bottom: 16px;
         border-bottom: 1px solid rgba(59, 130, 246, 0.14);
     }
 
     body[data-page="home"] .hero-title-group {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 5px;
     }
 
     body[data-page="home"] .hero h1 {
         font-size: 2rem;
     }
 
-    body[data-page="home"] .semester-tabs {
+    body[data-page="home"] .home-tabs-wrap {
         margin-top: 0;
-        padding: 4px;
-        border-radius: 11px;
-        flex-shrink: 0;
     }
 
-    body[data-page="home"] .semester-tab {
+    body[data-page="home"] .home-tabs {
+        padding: 4px;
+        border-radius: 12px;
+        gap: 3px;
+    }
+
+    body[data-page="home"] .home-tab {
         white-space: nowrap;
-        padding: 8px 14px;
-        font-size: 0.84rem;
+        padding: 8px 13px;
+        font-size: 0.83rem;
     }
 
     body[data-page="home"] .section-bar {
         border-bottom: none;
-        padding-bottom: 4px;
+        padding-bottom: 2px;
     }
 
     body[data-page="home"] .subject-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        gap: 16px;
     }
 
     body[data-page="home"] .subject-card {
         padding: 24px;
-        min-height: 176px;
+        min-height: 162px;
         justify-content: space-between;
     }
 
@@ -177,8 +178,13 @@ body::before {
         display: none;
     }
 
+    body[data-page="home"] .fav-star-btn {
+        top: 29px;
+        right: 24px;
+    }
+
     body[data-page="home"] .placeholder-card {
-        min-height: 176px;
+        min-height: 162px;
     }
 
     /* SUBJECT ENTRY PAGES (Toán, Vật Lý, Tin học, Lịch sử):

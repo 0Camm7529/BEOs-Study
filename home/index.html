@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/public/desktop.css?v=4">
+    <link rel="stylesheet" href="/public/desktop.css?v=5">
     <script src="/public/theme.js?v=4"></script>
     <link rel="stylesheet" href="/public/theme-vars.css?v=4">
     <link rel="stylesheet" href="/public/theme-toggle.css?v=4">
@@ -494,54 +494,317 @@
             color: #ffffff;
         }
 
-        /* Semester Tabs */
-        .semester-tabs {
+        /* Home Tabs (Yêu thích + 8 môn) */
+        .home-tabs-wrap {
+            margin-top: 12px;
+            width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2px;
+        }
+
+        .home-tabs-wrap::-webkit-scrollbar {
+            display: none;
+        }
+
+        .home-tabs {
             display: inline-flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
-            gap: 6px;
-            margin-top: 10px;
+            gap: 4px;
             padding: 5px;
             border-radius: 13px;
             background-color: var(--bg-surface);
             border: 1px solid var(--border);
-            width: fit-content;
-            max-width: 100%;
+            min-width: max-content;
         }
 
-        .semester-tab {
+        .home-tab {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 8px 16px;
+            padding: 8px 13px;
             border: 1px solid transparent;
             border-radius: 9px;
             background: transparent;
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
             cursor: pointer;
             transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
         }
 
-        .semester-tab:hover {
+        .home-tab:hover {
             color: #ffffff;
             background-color: rgba(59, 130, 246, 0.1);
         }
 
-        .semester-tab.active {
+        .home-tab.active {
             background-color: rgba(37, 99, 235, 0.28);
             border-color: rgba(96, 165, 250, 0.38);
             color: #ffffff;
         }
 
-        .semester-panel {
+        .home-tab i {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .home-tab.fav-tab i {
+            color: #fbbf24;
+        }
+
+        .home-tab.fav-tab.active {
+            background-color: rgba(245, 158, 11, 0.2);
+            border-color: rgba(251, 191, 36, 0.42);
+            color: #fef3c7;
+        }
+
+        .home-tab:focus-visible,
+        .exam-drawer-toggle:focus-visible,
+        .fav-star-btn:focus-visible,
+        .fav-empty-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .home-panel {
             display: none;
         }
 
-        .semester-panel.active {
+        .home-panel.active {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Collapsible Term Drawers inside each subject */
+        .exam-drawer-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .exam-drawer {
+            border-radius: 16px;
+            background-color: rgba(11, 20, 38, 0.56);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .exam-drawer-toggle {
+            width: 100%;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: inherit;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.16s ease;
+        }
+
+        .exam-drawer-toggle:hover {
+            background-color: rgba(59, 130, 246, 0.08);
+        }
+
+        .exam-drawer-head-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .exam-drawer-title {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #f8fafc;
+            white-space: nowrap;
+        }
+
+        .exam-drawer-sep {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            user-select: none;
+        }
+
+        .exam-drawer-meta {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .exam-drawer-chevron {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.16s ease;
+            flex-shrink: 0;
+        }
+
+        .exam-drawer:not(.open) .exam-drawer-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .exam-drawer.open .exam-drawer-chevron {
+            color: var(--accent-soft);
+        }
+
+        .exam-drawer-body {
+            display: none;
+            padding: 4px 16px 16px;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .exam-drawer.open .exam-drawer-body {
             display: block;
+            padding-top: 14px;
+        }
+
+        .exam-drawer-empty {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--text-dim);
+            padding: 2px 2px 4px;
+        }
+
+        /* Favorites Empty State */
+        .fav-empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            padding: 44px 24px;
+            border-radius: 18px;
+            border: 1px dashed rgba(96, 165, 250, 0.24);
+            background-color: rgba(11, 20, 38, 0.42);
+        }
+
+        .fav-empty-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            color: #fbbf24;
+            font-size: 1.2rem;
+        }
+
+        .fav-empty-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .fav-empty-desc {
+            max-width: 380px;
+            font-size: 0.86rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
+
+        .fav-empty-btn {
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #dbeafe;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.16s ease, border-color 0.16s ease;
+        }
+
+        .fav-empty-btn:hover {
+            background-color: rgba(37, 99, 235, 0.32);
+            border-color: rgba(96, 165, 250, 0.55);
+        }
+
+        /* Card Wrapper + Star Favorite Button (valid sibling HTML, never nested inside <a>) */
+        .subject-card-wrap {
+            position: relative;
+            display: flex;
+        }
+
+        .subject-card-wrap > .subject-card {
+            width: 100%;
+        }
+
+        .card-head-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .fav-btn-spacer {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+        }
+
+        .fav-star-btn {
+            position: absolute;
+            top: 25px;
+            right: 20px;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            background-color: rgba(6, 12, 24, 0.72);
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+        }
+
+        .fav-star-btn:hover {
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.45);
+            background-color: rgba(245, 158, 11, 0.12);
+        }
+
+        .fav-star-btn:active {
+            transform: scale(0.92);
+        }
+
+        .fav-star-btn.is-fav {
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.45);
+            background-color: rgba(245, 158, 11, 0.16);
+        }
+
+        .fav-card-meta {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .submenu-semester {
@@ -647,21 +910,18 @@
         }
 
         .section-title {
-            font-size: 0.8rem;
+            font-size: 0.92rem;
             font-weight: 700;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.45px;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
         }
 
         .section-count {
-            font-size: 0.74rem;
-            font-weight: 700;
-            color: var(--accent-soft);
-            background: rgba(29, 78, 216, 0.16);
-            border: 1px solid rgba(96, 165, 250, 0.2);
-            padding: 3px 9px;
-            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
 
         /* Grid */
@@ -747,7 +1007,7 @@
             flex-direction: row;
             align-items: center;
             gap: 14px;
-            padding: 18px 20px;
+            padding: 18px 66px 18px 20px;
         }
         .subject-card.test-minimal-card .icon-box {
             flex-shrink: 0;
@@ -755,6 +1015,13 @@
         .subject-card.test-minimal-card .subject-title {
             margin: 0;
             font-size: 1.04rem;
+        }
+        .subject-card-wrap.is-minimal .fav-star-btn {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .subject-card-wrap.is-minimal .fav-star-btn:active {
+            transform: translateY(-50%) scale(0.92);
         }
 
         .icon-box {
@@ -1199,15 +1466,16 @@
         }
 
         @media (min-width: 640px) {
-            .topbar-inner { max-width: 960px; padding: 16px 24px; }
+            .topbar-inner { max-width: 1080px; padding: 16px 24px; }
             .brand { font-size: 1.02rem; gap: 10px; }
             .brand-mark { width: 36px; height: 36px; }
             .coins-pill { padding: 8px 14px; font-size: 0.88rem; }
             .vip-btn-top { padding: 8px 14px; font-size: 0.85rem; }
             .menu-toggle-btn { width: 42px; height: 42px; font-size: 1.08rem; }
-            .container { max-width: 960px; padding: 48px 24px 44px; gap: 26px; }
+            .container { max-width: 1080px; padding: 38px 24px 44px; gap: 22px; }
             .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
             .subject-card { padding: 22px; }
+            .fav-star-btn { top: 27px; right: 22px; }
             .drawer { width: 360px; }
             .drawer-header { padding: 20px 20px 18px; }
             .user-avatar { width: 46px; height: 46px; font-size: 1.08rem; }
@@ -1355,7 +1623,7 @@
             justify-content: center;
         }
     </style>
-    <link rel="stylesheet" href="/public/theme-light.css?v=3">
+    <link rel="stylesheet" href="/public/theme-light.css?v=11">
 </head>
 <body data-page="home">
 
@@ -1406,7 +1674,7 @@
         </div>
 
         <nav class="drawer-body">
-            <!-- Ô trên: Điều hướng & chọn môn -->
+            <!-- Ô trên: Điều hướng chính -->
             <div class="drawer-box">
                 <div class="drawer-box-label">Học tập</div>
                 <a href="index.html" class="drawer-link active">
@@ -1415,87 +1683,6 @@
                         <span>Trang chủ</span>
                     </span>
                 </a>
-
-                <div class="drawer-group" id="subject-group">
-                    <button type="button" class="drawer-link" id="subject-toggle-btn" aria-expanded="false">
-                        <span class="drawer-link-left">
-                            <i class="fa-solid fa-book-open"></i>
-                            <span>Môn học</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down chevron"></i>
-                    </button>
-                    <div class="drawer-submenu">
-                        <div class="submenu-semester" data-drawer-semester="hk1">
-                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
-                                <span>Học Kì 1</span>
-                                <i class="fa-solid fa-chevron-down semester-chevron"></i>
-                            </button>
-                            <div class="submenu-semester-items">
-                                <a href="tinhoc/cuoi_ky_1.html" class="submenu-item subject-link" data-subject="tinhoc_hk1">
-                                    <i class="fa-solid fa-code"></i>
-                                    <span>Tin học 12 – HK1</span>
-                                </a>
-                                <a href="lichsu/cuoi_ky_1.html" class="submenu-item subject-link" data-subject="lichsu_hk1">
-                                    <i class="fa-solid fa-landmark"></i>
-                                    <span>Lịch sử 12 – HK1</span>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="submenu-semester" data-drawer-semester="hk2">
-                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
-                                <span>Học Kì 2</span>
-                                <i class="fa-solid fa-chevron-down semester-chevron"></i>
-                            </button>
-                            <div class="submenu-semester-items">
-                                <span class="submenu-placeholder">Môn học HK2 đang cập nhật...</span>
-                            </div>
-                        </div>
-
-                        <div class="submenu-semester" data-drawer-semester="thpt">
-                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
-                                <span>THPT</span>
-                                <i class="fa-solid fa-chevron-down semester-chevron"></i>
-                            </button>
-                            <div class="submenu-semester-items">
-                                <span class="submenu-placeholder">Nội dung THPT đang cập nhật...</span>
-                            </div>
-                        </div>
-
-                        <div class="submenu-semester" data-drawer-semester="ontap">
-                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
-                                <span>Ôn Tập</span>
-                                <i class="fa-solid fa-chevron-down semester-chevron"></i>
-                            </button>
-                            <div class="submenu-semester-items">
-                                <a href="toan/on_tap_ch12.html" class="submenu-item subject-link" data-subject="toan_ontap">
-                                    <i class="fa-solid fa-square-root-variable"></i>
-                                    <span>Toán - Ôn Tập HK 1</span>
-                                </a>
-                                <a href="vatly/on_tap_hk1.html" class="submenu-item subject-link" data-subject="vatly_ontap">
-                                    <i class="fa-solid fa-atom"></i>
-                                    <span>Vật Lý - Ôn Tập HK 1</span>
-                                </a>
-                                <a href="sinhhoc/on_tap_hk1.html" class="submenu-item subject-link" data-subject="sinhhoc_hk1">
-                                    <i class="fa-solid fa-dna"></i>
-                                    <span>Sinh Học - HK 1</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="submenu-semester hidden" id="drawer-semester-test" data-drawer-semester="test">
-                            <button type="button" class="submenu-semester-toggle" aria-expanded="false">
-                                <span>Test</span>
-                                <i class="fa-solid fa-chevron-down semester-chevron"></i>
-                            </button>
-                            <div class="submenu-semester-items">
-                                <a href="av/kt_viet.html" class="submenu-item subject-link">
-                                    <i class="fa-solid fa-feather-pointed"></i>
-                                    <span>AV - KT Viết</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
 
@@ -1577,217 +1764,53 @@
                 <span class="hero-kicker">Cổng ôn tập trắc nghiệm</span>
                 <h1>Chọn Môn Ôn Tập</h1>
             </div>
-            <div class="semester-tabs" role="tablist" aria-label="Chọn học kì">
-                <button type="button" class="semester-tab active" role="tab" aria-selected="true" data-semester-tab="hk1">
-                    <i class="fa-solid fa-book"></i>
-                    <span>Học Kì 1</span>
-                </button>
-                <button type="button" class="semester-tab" role="tab" aria-selected="false" data-semester-tab="hk2">
-                    <i class="fa-solid fa-book-bookmark"></i>
-                    <span>Học Kì 2</span>
-                </button>
-                <button type="button" class="semester-tab" role="tab" aria-selected="false" data-semester-tab="thpt">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>THPT</span>
-                </button>
-                <button type="button" class="semester-tab" role="tab" aria-selected="false" data-semester-tab="ontap">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <span>Ôn Tập</span>
-                </button>
-                <button type="button" class="semester-tab hidden" id="tab-test" role="tab" aria-selected="false" data-semester-tab="test">
-                    <i class="fa-solid fa-flask"></i>
-                    <span>Test</span>
-                </button>
+            <div class="home-tabs-wrap">
+                <div class="home-tabs" role="tablist" aria-label="Chọn danh mục môn học" id="home-tablist">
+                    <button type="button" class="home-tab fav-tab active" role="tab" aria-selected="true" data-home-tab="fav">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        <span>Yêu thích</span>
+                    </button>
+                    <button type="button" class="home-tab" role="tab" aria-selected="false" data-home-tab="toan">
+                        <i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>
+                        <span>Toán</span>
+                    </button>
+                    <button type="button" class="home-tab" role="tab" aria-selected="false" data-home-tab="vatli">
+                        <i class="fa-solid fa-atom" aria-hidden="true"></i>
+                        <span>Vật Lí</span>
+                    </button>
+                    <button type="button" class="home-tab" role="tab" aria-selected="false" data-home-tab="hoahoc">
+                        <i class="fa-solid fa-flask" aria-hidden="true"></i>
+                        <span>Hoá Học</span>
+                    </button>
+                    <button type="button" class="home-tab" role="tab" aria-selected="false" data-home-tab="sinhhoc">
+                        <i class="fa-solid fa-dna" aria-hidden="true"></i>
+                        <span>Sinh Học</span>
+                    </button>
+                    <button type="button" class="home-tab" role="tab" aria-selected="false" data-home-tab="tinhoc">
+                        <i class="fa-solid fa-code" aria-hidden="true"></i>
+                        <span>Tin Học</span>
+                    </button>
+                    <button type="button" class="home-tab" role="tab" aria-selected="false" data-home-tab="nguvan">
+                        <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
+                        <span>Ngữ Văn</span>
+                    </button>
+                    <button type="button" class="home-tab" role="tab" aria-selected="false" data-home-tab="lichsu">
+                        <i class="fa-solid fa-landmark" aria-hidden="true"></i>
+                        <span>Lịch Sử</span>
+                    </button>
+                    <button type="button" class="home-tab" role="tab" aria-selected="false" data-home-tab="tienganh">
+                        <i class="fa-solid fa-language" aria-hidden="true"></i>
+                        <span>Tiếng Anh</span>
+                    </button>
+                    <button type="button" class="home-tab hidden" id="tab-test" role="tab" aria-selected="false" data-home-tab="test">
+                        <i class="fa-solid fa-flask" aria-hidden="true"></i>
+                        <span>Test</span>
+                    </button>
+                </div>
             </div>
         </header>
 
-        <!-- Tab Học Kì 1 -->
-        <section class="semester-panel active" id="semester-hk1" role="tabpanel">
-            <div class="section-bar" style="margin-bottom: 14px;">
-                <span class="section-title">Danh sách môn Học Kì 1</span>
-                <span class="section-count">2 môn</span>
-            </div>
-
-            <div class="subject-grid">
-                <!-- Môn 1: Tin Học 12 HK1 -->
-                <a href="tinhoc/cuoi_ky_1.html" class="subject-card subject-link" id="card-tin12" data-subject="tinhoc_hk1">
-                    <div class="card-head">
-                        <div class="icon-box">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <span class="coin-fee-badge" title="Phí vào làm bài">
-                            <i class="fa-solid fa-coins"></i>
-                            <span>5 coins</span>
-                        </span>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="subject-title">Tin học 12 – HK1</div>
-                        <div class="tag-row">
-                            <span class="mini-tag" data-bank-count="tinhoc_hk1" title="Ngân hàng đề"><i class="fa-solid fa-layer-group"></i> 576 TN + 216 Đ/S</span>
-                            <span class="mini-tag" title="Số câu mỗi đề"><i class="fa-solid fa-list-check"></i> 24 TN + 4 Đ/S</span>
-                            <span class="mini-tag" title="Thời gian làm bài"><i class="fa-regular fa-clock"></i> 45 phút</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Môn 2: Lịch Sử 12 HK1 -->
-                <a href="lichsu/cuoi_ky_1.html" class="subject-card subject-link" id="card-su12" data-subject="lichsu_hk1">
-                    <div class="card-head">
-                        <div class="icon-box">
-                            <i class="fa-solid fa-landmark"></i>
-                        </div>
-                        <span class="coin-fee-badge" title="Phí vào làm bài">
-                            <i class="fa-solid fa-coins"></i>
-                            <span>5 coins</span>
-                        </span>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="subject-title">Lịch sử 12 – HK1</div>
-                        <div class="tag-row">
-                            <span class="mini-tag" data-bank-count="lichsu_hk1" title="Ngân hàng đề"><i class="fa-solid fa-layer-group"></i> 468 TN + 104 Đ/S</span>
-                            <span class="mini-tag" title="Số câu mỗi đề"><i class="fa-solid fa-list-check"></i> 24 TN + 4 Đ/S</span>
-                            <span class="mini-tag" title="Thời gian làm bài"><i class="fa-regular fa-clock"></i> 45 phút</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Ô chờ thêm môn mới sau này -->
-                <div class="placeholder-card">
-                    <div class="placeholder-icon">
-                        <i class="fa-solid fa-plus"></i>
-                    </div>
-                    <strong>Môn học tiếp theo</strong>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tab Học Kì 2 -->
-        <section class="semester-panel" id="semester-hk2" role="tabpanel">
-            <div class="section-bar" style="margin-bottom: 14px;">
-                <span class="section-title">Danh sách môn Học Kì 2</span>
-                <span class="section-count">Đang cập nhật</span>
-            </div>
-
-            <div class="subject-grid">
-                <div class="placeholder-card" style="grid-column: 1 / -1; min-height: 190px;">
-                    <div class="placeholder-icon">
-                        <i class="fa-solid fa-hourglass-half"></i>
-                    </div>
-                    <strong>Nội dung Học Kì 2 đang được cập nhật</strong>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tab THPT -->
-        <section class="semester-panel" id="semester-thpt" role="tabpanel">
-            <div class="section-bar" style="margin-bottom: 14px;">
-                <span class="section-title">Danh sách môn THPT</span>
-                <span class="section-count">Đang cập nhật</span>
-            </div>
-
-            <div class="subject-grid">
-                <div class="placeholder-card" style="grid-column: 1 / -1; min-height: 190px;">
-                    <div class="placeholder-icon">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <strong>Nội dung THPT đang được cập nhật</strong>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tab Ôn Tập -->
-        <section class="semester-panel" id="semester-ontap" role="tabpanel">
-            <div class="section-bar" style="margin-bottom: 14px;">
-                <span class="section-title">Danh sách nội dung Ôn Tập</span>
-                <span class="section-count">2 môn</span>
-            </div>
-
-            <div class="subject-grid">
-                <a href="toan/on_tap_ch12.html" class="subject-card subject-link" id="card-toan12" data-subject="toan_ontap">
-                    <div class="card-head">
-                        <div class="icon-box">
-                            <i class="fa-solid fa-square-root-variable"></i>
-                        </div>
-                        <span class="coin-fee-badge" title="Phí vào làm bài">
-                            <i class="fa-solid fa-coins"></i>
-                            <span>5 coins</span>
-                        </span>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="subject-title">Toán - Ôn Tập HK 1</div>
-                        <div class="tag-row">
-                            <span class="mini-tag" data-bank-count="toan_ontap" title="Ngân hàng đề"><i class="fa-solid fa-layer-group"></i> 52 TN + 14 Đ/S + 25 TLN</span>
-                            <span class="mini-tag" title="Số câu mỗi đề"><i class="fa-solid fa-list-check"></i> 12 TN + 4 Đ/S + 6 TLN</span>
-                            <span class="mini-tag" title="Thời gian làm bài"><i class="fa-regular fa-clock"></i> 90 phút</span>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="vatly/on_tap_hk1.html" class="subject-card subject-link" id="card-vatly12" data-subject="vatly_ontap">
-                    <div class="card-head">
-                        <div class="icon-box">
-                            <i class="fa-solid fa-atom"></i>
-                        </div>
-                        <span class="coin-fee-badge" title="Phí vào làm bài">
-                            <i class="fa-solid fa-coins"></i>
-                            <span>5 coins</span>
-                        </span>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="subject-title">Vật Lý - Ôn Tập HK 1</div>
-                        <div class="tag-row">
-                            <span class="mini-tag" data-bank-count="vatly_ontap" title="Ngân hàng đề"><i class="fa-solid fa-layer-group"></i> 108 TN + 24 Đ/S + 18 TLN</span>
-                            <span class="mini-tag" title="Số câu mỗi đề"><i class="fa-solid fa-list-check"></i> 18 TN + 4 Đ/S + 3 TLN</span>
-                            <span class="mini-tag" title="Thời gian làm bài"><i class="fa-regular fa-clock"></i> 45 phút</span>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="sinhhoc/on_tap_hk1.html" class="subject-card subject-link" id="card-sinhhoc12" data-subject="sinhhoc_hk1">
-                    <div class="card-head">
-                        <div class="icon-box">
-                            <i class="fa-solid fa-dna"></i>
-                        </div>
-                        <span class="coin-fee-badge" title="Phí vào làm bài">
-                            <i class="fa-solid fa-coins"></i>
-                            <span>5 coins</span>
-                        </span>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="subject-title">Sinh Học - HK 1</div>
-                        <div class="tag-row">
-                            <span class="mini-tag" data-bank-count="sinhhoc_hk1" title="Ngân hàng đề"><i class="fa-solid fa-layer-group"></i> 138 TN + 27 Đ/S + 33 TLN</span>
-                            <span class="mini-tag" title="Số câu mỗi đề"><i class="fa-solid fa-list-check"></i> 18 TN + 4 Đ/S + 6 TLN</span>
-                            <span class="mini-tag" title="Thời gian làm bài"><i class="fa-regular fa-clock"></i> 50 phút</span>
-                        </div>
-                    </div>
-                </a>
-
-                <div class="placeholder-card">
-                    <div class="placeholder-icon">
-                        <i class="fa-solid fa-plus"></i>
-                    </div>
-                    <strong>Nội dung tiếp theo</strong>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tab Test (chỉ SVIP & Admin) -->
-        <section class="semester-panel hidden" id="semester-test" role="tabpanel">
-            <div class="subject-grid">
-                <a href="av/kt_viet.html" class="subject-card test-minimal-card subject-link" id="card-av-kt-viet">
-                    <div class="icon-box">
-                        <i class="fa-solid fa-feather-pointed"></i>
-                    </div>
-                    <div class="subject-title">AV - KT Viết</div>
-                </a>
-            </div>
-        </section>
+        <div id="home-panels"></div>
     </main>
 
     <!-- VIP Features Modal -->
@@ -1921,14 +1944,12 @@
     <script src="/public/vip-ui.js?v=6"></script>
     <script src="/public/settings-ui.js?v=8"></script>
     <script>
-        // Menu drawer & submenu controls
-        (function setupMenu() {
+        // Menu drawer & Home catalog (Yêu thích + 8 môn + 4 ngăn mặc định mở)
+        (function setupMenuAndHome() {
             const openBtn = document.getElementById('menu-open-btn');
             const closeBtn = document.getElementById('menu-close-btn');
             const drawer = document.getElementById('side-drawer');
             const backdrop = document.getElementById('drawer-backdrop');
-            const subjectGroup = document.getElementById('subject-group');
-            const subjectToggle = document.getElementById('subject-toggle-btn');
 
             function setMenuOpen(isOpen) {
                 drawer.classList.toggle('open', isOpen);
@@ -1972,46 +1993,422 @@
                 }
             });
 
-            subjectToggle.addEventListener('click', () => {
-                const isOpen = subjectGroup.classList.toggle('open');
-                subjectToggle.setAttribute('aria-expanded', String(isOpen));
-            });
+            // 8 môn theo bảng điểm (trừ GDQP AN)
+            const SUBJECTS = [
+                { slug: 'toan', name: 'Toán', icon: 'fa-solid fa-square-root-variable' },
+                { slug: 'vatli', name: 'Vật Lí', icon: 'fa-solid fa-atom' },
+                { slug: 'hoahoc', name: 'Hoá Học', icon: 'fa-solid fa-flask' },
+                { slug: 'sinhhoc', name: 'Sinh Học', icon: 'fa-solid fa-dna' },
+                { slug: 'tinhoc', name: 'Tin Học', icon: 'fa-solid fa-code' },
+                { slug: 'nguvan', name: 'Ngữ Văn', icon: 'fa-solid fa-feather-pointed' },
+                { slug: 'lichsu', name: 'Lịch Sử', icon: 'fa-solid fa-landmark' },
+                { slug: 'tienganh', name: 'Tiếng Anh', icon: 'fa-solid fa-language' }
+            ];
+            const SUBJECT_NAME = Object.fromEntries(SUBJECTS.map((s) => [s.slug, s.name]));
 
-            // Drawer semester accordions (HK1 / HK2)
-            document.querySelectorAll('.submenu-semester-toggle').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const wrap = btn.closest('.submenu-semester');
-                    if (!wrap) return;
-                    const isOpen = wrap.classList.toggle('open');
-                    btn.setAttribute('aria-expanded', String(isOpen));
+            const TERMS = [
+                { key: 'hk1', label: 'Học Kì 1' },
+                { key: 'hk2', label: 'Học Kì 2' },
+                { key: 'thpt', label: 'THPT' },
+                { key: 'ontap', label: 'Ôn Tập' }
+            ];
+            const TERM_LABEL = Object.fromEntries(TERMS.map((t) => [t.key, t.label]));
+
+            const EXAMS = [
+                {
+                    id: 'toan_ontap',
+                    subject: 'toan',
+                    term: 'ontap',
+                    title: 'Toán - Ôn Tập HK 1',
+                    href: 'toan/on_tap_ch12.html',
+                    icon: 'fa-solid fa-square-root-variable',
+                    bankKey: 'toan_ontap',
+                    bankDefault: '52 TN + 14 Đ/S + 25 TLN',
+                    structure: '12 TN + 4 Đ/S + 6 TLN',
+                    duration: '90 phút',
+                    feeSubject: 'toan_ontap'
+                },
+                {
+                    id: 'vatly_ontap',
+                    subject: 'vatli',
+                    term: 'ontap',
+                    title: 'Vật Lý - Ôn Tập HK 1',
+                    href: 'vatly/on_tap_hk1.html',
+                    icon: 'fa-solid fa-atom',
+                    bankKey: 'vatly_ontap',
+                    bankDefault: '108 TN + 24 Đ/S + 18 TLN',
+                    structure: '18 TN + 4 Đ/S + 3 TLN',
+                    duration: '45 phút',
+                    feeSubject: 'vatly_ontap'
+                },
+                {
+                    id: 'sinhhoc_hk1',
+                    subject: 'sinhhoc',
+                    term: 'ontap',
+                    title: 'Sinh Học - HK 1',
+                    href: 'sinhhoc/on_tap_hk1.html',
+                    icon: 'fa-solid fa-dna',
+                    bankKey: 'sinhhoc_hk1',
+                    bankDefault: '138 TN + 27 Đ/S + 33 TLN',
+                    structure: '18 TN + 4 Đ/S + 6 TLN',
+                    duration: '50 phút',
+                    feeSubject: 'sinhhoc_hk1'
+                },
+                {
+                    id: 'tinhoc_hk1',
+                    subject: 'tinhoc',
+                    term: 'hk1',
+                    title: 'Tin học 12 – HK1',
+                    href: 'tinhoc/cuoi_ky_1.html',
+                    icon: 'fa-solid fa-code',
+                    bankKey: 'tinhoc_hk1',
+                    bankDefault: '576 TN + 216 Đ/S',
+                    structure: '24 TN + 4 Đ/S',
+                    duration: '45 phút',
+                    feeSubject: 'tinhoc_hk1'
+                },
+                {
+                    id: 'lichsu_hk1',
+                    subject: 'lichsu',
+                    term: 'hk1',
+                    title: 'Lịch sử 12 – HK1',
+                    href: 'lichsu/cuoi_ky_1.html',
+                    icon: 'fa-solid fa-landmark',
+                    bankKey: 'lichsu_hk1',
+                    bankDefault: '468 TN + 104 Đ/S',
+                    structure: '24 TN + 4 Đ/S',
+                    duration: '45 phút',
+                    feeSubject: 'lichsu_hk1'
+                },
+                {
+                    id: 'av_kt_viet',
+                    subject: 'test',
+                    term: 'test',
+                    title: 'AV - KT Viết',
+                    href: 'av/kt_viet.html',
+                    icon: 'fa-solid fa-feather-pointed',
+                    minimal: true,
+                    testOnly: true
+                }
+            ];
+
+            const COLLAPSED_KEY = 'beos_home_collapsed_v1';
+            let collapsedSet = new Set();
+            try {
+                const raw = localStorage.getItem(COLLAPSED_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                if (Array.isArray(parsed)) collapsedSet = new Set(parsed.filter((k) => typeof k === 'string'));
+            } catch {}
+
+            let favSet = new Set();
+            let activeTab = 'fav';
+            let canAccessTest = false;
+            let vipState = { isVip: false, isSvip: false };
+            let onFavoritesChanged = null;
+
+            function esc(str) {
+                return String(str ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function saveCollapsed() {
+                try {
+                    localStorage.setItem(COLLAPSED_KEY, JSON.stringify([...collapsedSet]));
+                } catch {}
+            }
+
+            function feeBadgeInnerHtml() {
+                if (vipState.isVip || vipState.isSvip) {
+                    const isOnlySvip = vipState.isSvip && !vipState.isVip;
+                    return `<i class="fa-solid ${isOnlySvip ? 'fa-gem' : 'fa-crown'}"></i><span>${isOnlySvip ? 'Miễn phí SVIP' : 'Miễn phí VIP'}</span>`;
+                }
+                return `<i class="fa-solid fa-coins"></i><span>5 coins</span>`;
+            }
+
+            function feeBadgeTitle() {
+                if (vipState.isVip || vipState.isSvip) {
+                    const isOnlySvip = vipState.isSvip && !vipState.isVip;
+                    return isOnlySvip ? 'Đặc quyền SVIP: vào làm bài không trừ coins' : 'Đặc quyền VIP: vào làm bài không trừ coins';
+                }
+                return 'Phí vào làm bài';
+            }
+
+            function renderCardHtml(exam, { showMeta = false } = {}) {
+                const isFav = favSet.has(exam.id);
+                const starIcon = isFav ? 'fa-solid fa-star' : 'fa-regular fa-star';
+                const starTitle = isFav ? 'Bỏ khỏi yêu thích' : 'Lưu vào yêu thích';
+                const dataSubjectAttr = exam.feeSubject ? ` data-subject="${esc(exam.feeSubject)}"` : '';
+
+                if (exam.minimal) {
+                    return `
+                        <div class="subject-card-wrap is-minimal">
+                            <a href="${esc(exam.href)}" class="subject-card test-minimal-card subject-link"${dataSubjectAttr}>
+                                <div class="icon-box"><i class="${esc(exam.icon)}" aria-hidden="true"></i></div>
+                                <div class="subject-title">${esc(exam.title)}</div>
+                            </a>
+                            <button type="button" class="fav-star-btn${isFav ? ' is-fav' : ''}" data-fav-toggle="${esc(exam.id)}" aria-label="${esc(starTitle)}: ${esc(exam.title)}" aria-pressed="${isFav}" title="${esc(starTitle)}">
+                                <i class="${starIcon}" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+
+                const metaLine = showMeta
+                    ? `<div class="fav-card-meta"><span>${esc(SUBJECT_NAME[exam.subject] || exam.subject)}</span><span aria-hidden="true">·</span><span>${esc(TERM_LABEL[exam.term] || exam.term)}</span></div>`
+                    : '';
+
+                return `
+                    <div class="subject-card-wrap">
+                        <a href="${esc(exam.href)}" class="subject-card subject-link"${dataSubjectAttr}>
+                            <div class="card-head">
+                                <div class="icon-box"><i class="${esc(exam.icon)}" aria-hidden="true"></i></div>
+                                <div class="card-head-right">
+                                    <span class="coin-fee-badge" title="${esc(feeBadgeTitle())}">${feeBadgeInnerHtml()}</span>
+                                    <span class="fav-btn-spacer" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                ${metaLine}
+                                <div class="subject-title">${esc(exam.title)}</div>
+                                <div class="tag-row">
+                                    <span class="mini-tag" data-bank-count="${esc(exam.bankKey)}" title="Ngân hàng đề"><i class="fa-solid fa-layer-group"></i> ${esc(exam.bankDefault)}</span>
+                                    <span class="mini-tag" title="Số câu mỗi đề"><i class="fa-solid fa-list-check"></i> ${esc(exam.structure)}</span>
+                                    <span class="mini-tag" title="Thời gian làm bài"><i class="fa-regular fa-clock"></i> ${esc(exam.duration)}</span>
+                                </div>
+                            </div>
+                        </a>
+                        <button type="button" class="fav-star-btn${isFav ? ' is-fav' : ''}" data-fav-toggle="${esc(exam.id)}" aria-label="${esc(starTitle)}: ${esc(exam.title)}" aria-pressed="${isFav}" title="${esc(starTitle)}">
+                            <i class="${starIcon}" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                `;
+            }
+
+            function applyCachedBankCounts() {
+                try {
+                    const raw = sessionStorage.getItem('beos_live_bank_counts_v1');
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.counts && window.BeosBankCounts && typeof window.BeosBankCounts.applyCountsToDom === 'function') {
+                        window.BeosBankCounts.applyCountsToDom(parsed.counts);
+                    }
+                } catch {}
+            }
+
+            function renderFavoritesPanelHtml() {
+                const favExams = EXAMS.filter((ex) => favSet.has(ex.id) && (!ex.testOnly || canAccessTest));
+                const countText = favExams.length > 0 ? `${favExams.length} đề` : 'Chưa có đề';
+
+                if (favExams.length === 0) {
+                    return `
+                        <div class="section-bar">
+                            <span class="section-title">Đề yêu thích</span>
+                            <span class="section-count">${countText}</span>
+                        </div>
+                        <div class="fav-empty-state">
+                            <div class="fav-empty-icon"><i class="fa-regular fa-star" aria-hidden="true"></i></div>
+                            <div class="fav-empty-title">Chưa có đề yêu thích</div>
+                            <p class="fav-empty-desc">Nhấn biểu tượng ngôi sao trên mỗi đề để lưu và mở nhanh ngay tại đây.</p>
+                            <button type="button" class="fav-empty-btn" data-jump-tab="tinhoc">
+                                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                                <span>Xem môn có sẵn</span>
+                            </button>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="section-bar">
+                        <span class="section-title">Đề yêu thích</span>
+                        <span class="section-count">${countText}</span>
+                    </div>
+                    <div class="subject-grid">
+                        ${favExams.map((ex) => renderCardHtml(ex, { showMeta: true })).join('')}
+                    </div>
+                `;
+            }
+
+            function renderSubjectPanelHtml(subject) {
+                const subjectExams = EXAMS.filter((ex) => ex.subject === subject.slug);
+                const totalText = subjectExams.length > 0 ? `${subjectExams.length} đề` : 'Chưa có đề';
+
+                const drawersHtml = TERMS.map((term) => {
+                    const groupKey = `${subject.slug}:${term.key}`;
+                    const isOpen = !collapsedSet.has(groupKey);
+                    const termExams = subjectExams.filter((ex) => ex.term === term.key);
+                    const metaText = termExams.length > 0 ? `${termExams.length} đề` : 'Chưa có đề';
+                    const bodyContent = termExams.length > 0
+                        ? `<div class="subject-grid">${termExams.map((ex) => renderCardHtml(ex)).join('')}</div>`
+                        : `<p class="exam-drawer-empty">Chưa có đề trong ngăn này.</p>`;
+
+                    return `
+                        <div class="exam-drawer${isOpen ? ' open' : ''}" data-exam-group="${esc(groupKey)}">
+                            <button type="button" class="exam-drawer-toggle" aria-expanded="${isOpen}">
+                                <span class="exam-drawer-head-left">
+                                    <span class="exam-drawer-title">${esc(term.label)}</span>
+                                    <span class="exam-drawer-sep" aria-hidden="true">·</span>
+                                    <span class="exam-drawer-meta">${metaText}</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down exam-drawer-chevron" aria-hidden="true"></i>
+                            </button>
+                            <div class="exam-drawer-body">${bodyContent}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="section-bar">
+                        <span class="section-title">${esc(subject.name)}</span>
+                        <span class="section-count">${totalText}</span>
+                    </div>
+                    <div class="exam-drawer-stack">${drawersHtml}</div>
+                `;
+            }
+
+            function renderTestPanelHtml() {
+                const testExams = EXAMS.filter((ex) => ex.testOnly);
+                return `
+                    <div class="section-bar">
+                        <span class="section-title">Test</span>
+                        <span class="section-count">${testExams.length} đề</span>
+                    </div>
+                    <div class="subject-grid">
+                        ${testExams.map((ex) => renderCardHtml(ex)).join('')}
+                    </div>
+                `;
+            }
+
+            const panelsContainer = document.getElementById('home-panels');
+
+            function renderAllPanels() {
+                const parts = [
+                    `<section class="home-panel${activeTab === 'fav' ? ' active' : ''}" id="panel-fav" role="tabpanel">${renderFavoritesPanelHtml()}</section>`
+                ];
+                for (const sub of SUBJECTS) {
+                    parts.push(
+                        `<section class="home-panel${activeTab === sub.slug ? ' active' : ''}" id="panel-${esc(sub.slug)}" role="tabpanel">${renderSubjectPanelHtml(sub)}</section>`
+                    );
+                }
+                parts.push(
+                    `<section class="home-panel${canAccessTest ? '' : ' hidden'}${activeTab === 'test' ? ' active' : ''}" id="panel-test" role="tabpanel">${renderTestPanelHtml()}</section>`
+                );
+                panelsContainer.innerHTML = parts.join('');
+                applyCachedBankCounts();
+            }
+
+            function refreshFavoritesUI() {
+                const favPanel = document.getElementById('panel-fav');
+                if (favPanel) {
+                    favPanel.innerHTML = renderFavoritesPanelHtml();
+                }
+                document.querySelectorAll('.fav-star-btn[data-fav-toggle]').forEach((btn) => {
+                    const id = btn.getAttribute('data-fav-toggle');
+                    const isFav = favSet.has(id);
+                    const exam = EXAMS.find((e) => e.id === id);
+                    const title = isFav ? 'Bỏ khỏi yêu thích' : 'Lưu vào yêu thích';
+                    btn.classList.toggle('is-fav', isFav);
+                    btn.setAttribute('aria-pressed', String(isFav));
+                    btn.setAttribute('title', title);
+                    if (exam) btn.setAttribute('aria-label', `${title}: ${exam.title}`);
+                    const icon = btn.querySelector('i');
+                    if (icon) icon.className = isFav ? 'fa-solid fa-star' : 'fa-regular fa-star';
                 });
-            });
+                applyCachedBankCounts();
+            }
 
-            // Admin Panels accordion (collapsed by default)
-            const adminBox = document.getElementById('admin-drawer-box');
-            const adminToggle = document.getElementById('admin-drawer-toggle');
-            if (adminBox && adminToggle) {
-                adminToggle.addEventListener('click', () => {
-                    const isOpen = adminBox.classList.toggle('open');
-                    adminToggle.setAttribute('aria-expanded', String(isOpen));
+            function switchTab(tabKey) {
+                if (tabKey === 'test' && !canAccessTest) tabKey = 'fav';
+                activeTab = tabKey;
+                const tabs = document.querySelectorAll('[data-home-tab]');
+                tabs.forEach((t) => {
+                    const isActive = t.dataset.homeTab === tabKey;
+                    t.classList.toggle('active', isActive);
+                    t.setAttribute('aria-selected', String(isActive));
+                    if (isActive && typeof t.scrollIntoView === 'function') {
+                        t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                    }
+                });
+                document.querySelectorAll('.home-panel').forEach((panel) => {
+                    panel.classList.toggle('active', panel.id === `panel-${tabKey}`);
                 });
             }
 
-            // Home semester tabs (HK1 / HK2 / future terms)
-            const semesterTabs = document.querySelectorAll('[data-semester-tab]');
-            semesterTabs.forEach((tab) => {
-                tab.addEventListener('click', () => {
-                    const term = tab.dataset.semesterTab;
-                    semesterTabs.forEach((t) => {
-                        const active = t === tab;
-                        t.classList.toggle('active', active);
-                        t.setAttribute('aria-selected', String(active));
-                    });
-                    document.querySelectorAll('.semester-panel').forEach((panel) => {
-                        panel.classList.toggle('active', panel.id === `semester-${term}`);
-                    });
-                });
+            document.getElementById('home-tablist').addEventListener('click', (e) => {
+                const tab = e.target.closest('[data-home-tab]');
+                if (!tab || tab.classList.contains('hidden')) return;
+                switchTab(tab.dataset.homeTab);
             });
+
+            panelsContainer.addEventListener('click', (e) => {
+                const favBtn = e.target.closest('.fav-star-btn[data-fav-toggle]');
+                if (favBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const id = favBtn.getAttribute('data-fav-toggle');
+                    if (favSet.has(id)) favSet.delete(id);
+                    else favSet.add(id);
+                    refreshFavoritesUI();
+                    if (typeof onFavoritesChanged === 'function') {
+                        onFavoritesChanged([...favSet]);
+                    }
+                    return;
+                }
+
+                const toggleBtn = e.target.closest('.exam-drawer-toggle');
+                if (toggleBtn) {
+                    const wrap = toggleBtn.closest('.exam-drawer');
+                    if (!wrap) return;
+                    const key = wrap.getAttribute('data-exam-group');
+                    const isOpen = wrap.classList.toggle('open');
+                    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+                    if (key) {
+                        if (isOpen) collapsedSet.delete(key);
+                        else collapsedSet.add(key);
+                        saveCollapsed();
+                    }
+                    return;
+                }
+
+                const jumpBtn = e.target.closest('[data-jump-tab]');
+                if (jumpBtn) {
+                    switchTab(jumpBtn.getAttribute('data-jump-tab'));
+                }
+            });
+
+            renderAllPanels();
+
+            window.BeosHomeUI = {
+                setFavorites(ids) {
+                    favSet = new Set(Array.isArray(ids) ? ids.filter((id) => EXAMS.some((e) => e.id === id)) : []);
+                    refreshFavoritesUI();
+                },
+                onFavoritesChange(cb) {
+                    onFavoritesChanged = cb;
+                },
+                setTestAccess(allow) {
+                    canAccessTest = Boolean(allow);
+                    const tabTestBtn = document.getElementById('tab-test');
+                    const panelTestEl = document.getElementById('panel-test');
+                    if (tabTestBtn) tabTestBtn.classList.toggle('hidden', !canAccessTest);
+                    if (panelTestEl) panelTestEl.classList.toggle('hidden', !canAccessTest);
+                    if (!canAccessTest && activeTab === 'test') {
+                        switchTab('fav');
+                    }
+                    refreshFavoritesUI();
+                },
+                setVipState(isVip, isSvip) {
+                    vipState = { isVip: Boolean(isVip), isSvip: Boolean(isSvip) };
+                    const inner = feeBadgeInnerHtml();
+                    const title = feeBadgeTitle();
+                    document.querySelectorAll('.subject-card .coin-fee-badge').forEach((badge) => {
+                        badge.innerHTML = inner;
+                        badge.title = title;
+                    });
+                }
+            };
         })();
     </script>
 
@@ -2029,7 +2426,8 @@
         import {
             getFirestore,
             doc,
-            getDoc
+            getDoc,
+            setDoc
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -2055,7 +2453,6 @@
         const usernameEl = document.getElementById("nav-username");
         const avatarEl = document.getElementById("drawer-avatar");
         const logoutBtn = document.getElementById("logout-btn");
-        const subjectLinks = document.querySelectorAll(".subject-link");
 
         function renderAvatar(user, displayName) {
             if (user.photoURL) {
@@ -2077,40 +2474,82 @@
             if (window.BeosVipUI) window.BeosVipUI.setCoins(val);
         }
 
-        const tabTestBtn = document.getElementById("tab-test");
-        const panelTestEl = document.getElementById("semester-test");
-        const drawerSemesterTestEl = document.getElementById("drawer-semester-test");
-
         function updateTestTabVisibility(canAccessTest) {
-            const allow = Boolean(canAccessTest);
-            if (tabTestBtn) tabTestBtn.classList.toggle("hidden", !allow);
-            if (panelTestEl) panelTestEl.classList.toggle("hidden", !allow);
-            if (drawerSemesterTestEl) drawerSemesterTestEl.classList.toggle("hidden", !allow);
-            if (!allow && tabTestBtn && tabTestBtn.classList.contains("active")) {
-                const hk1Tab = document.querySelector('[data-semester-tab="hk1"]');
-                if (hk1Tab) hk1Tab.click();
-            }
+            if (window.BeosHomeUI) window.BeosHomeUI.setTestAccess(Boolean(canAccessTest));
         }
 
         function updateExamFeeBadges(isVip, isSvip) {
-            const hasFreePass = Boolean(isVip || isSvip);
-            document.querySelectorAll(".subject-card .coin-fee-badge").forEach((badge) => {
-                badge.textContent = "";
-                const icon = document.createElement("i");
-                const label = document.createElement("span");
-                if (hasFreePass) {
-                    icon.className = isSvip && !isVip ? "fa-solid fa-gem" : "fa-solid fa-crown";
-                    label.textContent = isSvip && !isVip ? "Miễn phí SVIP" : "Miễn phí VIP";
-                    badge.title = isSvip && !isVip
-                        ? "Đặc quyền SVIP: vào làm bài không trừ coins"
-                        : "Đặc quyền VIP: vào làm bài không trừ coins";
-                } else {
-                    icon.className = "fa-solid fa-coins";
-                    label.textContent = "5 coins";
-                    badge.title = "Phí vào làm bài";
+            if (window.BeosHomeUI) window.BeosHomeUI.setVipState(Boolean(isVip), Boolean(isSvip));
+        }
+
+        const FAV_STORAGE_PREFIX = "beos_favorites_v1_";
+        const FAV_DOC_ID = "favorites_v1";
+        let favSyncTimer = null;
+        let currentFavUid = null;
+
+        function readLocalFav(uid) {
+            try {
+                const raw = localStorage.getItem(`${FAV_STORAGE_PREFIX}${uid}`);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.ids)) {
+                    return {
+                        ids: parsed.ids.filter((x) => typeof x === "string"),
+                        updatedAt: Number(parsed.updatedAt) || 0
+                    };
                 }
-                badge.appendChild(icon);
-                badge.appendChild(label);
+            } catch {}
+            return null;
+        }
+
+        function writeLocalFav(uid, data) {
+            try {
+                localStorage.setItem(`${FAV_STORAGE_PREFIX}${uid}`, JSON.stringify(data));
+            } catch {}
+        }
+
+        async function loadUserFavorites(uid) {
+            currentFavUid = uid;
+            const local = readLocalFav(uid);
+            if (local && window.BeosHomeUI) {
+                window.BeosHomeUI.setFavorites(local.ids);
+            } else if (window.BeosHomeUI) {
+                window.BeosHomeUI.setFavorites([]);
+            }
+            try {
+                const snap = await getDoc(doc(db, "users", uid, "progress", FAV_DOC_ID));
+                if (currentFavUid !== uid) return;
+                if (snap.exists()) {
+                    const remote = snap.data() || {};
+                    const remoteIds = Array.isArray(remote.ids) ? remote.ids.filter((x) => typeof x === "string") : [];
+                    const remoteUpdated = Number(remote.updatedAt) || 0;
+                    if (!local || remoteUpdated >= local.updatedAt) {
+                        writeLocalFav(uid, { ids: remoteIds, updatedAt: remoteUpdated });
+                        if (window.BeosHomeUI) window.BeosHomeUI.setFavorites(remoteIds);
+                    } else if (local.updatedAt > remoteUpdated) {
+                        await setDoc(doc(db, "users", uid, "progress", FAV_DOC_ID), local);
+                    }
+                } else if (local && local.ids.length > 0) {
+                    await setDoc(doc(db, "users", uid, "progress", FAV_DOC_ID), local);
+                }
+            } catch (err) {
+                console.warn("Không đồng bộ được yêu thích:", err);
+            }
+        }
+
+        if (window.BeosHomeUI) {
+            window.BeosHomeUI.onFavoritesChange((ids) => {
+                if (!currentFavUid) return;
+                const uid = currentFavUid;
+                const payload = { ids, updatedAt: Date.now() };
+                writeLocalFav(uid, payload);
+                if (favSyncTimer) clearTimeout(favSyncTimer);
+                favSyncTimer = setTimeout(() => {
+                    favSyncTimer = null;
+                    setDoc(doc(db, "users", uid, "progress", FAV_DOC_ID), payload).catch((err) => {
+                        console.warn("Không lưu được yêu thích lên Firebase:", err);
+                    });
+                }, 260);
             });
         }
 
@@ -2329,10 +2768,13 @@
                     renderAvatar(user, name);
                     syncTin12Progress(user.uid);
                     loadUserCoins(user.uid);
+                    loadUserFavorites(user.uid);
                     checkAdminAccess(user);
                     if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(user, { onSignOut: () => signOut(auth) });
                 } else {
                     clearSessionLogin();
+                    currentFavUid = null;
+                    if (window.BeosHomeUI) window.BeosHomeUI.setFavorites([]);
                     adminDrawerBox.classList.add("hidden");
                     if (window.BeosVipUI) window.BeosVipUI.clearAccountState();
                     if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(null);
@@ -2341,63 +2783,64 @@
             });
         });
 
-        // Chặn bấm vào link khi chưa đăng nhập & trừ 5 coins khi vào Lịch sử HK1 / Tin học HK1
-        subjectLinks.forEach((link) => {
-            link.addEventListener("click", async (e) => {
-                if (!auth.currentUser) {
-                    e.preventDefault();
-                    window.location.replace(LOGIN_URL);
+        // Chặn bấm vào link khi chưa đăng nhập & trừ 5 coins khi vào bài thi (event delegation cho cả tab Yêu thích)
+        document.addEventListener("click", async (e) => {
+            const link = e.target.closest(".subject-link");
+            if (!link) return;
+
+            if (!auth.currentUser) {
+                e.preventDefault();
+                window.location.replace(LOGIN_URL);
+                return;
+            }
+
+            const subject = link.dataset.subject;
+            if (!subject) return;
+
+            e.preventDefault();
+            if (isEnteringExam) return;
+
+            isEnteringExam = true;
+            link.classList.add("is-loading");
+
+            try {
+                const token = await auth.currentUser.getIdToken();
+                const res = await fetch("/api/giftcode/enter-exam", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ subject })
+                });
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok || !data.ok) {
+                    openExamFeeModal(data.error || "Không thể trừ 5 coins để vào làm bài. Vui lòng thử lại.");
                     return;
                 }
 
-                const subject = link.dataset.subject;
-                if (!subject) return;
-
-                e.preventDefault();
-                if (isEnteringExam) return;
-
-                isEnteringExam = true;
-                link.classList.add("is-loading");
-
-                try {
-                    const token = await auth.currentUser.getIdToken();
-                    const res = await fetch("/api/giftcode/enter-exam", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "Authorization": `Bearer ${token}`
-                        },
-                        body: JSON.stringify({ subject })
-                    });
-                    const data = await res.json().catch(() => ({}));
-
-                    if (!res.ok || !data.ok) {
-                        openExamFeeModal(data.error || "Không thể trừ 5 coins để vào làm bài. Vui lòng thử lại.");
-                        return;
-                    }
-
-                    updateCoinsUI(data.coins);
-                    const baseHref = link.getAttribute("href");
-                    if (data.ticketId) {
-                        try {
-                            sessionStorage.setItem("beos_pending_exam_ticket", JSON.stringify({
-                                ticketId: data.ticketId,
-                                subject
-                            }));
-                        } catch {}
-                        const sep = baseHref.includes("?") ? "&" : "?";
-                        window.location.href = `${baseHref}${sep}ticket=${encodeURIComponent(data.ticketId)}`;
-                    } else {
-                        window.location.href = baseHref;
-                    }
-                } catch (err) {
-                    console.error("Enter exam error:", err);
-                    openExamFeeModal("Lỗi kết nối máy chủ khi kiểm tra coins. Vui lòng thử lại.");
-                } finally {
-                    isEnteringExam = false;
-                    link.classList.remove("is-loading");
+                updateCoinsUI(data.coins);
+                const baseHref = link.getAttribute("href");
+                if (data.ticketId) {
+                    try {
+                        sessionStorage.setItem("beos_pending_exam_ticket", JSON.stringify({
+                            ticketId: data.ticketId,
+                            subject
+                        }));
+                    } catch {}
+                    const sep = baseHref.includes("?") ? "&" : "?";
+                    window.location.href = `${baseHref}${sep}ticket=${encodeURIComponent(data.ticketId)}`;
+                } else {
+                    window.location.href = baseHref;
                 }
-            });
+            } catch (err) {
+                console.error("Enter exam error:", err);
+                openExamFeeModal("Lỗi kết nối máy chủ khi kiểm tra coins. Vui lòng thử lại.");
+            } finally {
+                isEnteringExam = false;
+                link.classList.remove("is-loading");
+            }
         });
 
         // Nút đăng xuất
