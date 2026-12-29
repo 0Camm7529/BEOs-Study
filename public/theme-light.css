@@ -1017,6 +1017,18 @@ html[data-theme="light"] .settings-copy-mini:hover {
     background-color: #dbeafe;
     color: #1e3a8a;
 }
+html[data-theme="light"] .settings-stat-card {
+    background-color: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+html[data-theme="light"] .settings-stat-card.is-count .settings-stat-icon { color: #1d4ed8; }
+html[data-theme="light"] .settings-stat-card.is-avg .settings-stat-icon { color: #059669; }
+html[data-theme="light"] .settings-stat-card.is-time .settings-stat-icon { color: #d97706; }
+html[data-theme="light"] .settings-stat-value { color: #0f172a; }
+html[data-theme="light"] .settings-stat-card.is-avg .settings-stat-value { color: #047857; }
+html[data-theme="light"] .settings-stat-card.is-time .settings-stat-value { color: #92400e; }
+html[data-theme="light"] .settings-stat-label { color: #475569; }
+html[data-theme="light"] .settings-stats-note { color: #b91c1c; }
 
 /* --- Audited Report Modal & Exam FAB --- */
 html[data-theme="light"] .beos-report-close:hover {

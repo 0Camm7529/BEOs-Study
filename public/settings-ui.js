@@ -25,6 +25,15 @@
         deleteError: null,
         needsReauth: false,
         confirmText: '',
+        stats: {
+            uid: null,
+            loading: false,
+            error: null,
+            loadedAt: 0,
+            count: 0,
+            avgScore: null,
+            totalSeconds: 0,
+        },
     };
 
     const dom = {
@@ -281,6 +290,55 @@
                 object-fit: contain;
                 user-select: none;
                 pointer-events: none;
+            }
+
+            .settings-stats-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+            .settings-stat-card {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                padding: 11px 8px;
+                border-radius: 13px;
+                background: rgba(6, 11, 22, 0.7);
+                border: 1px solid rgba(96, 165, 250, 0.16);
+                text-align: center;
+                min-width: 0;
+            }
+            .settings-stat-icon {
+                font-size: 0.9rem;
+                margin-bottom: 1px;
+            }
+            .settings-stat-card.is-count .settings-stat-icon { color: #60a5fa; }
+            .settings-stat-card.is-avg .settings-stat-icon { color: #34d399; }
+            .settings-stat-card.is-time .settings-stat-icon { color: #fbbf24; }
+            .settings-stat-value {
+                font-size: 0.96rem;
+                font-weight: 800;
+                line-height: 1.2;
+                color: #f8fafc;
+                font-variant-numeric: tabular-nums;
+                word-break: break-word;
+            }
+            .settings-stat-card.is-avg .settings-stat-value { color: #6ee7b7; }
+            .settings-stat-card.is-time .settings-stat-value { color: #fde68a; font-size: 0.82rem; }
+            .settings-stat-label {
+                font-size: 0.67rem;
+                font-weight: 600;
+                color: #94a3b8;
+                line-height: 1.25;
+            }
+            .settings-stats-note {
+                margin: -8px 0 12px;
+                font-size: 0.72rem;
+                color: #fca5a5;
+                text-align: center;
             }
 
             .settings-info-list {
@@ -609,6 +667,60 @@
         card.appendChild(meta);
         dom.infoBody.appendChild(card);
 
+        // Study statistics grid (count, avg score, total time)
+        const stats = state.stats;
+        const statsGrid = document.createElement('div');
+        statsGrid.className = 'settings-stats-grid';
+
+        const isLoadingStats = Boolean(stats.loading);
+        const hasStats = !isLoadingStats && stats.uid === (user && user.uid) && !stats.error;
+        const statItems = [
+            {
+                cls: 'is-count',
+                icon: 'fa-solid fa-file-circle-check',
+                label: 'Số bài đã làm',
+                value: isLoadingStats ? '...' : (hasStats ? String(stats.count) : '—'),
+            },
+            {
+                cls: 'is-avg',
+                icon: 'fa-solid fa-chart-simple',
+                label: 'Điểm trung bình',
+                value: isLoadingStats ? '...' : (hasStats ? formatAvgScore(stats.avgScore) : '—'),
+            },
+            {
+                cls: 'is-time',
+                icon: 'fa-regular fa-clock',
+                label: 'Tổng thời gian',
+                value: isLoadingStats ? '...' : (hasStats ? formatStudyTime(stats.totalSeconds) : '—'),
+            },
+        ];
+
+        statItems.forEach((item) => {
+            const box = document.createElement('div');
+            box.className = `settings-stat-card ${item.cls}`;
+            const ic = document.createElement('i');
+            ic.className = `${item.icon} settings-stat-icon`;
+            ic.setAttribute('aria-hidden', 'true');
+            const val = document.createElement('div');
+            val.className = 'settings-stat-value';
+            val.textContent = item.value;
+            const lbl = document.createElement('div');
+            lbl.className = 'settings-stat-label';
+            lbl.textContent = item.label;
+            box.appendChild(ic);
+            box.appendChild(val);
+            box.appendChild(lbl);
+            statsGrid.appendChild(box);
+        });
+        dom.infoBody.appendChild(statsGrid);
+
+        if (!isLoadingStats && stats.error && stats.uid === (user && user.uid)) {
+            const note = document.createElement('div');
+            note.className = 'settings-stats-note';
+            note.textContent = stats.error;
+            dom.infoBody.appendChild(note);
+        }
+
         // Info list
         const list = document.createElement('div');
         list.className = 'settings-info-list';
@@ -862,6 +974,147 @@
         dom.backdrop.setAttribute('aria-hidden', 'true');
     }
 
+    function readFirestoreNumber(field) {
+        if (!field || typeof field !== 'object') return null;
+        if (field.doubleValue !== undefined) {
+            const n = Number(field.doubleValue);
+            return Number.isFinite(n) ? n : null;
+        }
+        if (field.integerValue !== undefined) {
+            const n = Number(field.integerValue);
+            return Number.isFinite(n) ? n : null;
+        }
+        if (field.stringValue !== undefined) {
+            const n = Number(String(field.stringValue).trim().replace(',', '.'));
+            return Number.isFinite(n) ? n : null;
+        }
+        return null;
+    }
+
+    function formatAvgScore(val) {
+        if (val === null || val === undefined || !Number.isFinite(val)) return '—';
+        const rounded = Math.round(val * 100) / 100;
+        return String(rounded).replace('.', ',');
+    }
+
+    function formatStudyTime(totalSeconds) {
+        const secTotal = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+        if (secTotal === 0) return '0 giây';
+        if (secTotal < 60) return `${secTotal} giây`;
+        const hours = Math.floor(secTotal / 3600);
+        const mins = Math.floor((secTotal % 3600) / 60);
+        const secs = secTotal % 60;
+        if (hours > 0) {
+            return mins > 0 ? `${hours} giờ ${mins} phút` : `${hours} giờ`;
+        }
+        return secs > 0 ? `${mins} phút ${secs} giây` : `${mins} phút`;
+    }
+
+    async function loadExamStats(force = false) {
+        const user = state.user;
+        if (!user || !user.uid) return;
+        const uid = user.uid;
+        const now = Date.now();
+        if (
+            !force &&
+            state.stats.uid === uid &&
+            !state.stats.loading &&
+            state.stats.loadedAt > 0 &&
+            (now - state.stats.loadedAt) < 60000
+        ) {
+            return;
+        }
+        if (state.stats.loading && state.stats.uid === uid) return;
+
+        state.stats = {
+            uid,
+            loading: true,
+            error: null,
+            loadedAt: 0,
+            count: 0,
+            avgScore: null,
+            totalSeconds: 0,
+        };
+        if (dom.initialized && dom.backdrop && dom.backdrop.classList.contains('open')) {
+            renderInfoPane();
+        }
+
+        try {
+            const idToken = await user.getIdToken();
+            const projectId = (user.auth && user.auth.app && user.auth.app.options && user.auth.app.options.projectId) || 'beos-34c67';
+            let pageToken = '';
+            let pages = 0;
+            let count = 0;
+            let scoreSum = 0;
+            let scoreCount = 0;
+            let totalSeconds = 0;
+
+            do {
+                const params = new URLSearchParams();
+                params.set('pageSize', '300');
+                params.append('mask.fieldPaths', 'totalScore');
+                params.append('mask.fieldPaths', 'score');
+                params.append('mask.fieldPaths', 'timeSpentSeconds');
+                params.append('mask.fieldPaths', 'durationSec');
+                if (pageToken) params.set('pageToken', pageToken);
+
+                const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/users/${encodeURIComponent(uid)}/exam_results?${params.toString()}`;
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${idToken}` },
+                });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                const data = await res.json();
+                const docs = Array.isArray(data.documents) ? data.documents : [];
+                for (const doc of docs) {
+                    const fields = doc && doc.fields ? doc.fields : {};
+                    count += 1;
+                    const score = readFirestoreNumber(fields.totalScore);
+                    const altScore = score !== null ? score : readFirestoreNumber(fields.score);
+                    if (altScore !== null) {
+                        scoreSum += altScore;
+                        scoreCount += 1;
+                    }
+                    const secs = readFirestoreNumber(fields.timeSpentSeconds);
+                    const altSecs = secs !== null ? secs : readFirestoreNumber(fields.durationSec);
+                    if (altSecs !== null && altSecs > 0) {
+                        totalSeconds += altSecs;
+                    }
+                }
+                pageToken = data.nextPageToken || '';
+                pages += 1;
+            } while (pageToken && pages < 10);
+
+            if (!state.user || state.user.uid !== uid) return;
+            state.stats = {
+                uid,
+                loading: false,
+                error: null,
+                loadedAt: Date.now(),
+                count,
+                avgScore: scoreCount > 0 ? scoreSum / scoreCount : null,
+                totalSeconds,
+            };
+        } catch (err) {
+            if (!state.user || state.user.uid !== uid) return;
+            console.warn('Could not load study stats:', err);
+            state.stats = {
+                uid,
+                loading: false,
+                error: 'Không tải được thống kê làm bài.',
+                loadedAt: 0,
+                count: 0,
+                avgScore: null,
+                totalSeconds: 0,
+            };
+        }
+
+        if (dom.initialized && dom.backdrop && dom.backdrop.classList.contains('open')) {
+            renderInfoPane();
+        }
+    }
+
     function openModal(initialTab) {
         initModal();
         if (!dom.backdrop) return;
@@ -881,6 +1134,7 @@
         state.needsReauth = false;
         state.confirmText = '';
         setTab(initialTab || 'info');
+        loadExamStats(false);
         dom.backdrop.classList.add('open');
         dom.backdrop.setAttribute('aria-hidden', 'false');
     }
@@ -1025,12 +1279,25 @@
 
     window.BeosSettingsUI = {
         setUser(user, options = {}) {
+            const nextUid = user && user.uid ? user.uid : null;
+            if (state.stats.uid !== nextUid) {
+                state.stats = {
+                    uid: nextUid,
+                    loading: false,
+                    error: null,
+                    loadedAt: 0,
+                    count: 0,
+                    avgScore: null,
+                    totalSeconds: 0,
+                };
+            }
             state.user = user || null;
             if (typeof options.onSignOut === 'function') state.onSignOut = options.onSignOut;
             initModal();
             if (dom.backdrop && dom.backdrop.classList.contains('open')) {
                 renderInfoPane();
                 renderDeletePane();
+                if (nextUid) loadExamStats(false);
             }
         },
         setAccountState(payload = {}) {
