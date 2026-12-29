@@ -362,6 +362,61 @@ html[data-theme="light"] .settings-info-list {
     color: #0f172a;
 }
 
+html[data-theme="light"] .history-count {
+    background-color: #dbeafe;
+    border-color: rgba(29, 78, 216, 0.28);
+    color: #1e3a8a;
+}
+
+html[data-theme="light"] .history-chevron {
+    color: #475569;
+}
+
+html[data-theme="light"] .history-card.open .history-chevron {
+    color: #1d4ed8;
+}
+
+html[data-theme="light"] .history-item:hover {
+    background-color: #eff6ff;
+    border-color: rgba(29, 78, 216, 0.35);
+}
+
+html[data-theme="light"] .history-score-head {
+    background-color: #ffffff;
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .history-score-label {
+    color: #334155;
+}
+
+html[data-theme="light"] .history-score-value {
+    color: #1d4ed8;
+}
+
+html[data-theme="light"] .history-rows {
+    background-color: #f8fafc;
+}
+
+html[data-theme="light"] .history-row-label {
+    color: #475569;
+    white-space: nowrap;
+}
+
+html[data-theme="light"] .history-row-label i {
+    color: #1d4ed8;
+}
+
+html[data-theme="light"] .history-row-value {
+    color: #0f172a;
+}
+
+html[data-theme="light"] .history-row-value.correct {
+    color: #047857;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
 html[data-theme="light"] .info-item .info-value,
 html[data-theme="light"] .balance-value,
 html[data-theme="light"] .stat-value,

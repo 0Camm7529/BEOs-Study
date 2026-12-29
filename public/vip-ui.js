@@ -80,9 +80,9 @@
         style.textContent = `
             .user-role {
                 display: inline-flex;
-                flex-wrap: wrap;
+                flex-wrap: nowrap;
                 align-items: center;
-                gap: 6px;
+                gap: 4px;
                 max-width: 100%;
                 margin: 3px 0 4px;
             }
@@ -132,9 +132,11 @@
                 border-radius: 0;
                 line-height: 0;
                 overflow: visible;
+                flex: 0 1 auto;
+                min-width: 0;
             }
             .user-role-chip.is-tag-img .role-tag-img {
-                height: 26px;
+                height: 21px;
                 width: auto;
                 max-width: 100%;
                 display: block;

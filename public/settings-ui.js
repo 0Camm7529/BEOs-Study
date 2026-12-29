@@ -270,9 +270,11 @@
                 border-radius: 0;
                 line-height: 0;
                 overflow: visible;
+                flex: 0 1 auto;
+                min-width: 0;
             }
             .settings-role-chip.is-tag-img .role-tag-img {
-                height: 30px;
+                height: 25px;
                 width: auto;
                 max-width: 100%;
                 display: block;
@@ -567,8 +569,10 @@
         const roleInfo = ROLE_META[roleKey] || ROLE_META.STUDENT;
         const roleChipWrap = document.createElement('div');
         roleChipWrap.style.display = 'inline-flex';
-        roleChipWrap.style.flexWrap = 'wrap';
-        roleChipWrap.style.gap = '6px';
+        roleChipWrap.style.flexWrap = 'nowrap';
+        roleChipWrap.style.alignItems = 'center';
+        roleChipWrap.style.gap = '4px';
+        roleChipWrap.style.maxWidth = '100%';
 
         const makeTagChip = (metaInfo) => {
             const chip = document.createElement('span');
