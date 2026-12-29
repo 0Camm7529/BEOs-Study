@@ -226,35 +226,36 @@ html[data-theme="light"] .drawer-logout:hover {
 }
 
 /* --- Role Chips (VIP / SVIP / Student / Admin) --- */
-html[data-theme="light"] .user-role-chip.role-student,
-html[data-theme="light"] .settings-role-chip.role-student {
+html[data-theme="light"] .user-role-chip.role-student:not(.is-tag-img),
+html[data-theme="light"] .settings-role-chip.role-student:not(.is-tag-img) {
     background-color: rgba(37, 99, 235, 0.1);
     border-color: rgba(37, 99, 235, 0.28);
     color: #1d4ed8;
 }
-html[data-theme="light"] .user-role-chip.role-vip,
-html[data-theme="light"] .settings-role-chip.role-vip,
-html[data-theme="light"] .tag.role-vip {
+html[data-theme="light"] .user-role-chip.role-vip:not(.is-tag-img),
+html[data-theme="light"] .settings-role-chip.role-vip:not(.is-tag-img),
+html[data-theme="light"] .tag.role-vip:not(.is-tag-img) {
     background-color: rgba(245, 158, 11, 0.16);
     border-color: rgba(217, 119, 6, 0.42);
     color: #92400e;
 }
-html[data-theme="light"] .user-role-chip.role-svip,
-html[data-theme="light"] .settings-role-chip.role-svip,
-html[data-theme="light"] .tag.role-svip {
+html[data-theme="light"] .user-role-chip.role-svip:not(.is-tag-img),
+html[data-theme="light"] .settings-role-chip.role-svip:not(.is-tag-img),
+html[data-theme="light"] .tag.role-svip:not(.is-tag-img) {
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.22));
     border-color: rgba(234, 88, 12, 0.55);
     color: #9a3412;
     box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.12);
 }
-html[data-theme="light"] .user-role-chip.role-teacher,
-html[data-theme="light"] .settings-role-chip.role-admin {
+html[data-theme="light"] .user-role-chip.role-teacher:not(.is-tag-img),
+html[data-theme="light"] .settings-role-chip.role-admin:not(.is-tag-img) {
     background-color: rgba(16, 185, 129, 0.14);
     border-color: rgba(5, 150, 105, 0.36);
     color: #065f46;
 }
 html[data-theme="light"] :is(.user-role-chip, .settings-role-chip, .tag).is-tag-img {
-    background: transparent;
+    background: none;
+    background-color: transparent;
     border: none;
     border-radius: 0;
     padding: 0;

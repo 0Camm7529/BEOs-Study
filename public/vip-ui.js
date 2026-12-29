@@ -102,10 +102,32 @@
                 white-space: nowrap;
             }
             .user-role-chip i { font-size: 0.6rem; }
+            .user-role-chip.role-student:not(.is-tag-img) {
+                background-color: rgba(59, 130, 246, 0.14);
+                border: 1px solid rgba(96, 165, 250, 0.28);
+                color: #93c5fd;
+            }
+            .user-role-chip.role-vip:not(.is-tag-img) {
+                background-color: rgba(245, 158, 11, 0.18);
+                border: 1px solid rgba(251, 191, 36, 0.44);
+                color: #fde68a;
+            }
+            .user-role-chip.role-svip:not(.is-tag-img) {
+                background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.28));
+                border: 1px solid rgba(251, 146, 60, 0.65);
+                color: #fdba74;
+                box-shadow: 0 0 10px rgba(249, 115, 22, 0.18);
+            }
+            .user-role-chip.role-teacher:not(.is-tag-img) {
+                background-color: rgba(16, 185, 129, 0.16);
+                border: 1px solid rgba(52, 211, 153, 0.4);
+                color: #6ee7b7;
+            }
             .user-role-chip.is-tag-img {
                 padding: 0;
                 border: none;
-                background: transparent;
+                background: none;
+                background-color: transparent;
                 box-shadow: none;
                 border-radius: 0;
                 line-height: 0;
@@ -119,27 +141,6 @@
                 object-fit: contain;
                 user-select: none;
                 pointer-events: none;
-            }
-            .user-role-chip.role-student {
-                background-color: rgba(59, 130, 246, 0.14);
-                border: 1px solid rgba(96, 165, 250, 0.28);
-                color: #93c5fd;
-            }
-            .user-role-chip.role-vip {
-                background-color: rgba(245, 158, 11, 0.18);
-                border: 1px solid rgba(251, 191, 36, 0.44);
-                color: #fde68a;
-            }
-            .user-role-chip.role-svip {
-                background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.28));
-                border: 1px solid rgba(251, 146, 60, 0.65);
-                color: #fdba74;
-                box-shadow: 0 0 10px rgba(249, 115, 22, 0.18);
-            }
-            .user-role-chip.role-teacher {
-                background-color: rgba(16, 185, 129, 0.16);
-                border: 1px solid rgba(52, 211, 153, 0.4);
-                color: #6ee7b7;
             }
 
             .vip-active-banner {

@@ -241,10 +241,31 @@
                 font-size: 0.72rem;
                 font-weight: 700;
             }
+            .settings-role-chip.role-admin:not(.is-tag-img) {
+                background: rgba(16, 185, 129, 0.16);
+                color: #6ee7b7;
+                border: 1px solid rgba(52, 211, 153, 0.35);
+            }
+            .settings-role-chip.role-vip:not(.is-tag-img) {
+                background: rgba(245, 158, 11, 0.16);
+                color: #fde68a;
+                border: 1px solid rgba(251, 191, 36, 0.38);
+            }
+            .settings-role-chip.role-svip:not(.is-tag-img) {
+                background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.28));
+                color: #fdba74;
+                border: 1px solid rgba(251, 146, 60, 0.62);
+            }
+            .settings-role-chip.role-student:not(.is-tag-img) {
+                background: rgba(59, 130, 246, 0.14);
+                color: #93c5fd;
+                border: 1px solid rgba(96, 165, 250, 0.28);
+            }
             .settings-role-chip.is-tag-img {
                 padding: 0;
                 border: none;
-                background: transparent;
+                background: none;
+                background-color: transparent;
                 box-shadow: none;
                 border-radius: 0;
                 line-height: 0;
@@ -258,26 +279,6 @@
                 object-fit: contain;
                 user-select: none;
                 pointer-events: none;
-            }
-            .settings-role-chip.role-admin {
-                background: rgba(16, 185, 129, 0.16);
-                color: #6ee7b7;
-                border: 1px solid rgba(52, 211, 153, 0.35);
-            }
-            .settings-role-chip.role-vip {
-                background: rgba(245, 158, 11, 0.16);
-                color: #fde68a;
-                border: 1px solid rgba(251, 191, 36, 0.38);
-            }
-            .settings-role-chip.role-svip {
-                background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.28));
-                color: #fdba74;
-                border: 1px solid rgba(251, 146, 60, 0.62);
-            }
-            .settings-role-chip.role-student {
-                background: rgba(59, 130, 246, 0.14);
-                color: #93c5fd;
-                border: 1px solid rgba(96, 165, 250, 0.28);
             }
 
             .settings-info-list {
