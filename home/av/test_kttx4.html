@@ -334,6 +334,60 @@
             color: var(--text-main);
             overflow-wrap: anywhere;
         }
+        .q-translate-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: #64748b;
+            opacity: 0.85;
+            font-family: inherit;
+            font-size: 0.92rem;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+        }
+        .q-translate-btn:hover,
+        .q-translate-btn:focus-visible {
+            opacity: 1;
+            background: rgba(59, 130, 246, 0.14);
+            border-color: rgba(96, 165, 250, 0.35);
+            color: #60a5fa;
+            outline: none;
+        }
+        .q-translate-btn.active {
+            opacity: 1;
+            background: rgba(37, 99, 235, 0.24);
+            border-color: rgba(96, 165, 250, 0.58);
+            color: #93c5fd;
+        }
+        .q-translate-btn:active {
+            transform: scale(0.94);
+        }
+        .q-translate-btn + .q-report-btn {
+            margin-left: 0;
+        }
+        .q-vi-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 1px 6px;
+            margin-right: 6px;
+            border-radius: 6px;
+            background: rgba(37, 99, 235, 0.22);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            color: #93c5fd;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            vertical-align: middle;
+        }
 
         /* Diagram image card (crisp white background on dark UI) */
         .diagram-wrap {
@@ -672,7 +726,7 @@
         }
     </style>
     <script src="/public/bank-sync.js?v=7"></script>
-    <link rel="stylesheet" href="/public/theme-light.css?v=13">
+    <link rel="stylesheet" href="/public/theme-light.css?v=14">
 </head>
 <body>
 
@@ -762,9 +816,11 @@
     </main>
 
     <script src="bank_kttx4.js?v=1"></script>
+    <script src="bank_kttx4_vi.js?v=1"></script>
     <script>
         /* Ngân hàng câu hỏi nạp từ bank_kttx4.js (130 TN - Nguồn: TTK) */
         const BANK_MCQ = window.AV_KTTX4_MCQ || [];
+        const BANK_VI = window.AV_KTTX4_VI || {};
 
         const SUBJECT_KEY = 'tienganh_hk1';
         const EXAM_ID = 'tienganh12_kttx4';
@@ -777,6 +833,7 @@
         const LETTERS = ['A', 'B', 'C', 'D'];
         let currentMcq = [];
         let ansMcq = [];
+        let translatedMap = {};
         let isSubmitted = false;
         let allSolutionsShown = false;
         let timeLeft = TOTAL_SECONDS;
@@ -807,16 +864,18 @@
                 : shuffleArray(arr).slice(0, n);
             const pickedMcq = pickPool('tienganh_kttx4_mcq', BANK_MCQ, NUM_MCQ);
             currentMcq = pickedMcq.map((item) => {
-                const indexed = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+                const indexed = item.options.map((text, idx) => ({ text, origIdx: idx, isCorrect: idx === item.answer }));
                 const shuffledOpts = shuffleArray(indexed);
                 return {
                     ...item,
                     options: shuffledOpts.map((o) => o.text),
+                    origOrder: shuffledOpts.map((o) => o.origIdx),
                     answer: shuffledOpts.findIndex((o) => o.isCorrect)
                 };
             });
 
             ansMcq = new Array(currentMcq.length).fill(null);
+            translatedMap = {};
             isSubmitted = false;
             allSolutionsShown = false;
             timeLeft = TOTAL_SECONDS;
@@ -843,6 +902,7 @@
                 if (!Array.isArray(d.currentMcq) || d.currentMcq.length !== NUM_MCQ) return false;
                 currentMcq = d.currentMcq;
                 ansMcq = Array.isArray(d.ansMcq) ? d.ansMcq : new Array(NUM_MCQ).fill(null);
+                translatedMap = {};
                 isSubmitted = Boolean(d.isSubmitted);
                 allSolutionsShown = false;
                 timeLeft = Number.isFinite(Number(d.timeLeft)) ? Math.max(0, Number(d.timeLeft)) : TOTAL_SECONDS;
@@ -891,14 +951,78 @@
                 : `<i class="fa-regular fa-eye"></i> <span>Xem tất cả hướng dẫn (${solBtns.length})</span>`;
         }
 
+        function getQuestionVi(item) {
+            if (!item || !item.id) return null;
+            return BANK_VI[item.id] || null;
+        }
+
+        function getOrigOrder(item) {
+            if (Array.isArray(item.origOrder) && item.origOrder.length === item.options.length) {
+                return item.origOrder;
+            }
+            const origItem = BANK_MCQ.find((b) => b.id === item.id);
+            if (!origItem || !Array.isArray(origItem.options)) {
+                return item.options.map((_, i) => i);
+            }
+            const used = new Set();
+            return item.options.map((optText, fallbackIdx) => {
+                const matchIdx = origItem.options.findIndex((o, i) => !used.has(i) && o === optText);
+                if (matchIdx !== -1) {
+                    used.add(matchIdx);
+                    return matchIdx;
+                }
+                return fallbackIdx;
+            });
+        }
+
+        function applyQuestionLang(idx, useVi) {
+            const item = currentMcq[idx];
+            const vi = getQuestionVi(item);
+            if (!item || !vi) return;
+            const showVi = Boolean(useVi);
+            translatedMap[idx] = showVi;
+
+            const card = document.getElementById(`qmcq-${idx}`);
+            const stemEl = card ? card.querySelector('.q-stem') : null;
+            const btn = card ? card.querySelector('.q-translate-btn') : null;
+            if (stemEl) {
+                stemEl.innerHTML = showVi
+                    ? `<span class="q-vi-pill">VI</span>${escapeHtml(vi.q)}`
+                    : escapeHtml(item.q);
+            }
+            const order = getOrigOrder(item);
+            for (let oIdx = 0; oIdx < item.options.length; oIdx++) {
+                const optBtn = document.getElementById(`mopt-${idx}-${oIdx}`);
+                const textEl = optBtn ? optBtn.querySelector('.opt-text') : null;
+                if (!textEl) continue;
+                const origIdx = order[oIdx];
+                const viText = Array.isArray(vi.options) && typeof vi.options[origIdx] === 'string'
+                    ? vi.options[origIdx]
+                    : item.options[oIdx];
+                textEl.textContent = showVi ? viText : item.options[oIdx];
+            }
+            if (btn) {
+                btn.classList.toggle('active', showVi);
+                btn.setAttribute('aria-pressed', String(showVi));
+                btn.title = showVi ? 'Xem bản gốc tiếng Anh' : 'Dịch sang tiếng Việt';
+                btn.setAttribute('aria-label', showVi ? 'Xem bản gốc tiếng Anh' : 'Dịch câu hỏi sang tiếng Việt');
+            }
+        }
+
         function renderAll() {
             const mcqWrap = document.getElementById('mcq-container');
-            mcqWrap.innerHTML = currentMcq.map((item, idx) => `
+            mcqWrap.innerHTML = currentMcq.map((item, idx) => {
+                const hasVi = Boolean(getQuestionVi(item));
+                const translateBtnHtml = hasVi
+                    ? `<button type="button" class="q-translate-btn" data-translate-idx="${idx}" title="Dịch sang tiếng Việt" aria-label="Dịch câu hỏi sang tiếng Việt" aria-pressed="false"><i class="fa-solid fa-language"></i></button>`
+                    : '';
+                return `
                 <article class="q-card" id="qmcq-${idx}">
                     <div class="q-head">
                         <div class="q-meta">
                             <span class="q-num">Câu ${idx + 1}</span>
                             <span class="q-src">${escapeHtml(item.src || 'TTK')}</span>
+                            ${translateBtnHtml}
                             <button type="button" class="q-report-btn" data-report-kind="mcq" data-report-idx="${idx}" title="Báo lỗi câu hỏi" aria-label="Báo lỗi câu hỏi"><i class="fa-solid fa-triangle-exclamation"></i></button>
                         </div>
                     </div>
@@ -907,11 +1031,12 @@
                         ${item.options.map((opt, oIdx) => `
                             <button type="button" class="opt-btn" id="mopt-${idx}-${oIdx}" data-q="${idx}" data-o="${oIdx}">
                                 <span class="opt-letter">${LETTERS[oIdx]}</span>
-                                <span>${escapeHtml(opt)}</span>
+                                <span class="opt-text">${escapeHtml(opt)}</span>
                             </button>`).join('')}
                     </div>
                     ${solBlockHtml(idx, item)}
-                </article>`).join('');
+                </article>`;
+            }).join('');
 
             document.getElementById('palette-mcq').innerHTML = currentMcq.map((_, i) =>
                 `<button type="button" class="p-btn" id="pmcq-${i}" data-target="qmcq-${i}">${i + 1}</button>`
@@ -929,6 +1054,13 @@
                     document.getElementById(`pmcq-${q}`).classList.add('answered');
                     updateProgress();
                     saveState();
+                });
+            });
+
+            mcqWrap.querySelectorAll('.q-translate-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.dataset.translateIdx);
+                    applyQuestionLang(idx, !translatedMap[idx]);
                 });
             });
 
