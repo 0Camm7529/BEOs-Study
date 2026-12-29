@@ -3,7 +3,8 @@ const SUBJECT_LABELS = {
     tinhoc_hk1: "Tin học 12 – HK1",
     toan_ontap: "Toán - Ôn Tập HK 1",
     vatly_ontap: "Vật Lý - Ôn Tập HK 1",
-    sinhhoc_hk1: "Sinh Học - HK 1"
+    sinhhoc_hk1: "Sinh Học - HK 1",
+    tienganh_hk1: "Ôn KTTX Lần 4"
 };
 
 const REASON_OPTIONS = [

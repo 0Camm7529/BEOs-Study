@@ -488,6 +488,7 @@
         if (subject === "toan_ontap") return p.startsWith("toan_");
         if (subject === "vatly_ontap") return p.startsWith("vatly_");
         if (subject === "sinhhoc_hk1") return p.startsWith("sinhhoc_");
+        if (subject === "tienganh_hk1") return p.startsWith("tienganh_");
         return true;
     }
 

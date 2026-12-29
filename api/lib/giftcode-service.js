@@ -212,7 +212,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
   try {
     // Public read-only endpoint for published question bank overrides (never exposes admin UID)
     if (pathname === '/api/giftcode/questions/overrides' && method === 'GET') {
-      const allowedSubjects = new Set(['lichsu_hk1', 'tinhoc_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1']);
+      const allowedSubjects = new Set(['lichsu_hk1', 'tinhoc_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1', 'tienganh_hk1']);
       const rawSubject = (url.searchParams.get('subject') || '').trim();
       if (rawSubject && !allowedSubjects.has(rawSubject)) {
         return jsonResponse(request, 400, { ok: false, code: 'INVALID_SUBJECT', error: 'Môn học không hợp lệ.' });
@@ -474,7 +474,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       }
 
       const body = await readJsonBody(request);
-      const allowedSubjects = new Set(['tinhoc_hk1', 'lichsu_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1']);
+      const allowedSubjects = new Set(['tinhoc_hk1', 'lichsu_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1', 'tienganh_hk1']);
       if (!body || typeof body.subject !== 'string' || !allowedSubjects.has(body.subject)) {
         return jsonResponse(request, 400, {
           ok: false,
@@ -510,7 +510,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
       }
 
       const body = await readJsonBody(request);
-      const allowedSubjects = new Set(['tinhoc_hk1', 'lichsu_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1']);
+      const allowedSubjects = new Set(['tinhoc_hk1', 'lichsu_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1', 'tienganh_hk1']);
       if (!body || typeof body.subject !== 'string' || !allowedSubjects.has(body.subject)) {
         return jsonResponse(request, 400, {
           ok: false,
@@ -586,7 +586,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
         return jsonResponse(request, 400, { ok: false, code: 'INVALID_BODY', error: 'Dữ liệu gửi lên không hợp lệ.' });
       }
 
-      const allowedSubjects = new Set(['lichsu_hk1', 'tinhoc_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1']);
+      const allowedSubjects = new Set(['lichsu_hk1', 'tinhoc_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1', 'tienganh_hk1']);
       const allowedSections = new Set(['TN', 'DS', 'TLN']);
       const allowedReasons = new Set(['wrong_answer', 'typo', 'formula_image', 'other']);
 
@@ -1231,7 +1231,7 @@ export async function handleGiftcodeRequest(request, env = {}, options = {}) {
     }
 
     // --- Live Question Bank Management (Admin only) ---
-    const Q_ALLOWED_SUBJECTS = new Set(['lichsu_hk1', 'tinhoc_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1']);
+    const Q_ALLOWED_SUBJECTS = new Set(['lichsu_hk1', 'tinhoc_hk1', 'toan_ontap', 'vatly_ontap', 'sinhhoc_hk1', 'tienganh_hk1']);
     const Q_ALLOWED_SECTIONS = new Set(['TN', 'DS', 'TLN']);
     const Q_ID_REGEX = /^[a-zA-Z0-9_-]{2,64}$/;
 

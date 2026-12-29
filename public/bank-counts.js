@@ -45,6 +45,13 @@
                 TLN: ["window.SH12_SA ="],
             },
         },
+        {
+            subject: "tienganh_hk1",
+            url: "/home/av/bank_kttx4.js",
+            sections: {
+                TN: ["window.AV_KTTX4_MCQ ="],
+            },
+        },
     ];
 
     const CACHE_KEY = "beos_live_bank_counts_v1";
@@ -90,8 +97,10 @@
     }
 
     function formatBankTag(c, includeSa) {
-        const base = `${c.TN} TN + ${c.DS} Đ/S`;
-        return (includeSa || c.TLN > 0) ? `${base} + ${c.TLN} TLN` : base;
+        const parts = [`${c.TN} TN`];
+        if (c.DS > 0) parts.push(`${c.DS} Đ/S`);
+        if (includeSa || c.TLN > 0) parts.push(`${c.TLN} TLN`);
+        return parts.join(" + ");
     }
 
     function applyCountsToDom(counts) {
