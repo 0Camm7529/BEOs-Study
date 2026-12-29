@@ -1,5 +1,5 @@
 /* Bảng dịch Tiếng Việt cho Ngân hàng câu hỏi Tiếng Anh 12 - HK 1 (Ôn KTTX Lần 4)
- * Nguồn: TTK (#DICH)
+ * Nguồn: TTK (#DICH v3)
  * Số lượng: 130 câu
  */
 
@@ -187,10 +187,10 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn21": {
     "q": "Để giải quyết tình trạng tắc nghẽn giao thông, nhiều thành phố đã phát triển _______ thuận tiện và đáng tin cậy.",
     "options": [
-      "hệ thống công cộng giao thông (sai trật tự)",
-      "hệ thống giao thông công cộng (sai trật tự)",
+      "hệ thống công cộng giao thông",
       "hệ thống giao thông công cộng",
-      "giao thông công cộng hệ thống (sai trật tự)"
+      "hệ thống giao thông công cộng",
+      "giao thông công cộng hệ thống"
     ]
   },
   "av_kttx4_tn22": {
@@ -223,8 +223,8 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn25": {
     "q": "Quá trình _______ nhanh chóng đã biến những ngôi làng nhỏ thành những thành phố sầm uất.",
     "options": [
-      "đô thị hóa (động từ)",
-      "sự đô thị hóa (danh từ)",
+      "đô thị hóa",
+      "sự đô thị hóa",
       "thuộc đô thị",
       "đã đô thị hóa"
     ]
@@ -253,7 +253,7 @@ window.AV_KTTX4_VI = {
       "càng thấp",
       "ngày càng thấp",
       "thấp nhất",
-      "ngày càng thấp (sai dạng)"
+      "ngày càng thấp"
     ]
   },
   "av_kttx4_tn29": {
@@ -340,10 +340,10 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn38": {
     "q": "Đây là lần thứ hai tôi _______ thành phố này. Tôi đã nhận thấy rất nhiều thay đổi ở đây.",
     "options": [
-      "đã đến thăm (HTHT)",
-      "đến thăm (HTĐ)",
-      "đã đến thăm (QKĐ)",
-      "đã đến thăm (QKHT)"
+      "đã đến thăm",
+      "đến thăm",
+      "đã đến thăm",
+      "đã đến thăm"
     ]
   },
   "av_kttx4_tn39": {
@@ -359,8 +359,8 @@ window.AV_KTTX4_VI = {
     "q": "Trong nhiều thế kỷ, các tập quán canh tác _______ đã được truyền qua nhiều thế hệ, nhưng các kỹ thuật hiện đại đang dần thay thế chúng.",
     "options": [
       "một cách truyền thống",
-      "truyền thống (tính từ)",
-      "truyền thống (danh từ số ít)",
+      "truyền thống",
+      "truyền thống",
       "những truyền thống"
     ]
   },
@@ -369,7 +369,7 @@ window.AV_KTTX4_VI = {
     "options": [
       "tại",
       "đến/để",
-      "chọn (decide on)",
+      "chọn",
       "với"
     ]
   },
@@ -412,10 +412,10 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn46": {
     "q": "Đây là lần đầu tiên chúng tôi _______ một buổi nói chuyện thú vị như vậy về đô thị hóa ở Việt Nam.",
     "options": [
-      "lắng nghe (HTĐ)",
-      "đã lắng nghe (QKHT)",
-      "đã lắng nghe (QKĐ)",
-      "đã lắng nghe (HTHT)"
+      "lắng nghe",
+      "đã lắng nghe",
+      "đã lắng nghe",
+      "đã lắng nghe"
     ]
   },
   "av_kttx4_tn47": {
@@ -475,9 +475,9 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn53": {
     "q": "Cái giếng đang trở nên _______ ô nhiễm, buộc dân làng phải tìm kiếm nguồn nước sạch thay thế.",
     "options": [
-      "nhiều và hơn (sai)",
-      "nhiều và nhiều (sai)",
-      "nhất và nhất (sai)",
+      "nhiều và hơn",
+      "nhiều và nhiều",
+      "nhất và nhất",
       "ngày càng"
     ]
   },
@@ -511,9 +511,9 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn57": {
     "q": "_______ đã giúp việc di chuyển giữa các thành phố trở nên nhanh chóng và thuận tiện hơn nhiều.",
     "options": [
-      "Giao thông hiện đại hệ thống (sai trật tự)",
-      "Giao thông hệ thống hiện đại (sai trật tự)",
-      "Hệ thống hiện đại giao thông (sai trật tự)",
+      "Giao thông hiện đại hệ thống",
+      "Giao thông hệ thống hiện đại",
+      "Hệ thống hiện đại giao thông",
       "Các hệ thống giao thông hiện đại"
     ]
   },
@@ -538,19 +538,19 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn60": {
     "q": "Hệ thống xe điện VinFast, kết hợp với _______, nhằm mục đích cải thiện tính bền vững trong giao thông đô thị.",
     "options": [
-      "mạng lưới thành phố xe điện (sai trật tự)",
+      "mạng lưới thành phố xe điện",
       "mạng lưới xe điện của thành phố",
-      "thành phố mạng lưới xe điện (sai trật tự)",
-      "xe điện thành phố mạng lưới (sai trật tự)"
+      "thành phố mạng lưới xe điện",
+      "xe điện thành phố mạng lưới"
     ]
   },
   "av_kttx4_tn61": {
     "q": "Do đô thị hóa nhanh chóng, thành phố của chúng ta đang trở nên _______.",
     "options": [
       "ngày càng lớn hơn",
-      "lớn và lớn hơn (sai)",
-      "lớn hơn và lớn (sai)",
-      "lớn và lớn (sai)"
+      "lớn và lớn hơn",
+      "lớn hơn và lớn",
+      "lớn và lớn"
     ]
   },
   "av_kttx4_tn62": {
@@ -601,19 +601,19 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn67": {
     "q": "Lượng không gian mở ở Hồng Kông đang _______ khi ngày càng nhiều tòa nhà chọc trời và khu dân cư được xây dựng.",
     "options": [
-      "một cách giảm dần (trạng từ)",
-      "giảm (động từ nguyên mẫu)",
-      "giảm dần (V-ing)",
-      "đã giảm (V-ed)"
+      "một cách giảm dần",
+      "giảm",
+      "giảm dần",
+      "đã giảm"
     ]
   },
   "av_kttx4_tn68": {
     "q": "Ngày càng trở nên _______ khó khăn hơn đối với những người trẻ trong việc tìm kiếm việc làm nếu họ không có bất kỳ kỹ năng nào.",
     "options": [
-      "nhiều và hơn (sai)",
+      "nhiều và hơn",
       "ngày càng",
-      "hơn và nhiều (sai)",
-      "nhiều và nhiều (sai)"
+      "hơn và nhiều",
+      "nhiều và nhiều"
     ]
   },
   "av_kttx4_tn69": {
@@ -673,7 +673,7 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn75": {
     "q": "Dân số ở các thành phố lớn đang tăng _______, tạo ra thách thức cho việc phát triển nhà ở và cơ sở hạ tầng.",
     "options": [
-      "ngày càng nhanh (sai dạng trạng từ)",
+      "ngày càng nhanh",
       "ngày càng nhanh chóng",
       "ngày càng kém nhanh chóng",
       "nhanh hơn"
@@ -694,7 +694,7 @@ window.AV_KTTX4_VI = {
       "vừa mới",
       "chưa bao giờ",
       "từng",
-      "chưa (dùng cuối câu phủ định)"
+      "chưa"
     ]
   },
   "av_kttx4_tn78": {
@@ -710,7 +710,7 @@ window.AV_KTTX4_VI = {
     "q": "Đường sá ở các thành phố lớn đang trở nên _______ khi tắc nghẽn giao thông trở nên trầm trọng hơn do số lượng phương tiện ngày càng tăng.",
     "options": [
       "ngày càng hẹp hơn",
-      "ngày càng hẹp (sai dạng)",
+      "ngày càng hẹp",
       "hẹp nhất",
       "ngày càng kém rộng"
     ]
@@ -718,10 +718,10 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn80": {
     "q": "Thành phố đã _______ xây dựng một số tòa nhà chọc trời mới để đáp ứng dân số ngày càng tăng.",
     "options": [
-      "đã/rồi (already)",
-      "chưa (yet)",
-      "kể từ (since)",
-      "cho đến nay (so far)"
+      "đã/rồi",
+      "chưa",
+      "kể từ",
+      "cho đến nay"
     ]
   },
   "av_kttx4_tn81": {
@@ -746,9 +746,9 @@ window.AV_KTTX4_VI = {
     "q": "_______, chẳng hạn như công viên và thư viện, giúp duy trì các kết nối xã hội ở khu vực đô thị.",
     "options": [
       "Xây dựng các không gian chung",
-      "Không gian chung xây dựng (sai trật tự)",
-      "Xây dựng không gian chung (sai trật tự)",
-      "Các không gian xây dựng chung (sai nghĩa)"
+      "Không gian chung xây dựng",
+      "Xây dựng không gian chung",
+      "Các không gian xây dựng chung"
     ]
   },
   "av_kttx4_tn84": {
@@ -800,7 +800,7 @@ window.AV_KTTX4_VI = {
     "q": "Chất lượng không khí ở các thành phố đông dân đang trở nên _______, khiến nhiều cư dân mắc các bệnh về đường hô hấp.",
     "options": [
       "ngày càng khó chấp nhận hơn",
-      "một cách ngày càng khó chấp nhận (trạng từ)",
+      "một cách ngày càng khó chấp nhận",
       "ngày càng dễ chấp nhận hơn",
       "một cách ít chấp nhận nhất"
     ]
@@ -810,7 +810,7 @@ window.AV_KTTX4_VI = {
     "options": [
       "khó chi trả nhất",
       "ngày càng khó chi trả nổi",
-      "một cách ngày càng khó chi trả (trạng từ)",
+      "một cách ngày càng khó chi trả",
       "ngày càng kém phải chăng"
     ]
   },
@@ -853,10 +853,10 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn95": {
     "q": "Đây là lần đầu tiên tôi _______ một bức ảnh về loài động vật quý hiếm này trong tự nhiên.",
     "options": [
-      "đã chụp (HTHT)",
+      "đã chụp",
       "đang chụp",
-      "đã chụp (QKĐ)",
-      "đã chụp (QKHT)"
+      "đã chụp",
+      "đã chụp"
     ]
   },
   "av_kttx4_tn96": {
@@ -864,17 +864,17 @@ window.AV_KTTX4_VI = {
     "options": [
       "Ø / tặng",
       "đã được / tặng",
-      "đã / tặng (QKĐ)",
-      "đã / tặng (HTHT)"
+      "đã / tặng",
+      "đã / tặng"
     ]
   },
   "av_kttx4_tn97": {
     "q": "Đó là lần thứ hai tôi _______ đến trung tâm mua sắm mới.",
     "options": [
-      "đi (HTĐ)",
+      "đi",
       "đang đi",
-      "đã đi (QKĐ)",
-      "đã đi (HTHT)"
+      "đã đi",
+      "đã đi"
     ]
   },
   "av_kttx4_tn98": {
@@ -882,8 +882,8 @@ window.AV_KTTX4_VI = {
     "options": [
       "Ø",
       "đã từng đến",
-      "đã (QKĐ)",
-      "đã (trợ động từ HTHT)"
+      "đã",
+      "đã"
     ]
   },
   "av_kttx4_tn99": {
@@ -925,7 +925,7 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn103": {
     "q": "Các khu vực đô thị đang trở nên _______ với ngày càng nhiều người di cư từ vùng nông thôn để tìm kiếm cơ hội tốt hơn.",
     "options": [
-      "ngày càng bận rộn (sai dạng)",
+      "ngày càng bận rộn",
       "bận rộn nhất",
       "ngày càng bận rộn hơn",
       "bận rộn hơn"
@@ -970,16 +970,16 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn108": {
     "q": "_______ về đô thị hóa là nó thường phá hủy di sản văn hóa của các thị trấn nhỏ.",
     "options": [
-      "Phàn nàn một phổ biến (sai trật tự)",
-      "Một phàn nàn phổ biến (sai trật tự)",
-      "Phổ biến một phàn nàn (sai trật tự)",
+      "Phàn nàn một phổ biến",
+      "Một phàn nàn phổ biến",
+      "Phổ biến một phàn nàn",
       "Một lời phàn nàn phổ biến"
     ]
   },
   "av_kttx4_tn109": {
     "q": "Mọi người đang chuyển đến các khu vực đô thị _______, bị thúc đẩy bởi lời hứa về công việc lương cao hơn và mức sống tốt hơn.",
     "options": [
-      "ngày càng nhanh hơn (sai dạng)",
+      "ngày càng nhanh hơn",
       "nhanh nhất",
       "ngày càng kém nhanh",
       "ngày càng nhanh hơn"
@@ -1009,15 +1009,15 @@ window.AV_KTTX4_VI = {
       "hiệu quả hơn",
       "ngày càng kém hiệu quả",
       "hiệu quả nhất",
-      "ngày càng kém hiệu quả (tính từ)"
+      "ngày càng kém hiệu quả"
     ]
   },
   "av_kttx4_tn113": {
     "q": "Rời vùng nông thôn để sống ở một thành phố đông đúc là quyết định tồi tệ nhất mà anh ấy _______ trong đời.",
     "options": [
       "có",
-      "đưa ra (HTĐ)",
-      "đã đưa ra (HTHT)",
+      "đưa ra",
+      "đã đưa ra",
       "nhận được"
     ]
   },
@@ -1051,7 +1051,7 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn117": {
     "q": "Để ứng phó với đô thị hóa, nhiều thành phố đang nỗ lực _______ các tòa nhà cũ trong khi vẫn bảo tồn ý nghĩa lịch sử của chúng.",
     "options": [
-      "hiện đại hóa (động từ)",
+      "hiện đại hóa",
       "sự hiện đại hóa",
       "một cách hiện đại",
       "hiện đại"
@@ -1088,7 +1088,7 @@ window.AV_KTTX4_VI = {
     "q": "Khi các thành phố mở rộng, _______ đang được chuyển đổi thành khu công nghiệp và khu dân cư.",
     "options": [
       "các vùng đất nông nghiệp",
-      "khu vực nông nghiệp (sai trật tự)",
+      "khu vực nông nghiệp",
       "vùng nông nghiệp",
       "đất nông nghiệp"
     ]
@@ -1096,9 +1096,9 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn122": {
     "q": "Tình trạng quá tải ở các thành phố thường dẫn đến sự suy giảm _______ của nhiều cư dân.",
     "options": [
-      "thoải mái điều kiện sống (sai trật tự)",
-      "điều kiện thoải mái sống (sai trật tự)",
-      "điều kiện sống thoải mái (sai trật tự)",
+      "thoải mái điều kiện sống",
+      "điều kiện thoải mái sống",
+      "điều kiện sống thoải mái",
       "điều kiện sống thoải mái"
     ]
   },
@@ -1141,7 +1141,7 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn127": {
     "q": "Sự tăng trưởng nhanh chóng của dân số thành phố đã dẫn đến sự gia tăng nhu cầu về _______.",
     "options": [
-      "định cư/dân số (động từ)",
+      "định cư/dân số",
       "đông dân",
       "dân số",
       "phổ biến"
@@ -1168,7 +1168,7 @@ window.AV_KTTX4_VI = {
   "av_kttx4_tn130": {
     "q": "Nhiều trẻ em lớn lên ở khu vực đô thị trải qua _______ của mình trong các tòa nhà cao tầng và không gian xanh hạn chế, khiến việc vui chơi ngoài trời trở thành một hoạt động hiếm hoi.",
     "options": [
-      "trẻ em (số nhiều)",
+      "trẻ em",
       "tuổi thơ",
       "trẻ con/ấu trĩ",
       "đứa trẻ"
