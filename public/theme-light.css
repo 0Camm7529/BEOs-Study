@@ -178,8 +178,15 @@ html[data-theme="light"] .drawer-link.vip-link {
     border-color: rgba(217, 119, 6, 0.32);
     color: #92400e;
 }
-html[data-theme="light"] .drawer-link.vip-link i {
+html[data-theme="light"] .drawer-link.vip-link .drawer-link-left i,
+html[data-theme="light"] .drawer-link.coins-link .drawer-link-left i {
     color: #d97706;
+}
+html[data-theme="light"] .drawer-link.code-link .drawer-link-left i {
+    color: #059669;
+}
+html[data-theme="light"] .drawer-user-name {
+    color: #0f172a;
 }
 
 html[data-theme="light"] .drawer-link.admin-link,
@@ -797,8 +804,90 @@ html[data-theme="light"] a.drawer-box.admin-box.admin-direct-link:hover {
     background-color: #dbeafe;
     border-color: rgba(37, 99, 235, 0.45);
 }
-html[data-theme="light"] :is(.drawer-link-left i, .drawer-group.open .chevron, .submenu-semester.open .semester-chevron, a.drawer-box.admin-box.admin-direct-link .chevron) {
+html[data-theme="light"] :is(.drawer-link:not(.vip-link):not(.coins-link):not(.code-link) .drawer-link-left i, .drawer-group.open .chevron, .submenu-semester.open .semester-chevron, a.drawer-box.admin-box.admin-direct-link .chevron) {
     color: #2563eb;
+}
+html[data-theme="light"] .drawer-link.vip-link .drawer-link-left i,
+html[data-theme="light"] .drawer-link.coins-link .drawer-link-left i {
+    color: #d97706;
+}
+html[data-theme="light"] .drawer-link.code-link .drawer-link-left i {
+    color: #059669;
+}
+
+/* --- Coins Page (Amber Accents & Contrast) --- */
+html[data-theme="light"] body[data-page="coins"] {
+    --accent: #d97706;
+    --accent-soft: #92400e;
+    --accent-bg: rgba(245, 158, 11, 0.14);
+    --accent-border: rgba(217, 119, 6, 0.38);
+}
+html[data-theme="light"] body[data-page="coins"] .status-title {
+    color: #0f172a;
+}
+html[data-theme="light"] body[data-page="coins"] .icon-circle {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.1));
+    border-color: rgba(217, 119, 6, 0.36);
+    color: #d97706;
+}
+html[data-theme="light"] body[data-page="coins"] .balance-value {
+    color: #0f172a;
+}
+html[data-theme="light"] body[data-page="coins"] .balance-value i {
+    color: #d97706;
+}
+html[data-theme="light"] body[data-page="coins"] .status-badge {
+    background-color: rgba(245, 158, 11, 0.14);
+    border-color: rgba(217, 119, 6, 0.36);
+    color: #92400e;
+}
+html[data-theme="light"] body[data-page="coins"] .status-badge .dot {
+    background-color: #d97706;
+}
+html[data-theme="light"] body[data-page="coins"] .action-btn.giftcode {
+    background-color: rgba(16, 185, 129, 0.13);
+    border-color: rgba(5, 150, 105, 0.38);
+    color: #047857;
+}
+html[data-theme="light"] body[data-page="coins"] .action-btn.giftcode:hover {
+    background-color: rgba(16, 185, 129, 0.2);
+    filter: none;
+}
+
+/* --- Giftcode Page (Emerald Accents & Contrast) --- */
+html[data-theme="light"] body[data-page="giftcode"] {
+    --accent: #059669;
+    --accent-soft: #047857;
+    --accent-bg: rgba(16, 185, 129, 0.13);
+    --accent-border: rgba(5, 150, 105, 0.38);
+}
+html[data-theme="light"] body[data-page="giftcode"] .icon-circle {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.1));
+    border-color: rgba(5, 150, 105, 0.38);
+    color: #059669;
+}
+html[data-theme="light"] body[data-page="giftcode"] :is(.title, .result-title) {
+    color: #0f172a;
+}
+html[data-theme="light"] body[data-page="giftcode"] .balance-badge {
+    background-color: rgba(245, 158, 11, 0.14);
+    border-color: rgba(217, 119, 6, 0.36);
+    color: #92400e;
+}
+html[data-theme="light"] body[data-page="giftcode"] .balance-badge i {
+    color: #d97706;
+}
+html[data-theme="light"] body[data-page="giftcode"] .code-input {
+    background-color: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.16);
+    color: #0f172a;
+}
+html[data-theme="light"] body[data-page="giftcode"] .code-input:focus {
+    border-color: #059669;
+    background-color: #ffffff;
+}
+html[data-theme="light"] body[data-page="giftcode"] .quick-links a:hover {
+    color: #047857;
 }
 html[data-theme="light"] :is(.submenu-semester-toggle, .submenu-item) {
     color: #334155;
