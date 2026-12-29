@@ -1071,8 +1071,28 @@ html[data-theme="light"] .beos-fab-sheet {
     color: #0f172a;
     box-shadow: var(--surface-shadow-lg);
 }
+html[data-theme="light"] .beos-fab-head {
+    border-bottom-color: rgba(15, 23, 42, 0.1);
+}
 html[data-theme="light"] .beos-fab-title {
     color: #0f172a;
+}
+html[data-theme="light"] .beos-fab-count {
+    background-color: #dbeafe;
+    border-color: rgba(29, 78, 216, 0.35);
+    color: #1e3a8a;
+}
+html[data-theme="light"] .beos-fab-close {
+    background-color: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.16);
+    color: #475569;
+}
+html[data-theme="light"] .beos-fab-close:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+html[data-theme="light"] .beos-fab-body .palette-label {
+    color: #475569;
 }
 
 /* --- Audited Exam Page Details (Deep Cobalt Palette, Pills, Badges, Diagrams, Code) --- */
@@ -1103,10 +1123,88 @@ html[data-theme="light"] :is(.breakdown-pill, .diagram-wrap, .p-btn, .legend-dot
     border-color: rgba(15, 23, 42, 0.16);
     color: #0f172a;
 }
+html[data-theme="light"] .p-btn:not(.answered):not(.correct):not(.wrong):not(.partial):hover {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
 html[data-theme="light"] .p-btn.answered {
+    background-color: #dbeafe;
+    border-color: #2563eb;
+    color: #1e3a8a;
+}
+html[data-theme="light"] .p-btn.answered:hover {
     background-color: #bfdbfe;
     border-color: #1d4ed8;
     color: #1e3a8a;
+}
+html[data-theme="light"] .p-btn.correct {
+    background-color: #dcfce7;
+    border-color: #059669;
+    color: #065f46;
+}
+html[data-theme="light"] .p-btn.correct:hover {
+    background-color: #bbf7d0;
+    border-color: #047857;
+    color: #064e3b;
+}
+html[data-theme="light"] .p-btn.wrong {
+    background-color: #fee2e2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+html[data-theme="light"] .p-btn.wrong:hover {
+    background-color: #fecaca;
+    border-color: #b91c1c;
+    color: #7f1d1d;
+}
+html[data-theme="light"] .p-btn.partial {
+    background-color: #fef3c7;
+    border-color: #d97706;
+    color: #92400e;
+}
+html[data-theme="light"] .p-btn.partial:hover {
+    background-color: #fde68a;
+    border-color: #b45309;
+    color: #78350f;
+}
+html[data-theme="light"] .palette-legend {
+    border-top-color: rgba(15, 23, 42, 0.12);
+    color: #334155;
+}
+html[data-theme="light"] .legend-dot.ans {
+    background-color: #bfdbfe;
+    border-color: #1d4ed8;
+}
+html[data-theme="light"] .legend-dot.ok {
+    background-color: #bbf7d0;
+    border-color: #059669;
+}
+html[data-theme="light"] .legend-dot.err {
+    background-color: #fecaca;
+    border-color: #dc2626;
+}
+html[data-theme="light"] .legend-dot.partial {
+    background-color: #fde68a;
+    border-color: #d97706;
+}
+html[data-theme="light"] .sol-toggle-btn {
+    background-color: #eff6ff;
+    border-color: rgba(37, 99, 235, 0.35);
+    color: #1d4ed8;
+}
+html[data-theme="light"] .sol-toggle-btn:hover {
+    background-color: #dbeafe;
+    border-color: rgba(29, 78, 216, 0.52);
+    color: #1e3a8a;
+}
+html[data-theme="light"] .sol-box {
+    background-color: #f8fafc;
+    border-color: rgba(37, 99, 235, 0.32);
+    color: #1e293b;
+}
+html[data-theme="light"] .sol-box strong {
+    color: #1d4ed8;
 }
 html[data-theme="light"] .q-code {
     background-color: #f1f5f9;
