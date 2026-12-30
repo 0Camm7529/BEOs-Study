@@ -1,0 +1,44 @@
+Từ Vựng - Pin Galvanic
+galvanic cell | pin Galvani
+electrode | điện cực
+anode | cực âm (nơi xảy ra sự oxi hóa trong pin Galvani)
+cathode | cực dương (nơi xảy ra sự khử trong pin Galvani)
+negative electrode (-) | cực âm
+positive electrode (+) | cực dương
+be immersed in / dip into | được nhúng vào
+salt bridge | cầu muối
+external circuit / wire | mạch ngoài / dây dẫn ngoài
+half-cell | nửa pin / bán pin
+electrolyte (solution) | (dung dịch) chất điện li
+voltmeter | vôn kế
+cell notation | sơ đồ pin / ký hiệu pin
+overall reaction | phản ứng tổng quát
+oxidation / oxidized | sự oxi hóa / bị oxi hóa
+reduction / reduced | sự khử / bị khử
+electron | electron
+ion | ion
+cation | cation (ion dương)
+anion | anion (ion âm)
+mass | khối lượng
+migrate | di chuyển
+compartment | ngăn / khoang dung dịch
+electrical neutrality | sự trung hòa điện
+standard conditions | điều kiện chuẩn
+standard electrode potential | thế điện cực chuẩn
+electromotive force (EMF) | sức điện động
+cell voltage | hiệu điện thế của pin / điện áp pin
+light energy | quang năng
+mechanical energy | cơ năng
+precipitate | kết tủa / tạo kết tủa
+zinc (Zn) | kẽm
+copper (Cu) | đồng
+magnesium (Mg) | magie
+silver (Ag) | bạc
+potassium (K) | kali (trong cầu muối KNO₃)
+nitrogen (N) | nitơ (trong AgNO₃, KNO₃)
+oxygen (O) | oxi (trong gốc SO₄²⁻, NO₃⁻)
+sulfur (S) | lưu huỳnh (trong ZnSO₄, CuSO₄)
+copper(II) sulfate | đồng(II) sunfat (CuSO₄)
+zinc sulfate | kẽm sunfat (ZnSO₄)
+silver nitrate | bạc nitrat (AgNO₃)
+potassium chloride | kali clorua (KCl)

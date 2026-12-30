@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/public/theme.js?v=4"></script>
+    <link rel="stylesheet" href="/public/theme-vars.css?v=4">
+    <title>Từ Vựng - Pin Galvanic | Hoá Học HK1</title>
+    <link rel="icon" type="image/svg+xml" href="/public/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #060b19;
+            --bg-surface: #0e1629;
+            --bg-inner: #080f20;
+            --border: rgba(96, 165, 250, 0.2);
+            --border-hover: rgba(96, 165, 250, 0.48);
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --ok: #34d399;
+            --ok-bg: rgba(16, 185, 129, 0.14);
+            --ok-border: rgba(52, 211, 153, 0.42);
+            --err: #fca5a5;
+            --err-bg: rgba(239, 68, 68, 0.14);
+            --err-border: rgba(248, 113, 113, 0.45);
+            --warn: #fde68a;
+            --warn-bg: rgba(245, 158, 11, 0.16);
+            --warn-border: rgba(251, 191, 36, 0.45);
+            --vi-tint: rgba(59, 130, 246, 0.16);
+            --vi-text: #93c5fd;
+            --en-tint: rgba(168, 85, 247, 0.16);
+            --en-text: #d8b4fe;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.14), transparent 42%),
+                        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.08), transparent 36%),
+                        var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+        }
+
+        .hidden { display: none !important; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(6, 11, 25, 0.85);
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .topbar-left,
+        .topbar-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .progress-counter {
+            padding: 6px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.82);
+            color: var(--text-main);
+            font-size: 0.84rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .score-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            border: 1px solid transparent;
+        }
+        .score-chip.ok {
+            background: var(--ok-bg);
+            border-color: var(--ok-border);
+            color: var(--ok);
+        }
+        .score-chip.err {
+            background: var(--err-bg);
+            border-color: var(--err-border);
+            color: var(--err);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.82);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+        }
+        .btn:hover:not(:disabled) {
+            background: rgba(30, 58, 138, 0.32);
+            border-color: var(--border-hover);
+        }
+        .btn:active:not(:disabled) { transform: translateY(1px); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-primary {
+            background: var(--accent);
+            border-color: rgba(147, 197, 253, 0.45);
+            color: #fff;
+        }
+        .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+        .btn-reset {
+            background: var(--warn-bg);
+            border-color: var(--warn-border);
+            color: var(--warn);
+        }
+        .btn-reset:hover:not(:disabled) { background: rgba(245, 158, 11, 0.28); }
+        .btn-ghost {
+            background: transparent;
+            border-color: var(--border);
+            color: var(--text-muted);
+        }
+        .btn-ghost:hover:not(:disabled) {
+            color: var(--text-main);
+            background: rgba(59, 130, 246, 0.12);
+        }
+
+        .container {
+            flex: 1;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 24px 16px 40px;
+        }
+
+        /* Gate states */
+        .gate-card {
+            max-width: 460px;
+            margin: 72px auto;
+            padding: 34px 26px;
+            border-radius: 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .gate-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: rgba(249, 115, 22, 0.16);
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            color: #fdba74;
+            font-size: 1.4rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gate-icon.loading {
+            background: rgba(59, 130, 246, 0.16);
+            border-color: rgba(96, 165, 250, 0.35);
+            color: #93c5fd;
+        }
+        .gate-card h2 { margin: 0; font-size: 1.2rem; }
+        .gate-card p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Head & Mode Controls */
+        .study-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .study-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .study-title {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+        .svip-tag-inline {
+            height: 24px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .mode-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .mode-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 4px;
+            border-radius: 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+        }
+        .mode-btn {
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            white-space: nowrap;
+        }
+        .mode-btn:hover { color: var(--text-main); }
+        .mode-btn.active {
+            background: var(--accent);
+            color: #fff;
+        }
+        .mode-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .icon-btn:hover {
+            color: var(--text-main);
+            border-color: var(--border-hover);
+        }
+
+        /* Progress Bar */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 99px;
+            background: rgba(148, 163, 184, 0.16);
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            border-radius: 99px;
+            transition: width 0.28s ease;
+        }
+
+        /* 3D Flashcard using CSS Grid stacking so faces never clip */
+        .flashcard-stage {
+            perspective: 1200px;
+            margin-bottom: 16px;
+        }
+        .flashcard-inner {
+            display: grid;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
+            min-height: 250px;
+        }
+        .flashcard-stage.is-flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            grid-area: 1 / 1;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px 26px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            cursor: pointer;
+        }
+        .card-back.is-correct {
+            border-color: var(--ok-border);
+            box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.16), 0 18px 40px -24px rgba(16, 185, 129, 0.35);
+        }
+        .card-back.is-wrong {
+            border-color: var(--err-border);
+            box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.16), 0 18px 40px -24px rgba(239, 68, 68, 0.32);
+        }
+        .card-back.is-peek {
+            border-color: var(--warn-border);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .dir-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+        }
+        .dir-label.vi-to-en {
+            background: var(--vi-tint);
+            color: var(--vi-text);
+        }
+        .dir-label.en-to-vi {
+            background: var(--en-tint);
+            color: var(--en-text);
+        }
+        .card-index {
+            color: var(--text-dim);
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .prompt-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px 6px;
+        }
+        .prompt-text {
+            margin: 0;
+            font-size: clamp(1.45rem, 4vw, 2.05rem);
+            font-weight: 800;
+            line-height: 1.32;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+        .hint-box {
+            margin-top: 14px;
+            padding: 7px 14px;
+            border-radius: 10px;
+            background: var(--warn-bg);
+            border: 1px dashed var(--warn-border);
+            color: var(--warn);
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            word-break: break-word;
+        }
+
+        .card-foot-note {
+            margin-top: 14px;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* Back face content */
+        .result-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+        .result-banner.ok {
+            background: var(--ok-bg);
+            border: 1px solid var(--ok-border);
+            color: var(--ok);
+        }
+        .result-banner.err {
+            background: var(--err-bg);
+            border: 1px solid var(--err-border);
+            color: var(--err);
+        }
+        .result-banner.peek {
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            color: var(--warn);
+        }
+
+        .back-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 4px 0 8px;
+        }
+        .ans-block {
+            padding: 12px 15px;
+            border-radius: 12px;
+            background: var(--bg-inner);
+            border: 1px solid var(--border);
+        }
+        .ans-block.user-wrong {
+            border-color: var(--err-border);
+            background: var(--err-bg);
+        }
+        .ans-block.correct-ref {
+            border-color: var(--ok-border);
+            background: var(--ok-bg);
+        }
+        .ans-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .ans-block.user-wrong .ans-label { color: var(--err); }
+        .ans-block.correct-ref .ans-label { color: var(--ok); }
+        .ans-value {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+        .ans-sub {
+            margin-top: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Input panel */
+        .answer-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .answer-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .answer-input {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(96, 165, 250, 0.32);
+            background: var(--bg-inner);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .answer-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+        }
+        .answer-input:disabled {
+            opacity: 0.6;
+        }
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .controls-left,
+        .controls-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .kbd-tip {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* Summary View */
+        .summary-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px 24px;
+            text-align: center;
+        }
+        .summary-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 14px;
+            border-radius: 18px;
+            background: var(--ok-bg);
+            border: 1px solid var(--ok-border);
+            color: var(--ok);
+            font-size: 1.55rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .summary-card h2 {
+            margin: 0 0 6px;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+        .summary-sub {
+            margin: 0 0 22px;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .stat-box {
+            padding: 14px 10px;
+            border-radius: 14px;
+            background: var(--bg-inner);
+            border: 1px solid var(--border);
+        }
+        .stat-num {
+            font-size: 1.45rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+        .stat-box.ok .stat-num { color: var(--ok); }
+        .stat-box.err .stat-num { color: var(--err); }
+        .stat-label {
+            margin-top: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .summary-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .review-section {
+            margin-top: 22px;
+            text-align: left;
+        }
+        .review-title {
+            margin: 0 0 12px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .review-item {
+            padding: 13px 15px;
+            border-radius: 12px;
+            background: var(--bg-inner);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .review-pair {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        .review-pair .en { font-weight: 800; color: var(--text-main); }
+        .review-pair .sep { color: var(--text-dim); }
+        .review-pair .vi { font-weight: 600; color: var(--text-muted); }
+        .review-meta {
+            font-size: 0.82rem;
+            color: var(--err);
+            font-weight: 600;
+        }
+        .review-meta.peek {
+            color: var(--warn);
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 18px 16px 26px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            line-height: 1.55;
+        }
+
+        /* Light mode overrides */
+        html[data-theme="light"] .topbar {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-bottom-color: rgba(15, 23, 42, 0.1);
+        }
+        html[data-theme="light"] .progress-counter,
+        html[data-theme="light"] .mode-group,
+        html[data-theme="light"] .icon-btn,
+        html[data-theme="light"] .card-face,
+        html[data-theme="light"] .answer-panel,
+        html[data-theme="light"] .summary-card,
+        html[data-theme="light"] .gate-card {
+            background-color: #ffffff;
+            border-color: rgba(15, 23, 42, 0.12);
+        }
+        html[data-theme="light"] .card-face {
+            box-shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.22);
+        }
+        html[data-theme="light"] .card-back.is-correct {
+            border-color: #059669;
+            box-shadow: 0 12px 28px -18px rgba(5, 150, 105, 0.3);
+        }
+        html[data-theme="light"] .card-back.is-wrong {
+            border-color: #dc2626;
+            box-shadow: 0 12px 28px -18px rgba(220, 38, 38, 0.28);
+        }
+        html[data-theme="light"] .study-title,
+        html[data-theme="light"] .prompt-text,
+        html[data-theme="light"] .ans-value,
+        html[data-theme="light"] .review-title,
+        html[data-theme="light"] .review-pair .en,
+        html[data-theme="light"] .summary-card h2,
+        html[data-theme="light"] .gate-card h2,
+        html[data-theme="light"] .progress-counter {
+            color: #0f172a;
+        }
+        html[data-theme="light"] .answer-input,
+        html[data-theme="light"] .ans-block,
+        html[data-theme="light"] .stat-box,
+        html[data-theme="light"] .review-item {
+            background-color: #f8fafc;
+            border-color: rgba(15, 23, 42, 0.14);
+            color: #0f172a;
+        }
+        html[data-theme="light"] .dir-label.vi-to-en {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+        html[data-theme="light"] .dir-label.en-to-vi {
+            background-color: #f3e8ff;
+            color: #7e22ce;
+        }
+        html[data-theme="light"] .score-chip.ok,
+        html[data-theme="light"] .result-banner.ok,
+        html[data-theme="light"] .ans-block.correct-ref,
+        html[data-theme="light"] .summary-icon {
+            background-color: #dcfce7;
+            border-color: rgba(5, 150, 105, 0.45);
+            color: #065f46;
+        }
+        html[data-theme="light"] .ans-block.correct-ref .ans-label,
+        html[data-theme="light"] .stat-box.ok .stat-num {
+            color: #047857;
+        }
+        html[data-theme="light"] .score-chip.err,
+        html[data-theme="light"] .result-banner.err,
+        html[data-theme="light"] .ans-block.user-wrong {
+            background-color: #fee2e2;
+            border-color: rgba(220, 38, 38, 0.48);
+            color: #991b1b;
+        }
+        html[data-theme="light"] .ans-block.user-wrong .ans-label,
+        html[data-theme="light"] .stat-box.err .stat-num,
+        html[data-theme="light"] .review-meta {
+            color: #b91c1c;
+        }
+        html[data-theme="light"] .result-banner.peek,
+        html[data-theme="light"] .hint-box {
+            background-color: #fef3c7;
+            border-color: rgba(217, 119, 6, 0.48);
+            color: #92400e;
+        }
+        html[data-theme="light"] .review-meta.peek { color: #b45309; }
+        html[data-theme="light"] .mode-btn { color: #475569; }
+        html[data-theme="light"] .mode-btn:hover { color: #0f172a; }
+        html[data-theme="light"] .mode-btn.active { color: #ffffff; }
+        html[data-theme="light"] .icon-btn { color: #475569; }
+        html[data-theme="light"] .icon-btn:hover { color: #0f172a; }
+        html[data-theme="light"] .btn-reset {
+            background-color: #fef3c7;
+            border-color: rgba(217, 119, 6, 0.48);
+            color: #92400e;
+        }
+        html[data-theme="light"] .btn-ghost {
+            color: #475569;
+            border-color: rgba(15, 23, 42, 0.16);
+        }
+        html[data-theme="light"] .btn-ghost:hover:not(:disabled) {
+            color: #0f172a;
+            background-color: #f1f5f9;
+        }
+        html[data-theme="light"] .gate-card p,
+        html[data-theme="light"] .summary-sub,
+        html[data-theme="light"] .ans-sub,
+        html[data-theme="light"] .review-pair .vi {
+            color: #475569;
+        }
+
+        @media (max-width: 540px) {
+            .topbar-inner { padding: 9px 12px; gap: 6px; }
+            .btn { padding: 7px 11px; font-size: 0.8rem; }
+            .score-chip { padding: 5px 8px; font-size: 0.78rem; }
+            .progress-counter { padding: 5px 9px; font-size: 0.78rem; }
+            .card-face { padding: 18px 16px 22px; }
+            .flashcard-inner { min-height: 220px; }
+            .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .stat-num { font-size: 1.25rem; }
+            .kbd-tip { display: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="/public/theme-light.css?v=14">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <a href="../index.html" class="btn">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span>Trang chủ</span>
+                </a>
+            </div>
+            <div class="topbar-right hidden" id="topbar-controls">
+                <span class="score-chip ok" title="Số thẻ trả lời đúng">
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    <span id="score-ok">0</span>
+                </span>
+                <span class="score-chip err" title="Số thẻ sai hoặc xem đáp án">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    <span id="score-err">0</span>
+                </span>
+                <span class="progress-counter" id="progress-counter">1 / 43</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="gate-card" id="gate-loading">
+            <div class="gate-icon loading"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i></div>
+            <h2>Đang kiểm tra quyền truy cập...</h2>
+            <p>Vui lòng đợi trong giây lát.</p>
+        </section>
+
+        <section class="gate-card hidden" id="gate-denied">
+            <div class="gate-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+            <h2>Chỉ dành cho SVIP</h2>
+            <p id="denied-msg">Bài luyện từ vựng này chỉ dành cho tài khoản SVIP.</p>
+            <a href="../index.html" class="btn btn-primary">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Quay về trang chủ</span>
+            </a>
+        </section>
+
+        <section id="view-practice" class="hidden">
+            <div class="study-head">
+                <div class="study-title-wrap">
+                    <h1 class="study-title">Từ Vựng - Pin Galvanic</h1>
+                    <img src="/assets/aistudio/svip_tag_f80f4e55.png" alt="SVIP" class="svip-tag-inline" draggable="false">
+                </div>
+            </div>
+
+            <div class="mode-bar">
+                <div class="mode-group" role="tablist" aria-label="Chế độ luyện tập">
+                    <button type="button" class="mode-btn active" data-mode="vi-en">TV → TA</button>
+                    <button type="button" class="mode-btn" data-mode="en-vi">TA → TV</button>
+                    <button type="button" class="mode-btn" data-mode="mix">Xen kẽ</button>
+                    <button type="button" class="mode-btn" data-mode="both">Cả 2 chiều</button>
+                </div>
+                <div class="mode-actions">
+                    <button type="button" class="icon-btn" id="shuffle-btn" title="Trộn thứ tự thẻ">
+                        <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+                        <span>Trộn</span>
+                    </button>
+                    <button type="button" class="icon-btn" id="restart-btn" title="Làm lại từ đầu">
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                        <span>Làm lại</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div id="deck-area">
+                <div class="flashcard-stage" id="flashcard-stage">
+                    <div class="flashcard-inner">
+                        <div class="card-face card-front">
+                            <div class="card-top">
+                                <span class="dir-label vi-to-en" id="front-dir">Tiếng Việt → Tiếng Anh</span>
+                                <span class="card-index" id="front-index">#1 / 43</span>
+                            </div>
+                            <div class="prompt-body">
+                                <p class="prompt-text" id="prompt-text">—</p>
+                                <div class="hint-box hidden" id="hint-box"></div>
+                            </div>
+                            <div class="card-foot-note" id="front-foot">Nhập đáp án bên dưới để kiểm tra</div>
+                        </div>
+
+                        <div class="card-face card-back" id="card-back" title="Bấm để xem lại mặt trước">
+                            <div class="card-top">
+                                <span class="result-banner ok" id="result-banner">
+                                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                    <span id="result-label">Chính xác!</span>
+                                </span>
+                                <span class="card-index" id="back-index">#1 / 43</span>
+                            </div>
+
+                            <div class="back-content">
+                                <div class="ans-block user-wrong hidden" id="user-ans-block">
+                                    <div class="ans-label">Bạn đã nhập</div>
+                                    <div class="ans-value" id="user-ans-text"></div>
+                                </div>
+                                <div class="ans-block correct-ref">
+                                    <div class="ans-label" id="correct-ans-label">Đáp án đúng</div>
+                                    <div class="ans-value" id="correct-ans-text"></div>
+                                    <div class="ans-sub" id="correct-pair-sub"></div>
+                                </div>
+                            </div>
+
+                            <div class="card-foot-note">Bấm vào thẻ để lật lại · Enter để sang thẻ tiếp</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="answer-panel">
+                    <form class="answer-form" id="answer-form" autocomplete="off">
+                        <input
+                            type="text"
+                            id="answer-input"
+                            class="answer-input"
+                            placeholder="Nhập từ tiếng Anh tương ứng..."
+                            spellcheck="false"
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                        >
+                        <div class="controls-row">
+                            <div class="controls-left">
+                                <button type="button" class="btn btn-ghost" id="hint-btn">
+                                    <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>
+                                    <span>Gợi ý</span>
+                                </button>
+                                <button type="button" class="btn btn-ghost" id="peek-btn">
+                                    <i class="fa-solid fa-repeat" aria-hidden="true"></i>
+                                    <span>Lật thẻ</span>
+                                </button>
+                            </div>
+                            <div class="controls-right">
+                                <button type="submit" class="btn btn-primary" id="check-btn">
+                                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                    <span>Kiểm tra</span>
+                                </button>
+                                <button type="button" class="btn btn-primary hidden" id="next-btn">
+                                    <span id="next-btn-label">Thẻ tiếp</span>
+                                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="kbd-tip">Mẹo: nhấn Enter để kiểm tra, Enter lần nữa để qua thẻ tiếp theo</div>
+                </div>
+            </div>
+
+            <div class="summary-card hidden" id="summary-area">
+                <div class="summary-icon">
+                    <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                </div>
+                <h2>Hoàn thành bộ thẻ!</h2>
+                <p class="summary-sub" id="summary-sub">Bạn đã đi hết tất cả từ vựng Pin Galvanic.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-box ok">
+                        <div class="stat-num" id="sum-correct">0</div>
+                        <div class="stat-label">Trả lời đúng</div>
+                    </div>
+                    <div class="stat-box err">
+                        <div class="stat-num" id="sum-wrong">0</div>
+                        <div class="stat-label">Cần ôn lại</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="sum-acc">0%</div>
+                        <div class="stat-label">Độ chính xác</div>
+                    </div>
+                </div>
+
+                <div class="summary-actions">
+                    <button type="button" class="btn btn-reset hidden" id="retry-wrong-btn">
+                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                        <span>Ôn lại thẻ sai</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" id="replay-all-btn">
+                        <i class="fa-solid fa-shuffle" aria-hidden="true"></i>
+                        <span>Trộn & làm lại</span>
+                    </button>
+                    <a href="../index.html" class="btn">
+                        <i class="fa-solid fa-house" aria-hidden="true"></i>
+                        <span>Về trang chủ</span>
+                    </a>
+                </div>
+
+                <div class="review-section hidden" id="review-section">
+                    <h3 class="review-title">Các từ cần ôn lại</h3>
+                    <div class="review-list" id="review-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        BEOs Study - Hệ Thống Ôn Tập<br>
+        © 2026 - BEOs Studio
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            getAuth,
+            setPersistence,
+            browserLocalPersistence,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { clearSessionLogin, isSessionExpired } from "/public/auth-session.js?v=2";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDJL_n10kSDc1qa0BQK1bArF40Toundrcg",
+            authDomain: "beos-34c67.firebaseapp.com",
+            projectId: "beos-34c67",
+            storageBucket: "beos-34c67.firebasestorage.app",
+            messagingSenderId: "189164399322",
+            appId: "1:189164399322:web:ac83d4c779820e668293e3",
+            measurementId: "G-FH14Z9T85N"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const VOCAB = [
+            { en: "galvanic cell", vi: "pin Galvani" },
+            { en: "electrode", vi: "điện cực" },
+            { en: "anode", vi: "cực âm (nơi xảy ra sự oxi hóa trong pin Galvani)" },
+            { en: "cathode", vi: "cực dương (nơi xảy ra sự khử trong pin Galvani)" },
+            { en: "negative electrode (-)", vi: "cực âm" },
+            { en: "positive electrode (+)", vi: "cực dương" },
+            { en: "be immersed in / dip into", vi: "được nhúng vào" },
+            { en: "salt bridge", vi: "cầu muối" },
+            { en: "external circuit / wire", vi: "mạch ngoài / dây dẫn ngoài" },
+            { en: "half-cell", vi: "nửa pin / bán pin" },
+            { en: "electrolyte (solution)", vi: "(dung dịch) chất điện li" },
+            { en: "voltmeter", vi: "vôn kế" },
+            { en: "cell notation", vi: "sơ đồ pin / ký hiệu pin" },
+            { en: "overall reaction", vi: "phản ứng tổng quát" },
+            { en: "oxidation / oxidized", vi: "sự oxi hóa / bị oxi hóa" },
+            { en: "reduction / reduced", vi: "sự khử / bị khử" },
+            { en: "electron", vi: "electron" },
+            { en: "ion", vi: "ion" },
+            { en: "cation", vi: "cation (ion dương)" },
+            { en: "anion", vi: "anion (ion âm)" },
+            { en: "mass", vi: "khối lượng" },
+            { en: "migrate", vi: "di chuyển" },
+            { en: "compartment", vi: "ngăn / khoang dung dịch" },
+            { en: "electrical neutrality", vi: "sự trung hòa điện" },
+            { en: "standard conditions", vi: "điều kiện chuẩn" },
+            { en: "standard electrode potential", vi: "thế điện cực chuẩn" },
+            { en: "electromotive force (EMF)", vi: "sức điện động" },
+            { en: "cell voltage", vi: "hiệu điện thế của pin / điện áp pin" },
+            { en: "light energy", vi: "quang năng" },
+            { en: "mechanical energy", vi: "cơ năng" },
+            { en: "precipitate", vi: "kết tủa / tạo kết tủa" },
+            { en: "zinc (Zn)", vi: "kẽm" },
+            { en: "copper (Cu)", vi: "đồng" },
+            { en: "magnesium (Mg)", vi: "magie" },
+            { en: "silver (Ag)", vi: "bạc" },
+            { en: "potassium (K)", vi: "kali (trong cầu muối KNO₃)" },
+            { en: "nitrogen (N)", vi: "nitơ (trong AgNO₃, KNO₃)" },
+            { en: "oxygen (O)", vi: "oxi (trong gốc SO₄²⁻, NO₃⁻)" },
+            { en: "sulfur (S)", vi: "lưu huỳnh (trong ZnSO₄, CuSO₄)" },
+            { en: "copper(II) sulfate", vi: "đồng(II) sunfat (CuSO₄)" },
+            { en: "zinc sulfate", vi: "kẽm sunfat (ZnSO₄)" },
+            { en: "silver nitrate", vi: "bạc nitrat (AgNO₃)" },
+            { en: "potassium chloride", vi: "kali clorua (KCl)" }
+        ];
+
+        const SUB_SUPER_MAP = {
+            "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4",
+            "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
+            "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+            "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+            "⁺": "+", "⁻": "-"
+        };
+
+        function normalizeAnswer(str) {
+            return String(str || "")
+                .normalize("NFC")
+                .replace(/[₀-₉⁰-⁹⁺⁻]/g, (ch) => SUB_SUPER_MAP[ch] || ch)
+                .replace(/[“”]/g, '"')
+                .replace(/[‘’]/g, "'")
+                .replace(/[–—]/g, "-")
+                .replace(/\s*\(\s*/g, " (")
+                .replace(/\s*\)\s*/g, ") ")
+                .replace(/\s*\/\s*/g, " / ")
+                .replace(/\s+/g, " ")
+                .trim()
+                .toLowerCase();
+        }
+
+        function compactRoman(str) {
+            return str.replace(/\s*\(\s*ii\s*\)/g, "(ii)").replace(/\s+/g, " ").trim();
+        }
+
+        function buildAcceptedSet(rawAnswer) {
+            const accepted = new Set();
+            const addVariant = (val) => {
+                const n = normalizeAnswer(val);
+                if (!n) return;
+                accepted.add(n);
+                accepted.add(compactRoman(n));
+                const noTrailPunct = n.replace(/[.,;!?]+$/g, "").trim();
+                if (noTrailPunct) accepted.add(noTrailPunct);
+            };
+
+            const full = String(rawAnswer || "");
+            addVariant(full);
+
+            // Split by "/" alternatives
+            full.split("/").forEach((part) => {
+                const p = part.trim();
+                if (!p) return;
+                addVariant(p);
+
+                // Without parenthetical notes (keep "(ii)" chemical oxidation state)
+                const withoutParens = p.replace(/\((?!ii\))[^)]*\)/gi, " ").replace(/\s+/g, " ").trim();
+                if (withoutParens) addVariant(withoutParens);
+
+                // Flattened parentheses: e.g. "electrolyte (solution)" -> "electrolyte solution"
+                const flattened = p.replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
+                if (flattened) addVariant(flattened);
+
+                // Standalone chemical symbol/formula inside short parens like "(Zn)", "(EMF)", "(CuSO₄)"
+                const matches = p.matchAll(/\(([^)]+)\)/g);
+                for (const m of matches) {
+                    const inner = m[1].trim();
+                    if (inner.length <= 10 && !/\s/.test(inner)) {
+                        addVariant(inner);
+                    }
+                }
+            });
+
+            // Also handle removing notes from the full string
+            const fullNoParens = full.replace(/\((?!ii\))[^)]*\)/gi, " ").replace(/\s+/g, " ").trim();
+            if (fullNoParens) addVariant(fullNoParens);
+            fullNoParens.split("/").forEach((p) => addVariant(p));
+
+            return accepted;
+        }
+
+        function isUserAnswerCorrect(userInput, targetAnswer) {
+            const rawNorm = normalizeAnswer(userInput);
+            if (!rawNorm) return false;
+            const userVariants = [rawNorm, compactRoman(rawNorm), rawNorm.replace(/[.,;!?]+$/g, "").trim()];
+            const accepted = buildAcceptedSet(targetAnswer);
+            return userVariants.some((u) => accepted.has(u));
+        }
+
+        function makeHint(targetAnswer) {
+            const primary = String(targetAnswer || "")
+                .split("/")[0]
+                .replace(/\((?!ii\))[^)]*\)/gi, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+            if (!primary) return "";
+            const words = primary.split(" ");
+            return words.map((w) => {
+                if (w.length <= 1) return w;
+                const show = w.length <= 3 ? 1 : Math.min(2, Math.floor(w.length / 2));
+                return w.slice(0, show) + "_".repeat(Math.max(1, w.length - show));
+            }).join(" ");
+        }
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildDeck(mode, doShuffle = true) {
+            let cards = [];
+            if (mode === "vi-en") {
+                cards = VOCAB.map((item) => ({ ...item, dir: "vi-en" }));
+            } else if (mode === "en-vi") {
+                cards = VOCAB.map((item) => ({ ...item, dir: "en-vi" }));
+            } else if (mode === "mix") {
+                cards = VOCAB.map((item) => ({
+                    ...item,
+                    dir: Math.random() < 0.5 ? "vi-en" : "en-vi"
+                }));
+            } else if (mode === "both") {
+                const a = VOCAB.map((item) => ({ ...item, dir: "vi-en" }));
+                const b = VOCAB.map((item) => ({ ...item, dir: "en-vi" }));
+                cards = a.concat(b);
+            }
+            return doShuffle ? shuffleArray(cards) : cards;
+        }
+
+        // State
+        let currentMode = "vi-en";
+        let deck = [];
+        let currentIndex = 0;
+        let correctCount = 0;
+        let wrongRecords = [];
+        let cardState = "front"; // "front" | "answered"
+
+        // DOM
+        const gateLoading = document.getElementById("gate-loading");
+        const gateDenied = document.getElementById("gate-denied");
+        const deniedMsg = document.getElementById("denied-msg");
+        const viewPractice = document.getElementById("view-practice");
+        const topbarControls = document.getElementById("topbar-controls");
+
+        const scoreOkEl = document.getElementById("score-ok");
+        const scoreErrEl = document.getElementById("score-err");
+        const progressCounterEl = document.getElementById("progress-counter");
+        const progressFillEl = document.getElementById("progress-fill");
+
+        const modeButtons = Array.from(document.querySelectorAll(".mode-btn"));
+        const shuffleBtn = document.getElementById("shuffle-btn");
+        const restartBtn = document.getElementById("restart-btn");
+
+        const deckArea = document.getElementById("deck-area");
+        const summaryArea = document.getElementById("summary-area");
+
+        const stageEl = document.getElementById("flashcard-stage");
+        const cardBackEl = document.getElementById("card-back");
+        const frontDirEl = document.getElementById("front-dir");
+        const frontIndexEl = document.getElementById("front-index");
+        const backIndexEl = document.getElementById("back-index");
+        const promptTextEl = document.getElementById("prompt-text");
+        const hintBoxEl = document.getElementById("hint-box");
+        const frontFootEl = document.getElementById("front-foot");
+
+        const resultBannerEl = document.getElementById("result-banner");
+        const userAnsBlockEl = document.getElementById("user-ans-block");
+        const userAnsTextEl = document.getElementById("user-ans-text");
+        const correctAnsLabelEl = document.getElementById("correct-ans-label");
+        const correctAnsTextEl = document.getElementById("correct-ans-text");
+        const correctPairSubEl = document.getElementById("correct-pair-sub");
+
+        const answerForm = document.getElementById("answer-form");
+        const answerInput = document.getElementById("answer-input");
+        const hintBtn = document.getElementById("hint-btn");
+        const peekBtn = document.getElementById("peek-btn");
+        const checkBtn = document.getElementById("check-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const nextBtnLabel = document.getElementById("next-btn-label");
+
+        const sumCorrectEl = document.getElementById("sum-correct");
+        const sumWrongEl = document.getElementById("sum-wrong");
+        const sumAccEl = document.getElementById("sum-acc");
+        const summarySubEl = document.getElementById("summary-sub");
+        const retryWrongBtn = document.getElementById("retry-wrong-btn");
+        const replayAllBtn = document.getElementById("replay-all-btn");
+        const reviewSectionEl = document.getElementById("review-section");
+        const reviewListEl = document.getElementById("review-list");
+
+        function updateHeaderStats() {
+            const total = deck.length || 1;
+            const shownIdx = Math.min(currentIndex + 1, total);
+            scoreOkEl.textContent = String(correctCount);
+            scoreErrEl.textContent = String(wrongRecords.length);
+            progressCounterEl.textContent = `${shownIdx} / ${total}`;
+            const completed = cardState === "answered" ? currentIndex + 1 : currentIndex;
+            progressFillEl.style.width = `${Math.round((completed / total) * 100)}%`;
+        }
+
+        function renderCard() {
+            if (currentIndex >= deck.length) {
+                showSummary();
+                return;
+            }
+            const card = deck[currentIndex];
+            const isViToEn = card.dir === "vi-en";
+
+            cardState = "front";
+            stageEl.classList.remove("is-flipped");
+            cardBackEl.classList.remove("is-correct", "is-wrong", "is-peek");
+
+            frontDirEl.textContent = isViToEn ? "Tiếng Việt → Tiếng Anh" : "Tiếng Anh → Tiếng Việt";
+            frontDirEl.className = `dir-label ${isViToEn ? "vi-to-en" : "en-to-vi"}`;
+            const idxText = `#${currentIndex + 1} / ${deck.length}`;
+            frontIndexEl.textContent = idxText;
+            backIndexEl.textContent = idxText;
+
+            promptTextEl.textContent = isViToEn ? card.vi : card.en;
+            hintBoxEl.classList.add("hidden");
+            hintBoxEl.textContent = "";
+            frontFootEl.textContent = "Nhập đáp án bên dưới để kiểm tra";
+
+            answerInput.value = "";
+            answerInput.disabled = false;
+            answerInput.placeholder = isViToEn
+                ? "Nhập từ tiếng Anh tương ứng..."
+                : "Nhập nghĩa tiếng Việt tương ứng...";
+
+            hintBtn.classList.remove("hidden");
+            peekBtn.classList.remove("hidden");
+            checkBtn.classList.remove("hidden");
+            nextBtn.classList.add("hidden");
+
+            deckArea.classList.remove("hidden");
+            summaryArea.classList.add("hidden");
+            updateHeaderStats();
+
+            setTimeout(() => {
+                answerInput.focus();
+            }, 60);
+        }
+
+        function revealResult(status, typedValue) {
+            const card = deck[currentIndex];
+            const isViToEn = card.dir === "vi-en";
+            const expected = isViToEn ? card.en : card.vi;
+            const promptWord = isViToEn ? card.vi : card.en;
+
+            cardState = "answered";
+            answerInput.disabled = true;
+
+            cardBackEl.classList.remove("is-correct", "is-wrong", "is-peek");
+            resultBannerEl.className = "result-banner";
+
+            if (status === "ok") {
+                correctCount += 1;
+                cardBackEl.classList.add("is-correct");
+                resultBannerEl.classList.add("ok");
+                resultBannerEl.innerHTML = `<i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Chính xác!</span>`;
+                userAnsBlockEl.classList.add("hidden");
+            } else if (status === "wrong") {
+                wrongRecords.push({ ...card, status: "wrong", typed: typedValue });
+                cardBackEl.classList.add("is-wrong");
+                resultBannerEl.classList.add("err");
+                resultBannerEl.innerHTML = `<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i><span>Chưa đúng</span>`;
+                userAnsTextEl.textContent = typedValue || "(Chưa nhập)";
+                userAnsBlockEl.classList.remove("hidden");
+            } else {
+                wrongRecords.push({ ...card, status: "peek", typed: "" });
+                cardBackEl.classList.add("is-peek");
+                resultBannerEl.classList.add("peek");
+                resultBannerEl.innerHTML = `<i class="fa-regular fa-eye" aria-hidden="true"></i><span>Xem đáp án</span>`;
+                userAnsBlockEl.classList.add("hidden");
+            }
+
+            correctAnsLabelEl.textContent = isViToEn ? "Đáp án tiếng Anh" : "Nghĩa tiếng Việt";
+            correctAnsTextEl.textContent = expected;
+            correctPairSubEl.textContent = isViToEn
+                ? `Nghĩa: ${promptWord}`
+                : `Từ gốc: ${promptWord}`;
+
+            hintBtn.classList.add("hidden");
+            peekBtn.classList.add("hidden");
+            checkBtn.classList.add("hidden");
+            nextBtnLabel.textContent = currentIndex === deck.length - 1 ? "Xem kết quả" : "Thẻ tiếp";
+            nextBtn.classList.remove("hidden");
+
+            stageEl.classList.add("is-flipped");
+            updateHeaderStats();
+        }
+
+        function goNext() {
+            if (currentIndex < deck.length - 1) {
+                currentIndex += 1;
+                renderCard();
+            } else {
+                showSummary();
+            }
+        }
+
+        function showSummary() {
+            const total = deck.length;
+            const acc = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+            deckArea.classList.add("hidden");
+            summaryArea.classList.remove("hidden");
+            progressFillEl.style.width = "100%";
+            progressCounterEl.textContent = `${total} / ${total}`;
+            scoreOkEl.textContent = String(correctCount);
+            scoreErrEl.textContent = String(wrongRecords.length);
+
+            sumCorrectEl.textContent = String(correctCount);
+            sumWrongEl.textContent = String(wrongRecords.length);
+            sumAccEl.textContent = `${acc}%`;
+
+            if (wrongRecords.length === 0) {
+                summarySubEl.textContent = `Xuất sắc! Bạn trả lời đúng cả ${total}/${total} thẻ.`;
+                retryWrongBtn.classList.add("hidden");
+                reviewSectionEl.classList.add("hidden");
+                reviewListEl.textContent = "";
+            } else {
+                summarySubEl.textContent = `Bạn đã hoàn thành ${total} thẻ. Có ${wrongRecords.length} thẻ cần ôn lại.`;
+                retryWrongBtn.classList.remove("hidden");
+                reviewSectionEl.classList.remove("hidden");
+                reviewListEl.textContent = "";
+                wrongRecords.forEach((rec) => {
+                    const item = document.createElement("div");
+                    item.className = "review-item";
+
+                    const pair = document.createElement("div");
+                    pair.className = "review-pair";
+                    const enSpan = document.createElement("span");
+                    enSpan.className = "en";
+                    enSpan.textContent = rec.en;
+                    const sepSpan = document.createElement("span");
+                    sepSpan.className = "sep";
+                    sepSpan.textContent = "—";
+                    const viSpan = document.createElement("span");
+                    viSpan.className = "vi";
+                    viSpan.textContent = rec.vi;
+                    pair.append(enSpan, sepSpan, viSpan);
+
+                    const meta = document.createElement("div");
+                    meta.className = `review-meta${rec.status === "peek" ? " peek" : ""}`;
+                    meta.textContent = rec.status === "peek"
+                        ? "Đã lật xem đáp án"
+                        : `Bạn đã nhập: ${rec.typed || "(Chưa nhập)"}`;
+
+                    item.append(pair, meta);
+                    reviewListEl.appendChild(item);
+                });
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function startSession(customDeck = null, doShuffle = true) {
+            deck = customDeck ? customDeck : buildDeck(currentMode, doShuffle);
+            currentIndex = 0;
+            correctCount = 0;
+            wrongRecords = [];
+            renderCard();
+        }
+
+        // Events
+        modeButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const mode = btn.dataset.mode;
+                if (!mode || mode === currentMode) return;
+                currentMode = mode;
+                modeButtons.forEach((b) => b.classList.toggle("active", b === btn));
+                startSession(null, true);
+            });
+        });
+
+        shuffleBtn.addEventListener("click", () => startSession(null, true));
+        restartBtn.addEventListener("click", () => startSession(null, false));
+        replayAllBtn.addEventListener("click", () => startSession(null, true));
+
+        retryWrongBtn.addEventListener("click", () => {
+            if (!wrongRecords.length) return;
+            const retryDeck = shuffleArray(wrongRecords.map(({ en, vi, dir }) => ({ en, vi, dir })));
+            startSession(retryDeck, false);
+        });
+
+        hintBtn.addEventListener("click", () => {
+            if (cardState !== "front") return;
+            const card = deck[currentIndex];
+            const target = card.dir === "vi-en" ? card.en : card.vi;
+            const hint = makeHint(target);
+            hintBoxEl.textContent = `Gợi ý: ${hint}`;
+            hintBoxEl.classList.remove("hidden");
+            answerInput.focus();
+        });
+
+        peekBtn.addEventListener("click", () => {
+            if (cardState !== "front") return;
+            revealResult("peek", "");
+        });
+
+        cardBackEl.addEventListener("click", () => {
+            if (cardState !== "answered") return;
+            stageEl.classList.toggle("is-flipped");
+        });
+
+        answerForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (cardState === "answered") {
+                goNext();
+                return;
+            }
+            const val = answerInput.value.trim();
+            if (!val) {
+                answerInput.focus();
+                return;
+            }
+            const card = deck[currentIndex];
+            const target = card.dir === "vi-en" ? card.en : card.vi;
+            revealResult(isUserAnswerCorrect(val, target) ? "ok" : "wrong", val);
+        });
+
+        nextBtn.addEventListener("click", goNext);
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && cardState === "answered" && summaryArea.classList.contains("hidden")) {
+                if (document.activeElement !== nextBtn && document.activeElement !== restartBtn && document.activeElement !== shuffleBtn) {
+                    e.preventDefault();
+                    goNext();
+                }
+            }
+        });
+
+        // Auth & SVIP Gate
+        setPersistence(auth, browserLocalPersistence).then(() => {
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) {
+                    clearSessionLogin();
+                    window.location.replace("../index.html");
+                    return;
+                }
+                if (isSessionExpired(user)) {
+                    clearSessionLogin();
+                    await signOut(auth).catch(() => {});
+                    window.location.replace("../index.html");
+                    return;
+                }
+                try {
+                    const token = await user.getIdToken();
+                    const res = await fetch("/api/giftcode/me", {
+                        headers: { "Authorization": `Bearer ${token}` }
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    gateLoading.classList.add("hidden");
+                    if (res.ok && data.ok && (data.isAdmin === true || data.isSvip === true)) {
+                        viewPractice.classList.remove("hidden");
+                        topbarControls.classList.remove("hidden");
+                        startSession(null, true);
+                        return;
+                    }
+                } catch {
+                    gateLoading.classList.add("hidden");
+                    deniedMsg.textContent = "Không thể xác minh quyền truy cập. Vui lòng thử lại.";
+                }
+                gateDenied.classList.remove("hidden");
+            });
+        });
+    </script>
+</body>
+</html>
