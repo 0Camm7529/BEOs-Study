@@ -993,6 +993,19 @@
             font-size: 0.78rem;
         }
 
+        .svip-only-badge {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .svip-only-tag-img {
+            height: 24px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
         .subject-card.is-loading {
             opacity: 0.7;
             pointer-events: none;
@@ -2095,6 +2108,19 @@
                     feeSubject: 'tienganh_hk1'
                 },
                 {
+                    id: 'nguvan_viet_kttx4',
+                    subject: 'nguvan',
+                    term: 'hk1',
+                    title: 'Viết Tây Tiến - KTTX 4',
+                    href: 'nguvan/viet_tay_tien.html',
+                    icon: 'fa-solid fa-feather-pointed',
+                    svipOnly: true,
+                    tags: [
+                        { icon: 'fa-solid fa-pen-nib', label: '3 câu', title: 'Số câu viết' },
+                        { icon: 'fa-regular fa-clock', label: '20 phút', title: 'Thời gian làm bài' }
+                    ]
+                },
+                {
                     id: 'av_kt_viet',
                     subject: 'test',
                     term: 'test',
@@ -2174,13 +2200,25 @@
                     ? `<div class="fav-card-meta"><span>${esc(SUBJECT_NAME[exam.subject] || exam.subject)}</span><span aria-hidden="true">·</span><span>${esc(TERM_LABEL[exam.term] || exam.term)}</span></div>`
                     : '';
 
+                const headBadgeHtml = exam.svipOnly
+                    ? `<span class="svip-only-badge" title="Chỉ dành cho tài khoản SVIP"><img src="/assets/aistudio/svip_tag_f80f4e55.png" alt="SVIP" class="svip-only-tag-img" draggable="false"></span>`
+                    : `<span class="coin-fee-badge" title="${esc(feeBadgeTitle())}">${feeBadgeInnerHtml()}</span>`;
+
+                const tagRowHtml = Array.isArray(exam.tags)
+                    ? exam.tags.map((t) => `<span class="mini-tag" title="${esc(t.title || '')}"><i class="${esc(t.icon)}"></i> ${esc(t.label)}</span>`).join('')
+                    : `
+                        <span class="mini-tag" data-bank-count="${esc(exam.bankKey)}" title="Ngân hàng đề"><i class="fa-solid fa-layer-group"></i> ${esc(exam.bankDefault)}</span>
+                        <span class="mini-tag" title="Số câu mỗi đề"><i class="fa-solid fa-list-check"></i> ${esc(exam.structure)}</span>
+                        <span class="mini-tag" title="Thời gian làm bài"><i class="fa-regular fa-clock"></i> ${esc(exam.duration)}</span>
+                    `;
+
                 return `
                     <div class="subject-card-wrap">
                         <a href="${esc(exam.href)}" class="subject-card subject-link"${dataSubjectAttr}>
                             <div class="card-head">
                                 <div class="icon-box"><i class="${esc(exam.icon)}" aria-hidden="true"></i></div>
                                 <div class="card-head-right">
-                                    <span class="coin-fee-badge" title="${esc(feeBadgeTitle())}">${feeBadgeInnerHtml()}</span>
+                                    ${headBadgeHtml}
                                     <span class="fav-btn-spacer" aria-hidden="true"></span>
                                 </div>
                             </div>
@@ -2188,9 +2226,7 @@
                                 ${metaLine}
                                 <div class="subject-title">${esc(exam.title)}</div>
                                 <div class="tag-row">
-                                    <span class="mini-tag" data-bank-count="${esc(exam.bankKey)}" title="Ngân hàng đề"><i class="fa-solid fa-layer-group"></i> ${esc(exam.bankDefault)}</span>
-                                    <span class="mini-tag" title="Số câu mỗi đề"><i class="fa-solid fa-list-check"></i> ${esc(exam.structure)}</span>
-                                    <span class="mini-tag" title="Thời gian làm bài"><i class="fa-regular fa-clock"></i> ${esc(exam.duration)}</span>
+                                    ${tagRowHtml}
                                 </div>
                             </div>
                         </a>
