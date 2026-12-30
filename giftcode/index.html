@@ -699,6 +699,17 @@
             color: var(--text-muted);
             margin: 0;
         }
+        .gc-success-modal.is-error {
+            border-color: rgba(248, 113, 113, 0.55);
+        }
+        .gc-success-modal.is-error .gc-success-icon {
+            background: rgba(239, 68, 68, 0.18);
+            border-color: rgba(248, 113, 113, 0.55);
+            color: #f87171;
+        }
+        .gc-success-modal.is-error .gc-success-title {
+            color: #fecaca;
+        }
         html[data-theme="light"] .gc-success-modal {
             background-color: #ffffff;
             border-color: rgba(5, 150, 105, 0.38);
@@ -716,6 +727,29 @@
             color: #92400e;
         }
         html[data-theme="light"] .gc-success-sub { color: #475569; }
+        html[data-theme="light"] .gc-success-modal.is-error {
+            border-color: rgba(220, 38, 38, 0.55);
+        }
+        html[data-theme="light"] .gc-success-modal.is-error .gc-success-icon {
+            background-color: #fee2e2;
+            border-color: #dc2626;
+            color: #b91c1c;
+        }
+        html[data-theme="light"] .gc-success-modal.is-error .gc-success-title {
+            color: #991b1b;
+        }
+        html[data-theme="light"] .gc-success-modal.is-error .gc-success-msg {
+            color: #7f1d1d;
+        }
+        html[data-theme="light"] .result-box.error {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+        html[data-theme="light"] .result-box.error i,
+        html[data-theme="light"] .result-box.error .result-title {
+            color: #b91c1c !important;
+        }
     </style>
     <link rel="stylesheet" href="/public/theme-light.css?v=14">
 </head>
@@ -969,8 +1003,8 @@
     </div>
 
     <div class="modal-backdrop" id="giftcode-success-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gc-success-title" aria-hidden="true">
-        <div class="vip-modal gc-success-modal">
-            <div class="gc-success-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+        <div class="vip-modal gc-success-modal" id="gc-result-modal">
+            <div class="gc-success-icon"><i id="gc-result-icon" class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
             <h3 class="gc-success-title" id="gc-success-title">Nhập Mã Thành Công!</h3>
             <p class="gc-success-msg" id="gc-success-msg">Bạn đã nhận được phần thưởng.</p>
             <div class="gc-success-reward" id="gc-success-reward"></div>
@@ -1121,16 +1155,35 @@
         feeBackdrop.addEventListener("click", (e) => { if (e.target === feeBackdrop) closeFeeModal(); });
 
         const gcSuccessBackdrop = document.getElementById("giftcode-success-modal-backdrop");
+        const gcResultModal = document.getElementById("gc-result-modal");
+        const gcResultIcon = document.getElementById("gc-result-icon");
+        const gcSuccessTitle = document.getElementById("gc-success-title");
         const gcSuccessMsg = document.getElementById("gc-success-msg");
         const gcSuccessReward = document.getElementById("gc-success-reward");
         const gcSuccessSub = document.getElementById("gc-success-sub");
         const gcSuccessCloseBtn = document.getElementById("gc-success-close-btn");
 
         function openSuccessModal(rewardLabel, subText = "") {
+            gcResultModal.classList.remove("is-error");
+            gcResultIcon.className = "fa-solid fa-circle-check";
+            gcSuccessTitle.textContent = "Nhập Mã Thành Công!";
             gcSuccessMsg.textContent = `Bạn đã nhận được ${rewardLabel}.`;
             gcSuccessReward.textContent = rewardLabel;
+            gcSuccessReward.classList.remove("hidden");
             gcSuccessSub.textContent = subText;
             gcSuccessSub.classList.toggle("hidden", !subText);
+            gcSuccessBackdrop.classList.add("open");
+            gcSuccessBackdrop.setAttribute("aria-hidden", "false");
+        }
+        function openErrorModal(title, message) {
+            gcResultModal.classList.add("is-error");
+            gcResultIcon.className = "fa-solid fa-circle-xmark";
+            gcSuccessTitle.textContent = title || "Nhập Mã Thất Bại!";
+            gcSuccessMsg.textContent = message || "Không thể đổi Giftcode này. Vui lòng kiểm tra lại.";
+            gcSuccessReward.textContent = "";
+            gcSuccessReward.classList.add("hidden");
+            gcSuccessSub.textContent = "";
+            gcSuccessSub.classList.add("hidden");
             gcSuccessBackdrop.classList.add("open");
             gcSuccessBackdrop.setAttribute("aria-hidden", "false");
         }
@@ -1347,13 +1400,13 @@
             clearResult();
 
             if (!currentUser) {
-                showResult("error", "Chưa đăng nhập", "Vui lòng đăng nhập để đổi Giftcode.");
+                openErrorModal("Chưa đăng nhập", "Vui lòng đăng nhập để đổi Giftcode.");
                 return;
             }
 
             const rawCode = codeInput.value.trim().toUpperCase();
             if (!rawCode) {
-                showResult("error", "Thiếu mã Giftcode", "Vui lòng nhập mã Giftcode trước khi xác nhận.");
+                openErrorModal("Thiếu mã Giftcode", "Vui lòng nhập mã Giftcode trước khi xác nhận.");
                 codeInput.focus();
                 return;
             }
@@ -1372,9 +1425,8 @@
 
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok || !data.ok) {
-                    showResult(
-                        "error",
-                        "Đổi mã không thành công",
+                    openErrorModal(
+                        "Nhập Mã Thất Bại!",
                         data.error || "Không thể đổi Giftcode này. Vui lòng kiểm tra lại."
                     );
                     return;
@@ -1400,44 +1452,21 @@
                     const expiryStr = formatVipExpiry(data.svipUntil);
                     const rewardLabel = `+${days} ngày SVIP`;
                     const subText = expiryStr ? `Hết hạn: ${expiryStr}` : "";
-                    showResult(
-                        "success",
-                        "Kích hoạt SVIP thành công!",
-                        expiryStr
-                            ? `Tài khoản của bạn đã được cộng thêm ${days} ngày SVIP (hết hạn: ${expiryStr}).`
-                            : `Tài khoản của bạn đã được cộng thêm ${days} ngày SVIP.`,
-                        rewardLabel
-                    );
                     openSuccessModal(rewardLabel, subText);
                 } else if (data.rewardType === "vip") {
                     const days = Number(data.vipDays || 0);
                     const expiryStr = formatVipExpiry(data.vipUntil);
                     const rewardLabel = `+${days} ngày VIP`;
                     const subText = expiryStr ? `Hết hạn: ${expiryStr}` : "";
-                    showResult(
-                        "success",
-                        "Kích hoạt VIP thành công!",
-                        expiryStr
-                            ? `Tài khoản của bạn đã được cộng thêm ${days} ngày VIP (hết hạn: ${expiryStr}).`
-                            : `Tài khoản của bạn đã được cộng thêm ${days} ngày VIP.`,
-                        rewardLabel
-                    );
                     openSuccessModal(rewardLabel, subText);
                 } else {
                     const rewardLabel = `+${Number(data.reward).toLocaleString("vi-VN")} Coins`;
                     const subText = `Số dư hiện tại: ${Number(data.coins).toLocaleString("vi-VN")} Coins`;
-                    showResult(
-                        "success",
-                        "Đổi Giftcode thành công!",
-                        `Số dư hiện tại của bạn là ${Number(data.coins).toLocaleString("vi-VN")} Coins.`,
-                        rewardLabel
-                    );
                     openSuccessModal(rewardLabel, subText);
                 }
             } catch (err) {
                 console.error("Redeem error:", err);
-                showResult(
-                    "error",
+                openErrorModal(
                     "Lỗi kết nối",
                     "Không thể kết nối tới máy chủ xử lý. Vui lòng thử lại sau."
                 );
