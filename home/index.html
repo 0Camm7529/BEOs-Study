@@ -1002,13 +1002,13 @@
 
         .fee-tag-sep {
             width: 1px;
-            height: 16px;
+            height: 18px;
             background-color: rgba(148, 163, 184, 0.35);
             flex-shrink: 0;
         }
 
         .vip-card-tag-img {
-            height: 22px;
+            height: 28px;
             width: auto;
             display: block;
             object-fit: contain;
@@ -1022,7 +1022,8 @@
         @media (max-width: 400px) {
             .coin-fee-wrap { gap: 5px; }
             .coin-fee-badge { padding: 5px 8px; font-size: 0.72rem; }
-            .vip-card-tag-img { height: 20px; }
+            .vip-card-tag-img,
+            .svip-only-tag-img { height: 24px; }
         }
 
         .svip-only-badge {
@@ -1032,10 +1033,11 @@
         }
 
         .svip-only-tag-img {
-            height: 24px;
+            height: 28px;
             width: auto;
             display: block;
             object-fit: contain;
+            flex-shrink: 0;
         }
 
         .subject-card.is-loading {
