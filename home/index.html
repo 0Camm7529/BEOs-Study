@@ -993,6 +993,38 @@
             font-size: 0.78rem;
         }
 
+        .coin-fee-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .fee-tag-sep {
+            width: 1px;
+            height: 16px;
+            background-color: rgba(148, 163, 184, 0.35);
+            flex-shrink: 0;
+        }
+
+        .vip-card-tag-img {
+            height: 22px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        html[data-theme="light"] .fee-tag-sep {
+            background-color: rgba(15, 23, 42, 0.22);
+        }
+
+        @media (max-width: 400px) {
+            .coin-fee-wrap { gap: 5px; }
+            .coin-fee-badge { padding: 5px 8px; font-size: 0.72rem; }
+            .vip-card-tag-img { height: 20px; }
+        }
+
         .svip-only-badge {
             display: inline-flex;
             align-items: center;
@@ -2216,19 +2248,17 @@
             }
 
             function feeBadgeInnerHtml() {
-                if (vipState.isVip || vipState.isSvip) {
-                    const isOnlySvip = vipState.isSvip && !vipState.isVip;
-                    return `<i class="fa-solid ${isOnlySvip ? 'fa-gem' : 'fa-crown'}"></i><span>${isOnlySvip ? 'Miễn phí SVIP' : 'Miễn phí VIP'}</span>`;
-                }
-                return `<i class="fa-solid fa-coins"></i><span>5 coins</span>`;
+                return `<span class="coin-fee-badge"><i class="fa-solid fa-coins"></i><span>5 coins</span></span><span class="fee-tag-sep" aria-hidden="true"></span><img src="/assets/aistudio/vip_tag_2c9cc4dd.png" alt="VIP" class="vip-card-tag-img" draggable="false">`;
             }
 
             function feeBadgeTitle() {
                 if (vipState.isVip || vipState.isSvip) {
                     const isOnlySvip = vipState.isSvip && !vipState.isVip;
-                    return isOnlySvip ? 'Đặc quyền SVIP: vào làm bài không trừ coins' : 'Đặc quyền VIP: vào làm bài không trừ coins';
+                    return isOnlySvip
+                        ? '5 coins / lượt (tài khoản SVIP được vào miễn phí)'
+                        : '5 coins / lượt (tài khoản VIP được vào miễn phí)';
                 }
-                return 'Phí vào làm bài';
+                return '5 coins / lượt (miễn phí với tài khoản VIP)';
             }
 
             function renderCardHtml(exam, { showMeta = false } = {}) {
@@ -2258,7 +2288,7 @@
 
                 const headBadgeHtml = exam.svipOnly
                     ? `<span class="svip-only-badge" title="Chỉ dành cho tài khoản SVIP"><img src="/assets/aistudio/svip_tag_f80f4e55.png" alt="SVIP" class="svip-only-tag-img" draggable="false"></span>`
-                    : `<span class="coin-fee-badge" title="${esc(feeBadgeTitle())}">${feeBadgeInnerHtml()}</span>`;
+                    : `<span class="coin-fee-wrap" title="${esc(feeBadgeTitle())}">${feeBadgeInnerHtml()}</span>`;
 
                 const tagRowHtml = Array.isArray(exam.tags)
                     ? exam.tags.map((t) => `<span class="mini-tag" title="${esc(t.title || '')}"><i class="${esc(t.icon)}"></i> ${esc(t.label)}</span>`).join('')
@@ -2510,11 +2540,9 @@
                 },
                 setVipState(isVip, isSvip) {
                     vipState = { isVip: Boolean(isVip), isSvip: Boolean(isSvip) };
-                    const inner = feeBadgeInnerHtml();
                     const title = feeBadgeTitle();
-                    document.querySelectorAll('.subject-card .coin-fee-badge').forEach((badge) => {
-                        badge.innerHTML = inner;
-                        badge.title = title;
+                    document.querySelectorAll('.subject-card .coin-fee-wrap').forEach((wrap) => {
+                        wrap.title = title;
                     });
                 }
             };
