@@ -652,6 +652,70 @@
             .brand-mark { width: 36px; height: 36px; }
             .gift-card { padding: 36px 32px 30px; }
         }
+        .gc-success-modal {
+            border-color: rgba(52, 211, 153, 0.42);
+            text-align: center;
+            align-items: center;
+        }
+        .gc-success-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.42);
+            color: #34d399;
+            font-size: 1.6rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gc-success-title {
+            font-size: 1.16rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+        .gc-success-msg {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            line-height: 1.55;
+            margin: 0;
+        }
+        .gc-success-reward {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            color: #fde68a;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+        .gc-success-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        html[data-theme="light"] .gc-success-modal {
+            background-color: #ffffff;
+            border-color: rgba(5, 150, 105, 0.38);
+        }
+        html[data-theme="light"] .gc-success-icon {
+            background-color: #dcfce7;
+            border-color: rgba(5, 150, 105, 0.42);
+            color: #059669;
+        }
+        html[data-theme="light"] .gc-success-title { color: #0f172a; }
+        html[data-theme="light"] .gc-success-msg { color: #334155; }
+        html[data-theme="light"] .gc-success-reward {
+            background-color: #fef3c7;
+            border-color: rgba(217, 119, 6, 0.42);
+            color: #92400e;
+        }
+        html[data-theme="light"] .gc-success-sub { color: #475569; }
     </style>
     <link rel="stylesheet" href="/public/theme-light.css?v=14">
 </head>
@@ -904,6 +968,19 @@
         </div>
     </div>
 
+    <div class="modal-backdrop" id="giftcode-success-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gc-success-title" aria-hidden="true">
+        <div class="vip-modal gc-success-modal">
+            <div class="gc-success-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+            <h3 class="gc-success-title" id="gc-success-title">Nhập Mã Thành Công!</h3>
+            <p class="gc-success-msg" id="gc-success-msg">Bạn đã nhận được phần thưởng.</p>
+            <div class="gc-success-reward" id="gc-success-reward"></div>
+            <p class="gc-success-sub" id="gc-success-sub"></p>
+            <div class="vip-modal-actions" style="width: 100%;">
+                <button type="button" class="vip-action-btn primary" id="gc-success-close-btn" style="width: 100%;">Đóng</button>
+            </div>
+        </div>
+    </div>
+
     <footer class="footer">
         BEOs Study - Hệ Thống Ôn Tập<br>
         © 2026 - BEOs Studio
@@ -1042,6 +1119,30 @@
         document.getElementById("exam-fee-close-btn").addEventListener("click", closeFeeModal);
         document.getElementById("exam-fee-dismiss-btn").addEventListener("click", closeFeeModal);
         feeBackdrop.addEventListener("click", (e) => { if (e.target === feeBackdrop) closeFeeModal(); });
+
+        const gcSuccessBackdrop = document.getElementById("giftcode-success-modal-backdrop");
+        const gcSuccessMsg = document.getElementById("gc-success-msg");
+        const gcSuccessReward = document.getElementById("gc-success-reward");
+        const gcSuccessSub = document.getElementById("gc-success-sub");
+        const gcSuccessCloseBtn = document.getElementById("gc-success-close-btn");
+
+        function openSuccessModal(rewardLabel, subText = "") {
+            gcSuccessMsg.textContent = `Bạn đã nhận được ${rewardLabel}.`;
+            gcSuccessReward.textContent = rewardLabel;
+            gcSuccessSub.textContent = subText;
+            gcSuccessSub.classList.toggle("hidden", !subText);
+            gcSuccessBackdrop.classList.add("open");
+            gcSuccessBackdrop.setAttribute("aria-hidden", "false");
+        }
+        function closeSuccessModal() {
+            gcSuccessBackdrop.classList.remove("open");
+            gcSuccessBackdrop.setAttribute("aria-hidden", "true");
+        }
+        gcSuccessCloseBtn.addEventListener("click", closeSuccessModal);
+        gcSuccessBackdrop.addEventListener("click", (e) => { if (e.target === gcSuccessBackdrop) closeSuccessModal(); });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && gcSuccessBackdrop.classList.contains("open")) closeSuccessModal();
+        });
 
         function updateCoinsUI(amount) {
             const val = Number.isFinite(Number(amount)) ? Number(amount) : 0;
@@ -1297,32 +1398,41 @@
                 if (data.rewardType === "svip") {
                     const days = Number(data.vipDays || 0);
                     const expiryStr = formatVipExpiry(data.svipUntil);
+                    const rewardLabel = `+${days} ngày SVIP`;
+                    const subText = expiryStr ? `Hết hạn: ${expiryStr}` : "";
                     showResult(
                         "success",
                         "Kích hoạt SVIP thành công!",
                         expiryStr
                             ? `Tài khoản của bạn đã được cộng thêm ${days} ngày SVIP (hết hạn: ${expiryStr}).`
                             : `Tài khoản của bạn đã được cộng thêm ${days} ngày SVIP.`,
-                        `+${days} ngày SVIP`
+                        rewardLabel
                     );
+                    openSuccessModal(rewardLabel, subText);
                 } else if (data.rewardType === "vip") {
                     const days = Number(data.vipDays || 0);
                     const expiryStr = formatVipExpiry(data.vipUntil);
+                    const rewardLabel = `+${days} ngày VIP`;
+                    const subText = expiryStr ? `Hết hạn: ${expiryStr}` : "";
                     showResult(
                         "success",
                         "Kích hoạt VIP thành công!",
                         expiryStr
                             ? `Tài khoản của bạn đã được cộng thêm ${days} ngày VIP (hết hạn: ${expiryStr}).`
                             : `Tài khoản của bạn đã được cộng thêm ${days} ngày VIP.`,
-                        `+${days} ngày VIP`
+                        rewardLabel
                     );
+                    openSuccessModal(rewardLabel, subText);
                 } else {
+                    const rewardLabel = `+${Number(data.reward).toLocaleString("vi-VN")} Coins`;
+                    const subText = `Số dư hiện tại: ${Number(data.coins).toLocaleString("vi-VN")} Coins`;
                     showResult(
                         "success",
                         "Đổi Giftcode thành công!",
                         `Số dư hiện tại của bạn là ${Number(data.coins).toLocaleString("vi-VN")} Coins.`,
-                        `+${Number(data.reward).toLocaleString("vi-VN")} Coins`
+                        rewardLabel
                     );
+                    openSuccessModal(rewardLabel, subText);
                 }
             } catch (err) {
                 console.error("Redeem error:", err);

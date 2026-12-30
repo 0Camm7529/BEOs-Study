@@ -1635,6 +1635,36 @@
             flex: 1;
             justify-content: center;
         }
+        .svip-req-modal {
+            border-color: rgba(192, 132, 252, 0.45);
+            text-align: center;
+            align-items: center;
+        }
+        .svip-req-tag {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+            margin: 2px auto 0;
+        }
+        .svip-req-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+        .svip-req-desc {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.55;
+            margin: 0;
+        }
+        html[data-theme="light"] .svip-req-modal {
+            background-color: #ffffff;
+            border-color: rgba(124, 58, 237, 0.35);
+        }
+        html[data-theme="light"] .svip-req-title { color: #0f172a; }
+        html[data-theme="light"] .svip-req-desc { color: #475569; }
     </style>
     <link rel="stylesheet" href="/public/theme-light.css?v=14">
 </head>
@@ -1891,6 +1921,21 @@
             </div>
             <div class="vip-modal-actions">
                 <button type="button" class="vip-action-btn" id="exam-fee-dismiss-btn">Đóng</button>
+                <a href="../giftcode/index.html" class="vip-action-btn primary">
+                    <i class="fa-solid fa-ticket"></i> Nhập Giftcode
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SVIP Required Modal -->
+    <div class="modal-backdrop" id="svip-required-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="svip-req-title" aria-hidden="true">
+        <div class="vip-modal svip-req-modal">
+            <img src="/assets/aistudio/svip_tag_f80f4e55.png" alt="SVIP" class="svip-req-tag" draggable="false">
+            <h3 class="svip-req-title" id="svip-req-title">Yêu cầu tài khoản SVIP</h3>
+            <p class="svip-req-desc" id="svip-req-desc">Đề này chỉ dành cho tài khoản SVIP. Vui lòng nâng cấp hoặc nhập mã để mở khóa.</p>
+            <div class="vip-modal-actions" style="width: 100%;">
+                <button type="button" class="vip-action-btn" id="svip-req-dismiss-btn">Đóng</button>
                 <a href="../giftcode/index.html" class="vip-action-btn primary">
                     <i class="fa-solid fa-ticket"></i> Nhập Giftcode
                 </a>
@@ -2181,11 +2226,12 @@
                 const starIcon = isFav ? 'fa-solid fa-star' : 'fa-regular fa-star';
                 const starTitle = isFav ? 'Bỏ khỏi yêu thích' : 'Lưu vào yêu thích';
                 const dataSubjectAttr = exam.feeSubject ? ` data-subject="${esc(exam.feeSubject)}"` : '';
+                const dataSvipAttr = exam.svipOnly ? ` data-svip-only="true" data-exam-title="${esc(exam.title)}"` : '';
 
                 if (exam.minimal) {
                     return `
                         <div class="subject-card-wrap is-minimal">
-                            <a href="${esc(exam.href)}" class="subject-card test-minimal-card subject-link"${dataSubjectAttr}>
+                            <a href="${esc(exam.href)}" class="subject-card test-minimal-card subject-link"${dataSubjectAttr}${dataSvipAttr}>
                                 <div class="icon-box"><i class="${esc(exam.icon)}" aria-hidden="true"></i></div>
                                 <div class="subject-title">${esc(exam.title)}</div>
                             </a>
@@ -2214,7 +2260,7 @@
 
                 return `
                     <div class="subject-card-wrap">
-                        <a href="${esc(exam.href)}" class="subject-card subject-link"${dataSubjectAttr}>
+                        <a href="${esc(exam.href)}" class="subject-card subject-link"${dataSubjectAttr}${dataSvipAttr}>
                             <div class="card-head">
                                 <div class="icon-box"><i class="${esc(exam.icon)}" aria-hidden="true"></i></div>
                                 <div class="card-head-right">
@@ -2449,6 +2495,9 @@
                     }
                     refreshFavoritesUI();
                 },
+                hasSvipAccess() {
+                    return canAccessTest;
+                },
                 setVipState(isVip, isSvip) {
                     vipState = { isVip: Boolean(isVip), isSvip: Boolean(isSvip) };
                     const inner = feeBadgeInnerHtml();
@@ -2659,6 +2708,40 @@
             if (e.target === examFeeBackdrop) closeExamFeeModal();
         });
 
+        const svipReqBackdrop = document.getElementById("svip-required-modal-backdrop");
+        const svipReqDesc = document.getElementById("svip-req-desc");
+        const svipReqDismissBtn = document.getElementById("svip-req-dismiss-btn");
+        let svipAccessChecked = false;
+
+        function openSvipRequiredModal(examTitle) {
+            if (svipReqDesc) {
+                svipReqDesc.textContent = examTitle
+                    ? `Đề "${examTitle}" chỉ dành cho tài khoản SVIP.`
+                    : "Đề này chỉ dành cho tài khoản SVIP.";
+            }
+            if (svipReqBackdrop) {
+                svipReqBackdrop.classList.add("open");
+                svipReqBackdrop.setAttribute("aria-hidden", "false");
+            }
+        }
+        function closeSvipRequiredModal() {
+            if (svipReqBackdrop) {
+                svipReqBackdrop.classList.remove("open");
+                svipReqBackdrop.setAttribute("aria-hidden", "true");
+            }
+        }
+        if (svipReqDismissBtn) svipReqDismissBtn.addEventListener("click", closeSvipRequiredModal);
+        if (svipReqBackdrop) {
+            svipReqBackdrop.addEventListener("click", (e) => {
+                if (e.target === svipReqBackdrop) closeSvipRequiredModal();
+            });
+        }
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && svipReqBackdrop && svipReqBackdrop.classList.contains("open")) {
+                closeSvipRequiredModal();
+            }
+        });
+
         function getDeviceId() {
             try {
                 const key = "beos_device_id_v1";
@@ -2781,6 +2864,7 @@
                         adminDrawerBox.classList.add("hidden");
                     }
                     updateTestTabVisibility(data.isAdmin === true || data.isSvip === true);
+                    svipAccessChecked = true;
                     if (window.BeosVipUI) {
                         window.BeosVipUI.applyAccountState({
                             coins: typeof data.coins === "number" ? data.coins : 0,
@@ -2802,6 +2886,7 @@
             }
             adminDrawerBox.classList.add("hidden");
             updateTestTabVisibility(false);
+            svipAccessChecked = true;
         }
 
         setPersistence(auth, browserLocalPersistence).then(() => {
@@ -2841,6 +2926,44 @@
             if (!auth.currentUser) {
                 e.preventDefault();
                 window.location.replace(LOGIN_URL);
+                return;
+            }
+
+            if (link.dataset.svipOnly === "true") {
+                e.preventDefault();
+                const examTitle = link.dataset.examTitle || "";
+                const targetHref = link.getAttribute("href");
+                if (svipAccessChecked) {
+                    if (window.BeosHomeUI && window.BeosHomeUI.hasSvipAccess()) {
+                        window.location.href = targetHref;
+                    } else {
+                        openSvipRequiredModal(examTitle);
+                    }
+                    return;
+                }
+                if (isEnteringExam) return;
+                isEnteringExam = true;
+                link.classList.add("is-loading");
+                try {
+                    const token = await auth.currentUser.getIdToken();
+                    const res = await fetch("/api/giftcode/me", {
+                        headers: { "Authorization": `Bearer ${token}` }
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    const allowed = res.ok && data.ok && (data.isAdmin === true || data.isSvip === true);
+                    svipAccessChecked = true;
+                    updateTestTabVisibility(allowed);
+                    if (allowed) {
+                        window.location.href = targetHref;
+                    } else {
+                        openSvipRequiredModal(examTitle);
+                    }
+                } catch {
+                    openSvipRequiredModal(examTitle);
+                } finally {
+                    isEnteringExam = false;
+                    link.classList.remove("is-loading");
+                }
                 return;
             }
 

@@ -257,63 +257,70 @@
             opacity: 0.9;
         }
 
-        /* Error-only results */
-        .error-list {
-            margin: 12px 0 0;
-            padding: 12px 14px;
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+        /* Inline rewritten answer diff */
+        .diff-output {
+            margin-top: 12px;
             background: var(--bg-inner);
             border: 1px solid var(--border);
             border-radius: 12px;
+            padding: 14px 15px;
+            font-size: 0.94rem;
+            line-height: 1.95;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: var(--text-main);
         }
-        .error-item {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
+        .diff-ok-badge {
+            display: inline-flex;
+            align-items: center;
             gap: 6px;
-            font-size: 0.88rem;
-            line-height: 1.5;
-            padding: 6px 10px;
-            border-radius: 9px;
-            border: 1px solid transparent;
-        }
-        .error-item.sub {
-            background: var(--warn-bg);
-            border-color: var(--warn-border);
-            color: var(--warn);
-        }
-        .error-item.miss {
-            background: var(--miss-bg);
-            border-color: var(--miss-border);
-            color: var(--miss);
-        }
-        .error-item.extra {
-            background: var(--extra-bg);
-            border-color: var(--extra-border);
-            color: var(--extra);
-        }
-        .error-item.ok {
+            padding: 3px 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
             background: var(--ok-bg);
-            border-color: var(--ok-border);
+            border: 1px solid var(--ok-border);
             color: var(--ok);
+            font-size: 0.8rem;
             font-weight: 700;
         }
-        .err-kind {
-            font-weight: 800;
-            white-space: nowrap;
+        .tok-ok { color: #e2e8f0; }
+        .tok-sub {
+            display: inline;
+            padding: 1px 5px;
+            border-radius: 6px;
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            color: var(--warn);
+            font-weight: 700;
         }
-        .err-wrong {
+        .tok-sub .wrong {
             text-decoration: line-through;
-            opacity: 0.9;
+            opacity: 0.85;
+            color: #fca5a5;
+            margin-right: 3px;
         }
-        .err-arrow {
-            opacity: 0.75;
-        }
-        .err-right {
+        .tok-sub .arrow { opacity: 0.72; margin-right: 3px; }
+        .tok-sub .right { color: #fde68a; }
+        .tok-miss {
+            display: inline;
+            padding: 1px 5px;
+            border-radius: 6px;
+            background: var(--miss-bg);
+            border: 1px dashed var(--miss-border);
+            color: var(--miss);
             font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .tok-extra {
+            display: inline;
+            padding: 1px 5px;
+            border-radius: 6px;
+            background: var(--extra-bg);
+            border: 1px solid var(--extra-border);
+            color: var(--extra);
+            font-weight: 700;
+            text-decoration: line-through;
         }
 
         .bottom-actions {
@@ -324,7 +331,7 @@
             margin-top: 6px;
         }
 
-        /* Light mode overrides for error list */
+        /* Light mode overrides */
         html[data-theme="light"] .card {
             background-color: #ffffff;
             border-color: rgba(15, 23, 42, 0.12);
@@ -338,29 +345,33 @@
             border-color: rgba(15, 23, 42, 0.16);
             color: #0f172a;
         }
-        html[data-theme="light"] .error-list {
+        html[data-theme="light"] .diff-output {
             background-color: #f8fafc;
             border-color: rgba(15, 23, 42, 0.12);
+            color: #0f172a;
         }
-        html[data-theme="light"] .error-item.sub {
+        html[data-theme="light"] .diff-ok-badge {
+            background-color: #dcfce7;
+            border-color: rgba(5, 150, 105, 0.4);
+            color: #065f46;
+        }
+        html[data-theme="light"] .tok-ok { color: #0f172a; }
+        html[data-theme="light"] .tok-sub {
             background-color: #fef3c7;
             border-color: rgba(217, 119, 6, 0.42);
             color: #92400e;
         }
-        html[data-theme="light"] .error-item.miss {
+        html[data-theme="light"] .tok-sub .wrong { color: #b91c1c; }
+        html[data-theme="light"] .tok-sub .right { color: #92400e; }
+        html[data-theme="light"] .tok-miss {
             background-color: #ffe4e6;
-            border-color: rgba(225, 29, 72, 0.35);
-            color: #9f1239;
+            border-color: rgba(225, 29, 72, 0.45);
+            color: #be123c;
         }
-        html[data-theme="light"] .error-item.extra {
+        html[data-theme="light"] .tok-extra {
             background-color: #ffedd5;
-            border-color: rgba(234, 88, 12, 0.38);
+            border-color: rgba(234, 88, 12, 0.42);
             color: #9a3412;
-        }
-        html[data-theme="light"] .error-item.ok {
-            background-color: #dcfce7;
-            border-color: rgba(5, 150, 105, 0.4);
-            color: #065f46;
         }
         html[data-theme="light"] .gate-card {
             background-color: #ffffff;
@@ -437,19 +448,19 @@
             <div class="card" id="q-card-0">
                 <h2 class="q-label">Câu 1</h2>
                 <textarea id="input-0" class="essay-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Nhập nội dung Câu 1..."></textarea>
-                <ul class="error-list hidden" id="errors-0"></ul>
+                <div class="diff-output hidden" id="errors-0"></div>
             </div>
 
             <div class="card" id="q-card-1">
                 <h2 class="q-label">Câu 2</h2>
                 <textarea id="input-1" class="essay-textarea tall" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Nhập nội dung Câu 2..."></textarea>
-                <ul class="error-list hidden" id="errors-1"></ul>
+                <div class="diff-output hidden" id="errors-1"></div>
             </div>
 
             <div class="card" id="q-card-2">
                 <h2 class="q-label">Câu 3</h2>
                 <textarea id="input-2" class="essay-textarea tall" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Nhập nội dung Câu 3..."></textarea>
-                <ul class="error-list hidden" id="errors-2"></ul>
+                <div class="diff-output hidden" id="errors-2"></div>
             </div>
 
             <div class="bottom-actions">
@@ -674,74 +685,99 @@
             return "Sai chính tả/khác chữ";
         }
 
-        function renderErrorsOnly(listEl, refText, userText) {
-            listEl.textContent = "";
+        function needsSpaceBefore(tok) {
+            return !/^[,.;:!?)}\]]+$/.test(tok);
+        }
+
+        function appendSpan(parent, cls, text) {
+            const sp = document.createElement("span");
+            sp.className = cls;
+            sp.textContent = text;
+            parent.appendChild(sp);
+            return sp;
+        }
+
+        function tokenizeWithBreaks(text) {
+            const clean = String(text || "")
+                .normalize("NFC")
+                .replace(/\r\n/g, "\n")
+                .replace(/[“”]/g, '"')
+                .replace(/[‘’]/g, "'")
+                .replace(/[–—]/g, "-");
+            const lines = clean.split("\n");
+            const tokens = [];
+            const breaksAfter = new Set();
+            lines.forEach((line, lIdx) => {
+                const lineToks = line.match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*|->|\.\.\.|[.,;:!?()[\]"+-]/gu) || [];
+                lineToks.forEach((t) => tokens.push(t));
+                if (lIdx < lines.length - 1 && lineToks.length > 0) {
+                    breaksAfter.add(tokens.length - 1);
+                }
+            });
+            return { tokens, breaksAfter };
+        }
+
+        function renderInlineAnswerDiff(boxEl, refText, userText) {
+            boxEl.textContent = "";
             const trimmed = userText.trim();
             if (!trimmed) {
-                const li = document.createElement("li");
-                li.className = "error-item miss";
-                const kind = document.createElement("span");
-                kind.className = "err-kind";
-                kind.textContent = "Thiếu:";
-                const msg = document.createElement("span");
-                msg.textContent = "Chưa nhập nội dung";
-                li.append(kind, msg);
-                listEl.appendChild(li);
-                listEl.classList.remove("hidden");
+                const sp = appendSpan(boxEl, "tok-miss", "Chưa nhập nội dung");
+                sp.title = "Thiếu";
+                boxEl.classList.remove("hidden");
                 return;
             }
 
-            const ops = alignTokens(tokenize(refText), tokenize(trimmed));
-            const errs = ops.filter((o) => o.type !== "ok");
+            const refParsed = tokenizeWithBreaks(refText);
+            const userTokens = tokenize(trimmed);
+            const ops = alignTokens(refParsed.tokens, userTokens);
+            const hasErrors = ops.some((o) => o.type !== "ok");
 
-            if (errs.length === 0) {
-                const li = document.createElement("li");
-                li.className = "error-item ok";
-                li.textContent = "Không có lỗi";
-                listEl.appendChild(li);
-                listEl.classList.remove("hidden");
-                return;
+            if (!hasErrors) {
+                const badge = document.createElement("div");
+                badge.className = "diff-ok-badge";
+                badge.textContent = "✓ Không có lỗi";
+                boxEl.appendChild(badge);
+                boxEl.appendChild(document.createElement("br"));
             }
 
-            errs.forEach((op) => {
-                const li = document.createElement("li");
-                if (op.type === "sub") {
-                    li.className = "error-item sub";
-                    const kind = document.createElement("span");
-                    kind.className = "err-kind";
-                    kind.textContent = `${classifySubReason(op.ref, op.user)}:`;
-                    const wrong = document.createElement("span");
-                    wrong.className = "err-wrong";
-                    wrong.textContent = op.user;
-                    const arrow = document.createElement("span");
-                    arrow.className = "err-arrow";
-                    arrow.textContent = "→";
-                    const right = document.createElement("span");
-                    right.className = "err-right";
-                    right.textContent = op.ref;
-                    li.append(kind, wrong, arrow, right);
-                } else if (op.type === "miss") {
-                    li.className = "error-item miss";
-                    const kind = document.createElement("span");
-                    kind.className = "err-kind";
-                    kind.textContent = "Thiếu:";
-                    const right = document.createElement("span");
-                    right.className = "err-right";
-                    right.textContent = op.ref;
-                    li.append(kind, right);
-                } else {
-                    li.className = "error-item extra";
-                    const kind = document.createElement("span");
-                    kind.className = "err-kind";
-                    kind.textContent = "Dư:";
-                    const wrong = document.createElement("span");
-                    wrong.className = "err-wrong";
-                    wrong.textContent = op.user;
-                    li.append(kind, wrong);
+            const body = document.createElement("div");
+            let refIdx = -1;
+            let atLineStart = true;
+
+            ops.forEach((op) => {
+                if (op.type !== "extra") refIdx += 1;
+                const tokForSpace = op.type === "miss" ? op.ref : op.user;
+                if (!atLineStart && needsSpaceBefore(tokForSpace)) {
+                    body.appendChild(document.createTextNode(" "));
                 }
-                listEl.appendChild(li);
+                atLineStart = false;
+
+                if (op.type === "ok") {
+                    appendSpan(body, "tok-ok", op.ref);
+                } else if (op.type === "sub") {
+                    const wrap = document.createElement("span");
+                    wrap.className = "tok-sub";
+                    wrap.title = `${classifySubReason(op.ref, op.user)}: "${op.user}" → "${op.ref}"`;
+                    appendSpan(wrap, "wrong", op.user);
+                    appendSpan(wrap, "arrow", "→");
+                    appendSpan(wrap, "right", op.ref);
+                    body.appendChild(wrap);
+                } else if (op.type === "miss") {
+                    const sp = appendSpan(body, "tok-miss", op.ref);
+                    sp.title = "Thiếu";
+                } else {
+                    const sp = appendSpan(body, "tok-extra", op.user);
+                    sp.title = "Dư";
+                }
+
+                if (op.type !== "extra" && refParsed.breaksAfter.has(refIdx)) {
+                    body.appendChild(document.createElement("br"));
+                    atLineStart = true;
+                }
             });
-            listEl.classList.remove("hidden");
+
+            boxEl.appendChild(body);
+            boxEl.classList.remove("hidden");
         }
 
         function checkAll() {
@@ -751,7 +787,7 @@
 
             for (let i = 0; i < ANSWERS.length; i++) {
                 inputs[i].readOnly = true;
-                renderErrorsOnly(errorLists[i], ANSWERS[i], inputs[i].value);
+                renderInlineAnswerDiff(errorLists[i], ANSWERS[i], inputs[i].value);
             }
 
             topCheckBtn.classList.add("hidden");
