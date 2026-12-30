@@ -753,6 +753,7 @@
         .card-head-right {
             display: inline-flex;
             align-items: center;
+            height: 48px;
             gap: 8px;
             flex-shrink: 0;
         }
@@ -977,67 +978,74 @@
         .coin-fee-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 11px;
-            border-radius: 10px;
+            justify-content: center;
+            gap: 5px;
+            height: 22px;
+            padding: 0 8px;
+            border-radius: 7px;
             background-color: rgba(245, 158, 11, 0.14);
             border: 1px solid rgba(251, 191, 36, 0.32);
             color: #fde68a;
-            font-size: 0.78rem;
+            font-size: 0.73rem;
             font-weight: 800;
+            line-height: 1;
             white-space: nowrap;
+            box-sizing: border-box;
         }
 
         .coin-fee-badge i {
             color: #fbbf24;
-            font-size: 0.78rem;
+            font-size: 0.7rem;
+            line-height: 1;
         }
 
         .coin-fee-wrap {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            height: 24px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
         .fee-tag-sep {
             width: 1px;
-            height: 18px;
+            height: 14px;
             background-color: rgba(148, 163, 184, 0.35);
             flex-shrink: 0;
         }
 
         .vip-card-tag-img {
-            height: 28px;
+            height: 24.8px;
             width: auto;
             display: block;
             object-fit: contain;
             flex-shrink: 0;
+            transform: translateY(0.1px);
         }
 
         html[data-theme="light"] .fee-tag-sep {
             background-color: rgba(15, 23, 42, 0.22);
         }
 
-        @media (max-width: 400px) {
-            .coin-fee-wrap { gap: 5px; }
-            .coin-fee-badge { padding: 5px 8px; font-size: 0.72rem; }
-            .vip-card-tag-img,
-            .svip-only-tag-img { height: 24px; }
-        }
-
         .svip-only-badge {
             display: inline-flex;
             align-items: center;
+            height: 24px;
             flex-shrink: 0;
         }
 
         .svip-only-tag-img {
-            height: 28px;
+            height: 24.2px;
             width: auto;
             display: block;
             object-fit: contain;
             flex-shrink: 0;
+            transform: translateY(-0.3px);
+        }
+
+        @media (max-width: 400px) {
+            .coin-fee-wrap { gap: 5px; }
+            .coin-fee-badge { padding: 0 7px; font-size: 0.71rem; }
         }
 
         .subject-card.is-loading {
