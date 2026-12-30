@@ -690,7 +690,7 @@
             {
                 cls: 'is-time',
                 icon: 'fa-regular fa-clock',
-                label: 'Tổng thời gian',
+                label: 'Tổng thời gian làm bài',
                 value: isLoadingStats ? '...' : (hasStats ? formatStudyTime(stats.totalSeconds) : '—'),
             },
         ];
