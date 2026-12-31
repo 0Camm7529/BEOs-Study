@@ -1043,6 +1043,14 @@
             transform: translateY(-0.3px);
         }
 
+        .drawer-svip-tag {
+            height: 20px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
         @media (max-width: 400px) {
             .coin-fee-wrap { gap: 5px; }
             .coin-fee-badge { padding: 0 7px; font-size: 0.71rem; }
@@ -1773,11 +1781,12 @@
 
             <div class="drawer-box" style="margin-top: 8px;">
                 <div class="drawer-box-label">Ứng dụng</div>
-                <a href="/nhap_diem/index.html" class="drawer-link subject-link">
+                <a href="/nhap_diem/index.html" class="drawer-link subject-link" data-svip-only="true" data-exam-title="Nhập Điểm" data-svip-kind="feature">
                     <span class="drawer-link-left">
                         <i class="fa-solid fa-table-list"></i>
                         <span>Nhập Điểm</span>
                     </span>
+                    <img src="/assets/aistudio/svip_tag_f80f4e55.png" alt="SVIP" class="drawer-svip-tag" draggable="false">
                 </a>
             </div>
         </nav>
@@ -2761,11 +2770,12 @@
         const svipReqDismissBtn = document.getElementById("svip-req-dismiss-btn");
         let svipAccessChecked = false;
 
-        function openSvipRequiredModal(examTitle) {
+        function openSvipRequiredModal(examTitle, kind) {
+            const noun = kind === "feature" ? "Tính năng" : "Đề";
             if (svipReqDesc) {
                 svipReqDesc.textContent = examTitle
-                    ? `Đề "${examTitle}" chỉ dành cho tài khoản SVIP.`
-                    : "Đề này chỉ dành cho tài khoản SVIP.";
+                    ? `${noun} "${examTitle}" chỉ dành cho tài khoản SVIP.`
+                    : `${noun} này chỉ dành cho tài khoản SVIP.`;
             }
             if (svipReqBackdrop) {
                 svipReqBackdrop.classList.add("open");
@@ -2980,12 +2990,13 @@
             if (link.dataset.svipOnly === "true") {
                 e.preventDefault();
                 const examTitle = link.dataset.examTitle || "";
+                const svipKind = link.dataset.svipKind || "exam";
                 const targetHref = link.getAttribute("href");
                 if (svipAccessChecked) {
                     if (window.BeosHomeUI && window.BeosHomeUI.hasSvipAccess()) {
                         window.location.href = targetHref;
                     } else {
-                        openSvipRequiredModal(examTitle);
+                        openSvipRequiredModal(examTitle, svipKind);
                     }
                     return;
                 }
@@ -3004,10 +3015,10 @@
                     if (allowed) {
                         window.location.href = targetHref;
                     } else {
-                        openSvipRequiredModal(examTitle);
+                        openSvipRequiredModal(examTitle, svipKind);
                     }
                 } catch {
-                    openSvipRequiredModal(examTitle);
+                    openSvipRequiredModal(examTitle, svipKind);
                 } finally {
                     isEnteringExam = false;
                     link.classList.remove("is-loading");

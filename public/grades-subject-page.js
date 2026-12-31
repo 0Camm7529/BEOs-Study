@@ -347,10 +347,54 @@ async function syncAccountHeader(user) {
                     accountRole: data.accountRole || null
                 });
             }
+            return data;
         }
+        return null;
     } catch {
         // Ignore header sync errors
+        return null;
     }
+}
+
+function showSvipLocked(message) {
+    if (syncNote) syncNote.classList.add("hidden");
+    const tabsEl = document.querySelector(".grades-tabs");
+    if (tabsEl) tabsEl.classList.add("hidden");
+    if (contentEl) contentEl.classList.add("hidden");
+    if (!loadingEl) return;
+    loadingEl.className = "grades-svip-gate";
+    loadingEl.textContent = "";
+
+    const iconWrap = document.createElement("div");
+    iconWrap.className = "grades-svip-gate-icon";
+    const lockIcon = document.createElement("i");
+    lockIcon.className = "fa-solid fa-lock";
+    lockIcon.setAttribute("aria-hidden", "true");
+    iconWrap.appendChild(lockIcon);
+
+    const tag = document.createElement("img");
+    tag.src = "/assets/aistudio/svip_tag_f80f4e55.png";
+    tag.alt = "SVIP";
+    tag.className = "grades-svip-gate-tag";
+    tag.draggable = false;
+
+    const title = document.createElement("h2");
+    title.textContent = "Chỉ dành cho SVIP";
+
+    const desc = document.createElement("p");
+    desc.textContent = message || "Tính năng Nhập Điểm chỉ dành cho tài khoản SVIP.";
+
+    const backLink = document.createElement("a");
+    backLink.href = "../../home/index.html";
+    backLink.className = "grades-svip-gate-btn";
+    const homeIcon = document.createElement("i");
+    homeIcon.className = "fa-solid fa-house";
+    homeIcon.setAttribute("aria-hidden", "true");
+    const btnText = document.createElement("span");
+    btnText.textContent = "Quay về trang chủ";
+    backLink.append(homeIcon, btnText);
+
+    loadingEl.append(iconWrap, tag, title, desc, backLink);
 }
 
 window.addEventListener("beos:logout-request", async () => {
@@ -373,7 +417,15 @@ setPersistence(auth, browserLocalPersistence).then(() => {
             window.location.replace(`../../index.html?next=/nhap_diem/diem/lop${grade}_${slug}.html`);
             return;
         }
-        void syncAccountHeader(user);
+        const acct = await syncAccountHeader(user);
+        if (!acct) {
+            showSvipLocked("Không thể xác minh quyền truy cập. Vui lòng thử lại.");
+            return;
+        }
+        if (!(acct.isAdmin === true || acct.isSvip === true)) {
+            showSvipLocked("Tính năng Nhập Điểm chỉ dành cho tài khoản SVIP.");
+            return;
+        }
         await store.loadForUser(user.uid);
         renderSemesterTab("hk1");
         renderSemesterTab("hk2");
