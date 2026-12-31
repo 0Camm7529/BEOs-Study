@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <script src="/public/theme.js?v=4"></script>
     <link rel="stylesheet" href="/public/theme-vars.css?v=4">
     <title>Từ Vựng - Pin Galvanic | Hoá Học HK1</title>
@@ -547,7 +547,16 @@
             font-size: 1rem;
             font-weight: 600;
             outline: none;
+            -webkit-appearance: none;
+            appearance: none;
             transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .answer-input::-webkit-search-decoration,
+        .answer-input::-webkit-search-cancel-button,
+        .answer-input::-webkit-search-results-button,
+        .answer-input::-webkit-search-results-decoration {
+            display: none;
+            -webkit-appearance: none;
         }
         .answer-input:focus {
             border-color: var(--accent);
@@ -820,9 +829,65 @@
             .progress-counter { padding: 5px 9px; font-size: 0.78rem; }
             .card-face { padding: 18px 16px 22px; }
             .flashcard-inner { min-height: 220px; }
+            .answer-input { font-size: 16px; }
             .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
             .stat-num { font-size: 1.25rem; }
             .kbd-tip { display: none; }
+        }
+
+        /* Compact layout while mobile soft keyboard is open so prompt + input stay visible */
+        @media (max-width: 640px) {
+            body.is-kbd-open .study-head,
+            body.is-kbd-open .mode-bar,
+            body.is-kbd-open .count-bar,
+            body.is-kbd-open .card-foot-note,
+            body.is-kbd-open .site-footer {
+                display: none !important;
+            }
+            body.is-kbd-open .container {
+                padding: 10px 12px 14px;
+            }
+            body.is-kbd-open .progress-track {
+                margin-bottom: 10px;
+                height: 5px;
+            }
+            body.is-kbd-open .flashcard-stage {
+                margin-bottom: 10px;
+                scroll-margin-top: 56px;
+            }
+            body.is-kbd-open .flashcard-inner {
+                min-height: 112px;
+            }
+            body.is-kbd-open .card-face {
+                padding: 12px 14px;
+                border-radius: 16px;
+            }
+            body.is-kbd-open .card-top {
+                margin-bottom: 6px;
+            }
+            body.is-kbd-open .prompt-body {
+                padding: 4px 2px;
+            }
+            body.is-kbd-open .prompt-text {
+                font-size: clamp(1.18rem, 4.6vw, 1.5rem);
+                line-height: 1.28;
+            }
+            body.is-kbd-open .hint-box {
+                margin-top: 8px;
+                padding: 5px 10px;
+                font-size: 0.84rem;
+            }
+            body.is-kbd-open .answer-panel {
+                padding: 10px 12px;
+                border-radius: 14px;
+            }
+            body.is-kbd-open .answer-form {
+                gap: 9px;
+            }
+            body.is-kbd-open .answer-input {
+                padding: 10px 12px;
+                font-size: 16px;
+            }
         }
     </style>
     <link rel="stylesheet" href="/public/theme-light.css?v=14">
@@ -949,16 +1014,21 @@
                 </div>
 
                 <div class="answer-panel">
-                    <form class="answer-form" id="answer-form" autocomplete="off">
+                    <form class="answer-form" id="answer-form" role="search" autocomplete="off">
                         <input
-                            type="text"
+                            type="search"
                             id="answer-input"
+                            name="flashcard_vocab_q"
                             class="answer-input"
                             placeholder="Nhập từ tiếng Anh tương ứng..."
+                            enterkeyhint="send"
                             spellcheck="false"
                             autocomplete="off"
                             autocorrect="off"
                             autocapitalize="off"
+                            data-lpignore="true"
+                            data-1p-ignore="true"
+                            data-form-type="other"
                         >
                         <div class="controls-row">
                             <div class="controls-left">
@@ -1341,9 +1411,19 @@
             summaryArea.classList.add("hidden");
             updateHeaderStats();
 
-            setTimeout(() => {
-                answerInput.focus();
-            }, 60);
+            if (isDesktopPointer()) {
+                setTimeout(() => {
+                    answerInput.focus();
+                }, 60);
+            }
+        }
+
+        function isMobileViewport() {
+            return window.innerWidth <= 640;
+        }
+
+        function isDesktopPointer() {
+            return Boolean(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
         }
 
         function revealResult(status, typedValue) {
@@ -1353,6 +1433,10 @@
             const promptWord = isViToEn ? card.vi : card.en;
 
             cardState = "answered";
+            if (!isDesktopPointer()) {
+                answerInput.blur();
+                document.body.classList.remove("is-kbd-open");
+            }
             answerInput.disabled = true;
 
             cardBackEl.classList.remove("is-correct", "is-wrong", "is-peek");
@@ -1540,6 +1624,41 @@
         });
 
         nextBtn.addEventListener("click", goNext);
+
+        answerInput.addEventListener("focus", () => {
+            if (!isMobileViewport() || cardState !== "front") return;
+            document.body.classList.add("is-kbd-open");
+            requestAnimationFrame(() => {
+                window.scrollTo({ top: 0, behavior: "auto" });
+            });
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: "auto" });
+            }, 220);
+        });
+
+        answerInput.addEventListener("blur", () => {
+            setTimeout(() => {
+                if (document.activeElement !== answerInput) {
+                    document.body.classList.remove("is-kbd-open");
+                }
+            }, 120);
+        });
+
+        if (window.visualViewport) {
+            let baseHeight = window.visualViewport.height;
+            const syncKbdViewport = () => {
+                if (!isMobileViewport()) {
+                    document.body.classList.remove("is-kbd-open");
+                    baseHeight = window.visualViewport.height;
+                    return;
+                }
+                const vvH = window.visualViewport.height;
+                if (vvH > baseHeight) baseHeight = vvH;
+                const kbdVisible = document.activeElement === answerInput && vvH < baseHeight * 0.85;
+                document.body.classList.toggle("is-kbd-open", kbdVisible);
+            };
+            window.visualViewport.addEventListener("resize", syncKbdViewport);
+        }
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "Enter" && cardState === "answered" && summaryArea.classList.contains("hidden")) {
