@@ -1,4 +1,5 @@
 import { handleGiftcodeRequest } from './lib/giftcode-service.js';
+import { handleExamRequest } from './lib/exam-service.js';
 
 const BLOCKED_STATIC_PREFIXES = [
   '/api/',
@@ -20,6 +21,10 @@ export default {
 
     if (pathname.startsWith('/api/giftcode')) {
       return handleGiftcodeRequest(request, env);
+    }
+
+    if (pathname.startsWith('/api/exams')) {
+      return handleExamRequest(request, env);
     }
 
     const lowerPath = pathname.toLowerCase();

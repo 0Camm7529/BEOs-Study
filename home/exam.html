@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/public/theme.js?v=4"></script>
+    <link rel="stylesheet" href="/public/theme-vars.css?v=4">
+    <title>Làm Đề Thi | BEOs Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/public/exam-creator.css?v=1">
+</head>
+<body>
+    <header class="ec-topbar">
+        <div class="ec-topbar-inner">
+            <a href="/home/index.html" class="ec-brand">
+                <span class="ec-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span id="player-brand-title">BEOs Study • Đề Thi</span>
+            </a>
+            <div class="ec-nav-group">
+                <span id="timer-pill" class="ec-badge ec-badge-info hidden" style="font-size:0.86rem; padding:6px 12px;">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="timer-text">--:--</span>
+                </span>
+                <a href="/home/index.html" class="ec-nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="ec-container" style="max-width:900px;">
+        <section id="player-loading" class="ec-gate">
+            <div class="ec-gate-icon loading"><i class="fa-solid fa-spinner fa-spin"></i></div>
+            <h2>Đang tải thông tin đề thi...</h2>
+            <p class="ec-card-desc">Đang xác thực tài khoản và kiểm tra điều kiện tham gia.</p>
+        </section>
+
+        <section id="player-error" class="ec-gate hidden">
+            <div class="ec-gate-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <h2 id="player-error-title">Không thể mở đề thi</h2>
+            <p id="player-error-msg" class="ec-card-desc"></p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+                <a href="/home/index.html" class="ec-btn ec-btn-primary">Quay về Trang chủ</a>
+                <a href="/giftcode/index.html" class="ec-btn">Nhập Giftcode</a>
+            </div>
+        </section>
+
+        <!-- Lobby / Fee & Rank Confirmation -->
+        <section id="player-lobby" class="ec-card hidden">
+            <div>
+                <div class="ec-kicker" id="lobby-meta-kicker"></div>
+                <h1 id="lobby-title" style="font-size:1.45rem; font-weight:800; margin-top:4px;"></h1>
+                <p id="lobby-desc" class="ec-card-desc" style="margin-top:6px;"></p>
+            </div>
+
+            <div id="lobby-stats" class="ec-stat-strip"></div>
+            <div id="lobby-notice" class="ec-banner hidden"></div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="ec-btn ec-btn-primary" id="btn-start-exam">
+                    <i class="fa-solid fa-play"></i>
+                    <span id="btn-start-label">Bắt đầu làm bài</span>
+                </button>
+                <a href="/home/index.html" class="ec-btn">Quay lại</a>
+            </div>
+        </section>
+
+        <!-- Active Exam Workspace -->
+        <section id="player-exam" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="ec-card" style="padding:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <div>
+                        <h2 id="active-exam-title" style="font-size:1.1rem; font-weight:800;"></h2>
+                        <div class="ec-hint" id="active-exam-sub"></div>
+                    </div>
+                    <button type="button" class="ec-btn ec-btn-primary" id="btn-submit-exam">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Nộp bài</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="player-questions-container" class="ec-q-list"></div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; padding-top:6px;">
+                <button type="button" class="ec-btn ec-btn-primary" id="btn-submit-exam-bottom">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Hoàn tất & Nộp bài</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Result & Explanations -->
+        <section id="player-result" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="ec-card">
+                <div>
+                    <div class="ec-kicker">Kết quả bài làm</div>
+                    <h2 id="result-title" style="font-size:1.35rem; font-weight:800;"></h2>
+                </div>
+                <div id="result-stats" class="ec-stat-strip"></div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="/home/index.html" class="ec-btn ec-btn-primary">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Về Trang chủ</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="result-details-container" class="ec-q-list"></div>
+        </section>
+    </main>
+
+    <footer class="ec-footer">
+        BEOs Study • Hệ thống ôn tập © 2026
+    </footer>
+
+    <script type="module" src="/public/custom-exam-player.js?v=1"></script>
+</body>
+</html>

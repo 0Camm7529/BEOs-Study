@@ -31,9 +31,20 @@ service cloud.firestore {
         ]);
       allow delete: if false;
 
-      // Preserve existing exam results and progress subcollections
+      // Preserve existing exam results and progress subcollections.
+      // Server-graded custom_exam records cannot be forged, overwritten, or deleted by client SDK.
       match /exam_results/{resultId} {
-        allow read, write: if request.auth != null && request.auth.uid == userId;
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.get('type', '') != 'custom_exam';
+        allow update: if request.auth != null
+          && request.auth.uid == userId
+          && resource.data.get('type', '') != 'custom_exam'
+          && request.resource.data.get('type', '') != 'custom_exam';
+        allow delete: if request.auth != null
+          && request.auth.uid == userId
+          && resource.data.get('type', '') != 'custom_exam';
       }
 
       match /progress/{progressId} {
@@ -42,7 +53,7 @@ service cloud.firestore {
     }
 
     // Giftcodes, redemption history, anti-farming guards, exam tickets & VIP exchanges: strictly blocked from client SDK.
-    // All reads/writes go through the authenticated Cloudflare Worker using Service Account.
+    // All reads/writes go through the authenticated Cloudflare Worker / Express server using Service Account.
     match /giftcodes/{codeId} {
       allow read, write: if false;
     }
@@ -68,6 +79,32 @@ service cloud.firestore {
     }
 
     match /question_overrides/{overrideKey} {
+      allow read, write: if false;
+    }
+
+    // Custom Exam Creator, access tickets, idempotent coin ledger & assets: strictly server-only.
+    match /custom_exams/{examId} {
+      allow read, write: if false;
+    }
+
+    match /custom_exam_access/{accessId} {
+      allow read, write: if false;
+    }
+
+    match /custom_exam_tx_keys/{keyId} {
+      allow read, write: if false;
+    }
+
+    match /coin_transactions/{txId} {
+      allow read, write: if false;
+    }
+
+    match /custom_exam_assets/{assetId} {
+      allow read, write: if false;
+    }
+
+    // Defense-in-depth default deny for any unlisted collections/paths.
+    match /{document=**} {
       allow read, write: if false;
     }
   }

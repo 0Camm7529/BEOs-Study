@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/public/theme.js?v=4"></script>
+    <link rel="stylesheet" href="/public/theme-vars.css?v=4">
+    <title>Tạo Đề | BEOs Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/public/exam-creator.css?v=1">
+</head>
+<body>
+    <header class="ec-topbar">
+        <div class="ec-topbar-inner">
+            <a href="/home/index.html" class="ec-brand">
+                <span class="ec-brand-mark"><i class="fa-solid fa-file-circle-plus"></i></span>
+                <span>BEOs Study • Tạo Đề</span>
+            </a>
+            <nav class="ec-nav-group" aria-label="Điều hướng chính">
+                <a href="/home/index.html" class="ec-nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="/admin/index.html" class="ec-nav-link">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Admin</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="ec-container">
+        <!-- Auth Gate: Loading -->
+        <section id="gate-loading" class="ec-gate">
+            <div class="ec-gate-icon loading"><i class="fa-solid fa-spinner fa-spin"></i></div>
+            <h2>Đang xác minh quyền tạo đề...</h2>
+            <p class="ec-card-desc">Hệ thống đang kiểm tra phiên đăng nhập và quyền quản trị từ máy chủ.</p>
+        </section>
+
+        <!-- Auth Gate: Login Required -->
+        <section id="gate-login" class="ec-gate hidden">
+            <div class="ec-gate-icon"><i class="fa-solid fa-lock"></i></div>
+            <h2>Yêu cầu đăng nhập</h2>
+            <p class="ec-card-desc">Vui lòng đăng nhập bằng tài khoản có quyền tạo đề (TEACHER / Admin) của BEOs Study.</p>
+            <a href="/index.html?next=/tao_de/" class="ec-btn ec-btn-primary">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>Đăng nhập ngay</span>
+            </a>
+        </section>
+
+        <!-- Auth Gate: Denied -->
+        <section id="gate-denied" class="ec-gate hidden">
+            <div class="ec-gate-icon"><i class="fa-solid fa-ban"></i></div>
+            <h2 id="denied-title">Không có quyền truy cập</h2>
+            <p id="denied-message" class="ec-card-desc">Tài khoản này chưa được cấp quyền tạo và quản lý đề thi.</p>
+            <div class="ec-uid-box" id="current-uid-box"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+                <a href="/index.html?next=/tao_de/" class="ec-btn ec-btn-primary">Đổi tài khoản</a>
+                <a href="/home/index.html" class="ec-btn">Về Trang chủ</a>
+            </div>
+        </section>
+
+        <!-- Main App -->
+        <div id="ec-app" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+            <div class="ec-page-head">
+                <div>
+                    <div class="ec-kicker">Hệ thống tạo &amp; quản lý đề thi</div>
+                    <h1 id="ec-heading">Tạo Đề</h1>
+                    <p class="ec-page-sub" id="ec-subhead">Quy trình 6 bước chuẩn hóa từ TXT hoặc PDF (AI Vision) tích hợp trực tiếp với Rank &amp; Ví Coins của BEOs Study.</p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="ec-btn" id="btn-reset-wizard">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Đề mới</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="ec-tabs" role="tablist">
+                <button type="button" class="ec-tab-btn active" data-tab="wizard" role="tab" aria-selected="true">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Tạo / Sửa đề (6 bước)</span>
+                </button>
+                <button type="button" class="ec-tab-btn" data-tab="manage" role="tab" aria-selected="false">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Quản lý đề đã tạo</span>
+                </button>
+                <button type="button" class="ec-tab-btn" data-tab="ledger" role="tab" aria-selected="false">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Lịch sử giao dịch Coins</span>
+                </button>
+            </div>
+
+            <div id="ec-banner" class="ec-banner hidden" role="status" aria-live="polite"></div>
+
+            <!-- TAB 1: 6-STEP WIZARD -->
+            <section id="tab-wizard" style="display:flex; flex-direction:column; gap:16px;">
+                <div class="ec-progress-track" aria-hidden="true">
+                    <div class="ec-progress-fill" id="wizard-progress-fill" style="width: 16.66%;"></div>
+                </div>
+
+                <nav class="ec-stepper" id="wizard-stepper" aria-label="Tiến trình tạo đề">
+                    <button type="button" class="ec-step-item active" data-step="1">
+                        <span class="ec-step-num">1</span>
+                        <span>Nhập đề</span>
+                    </button>
+                    <button type="button" class="ec-step-item" data-step="2">
+                        <span class="ec-step-num">2</span>
+                        <span>Kiểm tra &amp; Sửa</span>
+                    </button>
+                    <button type="button" class="ec-step-item" data-step="3">
+                        <span class="ec-step-num">3</span>
+                        <span>Môn &amp; Danh mục</span>
+                    </button>
+                    <button type="button" class="ec-step-item" data-step="4">
+                        <span class="ec-step-num">4</span>
+                        <span>Thời gian &amp; Số câu</span>
+                    </button>
+                    <button type="button" class="ec-step-item" data-step="5">
+                        <span class="ec-step-num">5</span>
+                        <span>Rank &amp; Coins</span>
+                    </button>
+                    <button type="button" class="ec-step-item" data-step="6">
+                        <span class="ec-step-num">6</span>
+                        <span>Xem trước &amp; Đăng</span>
+                    </button>
+                </nav>
+
+                <!-- STEP 1: IMPORT TXT OR PDF -->
+                <div class="ec-card" data-step-panel="1">
+                    <div>
+                        <h2 class="ec-card-title"><i class="fa-solid fa-file-import"></i> Bước 1: Nhập đề thi từ TXT hoặc PDF</h2>
+                        <p class="ec-card-desc">Chọn phương thức nhập. Dữ liệu sẽ được phân tích và kiểm tra lỗi rõ ràng trước khi lưu.</p>
+                    </div>
+
+                    <div class="ec-mode-switch">
+                        <button type="button" class="ec-mode-card active" data-import-mode="txt">
+                            <span class="ec-mode-icon"><i class="fa-solid fa-file-lines"></i></span>
+                            <span>
+                                <strong style="display:block; font-size:0.92rem;">Nhập từ file TXT / Soạn trực tiếp</strong>
+                                <span class="ec-hint">Hỗ trợ #TN, #DS, #TLN, #DA, #HDG, tiếng Việt Unicode, ký hiệu Toán/Hóa.</span>
+                            </span>
+                        </button>
+                        <button type="button" class="ec-mode-card" data-import-mode="pdf">
+                            <span class="ec-mode-icon"><i class="fa-solid fa-file-pdf"></i></span>
+                            <span>
+                                <strong style="display:block; font-size:0.92rem;">Nhập từ file PDF (AI Vision &amp; OCR)</strong>
+                                <span class="ec-hint">Hỗ trợ PDF văn bản, PDF scan, nhiều cột, bảng đáp án cuối đề &amp; công thức.</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- TXT Panel -->
+                    <div id="import-txt-panel" style="display:flex; flex-direction:column; gap:14px;">
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                            <label class="ec-btn" style="cursor:pointer;">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>Tải file .txt</span>
+                                <input type="file" id="txt-file-input" accept=".txt,text/plain" class="hidden">
+                            </label>
+                            <button type="button" class="ec-btn" id="btn-load-sample">
+                                <i class="fa-solid fa-flask"></i>
+                                <span>Dán đề mẫu</span>
+                            </button>
+                            <button type="button" class="ec-btn" id="btn-toggle-syntax">
+                                <i class="fa-solid fa-circle-question"></i>
+                                <span>Xem cú pháp chuẩn</span>
+                            </button>
+                        </div>
+
+                        <div id="syntax-guide" class="ec-syntax-box hidden">Tiêu đề đề thi
+#TN
+1. Câu hỏi? | A. Phương án A | B. Phương án B | C. Phương án C | D. Phương án D
+#DS
+1. Câu hỏi? | a) Phát biểu a | b) Phát biểu b | c) Phát biểu c | d) Phát biểu d
+#TLN
+1. Câu hỏi?
+#DA
+TN: 1B 2D
+DS: 1DSDS
+TLN: 1=5; 2=10
+#HDG
+TN:
+1. Hướng dẫn giải câu 1.
+DS:
+1. Hướng dẫn giải câu 1.
+TLN:
+1. Hướng dẫn giải câu 1.</div>
+
+                        <div class="ec-field">
+                            <label for="txt-editor" class="ec-label">Nội dung đề thi TXT</label>
+                            <textarea id="txt-editor" class="ec-textarea" placeholder="Nhập hoặc dán đề thi theo cú pháp #TN, #DS, #TLN, #DA, #HDG..."></textarea>
+                            <span class="ec-hint">Thứ tự các thẻ linh hoạt. Không bắt buộc có đủ TN/DS/TLN hay #HDG. Nếu thiếu #DA, đề vẫn nhập được và sẽ gắn nhãn "Chưa có đáp án".</span>
+                        </div>
+
+                        <div id="txt-parse-issues" class="ec-issue-list hidden"></div>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="button" class="ec-btn ec-btn-primary" id="btn-parse-txt">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                                <span>Phân tích nội dung TXT</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PDF Panel -->
+                    <div id="import-pdf-panel" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                        <div id="pdf-status-note" class="ec-banner info hidden"></div>
+
+                        <label class="ec-dropzone" for="pdf-file-input">
+                            <i class="fa-solid fa-file-arrow-up" style="font-size:1.9rem; color:var(--ec-accent);"></i>
+                            <strong id="pdf-file-label">Chọn file PDF đề thi (tối đa 10 MB)</strong>
+                            <span class="ec-hint">Chấp nhận PDF có text layer, PDF scan từ ảnh, đề nhiều cột và nhiều trang.</span>
+                            <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="hidden">
+                        </label>
+
+                        <div class="ec-grid-2">
+                            <div class="ec-field">
+                                <label for="pdf-mode-select" class="ec-label">Chế độ nhận diện</label>
+                                <select id="pdf-mode-select" class="ec-select">
+                                    <option value="auto">Tự động (Văn bản + Bố cục + Vision)</option>
+                                    <option value="ocr">Ưu tiên OCR / AI Vision (PDF scan, nhiều cột)</option>
+                                </select>
+                            </div>
+                            <div class="ec-field" style="justify-content:center;">
+                                <label class="ec-choice-card" style="padding:10px 12px;">
+                                    <input type="checkbox" id="pdf-allow-ai-infer">
+                                    <span style="font-size:0.82rem; font-weight:600;">Cho phép AI suy luận đáp án nếu thiếu (luôn gắn nhãn <em>AI suy luận</em> riêng)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="ec-hint">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            PDF được xử lý an toàn phía máy chủ bằng <strong>Gemini AI Vision</strong> (biến môi trường <code>GEMINI_API_KEY</code>). API key tuyệt đối không gửi ra trình duyệt.
+                            Đáp án tìm thấy trong tài liệu được gắn nhãn <strong>Từ tài liệu</strong>; đáp án AI suy luận gắn nhãn <strong>AI suy luận</strong>; câu thiếu đáp án gắn nhãn <strong>Chưa có đáp án</strong>.
+                        </div>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                            <button type="button" class="ec-btn ec-btn-primary" id="btn-parse-pdf">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Phân tích PDF bằng AI Vision</span>
+                            </button>
+                            <span id="pdf-progress-text" class="ec-hint"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: REVIEW & EDIT PARSED QUESTIONS -->
+                <div class="ec-card hidden" data-step-panel="2">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+                        <div>
+                            <h2 class="ec-card-title"><i class="fa-solid fa-pen-to-square"></i> Bước 2: Kiểm tra &amp; chỉnh sửa câu hỏi</h2>
+                            <p class="ec-card-desc">Chỉnh sửa trực tiếp nội dung, đáp án, hướng dẫn giải và đính kèm ảnh nếu câu hỏi có đồ thị/hình vẽ.</p>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="ec-btn ec-btn-sm" id="btn-add-tn"><i class="fa-solid fa-plus"></i> Thêm TN</button>
+                            <button type="button" class="ec-btn ec-btn-sm" id="btn-add-ds"><i class="fa-solid fa-plus"></i> Thêm Đ/S</button>
+                            <button type="button" class="ec-btn ec-btn-sm" id="btn-add-tln"><i class="fa-solid fa-plus"></i> Thêm TLN</button>
+                        </div>
+                    </div>
+
+                    <div class="ec-field">
+                        <label for="exam-title-input" class="ec-label">Tiêu đề đề thi *</label>
+                        <input type="text" id="exam-title-input" class="ec-input" maxlength="200" placeholder="Ví dụ: Đề ôn tập HK1 – Toán 12 (Mã 01)">
+                    </div>
+
+                    <div class="ec-stat-strip" id="step2-stats"></div>
+                    <div id="step2-warnings" class="ec-issue-list hidden"></div>
+
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;" id="step2-filter-row">
+                        <button type="button" class="ec-btn ec-btn-sm ec-btn-primary" data-q-filter="all">Tất cả</button>
+                        <button type="button" class="ec-btn ec-btn-sm" data-q-filter="TN">TN</button>
+                        <button type="button" class="ec-btn ec-btn-sm" data-q-filter="DS">Đ/S</button>
+                        <button type="button" class="ec-btn ec-btn-sm" data-q-filter="TLN">TLN</button>
+                        <button type="button" class="ec-btn ec-btn-sm" data-q-filter="review">Cần kiểm tra</button>
+                    </div>
+
+                    <div id="questions-editor-list" class="ec-q-list"></div>
+                </div>
+
+                <!-- STEP 3: SUBJECT & CATEGORY -->
+                <div class="ec-card hidden" data-step-panel="3">
+                    <div>
+                        <h2 class="ec-card-title"><i class="fa-solid fa-book-open"></i> Bước 3: Chọn môn học &amp; danh mục</h2>
+                        <p class="ec-card-desc">Sử dụng đúng danh sách môn học hiện có của BEOs Study. Mỗi đề thuộc một danh mục chính.</p>
+                    </div>
+
+                    <div class="ec-field">
+                        <span class="ec-label">Môn học *</span>
+                        <div class="ec-grid-4" id="subject-picker"></div>
+                    </div>
+
+                    <div class="ec-field">
+                        <span class="ec-label">Danh mục chính *</span>
+                        <div class="ec-grid-4" id="category-picker"></div>
+                    </div>
+
+                    <div class="ec-field">
+                        <label for="exam-desc-input" class="ec-label">Mô tả ngắn (không bắt buộc)</label>
+                        <textarea id="exam-desc-input" class="ec-textarea short" maxlength="600" placeholder="Ghi chú phạm vi kiến thức, lưu ý khi làm bài..."></textarea>
+                    </div>
+                </div>
+
+                <!-- STEP 4: TIMER & QUESTION COUNTS -->
+                <div class="ec-card hidden" data-step-panel="4">
+                    <div>
+                        <h2 class="ec-card-title"><i class="fa-solid fa-sliders"></i> Bước 4: Thời gian &amp; số lượng câu hỏi</h2>
+                        <p class="ec-card-desc">Số câu sử dụng mặc định bằng tổng số câu đã nhập. Nếu giảm số câu, bạn có thể chọn chính xác câu nào được đưa vào đề.</p>
+                    </div>
+
+                    <div class="ec-toggle-row">
+                        <div>
+                            <div class="ec-label">Không giới hạn thời gian làm bài</div>
+                            <div class="ec-hint">Tắt để đặt đồng hồ đếm ngược theo phút.</div>
+                        </div>
+                        <input type="checkbox" id="unlimited-time-toggle" style="width:20px; height:20px; accent-color:#2563eb;">
+                    </div>
+
+                    <div class="ec-field" id="duration-minutes-wrap" style="max-width:280px;">
+                        <label for="duration-minutes-input" class="ec-label">Thời gian làm bài (phút)</label>
+                        <input type="number" id="duration-minutes-input" class="ec-input" min="1" max="600" step="1" value="45">
+                    </div>
+
+                    <div class="ec-grid-3" id="section-counts-wrap">
+                        <div class="ec-field">
+                            <label for="count-tn-input" class="ec-label">Số câu TN (hiện có: <span id="avail-tn">0</span>)</label>
+                            <input type="number" id="count-tn-input" class="ec-input" min="0" value="0">
+                            <div id="pick-tn-wrap" class="hidden">
+                                <div class="ec-hint" style="margin:6px 0 4px;">Chọn đúng <strong id="pick-tn-target">0</strong> câu TN sẽ dùng:</div>
+                                <div id="pick-tn-list" class="ec-pick-list"></div>
+                            </div>
+                        </div>
+                        <div class="ec-field">
+                            <label for="count-ds-input" class="ec-label">Số câu Đ/S (hiện có: <span id="avail-ds">0</span>)</label>
+                            <input type="number" id="count-ds-input" class="ec-input" min="0" value="0">
+                            <div id="pick-ds-wrap" class="hidden">
+                                <div class="ec-hint" style="margin:6px 0 4px;">Chọn đúng <strong id="pick-ds-target">0</strong> câu Đ/S sẽ dùng:</div>
+                                <div id="pick-ds-list" class="ec-pick-list"></div>
+                            </div>
+                        </div>
+                        <div class="ec-field">
+                            <label for="count-tln-input" class="ec-label">Số câu TLN (hiện có: <span id="avail-tln">0</span>)</label>
+                            <input type="number" id="count-tln-input" class="ec-input" min="0" value="0">
+                            <div id="pick-tln-wrap" class="hidden">
+                                <div class="ec-hint" style="margin:6px 0 4px;">Chọn đúng <strong id="pick-tln-target">0</strong> câu TLN sẽ dùng:</div>
+                                <div id="pick-tln-list" class="ec-pick-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 5: RANK PERMISSIONS & COINS FEE -->
+                <div class="ec-card hidden" data-step-panel="5">
+                    <div>
+                        <h2 class="ec-card-title"><i class="fa-solid fa-shield-halved"></i> Bước 5: Phân quyền làm bài &amp; thu phí Coins</h2>
+                        <p class="ec-card-desc">Quyền truy cập và giao dịch trừ coins được kiểm tra bắt buộc ở máy chủ (Firestore Transaction) để chống gian lận.</p>
+                    </div>
+
+                    <div class="ec-field">
+                        <span class="ec-label">Các Rank được phép làm bài *</span>
+                        <div class="ec-grid-3" id="ranks-picker">
+                            <label class="ec-choice-card selected" data-rank-card="STUDENT">
+                                <input type="checkbox" value="STUDENT" checked>
+                                <span>STUDENT (Thường)</span>
+                            </label>
+                            <label class="ec-choice-card selected" data-rank-card="VIP">
+                                <input type="checkbox" value="VIP" checked>
+                                <span>VIP</span>
+                            </label>
+                            <label class="ec-choice-card selected" data-rank-card="SVIP">
+                                <input type="checkbox" value="SVIP" checked>
+                                <span>SVIP</span>
+                            </label>
+                        </div>
+                        <span class="ec-hint">Bạn có thể chọn chỉ 1 rank cụ thể (ví dụ chỉ SVIP) hoặc nhiều rank cùng tham gia. Tài khoản Admin/Teacher luôn có quyền kiểm thử đề.</span>
+                    </div>
+
+                    <div class="ec-toggle-row">
+                        <div>
+                            <div class="ec-label">Bật thu phí Coins khi vào làm bài</div>
+                            <div class="ec-hint">Tận dụng ví Coins hiện tại của BEOs Study, có ghi nhận lịch sử giao dịch và chống trừ 2 lần.</div>
+                        </div>
+                        <input type="checkbox" id="coin-fee-toggle" style="width:20px; height:20px; accent-color:#2563eb;">
+                    </div>
+
+                    <div class="ec-field hidden" id="coin-fee-amount-wrap" style="max-width:280px;">
+                        <label for="coin-fee-input" class="ec-label">Mức phí tham gia (coins / lượt)</label>
+                        <input type="number" id="coin-fee-input" class="ec-input" min="1" max="100000" step="1" value="5">
+                    </div>
+
+                    <div class="ec-banner info">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Khi học sinh xác nhận làm bài, máy chủ đọc trực tiếp rank và mức phí từ database, thực hiện transaction kiểm tra số dư, trừ coins đúng 1 lần và cấp vé làm bài có thể tải lại trang mà không bị trừ lại.</span>
+                    </div>
+                </div>
+
+                <!-- STEP 6: PREVIEW & PUBLISH -->
+                <div class="ec-card hidden" data-step-panel="6">
+                    <div>
+                        <h2 class="ec-card-title"><i class="fa-solid fa-eye"></i> Bước 6: Xem trước toàn bộ &amp; xuất bản</h2>
+                        <p class="ec-card-desc">Kiểm tra lại toàn bộ thông tin đề thi, đáp án và hướng dẫn giải. Bạn có thể lưu bản nháp để xem trước hoặc xuất bản chính thức.</p>
+                    </div>
+
+                    <div id="preview-summary-box" class="ec-stat-strip"></div>
+                    <div id="preview-meta-details" class="ec-preview-q"></div>
+                    <div id="preview-warnings" class="ec-issue-list hidden"></div>
+
+                    <h3 style="font-size:0.95rem; font-weight:800; margin-top:4px;">Nội dung đề thi, đáp án &amp; hướng dẫn giải</h3>
+                    <div id="preview-questions-list" class="ec-q-list"></div>
+
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--ec-border);">
+                        <button type="button" class="ec-btn" id="btn-save-draft">
+                            <i class="fa-regular fa-floppy-disk"></i>
+                            <span>Lưu bản nháp (Xem trước)</span>
+                        </button>
+                        <button type="button" class="ec-btn ec-btn-primary" id="btn-publish-exam">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Xuất bản chính thức</span>
+                        </button>
+                        <a href="#" target="_blank" rel="noopener" id="btn-open-preview-player" class="ec-btn ec-btn-success hidden">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Mở trang làm bài thử</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ec-wizard-nav">
+                    <button type="button" class="ec-btn" id="btn-prev-step">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Quay lại</span>
+                    </button>
+                    <button type="button" class="ec-btn ec-btn-primary" id="btn-next-step">
+                        <span>Tiếp tục</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- TAB 2: MANAGE EXAMS -->
+            <section id="tab-manage" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="ec-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <div>
+                            <h2 class="ec-card-title"><i class="fa-solid fa-folder-open"></i> Danh sách đề thi đã tạo</h2>
+                            <p class="ec-card-desc">Quản lý bản nháp và đề đã xuất bản trên BEOs Study.</p>
+                        </div>
+                        <button type="button" class="ec-btn ec-btn-sm" id="btn-refresh-exams">
+                            <i class="fa-solid fa-rotate"></i>
+                            <span>Làm mới</span>
+                        </button>
+                    </div>
+                    <div id="manage-stats" class="ec-stat-strip"></div>
+                    <div id="manage-exams-list" class="ec-q-list"></div>
+                </div>
+            </section>
+
+            <!-- TAB 3: COIN TRANSACTIONS LEDGER -->
+            <section id="tab-ledger" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="ec-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <div>
+                            <h2 class="ec-card-title"><i class="fa-solid fa-receipt"></i> Lịch sử giao dịch Coins đề thi</h2>
+                            <p class="ec-card-desc">Đối soát các lượt vào đề thi, mức phí đã trừ, số dư trước/sau và trạng thái miễn phí/admin.</p>
+                        </div>
+                        <button type="button" class="ec-btn ec-btn-sm" id="btn-refresh-ledger">
+                            <i class="fa-solid fa-rotate"></i>
+                            <span>Làm mới</span>
+                        </button>
+                    </div>
+                    <div class="ec-table-wrap">
+                        <table class="ec-table">
+                            <thead>
+                                <tr>
+                                    <th>Thời gian</th>
+                                    <th>Người dùng</th>
+                                    <th>Đề thi</th>
+                                    <th>Rank</th>
+                                    <th>Trạng thái</th>
+                                    <th>Phí</th>
+                                    <th>Trước → Sau</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="ec-footer">
+        BEOs Study • Hệ thống tạo &amp; quản lý đề thi © 2026
+    </footer>
+
+    <script type="module" src="/public/exam-creator.js?v=1"></script>
+</body>
+</html>

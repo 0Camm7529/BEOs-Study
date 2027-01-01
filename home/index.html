@@ -1788,6 +1788,13 @@
                     </span>
                     <img src="/assets/aistudio/svip_tag_f80f4e55.png" alt="SVIP" class="drawer-svip-tag" draggable="false">
                 </a>
+                <a href="/tao_de/index.html" class="drawer-link hidden subject-link" id="tao-de-drawer-link">
+                    <span class="drawer-link-left">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                        <span>Tạo Đề</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right chevron"></i>
+                </a>
             </div>
         </nav>
 
@@ -2305,9 +2312,13 @@
                     ? `<div class="fav-card-meta"><span>${esc(SUBJECT_NAME[exam.subject] || exam.subject)}</span><span aria-hidden="true">·</span><span>${esc(TERM_LABEL[exam.term] || exam.term)}</span></div>`
                     : '';
 
-                const headBadgeHtml = exam.svipOnly
-                    ? `<span class="svip-only-badge" title="Chỉ dành cho tài khoản SVIP"><img src="/assets/aistudio/svip_tag_f80f4e55.png" alt="SVIP" class="svip-only-tag-img" draggable="false"></span>`
-                    : `<span class="coin-fee-wrap" title="${esc(feeBadgeTitle())}">${feeBadgeInnerHtml()}</span>`;
+                const headBadgeHtml = exam.isCustomExam
+                    ? (exam.coinFeeEnabled && exam.coinFee > 0
+                        ? `<span class="coin-fee-wrap" title="Phí tham gia: ${esc(exam.coinFee)} coins / lượt"><span class="coin-fee-badge"><i class="fa-solid fa-coins"></i><span>${esc(exam.coinFee)} coins</span></span></span>`
+                        : `<span class="coin-fee-wrap" title="Miễn phí cho rank hợp lệ"><span class="mini-tag" style="margin:0;"><i class="fa-solid fa-gift"></i> Miễn phí</span></span>`)
+                    : exam.svipOnly
+                        ? `<span class="svip-only-badge" title="Chỉ dành cho tài khoản SVIP"><img src="/assets/aistudio/svip_tag_f80f4e55.png" alt="SVIP" class="svip-only-tag-img" draggable="false"></span>`
+                        : `<span class="coin-fee-wrap" title="${esc(feeBadgeTitle())}">${feeBadgeInnerHtml()}</span>`;
 
                 const tagRowHtml = Array.isArray(exam.tags)
                     ? exam.tags.map((t) => `<span class="mini-tag" title="${esc(t.title || '')}"><i class="${esc(t.icon)}"></i> ${esc(t.label)}</span>`).join('')
@@ -2561,10 +2572,54 @@
                     vipState = { isVip: Boolean(isVip), isSvip: Boolean(isSvip) };
                     const title = feeBadgeTitle();
                     document.querySelectorAll('.subject-card .coin-fee-wrap').forEach((wrap) => {
-                        wrap.title = title;
+                        if (!wrap.closest('.subject-card')?.getAttribute('href')?.startsWith('/home/exam.html')) {
+                            wrap.title = title;
+                        }
                     });
+                },
+                setCustomExams(list) {
+                    if (!Array.isArray(list)) return;
+                    const kept = EXAMS.filter((e) => !e.isCustomExam);
+                    const iconBySub = Object.fromEntries(SUBJECTS.map((s) => [s.slug, s.icon]));
+                    for (const ex of list) {
+                        if (!ex || !ex.id || !SUBJECT_NAME[ex.subject]) continue;
+                        const parts = [];
+                        if (ex.tnCount > 0) parts.push(`${ex.tnCount} TN`);
+                        if (ex.dsCount > 0) parts.push(`${ex.dsCount} Đ/S`);
+                        if (ex.tlnCount > 0) parts.push(`${ex.tlnCount} TLN`);
+                        const ranks = Array.isArray(ex.allowedRanks) && ex.allowedRanks.length ? ex.allowedRanks.join(', ') : 'ALL';
+                        kept.push({
+                            id: `custom_${ex.id}`,
+                            subject: ex.subject,
+                            term: TERM_LABEL[ex.category] ? ex.category : 'ontap',
+                            title: String(ex.title || 'Đề thi mới'),
+                            href: `/home/exam.html?id=${encodeURIComponent(ex.id)}`,
+                            icon: iconBySub[ex.subject] || 'fa-solid fa-file-lines',
+                            isCustomExam: true,
+                            coinFeeEnabled: Boolean(ex.coinFeeEnabled),
+                            coinFee: Math.max(0, Math.floor(Number(ex.coinFee) || 0)),
+                            tags: [
+                                { icon: 'fa-solid fa-list-check', label: parts.join(' + ') || 'Đề thi', title: 'Cấu trúc đề' },
+                                { icon: 'fa-regular fa-clock', label: ex.isUnlimitedTime ? 'Không giới hạn' : `${ex.durationMinutes} phút`, title: 'Thời gian làm bài' },
+                                { icon: 'fa-solid fa-shield-halved', label: ranks, title: 'Rank được phép làm bài' }
+                            ]
+                        });
+                    }
+                    EXAMS.length = 0;
+                    EXAMS.push(...kept);
+                    renderAllPanels();
                 }
             };
+
+            // Load published custom exams dynamically without affecting legacy cards
+            fetch('/api/exams/published')
+                .then((res) => (res.ok ? res.json() : null))
+                .then((data) => {
+                    if (data && data.ok && Array.isArray(data.exams) && data.exams.length > 0) {
+                        window.BeosHomeUI.setCustomExams(data.exams);
+                    }
+                })
+                .catch(() => {});
         })();
     </script>
 
@@ -2742,6 +2797,7 @@
         }
 
         const adminDrawerBox = document.getElementById("admin-drawer-box");
+        const taoDeDrawerLink = document.getElementById("tao-de-drawer-link");
         const examFeeBackdrop = document.getElementById("exam-fee-modal-backdrop");
         const examFeeMessage = document.getElementById("exam-fee-message");
         const examFeeCloseBtn = document.getElementById("exam-fee-close-btn");
@@ -2918,8 +2974,10 @@
                     }
                     if (data.isAdmin === true) {
                         adminDrawerBox.classList.remove("hidden");
+                        if (taoDeDrawerLink) taoDeDrawerLink.classList.remove("hidden");
                     } else {
                         adminDrawerBox.classList.add("hidden");
+                        if (taoDeDrawerLink) taoDeDrawerLink.classList.add("hidden");
                     }
                     updateTestTabVisibility(data.isAdmin === true || data.isSvip === true);
                     svipAccessChecked = true;
@@ -2943,6 +3001,7 @@
                 console.warn("Không kiểm tra được quyền admin:", err);
             }
             adminDrawerBox.classList.add("hidden");
+            if (taoDeDrawerLink) taoDeDrawerLink.classList.add("hidden");
             updateTestTabVisibility(false);
             svipAccessChecked = true;
         }
@@ -2969,6 +3028,7 @@
                     currentFavUid = null;
                     if (window.BeosHomeUI) window.BeosHomeUI.setFavorites([]);
                     adminDrawerBox.classList.add("hidden");
+                    if (taoDeDrawerLink) taoDeDrawerLink.classList.add("hidden");
                     if (window.BeosVipUI) window.BeosVipUI.clearAccountState();
                     if (window.BeosSettingsUI) window.BeosSettingsUI.setUser(null);
                     window.location.replace(LOGIN_URL);

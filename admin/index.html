@@ -627,6 +627,26 @@
                         <i class="fa-solid fa-arrow-right"></i>
                     </span>
                 </a>
+
+                <a href="../tao_de/index.html" class="module-card featured">
+                    <div class="module-top">
+                        <div class="module-icon emerald"><i class="fa-solid fa-file-circle-plus"></i></div>
+                        <span class="module-state active">Mới</span>
+                    </div>
+                    <div class="module-body">
+                        <h3>Tạo Đề</h3>
+                        <p>Nhập đề từ TXT hoặc PDF (AI Vision), thiết lập môn học, danh mục, thời gian, phân quyền Rank &amp; thu phí Coins an toàn.</p>
+                    </div>
+                    <div class="module-meta">
+                        <span>Đã xuất bản: <strong id="meta-exams-published">0</strong></span>
+                        <span>•</span>
+                        <span>Tổng: <strong id="meta-exams-total">0</strong> đề</span>
+                    </div>
+                    <span class="module-cta">
+                        <span>Mở trang Tạo Đề</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
             </section>
         </div>
     </main>
@@ -714,11 +734,14 @@
                 metaActive.textContent = fmt(stats.activeCodes);
                 metaTotal.textContent = fmt(stats.totalCodes);
 
-                const [repRes, usrRes] = await Promise.all([
+                const [repRes, usrRes, exRes] = await Promise.all([
                     fetch("/api/giftcode/reports/list", {
                         headers: { "Authorization": `Bearer ${token}` }
                     }).catch(() => null),
                     fetch("/api/giftcode/users/list", {
+                        headers: { "Authorization": `Bearer ${token}` }
+                    }).catch(() => null),
+                    fetch("/api/exams/admin/list", {
                         headers: { "Authorization": `Bearer ${token}` }
                     }).catch(() => null)
                 ]);
@@ -737,6 +760,14 @@
                     const uvEl = document.getElementById("meta-users-vip");
                     if (utEl) utEl.textContent = fmt(us.total);
                     if (uvEl) uvEl.textContent = fmt(us.vipActive);
+                }
+                if (exRes && exRes.ok) {
+                    const exData = await exRes.json().catch(() => ({}));
+                    const es = exData.stats || {};
+                    const epEl = document.getElementById("meta-exams-published");
+                    const etEl = document.getElementById("meta-exams-total");
+                    if (epEl) epEl.textContent = fmt(es.published);
+                    if (etEl) etEl.textContent = fmt(es.total);
                 }
             } catch {
                 statsError.textContent = "Lỗi kết nối máy chủ khi tải số liệu.";

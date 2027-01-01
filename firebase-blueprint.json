@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Existing BEOs Study account profile, coins balance, VIP/SVIP timestamps, and preferences. Protected server-side fields cannot be modified from client SDK.",
+      "type": "object",
+      "properties": {
+        "coins": { "type": "number", "description": "Current wallet balance (server-only write)." },
+        "vipUntil": { "type": "string", "format": "date-time", "description": "ISO expiration timestamp for VIP rank (server-only write)." },
+        "svipUntil": { "type": "string", "format": "date-time", "description": "ISO expiration timestamp for SVIP rank (server-only write)." },
+        "role": { "type": "string", "enum": ["STUDENT", "VIP", "SVIP", "TEACHER"], "description": "Server-resolved role label (server-only write)." },
+        "email": { "type": "string", "format": "email" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["coins"]
+    },
+    "CustomExam": {
+      "title": "Custom Exam",
+      "description": "Exam created via /tao_de/index.html containing metadata, questions (TN/DS/TLN), answer origins (document/ai_inferred/missing), explanations, selection config, rank permissions, and coin fee settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]{4,80}$", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 600 },
+        "subject": { "type": "string", "enum": ["toan", "vatli", "hoahoc", "sinhhoc", "tinhoc", "nguvan", "lichsu", "tienganh"] },
+        "category": { "type": "string", "enum": ["hk1", "hk2", "thpt", "ontap"] },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "sourceType": { "type": "string", "enum": ["txt", "pdf"] },
+        "isUnlimitedTime": { "type": "boolean" },
+        "durationMinutes": { "type": "integer" },
+        "allowedRanks": { "type": "array", "description": "Subset of STUDENT, VIP, SVIP enforced server-side." },
+        "coinFeeEnabled": { "type": "boolean" },
+        "coinFee": { "type": "integer" },
+        "tnCount": { "type": "integer" },
+        "dsCount": { "type": "integer" },
+        "tlnCount": { "type": "integer" },
+        "tn": { "type": "array" },
+        "ds": { "type": "array" },
+        "tln": { "type": "array" },
+        "selectionConfig": { "type": "object" },
+        "stats": { "type": "object" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subject", "category", "status", "allowedRanks"]
+    },
+    "CustomExamAccess": {
+      "title": "Custom Exam Access Pass",
+      "description": "Tracks active or submitted attempt pass per (uid, examId) to allow safe reload without double-charging and prevent replay submissions.",
+      "type": "object",
+      "properties": {
+        "accessId": { "type": "string" },
+        "uid": { "type": "string" },
+        "examId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "feePaid": { "type": "integer" },
+        "effectiveRank": { "type": "string", "enum": ["STUDENT", "VIP", "SVIP", "TEACHER"] },
+        "status": { "type": "string", "enum": ["active", "submitted"] },
+        "txId": { "type": "string" },
+        "scoreOutOf10": { "type": "number" },
+        "enteredAt": { "type": "string", "format": "date-time" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["accessId", "uid", "examId", "status"]
+    },
+    "CoinTransaction": {
+      "title": "Coin Transaction Ledger Entry",
+      "description": "Immutable server-side audit record for every custom exam entry and coin deduction.",
+      "type": "object",
+      "properties": {
+        "txId": { "type": "string" },
+        "uid": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "examId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "type": { "type": "string", "enum": ["custom_exam_entry"] },
+        "status": { "type": "string", "enum": ["charged", "free", "admin_bypass"] },
+        "amount": { "type": "integer" },
+        "balanceBefore": { "type": "integer" },
+        "balanceAfter": { "type": "integer" },
+        "effectiveRank": { "type": "string" },
+        "idempotencyKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["txId", "uid", "examId", "type", "status", "amount", "balanceBefore", "balanceAfter"]
+    },
+    "CustomExamTxKey": {
+      "title": "Idempotency Key Guard",
+      "description": "Server-only deduplication record keyed by uid__examId__requestId to block double-charging on retries or concurrent requests.",
+      "type": "object",
+      "properties": {
+        "idemId": { "type": "string" },
+        "txId": { "type": "string" },
+        "uid": { "type": "string" },
+        "examId": { "type": "string" },
+        "amount": { "type": "integer" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["idemId", "txId", "uid", "examId"]
+    },
+    "ExamResult": {
+      "title": "User Exam Result",
+      "description": "Saved inside users/{uid}/exam_results/{resultId}. Mirrors totalScore and timeSpentSeconds for Settings stats compatibility. Server-graded custom_exam records cannot be mutated by clients.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "examId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "subject": { "type": "string" },
+        "category": { "type": "string" },
+        "totalScore": { "type": "number" },
+        "scoreOutOf10": { "type": "number" },
+        "timeSpentSeconds": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Existing account profiles, wallet coins, and VIP/SVIP expiration timestamps."
+    },
+    "/users/{userId}/exam_results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Legacy and custom exam history per user; custom_exam records are write-protected from client SDK."
+    },
+    "/custom_exams/{examId}": {
+      "schema": { "$ref": "#/entities/CustomExam" },
+      "description": "Server-only storage for created exams, answers, explanations, rank rules, and coin fees."
+    },
+    "/custom_exam_access/{accessId}": {
+      "schema": { "$ref": "#/entities/CustomExamAccess" },
+      "description": "Server-only active/submitted passes keyed by uid__examId."
+    },
+    "/custom_exam_tx_keys/{keyId}": {
+      "schema": { "$ref": "#/entities/CustomExamTxKey" },
+      "description": "Server-only idempotency guards preventing duplicate coin charges."
+    },
+    "/coin_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/CoinTransaction" },
+      "description": "Server-only audit ledger for custom exam coin transactions."
+    }
+  }
+}

@@ -2239,6 +2239,399 @@ export class FirestoreRestStore {
     return { deleted: true, id: key };
   }
 
+  // --- Custom Exam System (Exams, Access Tickets, Idempotent Coin Transactions) ---
+
+  async getUserProfile(uid) {
+    if (!uid) return null;
+    const res = await this.request(`/users/${encodeURIComponent(uid)}`, {
+      method: 'GET',
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      throw new StoreError('Không thể đọc thông tin tài khoản.', 'FIRESTORE_ERROR', 502);
+    }
+    const doc = await res.json();
+    return { id: doc.name.split('/').pop(), ...fromFirestoreFields(doc.fields) };
+  }
+
+  async listCustomExams() {
+    const all = await this.listAllCollection('custom_exams');
+    return all.sort((a, b) => Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0));
+  }
+
+  async getCustomExam(examId) {
+    if (!examId) return null;
+    const res = await this.request(`/custom_exams/${encodeURIComponent(examId)}`, {
+      method: 'GET',
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      throw new StoreError('Không thể đọc dữ liệu đề thi.', 'FIRESTORE_ERROR', 502);
+    }
+    const doc = await res.json();
+    return { id: doc.name.split('/').pop(), ...fromFirestoreFields(doc.fields) };
+  }
+
+  async saveCustomExam({ examId, data, isCreate = false }) {
+    const docName = this.docName('custom_exams', examId);
+    const write = {
+      update: {
+        name: docName,
+        fields: toFirestoreFields(data),
+      },
+    };
+    if (isCreate) {
+      write.currentDocument = { exists: false };
+    }
+    const commitRes = await this.request(':commit', {
+      method: 'POST',
+      body: JSON.stringify({ writes: [write] }),
+    });
+    if (commitRes.status === 409 || commitRes.status === 412) {
+      if (isCreate) {
+        const existing = await this.getCustomExam(examId);
+        if (existing) {
+          return { exam: existing, duplicatePrevented: true };
+        }
+      }
+      throw new StoreError('Đề thi đang được cập nhật bởi phiên khác, vui lòng thử lại.', 'CONCURRENT_CONFLICT', 409);
+    }
+    if (!commitRes.ok) {
+      throw new StoreError('Không thể lưu đề thi lên Firestore.', 'FIRESTORE_ERROR', 502);
+    }
+    return { exam: { id: examId, ...data }, duplicatePrevented: false };
+  }
+
+  async deleteCustomExam(examId) {
+    const res = await this.request(`/custom_exams/${encodeURIComponent(examId)}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok && res.status !== 404) {
+      throw new StoreError('Không thể xoá đề thi.', 'FIRESTORE_ERROR', 502);
+    }
+    return { deleted: true, id: examId };
+  }
+
+  async getCustomExamAccess(uid, examId) {
+    const accessId = `${uid}__${examId}`;
+    const res = await this.request(`/custom_exam_access/${encodeURIComponent(accessId)}`, {
+      method: 'GET',
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      throw new StoreError('Không thể kiểm tra vé vào thi.', 'FIRESTORE_ERROR', 502);
+    }
+    const doc = await res.json();
+    return { id: doc.name.split('/').pop(), ...fromFirestoreFields(doc.fields) };
+  }
+
+  async listCoinTransactions(limit = 100) {
+    const all = await this.listAllCollection('coin_transactions');
+    return all
+      .sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0))
+      .slice(0, Math.max(1, Math.min(500, Number(limit) || 100)));
+  }
+
+  async saveCustomExamResult(uid, resultId, data) {
+    const res = await this.request(':commit', {
+      method: 'POST',
+      body: JSON.stringify({
+        writes: [
+          {
+            update: {
+              name: `${this.docName('users', uid)}/exam_results/${encodeURIComponent(resultId)}`,
+              fields: toFirestoreFields(data),
+            },
+          },
+        ],
+      }),
+    });
+    if (!res.ok) {
+      throw new StoreError('Không thể lưu kết quả bài làm.', 'FIRESTORE_ERROR', 502);
+    }
+    return { id: resultId, ...data };
+  }
+
+  /**
+   * Atomically checks exam status, user's server-verified rank, active access pass,
+   * idempotency key, and deducts coin fee from users/{uid}.coins with full audit ledger.
+   * NEVER trusts client-supplied fee, coins, or rank!
+   */
+  async enterCustomExamTransaction({ uid, examId, isAdmin = false, requestId = null, nowMs = Date.now() }) {
+    const maxAttempts = 3;
+    const accessId = `${uid}__${examId}`;
+    const safeReqId =
+      typeof requestId === 'string' && /^[A-Za-z0-9_-]{8,80}$/.test(requestId.trim())
+        ? requestId.trim()
+        : null;
+    const idemId = safeReqId ? `${uid}__${examId}__${safeReqId}` : null;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const beginRes = await this.request(':beginTransaction', {
+        method: 'POST',
+        body: JSON.stringify({ options: { readWrite: {} } }),
+      });
+      if (!beginRes.ok) {
+        throw new StoreError('Không thể bắt đầu giao dịch vào đề thi.', 'FIRESTORE_ERROR', 502);
+      }
+      const { transaction } = await beginRes.json();
+      const userName = this.docName('users', uid);
+      const examName = this.docName('custom_exams', examId);
+      const accessName = this.docName('custom_exam_access', accessId);
+      const docsToRead = [userName, examName, accessName];
+      const idemName = idemId ? this.docName('custom_exam_tx_keys', idemId) : null;
+      if (idemName) docsToRead.push(idemName);
+
+      try {
+        const batchRes = await this.request(':batchGet', {
+          method: 'POST',
+          body: JSON.stringify({ documents: docsToRead, transaction }),
+        });
+        if (!batchRes.ok) {
+          throw new StoreError('Không thể đọc dữ liệu giao dịch đề thi.', 'FIRESTORE_ERROR', 502);
+        }
+        const items = await batchRes.json();
+        const findDoc = (name) => items.find((i) => i.found && i.found.name === name)?.found || null;
+
+        const userDoc = findDoc(userName);
+        const examDoc = findDoc(examName);
+        const accessDoc = findDoc(accessName);
+        const idemDoc = idemName ? findDoc(idemName) : null;
+
+        if (!examDoc) {
+          await this.rollback(transaction);
+          throw new StoreError('Đề thi không tồn tại hoặc đã bị xoá.', 'EXAM_NOT_FOUND', 404);
+        }
+        const exam = fromFirestoreFields(examDoc.fields);
+        if (exam.status !== 'published' && !isAdmin) {
+          await this.rollback(transaction);
+          throw new StoreError('Đề thi chưa được xuất bản.', 'EXAM_NOT_PUBLISHED', 403);
+        }
+
+        const userData = userDoc ? fromFirestoreFields(userDoc.fields) : {};
+        const currentCoins = Number.isFinite(Number(userData.coins)) ? Number(userData.coins) : 0;
+        const vipState = resolveVipState(userData.vipUntil, nowMs);
+        const svipState = resolveSvipState(userData.svipUntil, nowMs);
+        const effectiveRank = isAdmin
+          ? 'TEACHER'
+          : svipState.isSvip
+            ? 'SVIP'
+            : vipState.isVip
+              ? 'VIP'
+              : 'STUDENT';
+
+        // Strict server-side rank verification
+        const allowedRanks = Array.isArray(exam.allowedRanks) && exam.allowedRanks.length > 0
+          ? exam.allowedRanks.map((r) => String(r).toUpperCase())
+          : ['STUDENT', 'VIP', 'SVIP'];
+        const rankAllowed =
+          isAdmin ||
+          (svipState.isSvip && allowedRanks.includes('SVIP')) ||
+          (vipState.isVip && allowedRanks.includes('VIP')) ||
+          (!vipState.isVip && !svipState.isSvip && allowedRanks.includes('STUDENT'));
+
+        if (!rankAllowed) {
+          await this.rollback(transaction);
+          throw new StoreError(
+            `Đề thi này chỉ dành cho rank: ${allowedRanks.join(', ')}. Rank hiện tại của bạn: ${effectiveRank}.`,
+            'RANK_FORBIDDEN',
+            403
+          );
+        }
+
+        const nowIso = new Date(nowMs).toISOString();
+
+        // Check idempotency key (never double-charge same requestId!)
+        if (idemDoc) {
+          const idemData = fromFirestoreFields(idemDoc.fields);
+          await this.rollback(transaction);
+          return {
+            accessId,
+            examId,
+            coins: currentCoins,
+            charged: 0,
+            fee: Number(idemData.amount) || 0,
+            status: idemData.status || 'reused',
+            reused: true,
+            effectiveRank,
+            exam: { id: examId, ...exam },
+          };
+        }
+
+        // Check existing active (unsubmitted) pass so refreshing/leaving doesn't double-charge
+        if (accessDoc) {
+          const accessData = fromFirestoreFields(accessDoc.fields);
+          if (accessData.status === 'active') {
+            await this.rollback(transaction);
+            return {
+              accessId,
+              examId,
+              coins: currentCoins,
+              charged: 0,
+              fee: Number(accessData.feePaid) || 0,
+              status: 'reused',
+              reused: true,
+              effectiveRank,
+              exam: { id: examId, ...exam },
+            };
+          }
+        }
+
+        const fee = !isAdmin && exam.coinFeeEnabled === true ? Math.max(0, Math.floor(Number(exam.coinFee) || 0)) : 0;
+
+        if (fee > 0 && (!userDoc || currentCoins < fee)) {
+          await this.rollback(transaction);
+          throw new StoreError(
+            `Số dư không đủ. Đề thi yêu cầu ${fee.toLocaleString('vi-VN')} coins (bạn hiện có ${currentCoins.toLocaleString('vi-VN')} coins).`,
+            'INSUFFICIENT_COINS',
+            400
+          );
+        }
+
+        const newCoins = fee > 0 ? currentCoins - fee : currentCoins;
+        const txId = crypto.randomUUID().replace(/-/g, '');
+        const txStatus = isAdmin ? 'admin_bypass' : fee > 0 ? 'charged' : 'free';
+
+        const writes = [];
+
+        if (fee > 0) {
+          writes.push({
+            update: {
+              name: userName,
+              fields: toFirestoreFields({
+                coins: newCoins,
+                updatedAt: nowIso,
+              }),
+            },
+            updateMask: { fieldPaths: ['coins', 'updatedAt'] },
+            currentDocument: { updateTime: userDoc.updateTime },
+          });
+        }
+
+        writes.push({
+          update: {
+            name: accessName,
+            fields: toFirestoreFields({
+              accessId,
+              uid,
+              examId,
+              examTitle: exam.title || '',
+              feePaid: fee,
+              effectiveRank,
+              status: 'active',
+              txId,
+              enteredAt: nowIso,
+              updatedAt: nowIso,
+              submittedAt: null,
+            }),
+          },
+        });
+
+        writes.push({
+          update: {
+            name: this.docName('coin_transactions', txId),
+            fields: toFirestoreFields({
+              txId,
+              uid,
+              userEmail: userData.email || null,
+              examId,
+              examTitle: exam.title || '',
+              type: 'custom_exam_entry',
+              status: txStatus,
+              amount: fee,
+              balanceBefore: currentCoins,
+              balanceAfter: newCoins,
+              effectiveRank,
+              idempotencyKey: idemId || null,
+              createdAt: nowIso,
+            }),
+          },
+          currentDocument: { exists: false },
+        });
+
+        if (idemName) {
+          writes.push({
+            update: {
+              name: idemName,
+              fields: toFirestoreFields({
+                idemId,
+                txId,
+                uid,
+                examId,
+                amount: fee,
+                status: txStatus,
+                createdAt: nowIso,
+              }),
+            },
+            currentDocument: { exists: false },
+          });
+        }
+
+        const commitRes = await this.request(':commit', {
+          method: 'POST',
+          body: JSON.stringify({ transaction, writes }),
+        });
+
+        if (commitRes.ok) {
+          return {
+            accessId,
+            examId,
+            txId,
+            coins: newCoins,
+            previousCoins: currentCoins,
+            charged: fee,
+            fee,
+            status: txStatus,
+            reused: false,
+            effectiveRank,
+            exam: { id: examId, ...exam },
+          };
+        }
+
+        if (commitRes.status === 409 || commitRes.status === 412) {
+          if (attempt < maxAttempts) continue;
+          throw new StoreError('Giao dịch đang bận, vui lòng thử lại sau giây lát.', 'CONCURRENT_CONFLICT', 409);
+        }
+
+        throw new StoreError('Không thể hoàn tất giao dịch vào đề thi.', 'FIRESTORE_ERROR', 502);
+      } catch (err) {
+        if (err instanceof StoreError) throw err;
+        await this.rollback(transaction).catch(() => {});
+        throw new StoreError('Lỗi hệ thống khi xử lý quyền & coins đề thi.', 'FIRESTORE_ERROR', 502);
+      }
+    }
+
+    throw new StoreError('Giao dịch quá tải, vui lòng thử lại.', 'CONCURRENT_CONFLICT', 409);
+  }
+
+  async markCustomExamAccessSubmitted({ uid, examId, scoreOutOf10 = null, nowMs = Date.now() }) {
+    const accessId = `${uid}__${examId}`;
+    const nowIso = new Date(nowMs).toISOString();
+    const res = await this.request(':commit', {
+      method: 'POST',
+      body: JSON.stringify({
+        writes: [
+          {
+            update: {
+              name: this.docName('custom_exam_access', accessId),
+              fields: toFirestoreFields({
+                status: 'submitted',
+                scoreOutOf10,
+                submittedAt: nowIso,
+                updatedAt: nowIso,
+              }),
+            },
+            updateMask: { fieldPaths: ['status', 'scoreOutOf10', 'submittedAt', 'updatedAt'] },
+          },
+        ],
+      }),
+    });
+    if (!res.ok) {
+      throw new StoreError('Không thể cập nhật trạng thái lượt làm bài.', 'FIRESTORE_ERROR', 502);
+    }
+    return { ok: true, accessId };
+  }
+
   async rollback(transaction) {
     if (!transaction) return;
     await this.request(':rollback', {

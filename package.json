@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "build": "node --check server.js && node --check api/worker.js && node --check api/lib/giftcode-service.js",
+    "build": "node --check server.js && node --check api/worker.js && node --check api/lib/giftcode-service.js && node --check api/lib/exam-parser.js && node --check api/lib/pdf-gemini.js && node --check api/lib/exam-service.js",
     "start": "node server.js",
-    "lint": "node --check server.js && node --check api/worker.js && node --check api/lib/firebase-auth.js && node --check api/lib/firestore.js && node --check api/lib/giftcode-service.js && node --check api/lib/rate-limit.js",
-    "test": "node tests/giftcode.test.mjs"
+    "lint": "node --check server.js && node --check api/worker.js && node --check api/lib/firebase-auth.js && node --check api/lib/firestore.js && node --check api/lib/giftcode-service.js && node --check api/lib/rate-limit.js && node --check api/lib/exam-parser.js && node --check api/lib/pdf-gemini.js && node --check api/lib/exam-service.js && node --check public/exam-creator.js",
+    "test": "node tests/giftcode.test.mjs && node tests/exam-system.test.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "express": "^4.21.2"
   }
 }
